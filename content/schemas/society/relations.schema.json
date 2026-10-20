@@ -1,0 +1,323 @@
+{
+  "$id": "society/relations.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/RelationsContent",
+  "definitions": {
+    "RelationsContent": {
+      "type": "object",
+      "properties": {
+        "$schema": { "type": "string" },
+        "org_affinity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "a": { "$ref": "#/definitions/OrgType" },
+              "b": { "$ref": "#/definitions/OrgType" },
+              "score": { "type": "number" },
+              "reason": { "$ref": "#/definitions/RelationReason" }
+            },
+            "required": ["a", "b", "score", "reason"],
+            "additionalProperties": false
+          },
+          "description": "Organization type pairs with a natural tendency. Order within a pair does not matter."
+        },
+        "same_type_rivalry": {
+          "type": "object",
+          "properties": {
+            "guild": {
+              "type": "object",
+              "properties": { "score": { "type": "number" }, "reason": { "$ref": "#/definitions/RelationReason" } },
+              "required": ["score", "reason"],
+              "additionalProperties": false
+            },
+            "church": {
+              "type": "object",
+              "properties": { "score": { "type": "number" }, "reason": { "$ref": "#/definitions/RelationReason" } },
+              "required": ["score", "reason"],
+              "additionalProperties": false
+            },
+            "corporation": {
+              "type": "object",
+              "properties": { "score": { "type": "number" }, "reason": { "$ref": "#/definitions/RelationReason" } },
+              "required": ["score", "reason"],
+              "additionalProperties": false
+            },
+            "criminal_syndicate": {
+              "type": "object",
+              "properties": { "score": { "type": "number" }, "reason": { "$ref": "#/definitions/RelationReason" } },
+              "required": ["score", "reason"],
+              "additionalProperties": false
+            },
+            "secret_society": {
+              "type": "object",
+              "properties": { "score": { "type": "number" }, "reason": { "$ref": "#/definitions/RelationReason" } },
+              "required": ["score", "reason"],
+              "additionalProperties": false
+            },
+            "military_order": {
+              "type": "object",
+              "properties": { "score": { "type": "number" }, "reason": { "$ref": "#/definitions/RelationReason" } },
+              "required": ["score", "reason"],
+              "additionalProperties": false
+            },
+            "academy": {
+              "type": "object",
+              "properties": { "score": { "type": "number" }, "reason": { "$ref": "#/definitions/RelationReason" } },
+              "required": ["score", "reason"],
+              "additionalProperties": false
+            },
+            "rebel_movement": {
+              "type": "object",
+              "properties": { "score": { "type": "number" }, "reason": { "$ref": "#/definitions/RelationReason" } },
+              "required": ["score", "reason"],
+              "additionalProperties": false
+            },
+            "political_party": {
+              "type": "object",
+              "properties": { "score": { "type": "number" }, "reason": { "$ref": "#/definitions/RelationReason" } },
+              "required": ["score", "reason"],
+              "additionalProperties": false
+            },
+            "noble_house": {
+              "type": "object",
+              "properties": { "score": { "type": "number" }, "reason": { "$ref": "#/definitions/RelationReason" } },
+              "required": ["score", "reason"],
+              "additionalProperties": false
+            },
+            "cult": {
+              "type": "object",
+              "properties": { "score": { "type": "number" }, "reason": { "$ref": "#/definitions/RelationReason" } },
+              "required": ["score", "reason"],
+              "additionalProperties": false
+            },
+            "mercenary_company": {
+              "type": "object",
+              "properties": { "score": { "type": "number" }, "reason": { "$ref": "#/definitions/RelationReason" } },
+              "required": ["score", "reason"],
+              "additionalProperties": false
+            },
+            "trade_consortium": {
+              "type": "object",
+              "properties": { "score": { "type": "number" }, "reason": { "$ref": "#/definitions/RelationReason" } },
+              "required": ["score", "reason"],
+              "additionalProperties": false
+            },
+            "monastic_order": {
+              "type": "object",
+              "properties": { "score": { "type": "number" }, "reason": { "$ref": "#/definitions/RelationReason" } },
+              "required": ["score", "reason"],
+              "additionalProperties": false
+            },
+            "explorers_society": {
+              "type": "object",
+              "properties": { "score": { "type": "number" }, "reason": { "$ref": "#/definitions/RelationReason" } },
+              "required": ["score", "reason"],
+              "additionalProperties": false
+            },
+            "mutual_aid_society": {
+              "type": "object",
+              "properties": { "score": { "type": "number" }, "reason": { "$ref": "#/definitions/RelationReason" } },
+              "required": ["score", "reason"],
+              "additionalProperties": false
+            },
+            "hacker_collective": {
+              "type": "object",
+              "properties": { "score": { "type": "number" }, "reason": { "$ref": "#/definitions/RelationReason" } },
+              "required": ["score", "reason"],
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "description": "Same-type organizations in the same area compete."
+        },
+        "government_family": {
+          "type": "object",
+          "properties": {
+            "absolute_monarchy": {
+              "type": "string",
+              "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"]
+            },
+            "constitutional_monarchy": {
+              "type": "string",
+              "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"]
+            },
+            "elective_monarchy": {
+              "type": "string",
+              "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"]
+            },
+            "theocracy": { "type": "string", "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"] },
+            "republic": { "type": "string", "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"] },
+            "democracy": { "type": "string", "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"] },
+            "direct_democracy": {
+              "type": "string",
+              "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"]
+            },
+            "oligarchy": { "type": "string", "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"] },
+            "plutocracy": { "type": "string", "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"] },
+            "corporate_state": {
+              "type": "string",
+              "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"]
+            },
+            "military_junta": {
+              "type": "string",
+              "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"]
+            },
+            "dictatorship": {
+              "type": "string",
+              "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"]
+            },
+            "technocracy": {
+              "type": "string",
+              "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"]
+            },
+            "meritocracy": {
+              "type": "string",
+              "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"]
+            },
+            "tribal_confederacy": {
+              "type": "string",
+              "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"]
+            },
+            "clan_council": {
+              "type": "string",
+              "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"]
+            },
+            "feudal_realm": {
+              "type": "string",
+              "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"]
+            },
+            "merchant_republic": {
+              "type": "string",
+              "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"]
+            },
+            "gerontocracy": {
+              "type": "string",
+              "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"]
+            },
+            "colonial_administration": {
+              "type": "string",
+              "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"]
+            },
+            "raider_kingdom": {
+              "type": "string",
+              "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"]
+            },
+            "anarcho_commune": {
+              "type": "string",
+              "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"]
+            },
+            "hive_council": {
+              "type": "string",
+              "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"]
+            },
+            "ai_administration": {
+              "type": "string",
+              "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"]
+            },
+            "psionic_conclave": {
+              "type": "string",
+              "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"]
+            },
+            "oracle_rule": {
+              "type": "string",
+              "enum": ["popular", "autocratic", "traditional", "mercantile", "exotic"]
+            }
+          },
+          "required": [
+            "absolute_monarchy",
+            "constitutional_monarchy",
+            "elective_monarchy",
+            "theocracy",
+            "republic",
+            "democracy",
+            "direct_democracy",
+            "oligarchy",
+            "plutocracy",
+            "corporate_state",
+            "military_junta",
+            "dictatorship",
+            "technocracy",
+            "meritocracy",
+            "tribal_confederacy",
+            "clan_council",
+            "feudal_realm",
+            "merchant_republic",
+            "gerontocracy",
+            "colonial_administration",
+            "raider_kingdom",
+            "anarcho_commune",
+            "hive_council",
+            "ai_administration",
+            "psionic_conclave",
+            "oracle_rule"
+          ],
+          "additionalProperties": false,
+          "description": "Broad government families; different families distrust each other."
+        },
+        "attitude_thresholds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "attitude": { "type": "string", "enum": ["allied", "friendly", "neutral", "rival", "hostile"] },
+              "min": { "type": "number" }
+            },
+            "required": ["attitude", "min"],
+            "additionalProperties": false
+          },
+          "description": "Score thresholds, best attitude first: score >= threshold picks that attitude."
+        }
+      },
+      "required": ["org_affinity", "same_type_rivalry", "government_family", "attitude_thresholds"],
+      "additionalProperties": false,
+      "description": "Shape of content/society/relations.json."
+    },
+    "OrgType": {
+      "type": "string",
+      "enum": [
+        "guild",
+        "church",
+        "corporation",
+        "criminal_syndicate",
+        "secret_society",
+        "military_order",
+        "academy",
+        "rebel_movement",
+        "political_party",
+        "noble_house",
+        "cult",
+        "mercenary_company",
+        "trade_consortium",
+        "monastic_order",
+        "explorers_society",
+        "mutual_aid_society",
+        "hacker_collective"
+      ]
+    },
+    "RelationReason": {
+      "type": "string",
+      "enum": [
+        "marriage",
+        "trade",
+        "technology",
+        "espionage",
+        "border_dispute",
+        "religion",
+        "history",
+        "ideology",
+        "resources",
+        "betrayal",
+        "shared_enemy",
+        "debt",
+        "cultural_ties",
+        "competition",
+        "territorial_claim",
+        "refugees",
+        "alliance_treaty",
+        "succession",
+        "piracy"
+      ]
+    }
+  }
+}

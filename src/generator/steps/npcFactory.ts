@@ -1,5 +1,5 @@
 import {
-  APPEARANCE_TABLE, CLOTHING_BY_RANK, CLOTHING_CONSTRAINTS, CULTURE_VALUE_TABLE, DISTINGUISHING_MARK_TABLE, EPITHETS,
+  ABILITY_CHANCE, AGE_FRACTIONS, APPEARANCE_TABLE, GENDERS_BY_SYSTEM, PERSONAL_EVENTS, RANK_WEALTH, CLOTHING_BY_RANK, CLOTHING_CONSTRAINTS, CULTURE_VALUE_TABLE, DISTINGUISHING_MARK_TABLE, EPITHETS,
   HISTORICAL_EVENT_TABLE, INDUSTRY_WORK, OCCUPATION_TABLE, POSSESSION_CONSTRAINTS, SETTLEMENT_TYPE_WORK, QUIRK_TABLE, SKILL_CONSTRAINTS, SPEECH_BASE,
   TRAIT_TABLE, eligible, meets, type ConstraintContext,
 } from '../content';
@@ -31,29 +31,10 @@ export interface NpcOptions {
   minAgeFraction?: number;
 }
 
-/** Age category thresholds as fractions of species lifespan (upper bounds). */
-const AGE_FRACTIONS: [AgeCategory, number][] = [
-  ['youth', 0.17], ['young_adult', 0.27], ['adult', 0.45], ['middle_aged', 0.65], ['elder', 0.9], ['ancient', Infinity],
-];
-
 export function ageCategory(age: number, lifespan: number): AgeCategory {
   const f = age / lifespan;
-  return AGE_FRACTIONS.find(([, max]) => f < max)![0];
+  return AGE_FRACTIONS.find(([, max]) => max === null || f < max)![0];
 }
-
-const GENDERS_BY_SYSTEM: Record<string, Partial<Record<Gender, number>>> = {
-  binary: { female: 50, male: 50 },
-  varied: { female: 46, male: 46, nonbinary: 8 },
-  none: { none: 1 },
-  multiple: { other: 60, nonbinary: 20, none: 20 },
-  fluid: { nonbinary: 40, other: 30, female: 15, male: 15 },
-};
-
-const RANK_WEALTH: Record<SocialRank, number> = {
-  outcast: 0, lowborn: 1, commoner: 1.8, skilled: 2.4, notable: 3, elite: 4, noble: 4.3, sovereign: 4.8,
-};
-
-const ABILITY_CHANCE = { rare: 0.05, uncommon: 0.15, common: 0.4, universal: 0.9 };
 
 /** Rebuild full name from parts in the naming order of the NPC's language style. */
 export function fullName(lang: Language, given: string, family: string): string {
@@ -232,10 +213,6 @@ export function createNpc(bundle: PlanetBundle, rng: Rng, opts: NpcOptions): Npc
   bundle.npcs[id] = npc;
   return npc;
 }
-
-const PERSONAL_EVENTS: HistoricalEventType[] = [
-  'apprenticeship', 'marriage', 'loss', 'exile', 'promotion', 'crime', 'journey', 'conversion', 'injury', 'discovery', 'miracle',
-];
 
 /** Birth plus 1 to 3 personal events, sometimes tied to an event in the home settlement's history. */
 function lifeEvents(rng: Rng, npc: Npc, settlement: Settlement, lifespan: number): HistoricalEvent[] {

@@ -1,7 +1,7 @@
 import { CONFIG } from '../config';
 import { livesNear, slotTier } from '../rules/leadership';
 import type { LeadEntry, Npc, PlanetBundle, ValidationIssue } from '../types/entities';
-import { RELATIONSHIP_INVERSE } from '../types/enums';
+import { RELATIONSHIP_INVERSE } from '../content';
 import { PLANET_ID } from '../types/ids';
 
 type Check = (bundle: PlanetBundle) => ValidationIssue[];

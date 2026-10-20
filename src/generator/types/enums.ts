@@ -1,10 +1,11 @@
 /**
- * Every enum used for branching logic lives here, as a const array plus a
- * derived union type. Content tables in content/ are typed as
- * Record<EnumValue, Def>, so adding a value here forces a matching content
- * entry (TypeScript will flag the missing key).
+ * GENERATED from content/enums.json by `npm run content:enums`. Do not edit.
  *
- * Arrays marked "ordered" are scales: index order matters (low to high).
+ * Every enum used for branching logic, as a const array plus a derived union
+ * type. Content tables are typed as Record<EnumValue, Def>, and the content
+ * schemas list every value, so adding a value means adding its entries too.
+ *
+ * Enums marked "ordered" are scales: index order matters (low to high).
  */
 
 const e = <T extends string>(...values: T[]) => values as readonly T[];
@@ -79,10 +80,9 @@ export type GalacticConnectivity = Of<typeof CONNECTIVITY_LEVELS>;
 // ---------------------------------------------------------------------------
 
 export const PLANET_TYPES = e(
-  'terrestrial', 'ocean', 'archipelago', 'desert', 'arctic', 'tundra', 'jungle', 'swamp',
-  'savanna', 'steppe', 'mountainous', 'volcanic', 'barren', 'toxic', 'storm', 'tidally_locked',
-  'garden', 'fungal', 'ash', 'glass', 'moon_world', 'ecumenopolis', 'crystal', 'hollow',
-  'shattered', 'living', 'machine',
+  'terrestrial', 'ocean', 'archipelago', 'desert', 'arctic', 'tundra', 'jungle', 'swamp', 'savanna', 'steppe',
+  'mountainous', 'volcanic', 'barren', 'toxic', 'storm', 'tidally_locked', 'garden', 'fungal', 'ash', 'glass',
+  'moon_world', 'ecumenopolis', 'crystal', 'hollow', 'shattered', 'living', 'machine',
 );
 export type PlanetType = Of<typeof PLANET_TYPES>;
 
@@ -104,51 +104,47 @@ export const SEASONALITY_LEVELS = e('none', 'mild', 'moderate', 'strong', 'extre
 export type Seasonality = Of<typeof SEASONALITY_LEVELS>;
 
 export const MOON_TYPES = e(
-  'rocky', 'icy', 'volcanic', 'captured_asteroid', 'dusty', 'oceanic', 'crystalline', 'artificial',
-  'shattered', 'habitable', 'metallic',
+  'rocky', 'icy', 'volcanic', 'captured_asteroid', 'dusty', 'oceanic', 'crystalline', 'artificial', 'shattered',
+  'habitable', 'metallic',
 );
 export type MoonType = Of<typeof MOON_TYPES>;
 
 export const BIOMES = e(
-  'ocean', 'shallow_sea', 'reef', 'coast', 'temperate_forest', 'rainforest', 'boreal_forest',
-  'grassland', 'savanna', 'steppe', 'desert', 'dunes', 'badlands', 'salt_flats', 'tundra',
-  'ice_sheet', 'mountains', 'highlands', 'wetland', 'volcanic_fields', 'ash_wastes', 'caverns',
-  'crystal_fields', 'fungal_forest', 'toxic_marsh', 'glass_plains', 'storm_plains', 'floating_isles',
-  'flesh_plains', 'machine_wastes', 'urban_sprawl', 'shard_fields',
+  'ocean', 'shallow_sea', 'reef', 'coast', 'temperate_forest', 'rainforest', 'boreal_forest', 'grassland', 'savanna',
+  'steppe', 'desert', 'dunes', 'badlands', 'salt_flats', 'tundra', 'ice_sheet', 'mountains', 'highlands', 'wetland',
+  'volcanic_fields', 'ash_wastes', 'caverns', 'crystal_fields', 'fungal_forest', 'toxic_marsh', 'glass_plains',
+  'storm_plains', 'floating_isles', 'flesh_plains', 'machine_wastes', 'urban_sprawl', 'shard_fields',
 );
 export type Biome = Of<typeof BIOMES>;
 
 export const TERRAINS = e(
-  'flat', 'hills', 'mountain', 'valley', 'coastal', 'riverside', 'island', 'cliffside', 'underground',
-  'floating', 'crater', 'plateau', 'canyon', 'lakeside', 'delta', 'glacier', 'orbit', 'submerged',
+  'flat', 'hills', 'mountain', 'valley', 'coastal', 'riverside', 'island', 'cliffside', 'underground', 'floating',
+  'crater', 'plateau', 'canyon', 'lakeside', 'delta', 'glacier', 'orbit', 'submerged',
 );
 export type Terrain = Of<typeof TERRAINS>;
 
 export const FEATURE_TYPES = e(
   'great_canyon', 'world_mountain', 'endless_storm', 'ring_system', 'impact_crater', 'bioluminescent_sea',
   'floating_mountains', 'singing_dunes', 'crystal_spires', 'magnetic_vortex', 'great_rift', 'inland_sea',
-  'mega_volcano', 'boiling_lake', 'eternal_glacier', 'petrified_forest', 'sinkhole_field', 'world_tree',
-  'aurora_belt', 'glass_desert', 'tidal_maze', 'hanging_waterfalls', 'colossal_fossil', 'mirror_lake',
-  'storm_spire', 'abyssal_trench', 'living_coral_continent', 'shattered_moon_debris', 'basalt_columns',
-  'geyser_basin',
+  'mega_volcano', 'boiling_lake', 'eternal_glacier', 'petrified_forest', 'sinkhole_field', 'world_tree', 'aurora_belt',
+  'glass_desert', 'tidal_maze', 'hanging_waterfalls', 'colossal_fossil', 'mirror_lake', 'storm_spire',
+  'abyssal_trench', 'living_coral_continent', 'shattered_moon_debris', 'basalt_columns', 'geyser_basin',
 );
 export type FeatureType = Of<typeof FEATURE_TYPES>;
 
 export const RESOURCE_TYPES = e(
   'iron', 'copper', 'rare_earths', 'uranium', 'precious_metals', 'gemstones', 'hydrocarbons', 'water_ice',
-  'fresh_water', 'timber', 'fertile_soil', 'fish', 'livestock', 'spices', 'medicinal_flora', 'fibers',
-  'salt', 'volcanic_glass', 'helium3', 'deuterium', 'resonant_crystals', 'exotic_matter',
-  'precursor_relics', 'bio_compounds', 'psychoactive_spores', 'living_alloy', 'geothermal_energy',
-  'stone', 'silicates', 'rare_gases',
+  'fresh_water', 'timber', 'fertile_soil', 'fish', 'livestock', 'spices', 'medicinal_flora', 'fibers', 'salt',
+  'volcanic_glass', 'helium3', 'deuterium', 'resonant_crystals', 'exotic_matter', 'precursor_relics', 'bio_compounds',
+  'psychoactive_spores', 'living_alloy', 'geothermal_energy', 'stone', 'silicates', 'rare_gases',
 );
 export type ResourceType = Of<typeof RESOURCE_TYPES>;
 
 export const HAZARD_TYPES = e(
-  'earthquakes', 'volcanism', 'superstorms', 'radiation', 'toxic_flora', 'apex_predators', 'endemic_disease',
-  'floods', 'sandstorms', 'blizzards', 'acid_rain', 'meteor_showers', 'extreme_tides', 'sinkholes',
-  'spore_blooms', 'psychic_echoes', 'feral_machines', 'gravity_tides', 'solar_flares', 'wildfires',
-  'extreme_cold', 'extreme_heat', 'crushing_pressure', 'vacuum_exposure', 'migratory_swarms',
-  'crystal_growth', 'tectonic_shear',
+  'earthquakes', 'volcanism', 'superstorms', 'radiation', 'toxic_flora', 'apex_predators', 'endemic_disease', 'floods',
+  'sandstorms', 'blizzards', 'acid_rain', 'meteor_showers', 'extreme_tides', 'sinkholes', 'spore_blooms',
+  'psychic_echoes', 'feral_machines', 'gravity_tides', 'solar_flares', 'wildfires', 'extreme_cold', 'extreme_heat',
+  'crushing_pressure', 'vacuum_exposure', 'migratory_swarms', 'crystal_growth', 'tectonic_shear',
 );
 export type HazardType = Of<typeof HAZARD_TYPES>;
 
@@ -159,12 +155,14 @@ export type HazardType = Of<typeof HAZARD_TYPES>;
 export const BIOSPHERE_TYPES = e('none', 'microbial', 'sparse', 'complex', 'lush', 'exotic', 'synthetic', 'dying');
 export type Biosphere = Of<typeof BIOSPHERE_TYPES>;
 
-export const BIOLOGY_TYPES = e('carbon', 'silicon', 'synthetic', 'fungal', 'crystalline', 'energy', 'gaseous', 'symbiotic');
+export const BIOLOGY_TYPES = e(
+  'carbon', 'silicon', 'synthetic', 'fungal', 'crystalline', 'energy', 'gaseous', 'symbiotic',
+);
 export type Biology = Of<typeof BIOLOGY_TYPES>;
 
 export const BODY_PLANS = e(
-  'humanoid', 'quadruped', 'avian', 'insectoid', 'serpentine', 'cephalopod', 'amorphous', 'colonial',
-  'crystalline', 'mechanical', 'plantlike', 'floating',
+  'humanoid', 'quadruped', 'avian', 'insectoid', 'serpentine', 'cephalopod', 'amorphous', 'colonial', 'crystalline',
+  'mechanical', 'plantlike', 'floating',
 );
 export type BodyPlan = Of<typeof BODY_PLANS>;
 
@@ -184,7 +182,9 @@ export type SettlementOrigin = Of<typeof SETTLEMENT_ORIGINS>;
 // Language and naming
 // ---------------------------------------------------------------------------
 
-export const LANGUAGE_STYLES = e('harsh', 'flowing', 'clipped', 'melodic', 'guttural', 'alien', 'sibilant', 'mechanical');
+export const LANGUAGE_STYLES = e(
+  'harsh', 'flowing', 'clipped', 'melodic', 'guttural', 'alien', 'sibilant', 'mechanical',
+);
 export type LanguageStyle = Of<typeof LANGUAGE_STYLES>;
 
 export const LANGUAGE_ORIGINS = e('native', 'colonial', 'creole');
@@ -196,8 +196,8 @@ export type LanguageOrigin = Of<typeof LANGUAGE_ORIGINS>;
 
 export const RELIGION_KINDS = e(
   'monotheism', 'polytheism', 'ancestor_veneration', 'animism', 'philosophy', 'machine_cult', 'star_worship',
-  'void_mysticism', 'dualism', 'nature_cult', 'secular_ideology', 'prophet_cult', 'precursor_worship',
-  'death_cult', 'revolutionary_ideology', 'mercantile_creed', 'world_soul',
+  'void_mysticism', 'dualism', 'nature_cult', 'secular_ideology', 'prophet_cult', 'precursor_worship', 'death_cult',
+  'revolutionary_ideology', 'mercantile_creed', 'world_soul',
 );
 export type ReligionKind = Of<typeof RELIGION_KINDS>;
 
@@ -217,58 +217,54 @@ export type PoliticalStructure = Of<typeof POLITICAL_STRUCTURES>;
 
 export const GOVERNMENT_TYPES = e(
   'absolute_monarchy', 'constitutional_monarchy', 'elective_monarchy', 'theocracy', 'republic', 'democracy',
-  'direct_democracy', 'oligarchy', 'plutocracy', 'corporate_state', 'military_junta', 'dictatorship',
-  'technocracy', 'meritocracy', 'tribal_confederacy', 'clan_council', 'feudal_realm', 'merchant_republic',
-  'gerontocracy', 'colonial_administration', 'raider_kingdom', 'anarcho_commune', 'hive_council',
-  'ai_administration', 'psionic_conclave', 'oracle_rule',
+  'direct_democracy', 'oligarchy', 'plutocracy', 'corporate_state', 'military_junta', 'dictatorship', 'technocracy',
+  'meritocracy', 'tribal_confederacy', 'clan_council', 'feudal_realm', 'merchant_republic', 'gerontocracy',
+  'colonial_administration', 'raider_kingdom', 'anarcho_commune', 'hive_council', 'ai_administration',
+  'psionic_conclave', 'oracle_rule',
 );
 export type GovernmentType = Of<typeof GOVERNMENT_TYPES>;
 
 export const MILITARY_DOCTRINES = e(
-  'fortification', 'standing_army', 'citizen_militia', 'mercenary_reliance', 'naval_power', 'air_power',
-  'guerrilla', 'orbital_supremacy', 'mechanized', 'feudal_levy', 'elite_warriors', 'drone_swarms',
-  'psionic_corps', 'deterrence', 'expansionist', 'pacifist', 'beast_cavalry',
+  'fortification', 'standing_army', 'citizen_militia', 'mercenary_reliance', 'naval_power', 'air_power', 'guerrilla',
+  'orbital_supremacy', 'mechanized', 'feudal_levy', 'elite_warriors', 'drone_swarms', 'psionic_corps', 'deterrence',
+  'expansionist', 'pacifist', 'beast_cavalry',
 );
 export type MilitaryDoctrine = Of<typeof MILITARY_DOCTRINES>;
 
 export const INDUSTRIES = e(
-  'agriculture', 'fishing', 'mining', 'forestry', 'manufacturing', 'shipbuilding', 'trade', 'finance',
-  'tourism', 'research', 'mercenary_work', 'crafts', 'herding', 'energy', 'biotech', 'salvage',
-  'entertainment', 'pilgrimage', 'smuggling', 'data_services', 'arms', 'textiles', 'construction',
-  'education', 'medicine', 'relic_hunting',
+  'agriculture', 'fishing', 'mining', 'forestry', 'manufacturing', 'shipbuilding', 'trade', 'finance', 'tourism',
+  'research', 'mercenary_work', 'crafts', 'herding', 'energy', 'biotech', 'salvage', 'entertainment', 'pilgrimage',
+  'smuggling', 'data_services', 'arms', 'textiles', 'construction', 'education', 'medicine', 'relic_hunting',
 );
 export type Industry = Of<typeof INDUSTRIES>;
 
 export const TRADE_GOODS = e(
-  'grain', 'preserved_food', 'luxury_food', 'fresh_water', 'timber', 'textiles', 'iron', 'copper',
-  'rare_earths', 'precious_metals', 'gemstones', 'fuel', 'fusion_fuel', 'machinery', 'weapons',
-  'medicine', 'narcotics', 'luxury_goods', 'art', 'crafts', 'data', 'starship_parts', 'electronics',
-  'livestock', 'spices', 'crystals', 'exotic_matter', 'relics', 'bio_compounds', 'labor', 'salt',
-  'stone', 'chemicals', 'tourism',
+  'grain', 'preserved_food', 'luxury_food', 'fresh_water', 'timber', 'textiles', 'iron', 'copper', 'rare_earths',
+  'precious_metals', 'gemstones', 'fuel', 'fusion_fuel', 'machinery', 'weapons', 'medicine', 'narcotics',
+  'luxury_goods', 'art', 'crafts', 'data', 'starship_parts', 'electronics', 'livestock', 'spices', 'crystals',
+  'exotic_matter', 'relics', 'bio_compounds', 'labor', 'salt', 'stone', 'chemicals', 'tourism',
 );
 export type TradeGood = Of<typeof TRADE_GOODS>;
 
 export const CULTURE_VALUES = e(
-  'honor', 'tradition', 'progress', 'freedom', 'order', 'faith', 'family', 'wealth', 'knowledge',
-  'strength', 'harmony', 'community', 'independence', 'loyalty', 'justice', 'beauty', 'ambition',
-  'hospitality', 'survival', 'curiosity', 'discipline', 'compassion', 'glory', 'nature', 'craftsmanship',
-  'secrecy',
+  'honor', 'tradition', 'progress', 'freedom', 'order', 'faith', 'family', 'wealth', 'knowledge', 'strength',
+  'harmony', 'community', 'independence', 'loyalty', 'justice', 'beauty', 'ambition', 'hospitality', 'survival',
+  'curiosity', 'discipline', 'compassion', 'glory', 'nature', 'craftsmanship', 'secrecy',
 );
 export type CultureValue = Of<typeof CULTURE_VALUES>;
 
 export const CUSTOMS = e(
   'ritual_greetings', 'gift_exchange', 'ancestor_shrines', 'communal_meals', 'blood_oaths', 'masked_festivals',
-  'storytelling_nights', 'pilgrimages', 'coming_of_age_trials', 'tattooed_lineages', 'ritual_duels',
-  'fasting_seasons', 'sky_burials', 'name_taboos', 'guest_right', 'song_contests', 'tea_ceremonies',
-  'silent_days', 'star_vigils', 'trade_blessings', 'beast_bonding', 'debt_ledgers', 'mourning_colors',
-  'water_sharing', 'machine_naming',
+  'storytelling_nights', 'pilgrimages', 'coming_of_age_trials', 'tattooed_lineages', 'ritual_duels', 'fasting_seasons',
+  'sky_burials', 'name_taboos', 'guest_right', 'song_contests', 'tea_ceremonies', 'silent_days', 'star_vigils',
+  'trade_blessings', 'beast_bonding', 'debt_ledgers', 'mourning_colors', 'water_sharing', 'machine_naming',
 );
 export type Custom = Of<typeof CUSTOMS>;
 
 export const AESTHETICS = e(
-  'brutalist', 'ornate', 'organic', 'minimalist', 'gothic', 'crystalline', 'ramshackle', 'industrial',
-  'pastoral', 'monumental', 'neon', 'nomadic', 'austere', 'baroque', 'biomechanical', 'stilted',
-  'terraced', 'ancestral', 'salvaged', 'luminous',
+  'brutalist', 'ornate', 'organic', 'minimalist', 'gothic', 'crystalline', 'ramshackle', 'industrial', 'pastoral',
+  'monumental', 'neon', 'nomadic', 'austere', 'baroque', 'biomechanical', 'stilted', 'terraced', 'ancestral',
+  'salvaged', 'luminous',
 );
 export type Aesthetic = Of<typeof AESTHETICS>;
 
@@ -287,21 +283,17 @@ export type GalacticFaction = Of<typeof GALACTIC_FACTIONS>;
 // ---------------------------------------------------------------------------
 
 export const ANOMALY_TYPES = e(
-  // Physical inconsistencies (recorded by the generator when its own rules are broken)
-  'gravity_mismatch', 'atmosphere_retention', 'anomalous_liquid_water', 'life_against_odds',
-  'unexplained_oxygen', 'climate_mismatch', 'rotation_anomaly',
-  // Flavor anomalies
-  'time_dilation_zone', 'gravity_wells', 'psychic_resonance', 'phantom_signals', 'shifting_geography',
-  'null_zones', 'perpetual_aurora', 'mirrored_sky', 'temporal_echoes', 'silent_zones', 'reversed_rivers',
-  'memory_fog', 'wandering_lights', 'impossible_geometry', 'artificial_daylight', 'spontaneous_growth',
-  'dead_satellites',
+  'gravity_mismatch', 'atmosphere_retention', 'anomalous_liquid_water', 'life_against_odds', 'unexplained_oxygen',
+  'climate_mismatch', 'rotation_anomaly', 'time_dilation_zone', 'gravity_wells', 'psychic_resonance',
+  'phantom_signals', 'shifting_geography', 'null_zones', 'perpetual_aurora', 'mirrored_sky', 'temporal_echoes',
+  'silent_zones', 'reversed_rivers', 'memory_fog', 'wandering_lights', 'impossible_geometry', 'artificial_daylight',
+  'spontaneous_growth', 'dead_satellites',
 );
 export type AnomalyType = Of<typeof ANOMALY_TYPES>;
 
 export const EXPLANATION_KEYS = e(
   'unknown', 'precursor_engineering', 'terraforming', 'natural_rarity', 'living_world', 'dimensional_breach',
-  'ancient_war', 'stellar_event', 'experimental_accident', 'divine_belief', 'misclassified_data',
-  'captured_world',
+  'ancient_war', 'stellar_event', 'experimental_accident', 'divine_belief', 'misclassified_data', 'captured_world',
 );
 export type ExplanationKey = Of<typeof EXPLANATION_KEYS>;
 
@@ -310,8 +302,8 @@ export type PrecursorPresence = Of<typeof PRECURSOR_PRESENCE>;
 
 export const MEGASTRUCTURE_TYPES = e(
   'space_elevator', 'orbital_ring', 'planetary_shield', 'weather_engine', 'world_engine', 'great_wall',
-  'arcology_spire', 'colossal_statue', 'terraforming_spire', 'core_tap', 'mass_driver', 'sky_bridge',
-  'grounded_ark', 'portal_gate', 'signal_beacon', 'tidal_dam', 'sunshade', 'data_vault', 'orbital_mirror',
+  'arcology_spire', 'colossal_statue', 'terraforming_spire', 'core_tap', 'mass_driver', 'sky_bridge', 'grounded_ark',
+  'portal_gate', 'signal_beacon', 'tidal_dam', 'sunshade', 'data_vault', 'orbital_mirror',
 );
 export type MegastructureType = Of<typeof MEGASTRUCTURE_TYPES>;
 
@@ -323,8 +315,8 @@ export type Builder = Of<typeof BUILDERS>;
 
 export const SPECIAL_ABILITY_TYPES = e(
   'psionics', 'precognition', 'telepathy', 'biokinesis', 'technopathy', 'empathic_bonding', 'weather_sense',
-  'beast_speech', 'longevity', 'regeneration', 'shapeshifting', 'dream_walking', 'gravity_shaping',
-  'light_weaving', 'void_sight',
+  'beast_speech', 'longevity', 'regeneration', 'shapeshifting', 'dream_walking', 'gravity_shaping', 'light_weaving',
+  'void_sight',
 );
 export type SpecialAbilityType = Of<typeof SPECIAL_ABILITY_TYPES>;
 
@@ -333,12 +325,10 @@ export type SpecialAbilityType = Of<typeof SPECIAL_ABILITY_TYPES>;
 // ---------------------------------------------------------------------------
 
 export const HISTORICAL_EVENT_TYPES = e(
-  'war', 'civil_war', 'founding', 'colonization', 'disaster', 'discovery', 'revolution', 'treaty', 'plague',
-  'contact', 'collapse', 'golden_age', 'invasion', 'migration', 'famine', 'schism', 'unification',
-  'secession', 'assassination', 'coup', 'reform', 'exodus', 'awakening', 'cataclysm', 'renaissance',
-  'uprising', 'trade_boom', 'persecution', 'miracle',
-  // Personal life events (NPC key_life_events)
-  'birth', 'apprenticeship', 'marriage', 'loss', 'exile', 'promotion', 'crime', 'journey', 'conversion',
+  'war', 'civil_war', 'founding', 'colonization', 'disaster', 'discovery', 'revolution', 'treaty', 'plague', 'contact',
+  'collapse', 'golden_age', 'invasion', 'migration', 'famine', 'schism', 'unification', 'secession', 'assassination',
+  'coup', 'reform', 'exodus', 'awakening', 'cataclysm', 'renaissance', 'uprising', 'trade_boom', 'persecution',
+  'miracle', 'birth', 'apprenticeship', 'marriage', 'loss', 'exile', 'promotion', 'crime', 'journey', 'conversion',
   'injury',
 );
 export type HistoricalEventType = Of<typeof HISTORICAL_EVENT_TYPES>;
@@ -350,10 +340,9 @@ export const EVENT_OUTCOMES = e(
 export type EventOutcome = Of<typeof EVENT_OUTCOMES>;
 
 export const RUMOR_CLAIMS = e(
-  'corruption', 'affair', 'hidden_identity', 'treasure', 'monster', 'conspiracy', 'betrayal', 'curse',
-  'haunting', 'secret_weapon', 'smuggling', 'assassination_plot', 'impostor', 'lost_heir', 'cult_activity',
-  'alien_infiltration', 'forbidden_tech', 'hidden_wealth', 'illness', 'prophecy', 'double_agent',
-  'buried_ruins',
+  'corruption', 'affair', 'hidden_identity', 'treasure', 'monster', 'conspiracy', 'betrayal', 'curse', 'haunting',
+  'secret_weapon', 'smuggling', 'assassination_plot', 'impostor', 'lost_heir', 'cult_activity', 'alien_infiltration',
+  'forbidden_tech', 'hidden_wealth', 'illness', 'prophecy', 'double_agent', 'buried_ruins',
 );
 export type RumorClaim = Of<typeof RUMOR_CLAIMS>;
 
@@ -362,9 +351,9 @@ export const ATTITUDES = e('allied', 'friendly', 'neutral', 'rival', 'hostile', 
 export type Attitude = Of<typeof ATTITUDES>;
 
 export const RELATION_REASONS = e(
-  'border_dispute', 'trade', 'religion', 'history', 'ideology', 'resources', 'marriage', 'betrayal',
-  'shared_enemy', 'debt', 'cultural_ties', 'competition', 'territorial_claim', 'refugees', 'espionage',
-  'alliance_treaty', 'succession', 'technology', 'piracy',
+  'border_dispute', 'trade', 'religion', 'history', 'ideology', 'resources', 'marriage', 'betrayal', 'shared_enemy',
+  'debt', 'cultural_ties', 'competition', 'territorial_claim', 'refugees', 'espionage', 'alliance_treaty',
+  'succession', 'technology', 'piracy',
 );
 export type RelationReason = Of<typeof RELATION_REASONS>;
 
@@ -373,36 +362,37 @@ export type RelationReason = Of<typeof RELATION_REASONS>;
 // ---------------------------------------------------------------------------
 
 export const GOAL_TYPES = e(
-  'revenge', 'wealth', 'power', 'love', 'knowledge', 'redemption', 'protect_family', 'overthrow',
-  'expand_influence', 'find_relic', 'escape', 'recognition', 'justice', 'peace', 'freedom', 'spread_faith',
-  'find_cure', 'discovery', 'legacy', 'survival', 'restore_honor', 'monopoly', 'secession', 'rescue',
-  'reform', 'reunite',
+  'revenge', 'wealth', 'power', 'love', 'knowledge', 'redemption', 'protect_family', 'overthrow', 'expand_influence',
+  'find_relic', 'escape', 'recognition', 'justice', 'peace', 'freedom', 'spread_faith', 'find_cure', 'discovery',
+  'legacy', 'survival', 'restore_honor', 'monopoly', 'secession', 'rescue', 'reform', 'reunite',
 );
 export type GoalType = Of<typeof GOAL_TYPES>;
 
 export const FEAR_TYPES = e(
-  'exposure', 'death', 'poverty', 'loss_of_power', 'betrayal', 'abandonment', 'failure', 'disease',
-  'monsters', 'divine_wrath', 'offworlders', 'machines', 'the_unknown', 'rival_success', 'imprisonment',
-  'madness', 'aging', 'replacement', 'war', 'scandal', 'loss_of_faith', 'the_past',
+  'exposure', 'death', 'poverty', 'loss_of_power', 'betrayal', 'abandonment', 'failure', 'disease', 'monsters',
+  'divine_wrath', 'offworlders', 'machines', 'the_unknown', 'rival_success', 'imprisonment', 'madness', 'aging',
+  'replacement', 'war', 'scandal', 'loss_of_faith', 'the_past',
 );
 export type FearType = Of<typeof FEAR_TYPES>;
 
 export const SECRET_TYPES = e(
-  'secret_leadership', 'hidden_identity', 'affair', 'past_crime', 'crippling_debt', 'forbidden_faith',
-  'double_agent', 'illegitimate_child', 'stolen_wealth', 'false_credentials', 'addiction', 'murder',
-  'forbidden_power', 'offworld_heritage', 'cowardice', 'blackmailed', 'smuggling', 'true_loyalty',
-  'hidden_illness', 'prophecy_knowledge', 'relic_possession',
+  'secret_leadership', 'hidden_identity', 'affair', 'past_crime', 'crippling_debt', 'forbidden_faith', 'double_agent',
+  'illegitimate_child', 'stolen_wealth', 'false_credentials', 'addiction', 'murder', 'forbidden_power',
+  'offworld_heritage', 'cowardice', 'blackmailed', 'smuggling', 'true_loyalty', 'hidden_illness', 'prophecy_knowledge',
+  'relic_possession',
 );
 export type SecretType = Of<typeof SECRET_TYPES>;
 
 export const MOTIVE_REASONS = e(
-  'financial_ruin', 'family_death', 'betrayal', 'ambition', 'love', 'faith', 'duty', 'honor', 'greed',
-  'fear', 'ideology', 'curiosity', 'jealousy', 'humiliation', 'prophecy', 'debt', 'survival', 'loyalty',
-  'guilt', 'oath', 'injustice', 'boredom',
+  'financial_ruin', 'family_death', 'betrayal', 'ambition', 'love', 'faith', 'duty', 'honor', 'greed', 'fear',
+  'ideology', 'curiosity', 'jealousy', 'humiliation', 'prophecy', 'debt', 'survival', 'loyalty', 'guilt', 'oath',
+  'injustice', 'boredom',
 );
 export type MotiveReason = Of<typeof MOTIVE_REASONS>;
 
-export const QUEST_TYPES = e('deliver', 'retrieve', 'investigate', 'eliminate', 'escort', 'persuade', 'protect', 'sabotage');
+export const QUEST_TYPES = e(
+  'deliver', 'retrieve', 'investigate', 'eliminate', 'escort', 'persuade', 'protect', 'sabotage',
+);
 export type QuestType = Of<typeof QUEST_TYPES>;
 
 export const REWARD_TYPES = e('money', 'item', 'information', 'favor', 'membership');
@@ -413,60 +403,56 @@ export type RewardType = Of<typeof REWARD_TYPES>;
 // ---------------------------------------------------------------------------
 
 export const SETTLEMENT_TYPES = e(
-  'capital', 'city', 'town', 'village', 'outpost', 'orbital_station', 'floating_city', 'underground',
-  'fortress', 'port', 'mining_colony', 'research_station', 'monastery', 'nomad_camp', 'arcology',
-  'submerged_city', 'trade_hub', 'ruin_town', 'frontier_camp', 'hive_city', 'tree_city', 'cliff_city',
+  'capital', 'city', 'town', 'village', 'outpost', 'orbital_station', 'floating_city', 'underground', 'fortress',
+  'port', 'mining_colony', 'research_station', 'monastery', 'nomad_camp', 'arcology', 'submerged_city', 'trade_hub',
+  'ruin_town', 'frontier_camp', 'hive_city', 'tree_city', 'cliff_city',
 );
 export type SettlementType = Of<typeof SETTLEMENT_TYPES>;
 
 export const SOCIAL_STRUCTURES = e(
-  'caste', 'class', 'egalitarian', 'clan', 'guild_based', 'meritocratic', 'feudal', 'hive',
-  'religious_hierarchy', 'wealth_tiers', 'age_hierarchy', 'communal',
+  'caste', 'class', 'egalitarian', 'clan', 'guild_based', 'meritocratic', 'feudal', 'hive', 'religious_hierarchy',
+  'wealth_tiers', 'age_hierarchy', 'communal',
 );
 export type SocialStructure = Of<typeof SOCIAL_STRUCTURES>;
 
 export const GOVERNING_BODIES = e(
-  'mayor', 'council', 'noble_lord', 'military_governor', 'guild_council', 'elders', 'corporate_board',
-  'high_priest', 'assembly', 'warlord', 'appointed_administrator', 'ai_steward', 'crime_boss', 'collective',
+  'mayor', 'council', 'noble_lord', 'military_governor', 'guild_council', 'elders', 'corporate_board', 'high_priest',
+  'assembly', 'warlord', 'appointed_administrator', 'ai_steward', 'crime_boss', 'collective',
 );
 export type GoverningBody = Of<typeof GOVERNING_BODIES>;
 
 export const LINK_TYPES = e(
-  'road', 'river', 'rail', 'sea_route', 'air_route', 'orbital_shuttle', 'tunnel', 'caravan_trail', 'portal',
-  'maglev', 'footpath',
+  'road', 'river', 'rail', 'sea_route', 'air_route', 'orbital_shuttle', 'tunnel', 'caravan_trail', 'portal', 'maglev',
+  'footpath',
 );
 export type LinkType = Of<typeof LINK_TYPES>;
 
 export const DEFENSE_TYPES = e(
-  'walls', 'moat', 'watchtowers', 'shield_generator', 'orbital_defense', 'gun_emplacements', 'militia',
-  'minefields', 'natural_barrier', 'fortified_gates', 'drone_patrols', 'psionic_wards', 'beast_guardians',
-  'hidden_location',
+  'walls', 'moat', 'watchtowers', 'shield_generator', 'orbital_defense', 'gun_emplacements', 'militia', 'minefields',
+  'natural_barrier', 'fortified_gates', 'drone_patrols', 'psionic_wards', 'beast_guardians', 'hidden_location',
 );
 export type DefenseType = Of<typeof DEFENSE_TYPES>;
 
 export const DISTRICT_TYPES = e(
-  'market', 'residential', 'slums', 'noble_quarter', 'temple', 'industrial', 'docks', 'spaceport',
-  'military', 'academic', 'gardens', 'ruins', 'foreign_quarter', 'entertainment', 'administrative',
-  'artisan', 'undercity', 'farmland', 'warehouse', 'necropolis', 'laboratory', 'old_town',
+  'market', 'residential', 'slums', 'noble_quarter', 'temple', 'industrial', 'docks', 'spaceport', 'military',
+  'academic', 'gardens', 'ruins', 'foreign_quarter', 'entertainment', 'administrative', 'artisan', 'undercity',
+  'farmland', 'warehouse', 'necropolis', 'laboratory', 'old_town',
 );
 export type DistrictType = Of<typeof DISTRICT_TYPES>;
 
 export const POI_TYPES = e(
-  'tavern', 'temple', 'guild_hall', 'ruin', 'spaceport', 'black_market', 'market', 'palace', 'barracks',
-  'library', 'laboratory', 'hospital', 'arena', 'bathhouse', 'workshop', 'shrine', 'prison', 'embassy',
-  'observatory', 'museum', 'gambling_den', 'inn', 'docks', 'monument', 'archive', 'shipyard',
-  'salvage_yard', 'theater', 'garden', 'crypt',
-  // Civic and working places
+  'tavern', 'temple', 'guild_hall', 'ruin', 'spaceport', 'black_market', 'market', 'palace', 'barracks', 'library',
+  'laboratory', 'hospital', 'arena', 'bathhouse', 'workshop', 'shrine', 'prison', 'embassy', 'observatory', 'museum',
+  'gambling_den', 'inn', 'docks', 'monument', 'archive', 'shipyard', 'salvage_yard', 'theater', 'garden', 'crypt',
   'city_hall', 'courthouse', 'counting_house', 'trading_house', 'warehouse', 'farmstead', 'mine', 'hunting_lodge',
-  'stables', 'meeting_hall', 'monastery', 'college', 'citadel', 'hideout',
-  // Residences, from grandest to poorest
-  'estate', 'manor', 'townhouse', 'house', 'cottage', 'tenement', 'hovel',
-  // Only outside settlements
-  'cave', 'tomb', 'wreck', 'battlefield', 'outpost', 'precursor_site',
+  'stables', 'meeting_hall', 'monastery', 'college', 'citadel', 'hideout', 'estate', 'manor', 'townhouse', 'house',
+  'cottage', 'tenement', 'hovel', 'cave', 'tomb', 'wreck', 'battlefield', 'outpost', 'precursor_site',
 );
 export type PoiType = Of<typeof POI_TYPES>;
 
-/** in_use: a living place in a settlement. Outside settlements: abandoned (known, but nobody goes) or forgotten (lost; maps lead there). */
+/**
+ * in_use: a living place in a settlement. Outside settlements: abandoned (known, but nobody goes) or forgotten (lost; maps lead there).
+ */
 export const POI_STATUSES = e('in_use', 'abandoned', 'forgotten');
 export type PoiStatus = Of<typeof POI_STATUSES>;
 
@@ -476,9 +462,9 @@ export type PoiSignificance = Of<typeof POI_SIGNIFICANCES>;
 
 /** Why an NPC can be found where they are. The first three are ordinary; the rest are "surprising". */
 export const LOCATION_REASONS = e(
-  'works_here', 'lives_here', 'owns_it',
-  'visiting_family', 'visiting_lover', 'visiting_friend', 'secret_meeting', 'hiding', 'worshipping', 'drinking',
-  'gambling', 'training', 'imprisoned', 'guarding', 'negotiating', 'recovering', 'studying',
+  'works_here', 'lives_here', 'owns_it', 'visiting_family', 'visiting_lover', 'visiting_friend', 'secret_meeting',
+  'hiding', 'worshipping', 'drinking', 'gambling', 'training', 'imprisoned', 'guarding', 'negotiating', 'recovering',
+  'studying',
 );
 export type LocationReason = Of<typeof LOCATION_REASONS>;
 
@@ -493,16 +479,16 @@ export const TREASURE_RARITIES = e('rare', 'exceptional', 'legendary');
 export type TreasureRarity = Of<typeof TREASURE_RARITIES>;
 
 export const MOODS = e(
-  'bustling', 'tense', 'festive', 'grim', 'decadent', 'fearful', 'hopeful', 'sleepy', 'militant', 'pious',
-  'rowdy', 'secretive', 'mournful', 'defiant', 'serene',
+  'bustling', 'tense', 'festive', 'grim', 'decadent', 'fearful', 'hopeful', 'sleepy', 'militant', 'pious', 'rowdy',
+  'secretive', 'mournful', 'defiant', 'serene',
 );
 export type Mood = Of<typeof MOODS>;
 
 export const CURRENT_EVENT_TYPES = e(
-  'plague', 'festival', 'succession_dispute', 'monster_sighting', 'famine', 'strike', 'riot', 'election',
-  'trade_boom', 'crime_wave', 'religious_revival', 'foreign_delegation', 'natural_disaster', 'siege',
-  'refugee_influx', 'murder_investigation', 'tournament', 'scandal', 'construction', 'disappearances',
-  'smuggling_crackdown', 'discovery', 'cult_activity', 'protest',
+  'plague', 'festival', 'succession_dispute', 'monster_sighting', 'famine', 'strike', 'riot', 'election', 'trade_boom',
+  'crime_wave', 'religious_revival', 'foreign_delegation', 'natural_disaster', 'siege', 'refugee_influx',
+  'murder_investigation', 'tournament', 'scandal', 'construction', 'disappearances', 'smuggling_crackdown',
+  'discovery', 'cult_activity', 'protest',
 );
 export type CurrentEventType = Of<typeof CURRENT_EVENT_TYPES>;
 
@@ -524,8 +510,7 @@ export const PRESENCE_STRENGTHS = e('minor', 'established', 'dominant');
 export type PresenceStrength = Of<typeof PRESENCE_STRENGTHS>;
 
 export const ORG_STRUCTURES = e(
-  'hierarchy', 'council', 'cell_network', 'autocracy', 'democratic', 'meritocracy', 'dynasty', 'loose_network',
-  'hive',
+  'hierarchy', 'council', 'cell_network', 'autocracy', 'democratic', 'meritocracy', 'dynasty', 'loose_network', 'hive',
 );
 export type OrgStructure = Of<typeof ORG_STRUCTURES>;
 
@@ -537,9 +522,9 @@ export type Legality = Of<typeof LEGALITY_LEVELS>;
 
 export const ORG_ACTIVITIES = e(
   'trade', 'smuggling', 'worship', 'charity', 'research', 'teaching', 'extortion', 'assassination', 'espionage',
-  'lobbying', 'protection', 'mercenary_contracts', 'manufacturing', 'mining_operations', 'banking', 'recruitment_drives',
-  'propaganda', 'sabotage', 'rituals', 'healing', 'exploration', 'relic_hunting', 'data_theft', 'pilgrimages',
-  'arbitration', 'patrols', 'festivals', 'moneylending',
+  'lobbying', 'protection', 'mercenary_contracts', 'manufacturing', 'mining_operations', 'banking',
+  'recruitment_drives', 'propaganda', 'sabotage', 'rituals', 'healing', 'exploration', 'relic_hunting', 'data_theft',
+  'pilgrimages', 'arbitration', 'patrols', 'festivals', 'moneylending',
 );
 export type OrgActivity = Of<typeof ORG_ACTIVITIES>;
 
@@ -555,8 +540,8 @@ export const STATE_ROLES = e('none', 'state_church', 'royal_house', 'state_corpo
 export type StateRole = Of<typeof STATE_ROLES>;
 
 export const RECRUITMENT_METHODS = e(
-  'open', 'invitation', 'birthright', 'apprenticeship', 'coercion', 'examination', 'initiation_rite',
-  'purchase', 'conscription',
+  'open', 'invitation', 'birthright', 'apprenticeship', 'coercion', 'examination', 'initiation_rite', 'purchase',
+  'conscription',
 );
 export type Recruitment = Of<typeof RECRUITMENT_METHODS>;
 
@@ -579,26 +564,26 @@ export const SOCIAL_RANKS = e('outcast', 'lowborn', 'commoner', 'skilled', 'nota
 export type SocialRank = Of<typeof SOCIAL_RANKS>;
 
 export const ROLE_TYPES = e(
-  'ruler', 'quest_giver', 'merchant', 'rival', 'informant', 'mentor', 'villain', 'ally', 'guard', 'healer',
-  'scholar', 'smuggler', 'priest', 'artisan', 'wanderer', 'enforcer', 'fixer',
+  'ruler', 'quest_giver', 'merchant', 'rival', 'informant', 'mentor', 'villain', 'ally', 'guard', 'healer', 'scholar',
+  'smuggler', 'priest', 'artisan', 'wanderer', 'enforcer', 'fixer',
 );
 export type RoleType = Of<typeof ROLE_TYPES>;
 
 export const OCCUPATIONS = e(
-  'administrator', 'merchant', 'innkeeper', 'smith', 'farmer', 'fisher', 'miner', 'soldier', 'guard',
-  'priest', 'scholar', 'physician', 'engineer', 'pilot', 'smuggler', 'thief', 'assassin', 'artist',
-  'musician', 'diplomat', 'spy', 'courtier', 'noble', 'hunter', 'herder', 'sailor', 'scavenger',
-  'mechanic', 'archivist', 'alchemist', 'bounty_hunter', 'mercenary', 'courier', 'banker', 'judge',
-  'explorer', 'prophet', 'crime_lord', 'artisan', 'beast_tamer',
+  'administrator', 'merchant', 'innkeeper', 'smith', 'farmer', 'fisher', 'miner', 'soldier', 'guard', 'priest',
+  'scholar', 'physician', 'engineer', 'pilot', 'smuggler', 'thief', 'assassin', 'artist', 'musician', 'diplomat',
+  'spy', 'courtier', 'noble', 'hunter', 'herder', 'sailor', 'scavenger', 'mechanic', 'archivist', 'alchemist',
+  'bounty_hunter', 'mercenary', 'courier', 'banker', 'judge', 'explorer', 'prophet', 'crime_lord', 'artisan',
+  'beast_tamer',
 );
 export type Occupation = Of<typeof OCCUPATIONS>;
 
 export const APPEARANCE_DETAILS = e(
-  'towering', 'diminutive', 'wiry', 'broad', 'scarred', 'weathered', 'youthful_looking', 'gaunt',
-  'striking_eyes', 'graceful', 'hunched', 'ornate_markings', 'cybernetic_limb', 'missing_eye',
-  'luminous_patterns', 'braided_crest', 'faded_colors', 'restless_hands', 'perfect_posture', 'heavy_build',
-  'iridescent', 'cracked_plating', 'flowing_movements', 'piercing_voice', 'soft_spoken_presence',
-  'elaborate_adornments', 'unsettling_stillness', 'fresh_wounds',
+  'towering', 'diminutive', 'wiry', 'broad', 'scarred', 'weathered', 'youthful_looking', 'gaunt', 'striking_eyes',
+  'graceful', 'hunched', 'ornate_markings', 'cybernetic_limb', 'missing_eye', 'luminous_patterns', 'braided_crest',
+  'faded_colors', 'restless_hands', 'perfect_posture', 'heavy_build', 'iridescent', 'cracked_plating',
+  'flowing_movements', 'piercing_voice', 'soft_spoken_presence', 'elaborate_adornments', 'unsettling_stillness',
+  'fresh_wounds',
 );
 export type AppearanceDetail = Of<typeof APPEARANCE_DETAILS>;
 
@@ -610,26 +595,24 @@ export const CLOTHING_STYLES = e(
 export type ClothingStyle = Of<typeof CLOTHING_STYLES>;
 
 export const DISTINGUISHING_MARKS = e(
-  'none', 'facial_scar', 'brand', 'tattoo', 'missing_finger', 'heterochromia', 'burn_marks', 'prosthetic',
-  'birthmark', 'ritual_piercings', 'gold_tooth', 'limp', 'unusual_voice', 'silvered_hair', 'old_wound',
-  'glowing_implant',
+  'none', 'facial_scar', 'brand', 'tattoo', 'missing_finger', 'heterochromia', 'burn_marks', 'prosthetic', 'birthmark',
+  'ritual_piercings', 'gold_tooth', 'limp', 'unusual_voice', 'silvered_hair', 'old_wound', 'glowing_implant',
 );
 export type DistinguishingMark = Of<typeof DISTINGUISHING_MARKS>;
 
 export const TRAITS = e(
-  'brave', 'cowardly', 'greedy', 'generous', 'cunning', 'honest', 'deceitful', 'ambitious', 'lazy',
-  'curious', 'paranoid', 'loyal', 'ruthless', 'compassionate', 'proud', 'humble', 'impulsive', 'patient',
-  'cynical', 'idealistic', 'charming', 'cold', 'zealous', 'pragmatic', 'reckless', 'cautious', 'jovial',
-  'melancholic', 'vain', 'stubborn',
+  'brave', 'cowardly', 'greedy', 'generous', 'cunning', 'honest', 'deceitful', 'ambitious', 'lazy', 'curious',
+  'paranoid', 'loyal', 'ruthless', 'compassionate', 'proud', 'humble', 'impulsive', 'patient', 'cynical', 'idealistic',
+  'charming', 'cold', 'zealous', 'pragmatic', 'reckless', 'cautious', 'jovial', 'melancholic', 'vain', 'stubborn',
 );
 export type Trait = Of<typeof TRAITS>;
 
 export const QUIRKS = e(
-  'collects_trinkets', 'hums_constantly', 'never_sits', 'counts_things', 'speaks_in_third_person',
-  'overly_polite', 'chews_something', 'superstitious_rituals', 'quotes_proverbs', 'laughs_at_wrong_moments',
-  'avoids_eye_contact', 'fidgets_with_coin', 'keeps_odd_pet', 'talks_to_self', 'insists_on_titles',
-  'always_eating', 'tells_tall_tales', 'mispronounces_names', 'distrusts_machines', 'overdressed', 'whispers',
-  'quotes_scripture', 'sketches_people', 'sniffs_everything', 'corrects_grammar',
+  'collects_trinkets', 'hums_constantly', 'never_sits', 'counts_things', 'speaks_in_third_person', 'overly_polite',
+  'chews_something', 'superstitious_rituals', 'quotes_proverbs', 'laughs_at_wrong_moments', 'avoids_eye_contact',
+  'fidgets_with_coin', 'keeps_odd_pet', 'talks_to_self', 'insists_on_titles', 'always_eating', 'tells_tall_tales',
+  'mispronounces_names', 'distrusts_machines', 'overdressed', 'whispers', 'quotes_scripture', 'sketches_people',
+  'sniffs_everything', 'corrects_grammar',
 );
 export type Quirk = Of<typeof QUIRKS>;
 
@@ -644,51 +627,36 @@ export const DISPOSITIONS = e('hostile', 'suspicious', 'wary', 'neutral', 'curio
 export type Disposition = Of<typeof DISPOSITIONS>;
 
 export const SKILLS = e(
-  'melee', 'marksmanship', 'piloting', 'negotiation', 'deception', 'stealth', 'medicine', 'engineering',
-  'hacking', 'lore', 'leadership', 'survival', 'animal_handling', 'trade', 'crafting', 'navigation',
-  'intimidation', 'persuasion', 'investigation', 'tactics', 'theology', 'chemistry', 'performance',
-  'forgery', 'lockpicking', 'linguistics', 'xenobiology', 'etiquette', 'psionics',
+  'melee', 'marksmanship', 'piloting', 'negotiation', 'deception', 'stealth', 'medicine', 'engineering', 'hacking',
+  'lore', 'leadership', 'survival', 'animal_handling', 'trade', 'crafting', 'navigation', 'intimidation', 'persuasion',
+  'investigation', 'tactics', 'theology', 'chemistry', 'performance', 'forgery', 'lockpicking', 'linguistics',
+  'xenobiology', 'etiquette', 'psionics',
 );
 export type Skill = Of<typeof SKILLS>;
 
 export const POSSESSIONS = e(
   'heirloom_blade', 'sidearm', 'rifle', 'family_signet', 'ledger_of_debts', 'star_charts', 'relic_fragment',
-  'sacred_text', 'personal_ship', 'trained_beast', 'forged_papers', 'medical_kit', 'hidden_cache',
-  'rare_instrument', 'encrypted_datacore', 'land_deed', 'jeweled_ornament', 'toolkit', 'old_map',
-  'poison_vial', 'prototype_device', 'letter_of_marque',
+  'sacred_text', 'personal_ship', 'trained_beast', 'forged_papers', 'medical_kit', 'hidden_cache', 'rare_instrument',
+  'encrypted_datacore', 'land_deed', 'jeweled_ornament', 'toolkit', 'old_map', 'poison_vial', 'prototype_device',
+  'letter_of_marque',
 );
 export type Possession = Of<typeof POSSESSIONS>;
 
 /**
  * Relationship types. Asymmetric pairs mirror to their inverse
  * (parent <-> child, mentor <-> student, employer <-> employee);
- * all others mirror to themselves. See RELATIONSHIP_INVERSE.
+ * all others mirror to themselves. See RELATIONSHIP_INVERSE in content.
  */
 export const RELATIONSHIP_TYPES = e(
-  'parent', 'child', 'sibling', 'spouse', 'friend', 'rival', 'lover', 'employer', 'employee', 'enemy',
-  'mentor', 'student',
+  'parent', 'child', 'sibling', 'spouse', 'friend', 'rival', 'lover', 'employer', 'employee', 'enemy', 'mentor',
+  'student',
 );
 export type RelationshipType = Of<typeof RELATIONSHIP_TYPES>;
 
-export const RELATIONSHIP_INVERSE: Record<RelationshipType, RelationshipType> = {
-  parent: 'child',
-  child: 'parent',
-  sibling: 'sibling',
-  spouse: 'spouse',
-  friend: 'friend',
-  rival: 'rival',
-  lover: 'lover',
-  employer: 'employee',
-  employee: 'employer',
-  enemy: 'enemy',
-  mentor: 'student',
-  student: 'mentor',
-};
-
 export const RELATIONSHIP_NOTES = e(
   'childhood_friends', 'old_debt', 'saved_life', 'business_partners', 'bitter_separation', 'shared_secret',
-  'unrequited_love', 'betrayed_trust', 'comrades_in_arms', 'blood_feud', 'political_alliance',
-  'inheritance_dispute', 'estranged', 'devoted', 'uneasy_truce', 'blackmail', 'professional_respect',
-  'protective', 'competitive', 'owes_favor',
+  'unrequited_love', 'betrayed_trust', 'comrades_in_arms', 'blood_feud', 'political_alliance', 'inheritance_dispute',
+  'estranged', 'devoted', 'uneasy_truce', 'blackmail', 'professional_respect', 'protective', 'competitive',
+  'owes_favor',
 );
 export type RelationshipNote = Of<typeof RELATIONSHIP_NOTES>;

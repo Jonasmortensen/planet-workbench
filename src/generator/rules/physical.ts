@@ -1,4 +1,4 @@
-import { PLANET_TYPE_TABLE, STANDARD_RADIUS_KM } from '../content/planet';
+import { PLANET_TYPE_TABLE } from '../content/planet';
 import type { Planet } from '../types/entities';
 import type { AnomalyType, Biome } from '../types/enums';
 import { ATMOSPHERE_PRESSURES, SIZE_CLASSES } from '../types/enums';
@@ -13,6 +13,12 @@ export interface PhysicalRule {
   describe: string;
   violated(p: Planet): boolean;
 }
+
+/** Reference radius for 1.0 g at density 1.0. */
+export const STANDARD_RADIUS_KM = 6371;
+
+/** Equilibrium temperature in kelvin at insolation 1.0 with no atmosphere. */
+export const BASE_EQUILIBRIUM_K = 255;
 
 export const LIQUID_SEA_BIOMES: ReadonlySet<Biome> = new Set<Biome>(['ocean', 'shallow_sea', 'reef']);
 

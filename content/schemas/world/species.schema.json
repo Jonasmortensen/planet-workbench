@@ -1,0 +1,721 @@
+{
+  "$id": "world/species.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/SpeciesContent",
+  "definitions": {
+    "SpeciesContent": {
+      "type": "object",
+      "properties": {
+        "$schema": { "type": "string" },
+        "galactic_species": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/GalacticSpeciesDef" },
+          "description": "Spacefaring species found across the galaxy. All names are original."
+        },
+        "native_biology_by_type": {
+          "type": "object",
+          "properties": {
+            "terrestrial": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "ocean": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "archipelago": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "desert": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "arctic": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "tundra": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "jungle": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "swamp": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "savanna": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "steppe": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "mountainous": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "volcanic": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "barren": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "toxic": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "storm": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "tidally_locked": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "garden": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "fungal": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "ash": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "glass": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "moon_world": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "ecumenopolis": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "crystal": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "hollow": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "shattered": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "living": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "machine": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "description": "Biology weights for natives, by planet type (overrides) and then by biosphere."
+        },
+        "native_biology_by_biosphere": {
+          "type": "object",
+          "properties": {
+            "none": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "exotic": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "microbial": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "sparse": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "complex": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "lush": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "synthetic": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "dying": {
+              "type": "object",
+              "properties": {
+                "fungal": { "type": "number" },
+                "synthetic": { "type": "number" },
+                "crystalline": { "type": "number" },
+                "carbon": { "type": "number" },
+                "silicon": { "type": "number" },
+                "energy": { "type": "number" },
+                "gaseous": { "type": "number" },
+                "symbiotic": { "type": "number" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "native_biology_table": {
+          "type": "object",
+          "properties": {
+            "fungal": { "$ref": "#/definitions/NativeBiologyDef" },
+            "synthetic": { "$ref": "#/definitions/NativeBiologyDef" },
+            "crystalline": { "$ref": "#/definitions/NativeBiologyDef" },
+            "carbon": { "$ref": "#/definitions/NativeBiologyDef" },
+            "silicon": { "$ref": "#/definitions/NativeBiologyDef" },
+            "energy": { "$ref": "#/definitions/NativeBiologyDef" },
+            "gaseous": { "$ref": "#/definitions/NativeBiologyDef" },
+            "symbiotic": { "$ref": "#/definitions/NativeBiologyDef" }
+          },
+          "required": ["fungal", "synthetic", "crystalline", "carbon", "silicon", "energy", "gaseous", "symbiotic"],
+          "additionalProperties": false
+        },
+        "species_name_suffixes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Suffixes appended to a generated root when naming a native species (exonym)."
+        }
+      },
+      "required": [
+        "galactic_species",
+        "native_biology_by_type",
+        "native_biology_by_biosphere",
+        "native_biology_table",
+        "species_name_suffixes"
+      ],
+      "additionalProperties": false,
+      "description": "Shape of content/world/species.json."
+    },
+    "GalacticSpeciesDef": {
+      "type": "object",
+      "properties": {
+        "weight": { "type": "number" },
+        "name": { "type": "string" },
+        "plural": { "type": "string" },
+        "biology": { "$ref": "#/definitions/Biology" },
+        "body_plan": { "$ref": "#/definitions/BodyPlan" },
+        "gender_system": { "$ref": "#/definitions/GenderSystem" },
+        "lifespan": { "type": "number" },
+        "comfort": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Comfortable mean surface temperature range in °C."
+        },
+        "breathes": { "type": "array", "items": { "$ref": "#/definitions/AtmosphereComposition" } },
+        "styles": {
+          "type": "object",
+          "properties": {
+            "mechanical": { "type": "number" },
+            "harsh": { "type": "number" },
+            "flowing": { "type": "number" },
+            "clipped": { "type": "number" },
+            "melodic": { "type": "number" },
+            "guttural": { "type": "number" },
+            "alien": { "type": "number" },
+            "sibilant": { "type": "number" }
+          },
+          "additionalProperties": false,
+          "description": "Language styles this species' colonists tend to speak."
+        },
+        "favors": {
+          "type": "object",
+          "properties": {
+            "terrestrial": { "type": "number" },
+            "ocean": { "type": "number" },
+            "archipelago": { "type": "number" },
+            "desert": { "type": "number" },
+            "arctic": { "type": "number" },
+            "tundra": { "type": "number" },
+            "jungle": { "type": "number" },
+            "swamp": { "type": "number" },
+            "savanna": { "type": "number" },
+            "steppe": { "type": "number" },
+            "mountainous": { "type": "number" },
+            "volcanic": { "type": "number" },
+            "barren": { "type": "number" },
+            "toxic": { "type": "number" },
+            "storm": { "type": "number" },
+            "tidally_locked": { "type": "number" },
+            "garden": { "type": "number" },
+            "fungal": { "type": "number" },
+            "ash": { "type": "number" },
+            "glass": { "type": "number" },
+            "moon_world": { "type": "number" },
+            "ecumenopolis": { "type": "number" },
+            "crystal": { "type": "number" },
+            "hollow": { "type": "number" },
+            "shattered": { "type": "number" },
+            "living": { "type": "number" },
+            "machine": { "type": "number" }
+          },
+          "additionalProperties": false,
+          "description": "Planet types this species favors as colonists (multipliers)."
+        },
+        "blurb": { "type": "string" }
+      },
+      "required": [
+        "weight",
+        "name",
+        "plural",
+        "biology",
+        "body_plan",
+        "gender_system",
+        "lifespan",
+        "comfort",
+        "breathes",
+        "styles",
+        "blurb"
+      ],
+      "additionalProperties": false
+    },
+    "Biology": {
+      "type": "string",
+      "enum": ["fungal", "synthetic", "crystalline", "carbon", "silicon", "energy", "gaseous", "symbiotic"]
+    },
+    "BodyPlan": {
+      "type": "string",
+      "enum": [
+        "colonial",
+        "humanoid",
+        "quadruped",
+        "avian",
+        "insectoid",
+        "serpentine",
+        "cephalopod",
+        "amorphous",
+        "crystalline",
+        "mechanical",
+        "plantlike",
+        "floating"
+      ]
+    },
+    "GenderSystem": { "type": "string", "enum": ["none", "binary", "varied", "multiple", "fluid"] },
+    "AtmosphereComposition": {
+      "type": "string",
+      "enum": ["toxic", "none", "breathable", "tainted", "corrosive", "inert", "methane", "spore_laden", "exotic"]
+    },
+    "NativeBiologyDef": {
+      "type": "object",
+      "properties": {
+        "bodyPlans": {
+          "type": "object",
+          "properties": {
+            "colonial": { "type": "number" },
+            "humanoid": { "type": "number" },
+            "quadruped": { "type": "number" },
+            "avian": { "type": "number" },
+            "insectoid": { "type": "number" },
+            "serpentine": { "type": "number" },
+            "cephalopod": { "type": "number" },
+            "amorphous": { "type": "number" },
+            "crystalline": { "type": "number" },
+            "mechanical": { "type": "number" },
+            "plantlike": { "type": "number" },
+            "floating": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "lifespan": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+        "genders": {
+          "type": "object",
+          "properties": {
+            "none": { "type": "number" },
+            "binary": { "type": "number" },
+            "varied": { "type": "number" },
+            "multiple": { "type": "number" },
+            "fluid": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "styles": {
+          "type": "object",
+          "properties": {
+            "mechanical": { "type": "number" },
+            "harsh": { "type": "number" },
+            "flowing": { "type": "number" },
+            "clipped": { "type": "number" },
+            "melodic": { "type": "number" },
+            "guttural": { "type": "number" },
+            "alien": { "type": "number" },
+            "sibilant": { "type": "number" }
+          },
+          "additionalProperties": false,
+          "description": "Native language style tendencies."
+        },
+        "comfortSpread": {
+          "type": "number",
+          "description": "Comfort temperature range width around the planet's mean."
+        },
+        "breathesExtra": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/AtmosphereComposition" },
+          "description": "Which atmospheres they breathe, in addition to their homeworld's."
+        }
+      },
+      "required": ["bodyPlans", "lifespan", "genders", "styles", "comfortSpread", "breathesExtra"],
+      "additionalProperties": false
+    }
+  }
+}

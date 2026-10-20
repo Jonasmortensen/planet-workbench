@@ -1,0 +1,678 @@
+{
+  "$id": "world/planet.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/PlanetContent",
+  "definitions": {
+    "PlanetContent": {
+      "type": "object",
+      "properties": {
+        "$schema": { "type": "string" },
+        "planet_type_table": {
+          "type": "object",
+          "properties": {
+            "terrestrial": { "$ref": "#/definitions/PlanetTypeDef" },
+            "ocean": { "$ref": "#/definitions/PlanetTypeDef" },
+            "archipelago": { "$ref": "#/definitions/PlanetTypeDef" },
+            "desert": { "$ref": "#/definitions/PlanetTypeDef" },
+            "arctic": { "$ref": "#/definitions/PlanetTypeDef" },
+            "tundra": { "$ref": "#/definitions/PlanetTypeDef" },
+            "jungle": { "$ref": "#/definitions/PlanetTypeDef" },
+            "swamp": { "$ref": "#/definitions/PlanetTypeDef" },
+            "savanna": { "$ref": "#/definitions/PlanetTypeDef" },
+            "steppe": { "$ref": "#/definitions/PlanetTypeDef" },
+            "mountainous": { "$ref": "#/definitions/PlanetTypeDef" },
+            "volcanic": { "$ref": "#/definitions/PlanetTypeDef" },
+            "barren": { "$ref": "#/definitions/PlanetTypeDef" },
+            "toxic": { "$ref": "#/definitions/PlanetTypeDef" },
+            "storm": { "$ref": "#/definitions/PlanetTypeDef" },
+            "tidally_locked": { "$ref": "#/definitions/PlanetTypeDef" },
+            "garden": { "$ref": "#/definitions/PlanetTypeDef" },
+            "fungal": { "$ref": "#/definitions/PlanetTypeDef" },
+            "ash": { "$ref": "#/definitions/PlanetTypeDef" },
+            "glass": { "$ref": "#/definitions/PlanetTypeDef" },
+            "moon_world": { "$ref": "#/definitions/PlanetTypeDef" },
+            "ecumenopolis": { "$ref": "#/definitions/PlanetTypeDef" },
+            "crystal": { "$ref": "#/definitions/PlanetTypeDef" },
+            "hollow": { "$ref": "#/definitions/PlanetTypeDef" },
+            "shattered": { "$ref": "#/definitions/PlanetTypeDef" },
+            "living": { "$ref": "#/definitions/PlanetTypeDef" },
+            "machine": { "$ref": "#/definitions/PlanetTypeDef" }
+          },
+          "required": [
+            "terrestrial",
+            "ocean",
+            "archipelago",
+            "desert",
+            "arctic",
+            "tundra",
+            "jungle",
+            "swamp",
+            "savanna",
+            "steppe",
+            "mountainous",
+            "volcanic",
+            "barren",
+            "toxic",
+            "storm",
+            "tidally_locked",
+            "garden",
+            "fungal",
+            "ash",
+            "glass",
+            "moon_world",
+            "ecumenopolis",
+            "crystal",
+            "hollow",
+            "shattered",
+            "living",
+            "machine"
+          ],
+          "additionalProperties": false
+        },
+        "size_class_table": {
+          "type": "object",
+          "properties": {
+            "tiny": { "$ref": "#/definitions/SizeClassDef" },
+            "small": { "$ref": "#/definitions/SizeClassDef" },
+            "medium": { "$ref": "#/definitions/SizeClassDef" },
+            "large": { "$ref": "#/definitions/SizeClassDef" },
+            "huge": { "$ref": "#/definitions/SizeClassDef" }
+          },
+          "required": ["tiny", "small", "medium", "large", "huge"],
+          "additionalProperties": false
+        },
+        "pressure_greenhouse": {
+          "type": "object",
+          "properties": {
+            "none": { "type": "number" },
+            "trace": { "type": "number" },
+            "thin": { "type": "number" },
+            "standard": { "type": "number" },
+            "dense": { "type": "number" },
+            "crushing": { "type": "number" }
+          },
+          "required": ["none", "trace", "thin", "standard", "dense", "crushing"],
+          "additionalProperties": false,
+          "description": "Greenhouse warming in kelvin for each pressure class, before composition multiplier."
+        },
+        "composition_greenhouse": {
+          "type": "object",
+          "properties": {
+            "toxic": { "type": "number" },
+            "none": { "type": "number" },
+            "breathable": { "type": "number" },
+            "tainted": { "type": "number" },
+            "corrosive": { "type": "number" },
+            "inert": { "type": "number" },
+            "methane": { "type": "number" },
+            "spore_laden": { "type": "number" },
+            "exotic": { "type": "number" }
+          },
+          "required": [
+            "toxic",
+            "none",
+            "breathable",
+            "tainted",
+            "corrosive",
+            "inert",
+            "methane",
+            "spore_laden",
+            "exotic"
+          ],
+          "additionalProperties": false
+        },
+        "moon_type_table": {
+          "type": "object",
+          "properties": {
+            "volcanic": { "$ref": "#/definitions/MoonTypeDef" },
+            "shattered": { "$ref": "#/definitions/MoonTypeDef" },
+            "crystalline": { "$ref": "#/definitions/MoonTypeDef" },
+            "rocky": { "$ref": "#/definitions/MoonTypeDef" },
+            "icy": { "$ref": "#/definitions/MoonTypeDef" },
+            "captured_asteroid": { "$ref": "#/definitions/MoonTypeDef" },
+            "dusty": { "$ref": "#/definitions/MoonTypeDef" },
+            "oceanic": { "$ref": "#/definitions/MoonTypeDef" },
+            "artificial": { "$ref": "#/definitions/MoonTypeDef" },
+            "habitable": { "$ref": "#/definitions/MoonTypeDef" },
+            "metallic": { "$ref": "#/definitions/MoonTypeDef" }
+          },
+          "required": [
+            "volcanic",
+            "shattered",
+            "crystalline",
+            "rocky",
+            "icy",
+            "captured_asteroid",
+            "dusty",
+            "oceanic",
+            "artificial",
+            "habitable",
+            "metallic"
+          ],
+          "additionalProperties": false
+        },
+        "moon_count_weights": {
+          "type": "array",
+          "items": { "type": "number" },
+          "description": "Moon count weights, index = number of moons (capped by size class)."
+        },
+        "seasonality_by_tilt": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "maxTilt": { "type": "number" },
+              "value": { "type": "string", "enum": ["none", "mild", "moderate", "strong", "extreme"] }
+            },
+            "required": ["maxTilt", "value"],
+            "additionalProperties": false
+          },
+          "description": "Seasonality from axial tilt in degrees (upper bound exclusive)."
+        },
+        "spread_by_pressure": {
+          "type": "object",
+          "properties": {
+            "none": { "type": "number" },
+            "trace": { "type": "number" },
+            "thin": { "type": "number" },
+            "standard": { "type": "number" },
+            "dense": { "type": "number" },
+            "crushing": { "type": "number" }
+          },
+          "required": ["none", "trace", "thin", "standard", "dense", "crushing"],
+          "additionalProperties": false
+        },
+        "spread_by_season": {
+          "type": "object",
+          "properties": {
+            "none": { "type": "number" },
+            "mild": { "type": "number" },
+            "moderate": { "type": "number" },
+            "strong": { "type": "number" },
+            "extreme": { "type": "number" },
+            "erratic": { "type": "number" }
+          },
+          "required": ["none", "mild", "moderate", "strong", "extreme", "erratic"],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "planet_type_table",
+        "size_class_table",
+        "pressure_greenhouse",
+        "composition_greenhouse",
+        "moon_type_table",
+        "moon_count_weights",
+        "seasonality_by_tilt",
+        "spread_by_pressure",
+        "spread_by_season"
+      ],
+      "additionalProperties": false,
+      "description": "Shape of content/world/planet.json."
+    },
+    "PlanetTypeDef": {
+      "type": "object",
+      "properties": {
+        "weight": { "type": "number" },
+        "constraints": { "$ref": "#/definitions/Constraints" },
+        "exotic": { "type": "boolean", "description": "Strange worlds; rare by weight, tagged for stats and prose." },
+        "meanTemp": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Target mean surface temperature range in °C. The orbit is solved to land here."
+        },
+        "water": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Water coverage range (liquid or frozen)."
+        },
+        "atmospheres": {
+          "type": "object",
+          "properties": {
+            "toxic": { "type": "number" },
+            "none": { "type": "number" },
+            "breathable": { "type": "number" },
+            "tainted": { "type": "number" },
+            "corrosive": { "type": "number" },
+            "inert": { "type": "number" },
+            "methane": { "type": "number" },
+            "spore_laden": { "type": "number" },
+            "exotic": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "pressures": {
+          "type": "object",
+          "properties": {
+            "none": { "type": "number" },
+            "trace": { "type": "number" },
+            "thin": { "type": "number" },
+            "standard": { "type": "number" },
+            "dense": { "type": "number" },
+            "crushing": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "density": {
+          "type": "number",
+          "description": "Bulk density relative to a standard rocky world; gravity scales with it."
+        },
+        "sizes": {
+          "type": "object",
+          "properties": {
+            "tiny": { "type": "number" },
+            "small": { "type": "number" },
+            "medium": { "type": "number" },
+            "large": { "type": "number" },
+            "huge": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "biomes": {
+          "type": "object",
+          "properties": {
+            "ocean": { "type": "number" },
+            "desert": { "type": "number" },
+            "tundra": { "type": "number" },
+            "savanna": { "type": "number" },
+            "steppe": { "type": "number" },
+            "shallow_sea": { "type": "number" },
+            "reef": { "type": "number" },
+            "coast": { "type": "number" },
+            "temperate_forest": { "type": "number" },
+            "rainforest": { "type": "number" },
+            "boreal_forest": { "type": "number" },
+            "grassland": { "type": "number" },
+            "dunes": { "type": "number" },
+            "badlands": { "type": "number" },
+            "salt_flats": { "type": "number" },
+            "ice_sheet": { "type": "number" },
+            "mountains": { "type": "number" },
+            "highlands": { "type": "number" },
+            "wetland": { "type": "number" },
+            "volcanic_fields": { "type": "number" },
+            "ash_wastes": { "type": "number" },
+            "caverns": { "type": "number" },
+            "crystal_fields": { "type": "number" },
+            "fungal_forest": { "type": "number" },
+            "toxic_marsh": { "type": "number" },
+            "glass_plains": { "type": "number" },
+            "storm_plains": { "type": "number" },
+            "floating_isles": { "type": "number" },
+            "flesh_plains": { "type": "number" },
+            "machine_wastes": { "type": "number" },
+            "urban_sprawl": { "type": "number" },
+            "shard_fields": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "biosphereBias": {
+          "type": "object",
+          "properties": {
+            "none": { "type": "number" },
+            "exotic": { "type": "number" },
+            "microbial": { "type": "number" },
+            "sparse": { "type": "number" },
+            "complex": { "type": "number" },
+            "lush": { "type": "number" },
+            "synthetic": { "type": "number" },
+            "dying": { "type": "number" }
+          },
+          "additionalProperties": false,
+          "description": "Multipliers applied to the derived biosphere weights."
+        },
+        "tempBias": {
+          "type": "number",
+          "description": "Internal heat or other warming in °C, added after the greenhouse effect."
+        },
+        "continents": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+        "tidallyLocked": { "type": "boolean" },
+        "minTech": {
+          "type": "number",
+          "description": "Lowest tech level a civilization on this world can have (e.g. city worlds)."
+        },
+        "populationFactor": { "type": "number" },
+        "hazardBias": {
+          "type": "object",
+          "properties": {
+            "earthquakes": { "type": "number" },
+            "volcanism": { "type": "number" },
+            "superstorms": { "type": "number" },
+            "radiation": { "type": "number" },
+            "toxic_flora": { "type": "number" },
+            "apex_predators": { "type": "number" },
+            "endemic_disease": { "type": "number" },
+            "floods": { "type": "number" },
+            "sandstorms": { "type": "number" },
+            "blizzards": { "type": "number" },
+            "acid_rain": { "type": "number" },
+            "meteor_showers": { "type": "number" },
+            "extreme_tides": { "type": "number" },
+            "sinkholes": { "type": "number" },
+            "spore_blooms": { "type": "number" },
+            "psychic_echoes": { "type": "number" },
+            "feral_machines": { "type": "number" },
+            "gravity_tides": { "type": "number" },
+            "solar_flares": { "type": "number" },
+            "wildfires": { "type": "number" },
+            "extreme_cold": { "type": "number" },
+            "extreme_heat": { "type": "number" },
+            "crushing_pressure": { "type": "number" },
+            "vacuum_exposure": { "type": "number" },
+            "migratory_swarms": { "type": "number" },
+            "crystal_growth": { "type": "number" },
+            "tectonic_shear": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "resourceBias": {
+          "type": "object",
+          "properties": {
+            "iron": { "type": "number" },
+            "copper": { "type": "number" },
+            "rare_earths": { "type": "number" },
+            "uranium": { "type": "number" },
+            "precious_metals": { "type": "number" },
+            "gemstones": { "type": "number" },
+            "hydrocarbons": { "type": "number" },
+            "water_ice": { "type": "number" },
+            "fresh_water": { "type": "number" },
+            "timber": { "type": "number" },
+            "fertile_soil": { "type": "number" },
+            "fish": { "type": "number" },
+            "livestock": { "type": "number" },
+            "spices": { "type": "number" },
+            "medicinal_flora": { "type": "number" },
+            "fibers": { "type": "number" },
+            "salt": { "type": "number" },
+            "volcanic_glass": { "type": "number" },
+            "helium3": { "type": "number" },
+            "deuterium": { "type": "number" },
+            "resonant_crystals": { "type": "number" },
+            "exotic_matter": { "type": "number" },
+            "precursor_relics": { "type": "number" },
+            "bio_compounds": { "type": "number" },
+            "psychoactive_spores": { "type": "number" },
+            "living_alloy": { "type": "number" },
+            "geothermal_energy": { "type": "number" },
+            "stone": { "type": "number" },
+            "silicates": { "type": "number" },
+            "rare_gases": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "featureBias": {
+          "type": "object",
+          "properties": {
+            "great_canyon": { "type": "number" },
+            "world_mountain": { "type": "number" },
+            "endless_storm": { "type": "number" },
+            "ring_system": { "type": "number" },
+            "impact_crater": { "type": "number" },
+            "bioluminescent_sea": { "type": "number" },
+            "floating_mountains": { "type": "number" },
+            "singing_dunes": { "type": "number" },
+            "crystal_spires": { "type": "number" },
+            "magnetic_vortex": { "type": "number" },
+            "great_rift": { "type": "number" },
+            "inland_sea": { "type": "number" },
+            "mega_volcano": { "type": "number" },
+            "boiling_lake": { "type": "number" },
+            "eternal_glacier": { "type": "number" },
+            "petrified_forest": { "type": "number" },
+            "sinkhole_field": { "type": "number" },
+            "world_tree": { "type": "number" },
+            "aurora_belt": { "type": "number" },
+            "glass_desert": { "type": "number" },
+            "tidal_maze": { "type": "number" },
+            "hanging_waterfalls": { "type": "number" },
+            "colossal_fossil": { "type": "number" },
+            "mirror_lake": { "type": "number" },
+            "storm_spire": { "type": "number" },
+            "abyssal_trench": { "type": "number" },
+            "living_coral_continent": { "type": "number" },
+            "shattered_moon_debris": { "type": "number" },
+            "basalt_columns": { "type": "number" },
+            "geyser_basin": { "type": "number" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": ["atmospheres", "biomes", "density", "exotic", "meanTemp", "pressures", "water", "weight"],
+      "additionalProperties": false
+    },
+    "Constraints": {
+      "type": "object",
+      "properties": {
+        "minTech": { "type": "number" },
+        "maxTech": { "type": "number" },
+        "planetTypes": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/PlanetType" },
+          "description": "Entry is allowed only on these planet types."
+        },
+        "excludePlanetTypes": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/PlanetType" },
+          "description": "Entry is never used on these planet types."
+        },
+        "anyBiome": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Biome" },
+          "description": "At least one of these biomes must be present."
+        },
+        "requiresAtmosphere": {
+          "type": "boolean",
+          "description": "Planet must have an atmosphere of at least thin pressure."
+        },
+        "pressures": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/AtmospherePressure" },
+          "description": "Atmospheric pressure must be one of these."
+        },
+        "requiresLiquidWater": { "type": "boolean", "description": "Planet must have liquid surface water." },
+        "biospheres": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Biosphere" },
+          "description": "Planet biosphere must be one of these."
+        },
+        "minMeanTemp": { "type": "number" },
+        "maxMeanTemp": { "type": "number" },
+        "minSize": { "$ref": "#/definitions/SizeClass" },
+        "requiresNatives": { "type": "boolean" },
+        "requiresColonists": { "type": "boolean" },
+        "origins": { "type": "array", "items": { "$ref": "#/definitions/SettlementOrigin" } },
+        "requiresPrecursors": { "type": "boolean" },
+        "governments": { "type": "array", "items": { "$ref": "#/definitions/GovernmentType" } },
+        "requiresAbility": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/SpecialAbilityType" },
+          "description": "The planet must have at least one of these special abilities."
+        },
+        "bodyPlans": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/BodyPlan" },
+          "description": "At least one present species must have one of these body plans."
+        },
+        "minConnectivity": {
+          "$ref": "#/definitions/GalacticConnectivity",
+          "description": "Minimum galactic connectivity."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Tags that restrict where a content entry may be used. Every field is optional, and a field only applies when the generator supplies the matching context value. Generators filter pools with `meets()`."
+    },
+    "PlanetType": {
+      "type": "string",
+      "enum": [
+        "terrestrial",
+        "ocean",
+        "archipelago",
+        "desert",
+        "arctic",
+        "tundra",
+        "jungle",
+        "swamp",
+        "savanna",
+        "steppe",
+        "mountainous",
+        "volcanic",
+        "barren",
+        "toxic",
+        "storm",
+        "tidally_locked",
+        "garden",
+        "fungal",
+        "ash",
+        "glass",
+        "moon_world",
+        "ecumenopolis",
+        "crystal",
+        "hollow",
+        "shattered",
+        "living",
+        "machine"
+      ]
+    },
+    "Biome": {
+      "type": "string",
+      "enum": [
+        "ocean",
+        "desert",
+        "tundra",
+        "savanna",
+        "steppe",
+        "shallow_sea",
+        "reef",
+        "coast",
+        "temperate_forest",
+        "rainforest",
+        "boreal_forest",
+        "grassland",
+        "dunes",
+        "badlands",
+        "salt_flats",
+        "ice_sheet",
+        "mountains",
+        "highlands",
+        "wetland",
+        "volcanic_fields",
+        "ash_wastes",
+        "caverns",
+        "crystal_fields",
+        "fungal_forest",
+        "toxic_marsh",
+        "glass_plains",
+        "storm_plains",
+        "floating_isles",
+        "flesh_plains",
+        "machine_wastes",
+        "urban_sprawl",
+        "shard_fields"
+      ]
+    },
+    "AtmospherePressure": { "type": "string", "enum": ["none", "trace", "thin", "standard", "dense", "crushing"] },
+    "Biosphere": {
+      "type": "string",
+      "enum": ["none", "exotic", "microbial", "sparse", "complex", "lush", "synthetic", "dying"]
+    },
+    "SizeClass": { "type": "string", "enum": ["tiny", "small", "medium", "large", "huge"] },
+    "SettlementOrigin": { "type": "string", "enum": ["native", "mixed", "colonial", "lost_colony"] },
+    "GovernmentType": {
+      "type": "string",
+      "enum": [
+        "absolute_monarchy",
+        "constitutional_monarchy",
+        "elective_monarchy",
+        "theocracy",
+        "republic",
+        "democracy",
+        "direct_democracy",
+        "oligarchy",
+        "plutocracy",
+        "corporate_state",
+        "military_junta",
+        "dictatorship",
+        "technocracy",
+        "meritocracy",
+        "tribal_confederacy",
+        "clan_council",
+        "feudal_realm",
+        "merchant_republic",
+        "gerontocracy",
+        "colonial_administration",
+        "raider_kingdom",
+        "anarcho_commune",
+        "hive_council",
+        "ai_administration",
+        "psionic_conclave",
+        "oracle_rule"
+      ]
+    },
+    "SpecialAbilityType": {
+      "type": "string",
+      "enum": [
+        "psionics",
+        "precognition",
+        "telepathy",
+        "biokinesis",
+        "technopathy",
+        "empathic_bonding",
+        "weather_sense",
+        "beast_speech",
+        "longevity",
+        "regeneration",
+        "shapeshifting",
+        "dream_walking",
+        "gravity_shaping",
+        "light_weaving",
+        "void_sight"
+      ]
+    },
+    "BodyPlan": {
+      "type": "string",
+      "enum": [
+        "colonial",
+        "humanoid",
+        "quadruped",
+        "avian",
+        "insectoid",
+        "serpentine",
+        "cephalopod",
+        "amorphous",
+        "crystalline",
+        "mechanical",
+        "plantlike",
+        "floating"
+      ]
+    },
+    "GalacticConnectivity": {
+      "type": "string",
+      "enum": ["uncontacted", "quarantined", "isolated", "peripheral", "connected", "hub"]
+    },
+    "SizeClassDef": {
+      "type": "object",
+      "properties": {
+        "weight": { "type": "number" },
+        "radiusKm": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+        "maxMoons": { "type": "number" }
+      },
+      "required": ["weight", "radiusKm", "maxMoons"],
+      "additionalProperties": false
+    },
+    "MoonTypeDef": {
+      "type": "object",
+      "properties": {
+        "weight": { "type": "number" },
+        "constraints": { "$ref": "#/definitions/Constraints" },
+        "sizes": { "type": "array", "items": { "$ref": "#/definitions/SizeClass" } }
+      },
+      "required": ["sizes", "weight"],
+      "additionalProperties": false
+    }
+  }
+}

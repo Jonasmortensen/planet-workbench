@@ -1,12 +1,10 @@
 import { CONFIG } from '../config';
-import { INDUSTRY_WORK, OCCUPATION_TABLE, ORG_TYPE_TABLE, SETTLEMENT_TYPE_TABLE, SETTLEMENT_TYPE_WORK, eligible } from '../content';
+import { INDUSTRY_WORK, OCCUPATION_TABLE, PRESENCE_WEIGHT, ORG_TYPE_TABLE, SETTLEMENT_TYPE_TABLE, SETTLEMENT_TYPE_WORK, eligible } from '../content';
 import type { Rng } from '../rng';
 import type { Npc, PlanetBundle } from '../types/entities';
 import { OCCUPATIONS, type Occupation } from '../types/enums';
 import { bundleContext } from './context';
 import { createNpc } from './npcFactory';
-
-const PRESENCE_WEIGHT = { minor: 1, established: 2, dominant: 3 };
 
 /**
  * Pipeline step 8: notable NPCs. Per settlement, 1 to 2 in a village up to

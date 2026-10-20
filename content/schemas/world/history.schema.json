@@ -1,0 +1,422 @@
+{
+  "$id": "world/history.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/HistoryContent",
+  "definitions": {
+    "HistoryContent": {
+      "type": "object",
+      "properties": {
+        "$schema": { "type": "string" },
+        "historical_event_table": {
+          "type": "object",
+          "properties": {
+            "war": { "$ref": "#/definitions/HistoricalEventDef" },
+            "civil_war": { "$ref": "#/definitions/HistoricalEventDef" },
+            "founding": { "$ref": "#/definitions/HistoricalEventDef" },
+            "colonization": { "$ref": "#/definitions/HistoricalEventDef" },
+            "disaster": { "$ref": "#/definitions/HistoricalEventDef" },
+            "discovery": { "$ref": "#/definitions/HistoricalEventDef" },
+            "revolution": { "$ref": "#/definitions/HistoricalEventDef" },
+            "treaty": { "$ref": "#/definitions/HistoricalEventDef" },
+            "plague": { "$ref": "#/definitions/HistoricalEventDef" },
+            "contact": { "$ref": "#/definitions/HistoricalEventDef" },
+            "collapse": { "$ref": "#/definitions/HistoricalEventDef" },
+            "golden_age": { "$ref": "#/definitions/HistoricalEventDef" },
+            "invasion": { "$ref": "#/definitions/HistoricalEventDef" },
+            "migration": { "$ref": "#/definitions/HistoricalEventDef" },
+            "famine": { "$ref": "#/definitions/HistoricalEventDef" },
+            "schism": { "$ref": "#/definitions/HistoricalEventDef" },
+            "unification": { "$ref": "#/definitions/HistoricalEventDef" },
+            "secession": { "$ref": "#/definitions/HistoricalEventDef" },
+            "assassination": { "$ref": "#/definitions/HistoricalEventDef" },
+            "coup": { "$ref": "#/definitions/HistoricalEventDef" },
+            "reform": { "$ref": "#/definitions/HistoricalEventDef" },
+            "exodus": { "$ref": "#/definitions/HistoricalEventDef" },
+            "awakening": { "$ref": "#/definitions/HistoricalEventDef" },
+            "cataclysm": { "$ref": "#/definitions/HistoricalEventDef" },
+            "renaissance": { "$ref": "#/definitions/HistoricalEventDef" },
+            "uprising": { "$ref": "#/definitions/HistoricalEventDef" },
+            "trade_boom": { "$ref": "#/definitions/HistoricalEventDef" },
+            "persecution": { "$ref": "#/definitions/HistoricalEventDef" },
+            "miracle": { "$ref": "#/definitions/HistoricalEventDef" },
+            "birth": { "$ref": "#/definitions/HistoricalEventDef" },
+            "apprenticeship": { "$ref": "#/definitions/HistoricalEventDef" },
+            "marriage": { "$ref": "#/definitions/HistoricalEventDef" },
+            "loss": { "$ref": "#/definitions/HistoricalEventDef" },
+            "exile": { "$ref": "#/definitions/HistoricalEventDef" },
+            "promotion": { "$ref": "#/definitions/HistoricalEventDef" },
+            "crime": { "$ref": "#/definitions/HistoricalEventDef" },
+            "journey": { "$ref": "#/definitions/HistoricalEventDef" },
+            "conversion": { "$ref": "#/definitions/HistoricalEventDef" },
+            "injury": { "$ref": "#/definitions/HistoricalEventDef" }
+          },
+          "required": [
+            "war",
+            "civil_war",
+            "founding",
+            "colonization",
+            "disaster",
+            "discovery",
+            "revolution",
+            "treaty",
+            "plague",
+            "contact",
+            "collapse",
+            "golden_age",
+            "invasion",
+            "migration",
+            "famine",
+            "schism",
+            "unification",
+            "secession",
+            "assassination",
+            "coup",
+            "reform",
+            "exodus",
+            "awakening",
+            "cataclysm",
+            "renaissance",
+            "uprising",
+            "trade_boom",
+            "persecution",
+            "miracle",
+            "birth",
+            "apprenticeship",
+            "marriage",
+            "loss",
+            "exile",
+            "promotion",
+            "crime",
+            "journey",
+            "conversion",
+            "injury"
+          ],
+          "additionalProperties": false
+        },
+        "multi_country_events": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/HistoricalEventType" },
+          "description": "Event types that pull several countries in when they happen planet-wide."
+        },
+        "single_country_events": { "type": "array", "items": { "$ref": "#/definitions/HistoricalEventType" } },
+        "faith_events": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/HistoricalEventType" },
+          "description": "Event types that naturally involve a faith."
+        },
+        "species_events": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/HistoricalEventType" },
+          "description": "Event types that naturally involve a species."
+        },
+        "personal_events": { "type": "array", "items": { "$ref": "#/definitions/HistoricalEventType" } }
+      },
+      "required": [
+        "historical_event_table",
+        "multi_country_events",
+        "single_country_events",
+        "faith_events",
+        "species_events",
+        "personal_events"
+      ],
+      "additionalProperties": false,
+      "description": "Shape of content/world/history.json."
+    },
+    "HistoricalEventDef": {
+      "type": "object",
+      "properties": {
+        "weights": {
+          "type": "object",
+          "properties": {
+            "planet": { "type": "number" },
+            "country": { "type": "number" },
+            "settlement": { "type": "number" },
+            "organization": { "type": "number" },
+            "npc": { "type": "number" }
+          },
+          "additionalProperties": false,
+          "description": "Weight per scope; missing scope means the event never occurs at that scope."
+        },
+        "outcomes": {
+          "type": "object",
+          "properties": {
+            "unification": { "type": "number" },
+            "reform": { "type": "number" },
+            "exodus": { "type": "number" },
+            "victory": { "type": "number" },
+            "defeat": { "type": "number" },
+            "stalemate": { "type": "number" },
+            "prosperity": { "type": "number" },
+            "devastation": { "type": "number" },
+            "division": { "type": "number" },
+            "independence": { "type": "number" },
+            "subjugation": { "type": "number" },
+            "recovery": { "type": "number" },
+            "transformation": { "type": "number" },
+            "unresolved": { "type": "number" },
+            "decline": { "type": "number" },
+            "survival": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "constraints": { "$ref": "#/definitions/Constraints" },
+        "unique": { "type": "boolean", "description": "Event can only happen once per timeline (e.g. colonization)." }
+      },
+      "required": ["weights", "outcomes"],
+      "additionalProperties": false
+    },
+    "Constraints": {
+      "type": "object",
+      "properties": {
+        "minTech": { "type": "number" },
+        "maxTech": { "type": "number" },
+        "planetTypes": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/PlanetType" },
+          "description": "Entry is allowed only on these planet types."
+        },
+        "excludePlanetTypes": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/PlanetType" },
+          "description": "Entry is never used on these planet types."
+        },
+        "anyBiome": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Biome" },
+          "description": "At least one of these biomes must be present."
+        },
+        "requiresAtmosphere": {
+          "type": "boolean",
+          "description": "Planet must have an atmosphere of at least thin pressure."
+        },
+        "pressures": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/AtmospherePressure" },
+          "description": "Atmospheric pressure must be one of these."
+        },
+        "requiresLiquidWater": { "type": "boolean", "description": "Planet must have liquid surface water." },
+        "biospheres": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Biosphere" },
+          "description": "Planet biosphere must be one of these."
+        },
+        "minMeanTemp": { "type": "number" },
+        "maxMeanTemp": { "type": "number" },
+        "minSize": { "$ref": "#/definitions/SizeClass" },
+        "requiresNatives": { "type": "boolean" },
+        "requiresColonists": { "type": "boolean" },
+        "origins": { "type": "array", "items": { "$ref": "#/definitions/SettlementOrigin" } },
+        "requiresPrecursors": { "type": "boolean" },
+        "governments": { "type": "array", "items": { "$ref": "#/definitions/GovernmentType" } },
+        "requiresAbility": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/SpecialAbilityType" },
+          "description": "The planet must have at least one of these special abilities."
+        },
+        "bodyPlans": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/BodyPlan" },
+          "description": "At least one present species must have one of these body plans."
+        },
+        "minConnectivity": {
+          "$ref": "#/definitions/GalacticConnectivity",
+          "description": "Minimum galactic connectivity."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Tags that restrict where a content entry may be used. Every field is optional, and a field only applies when the generator supplies the matching context value. Generators filter pools with `meets()`."
+    },
+    "PlanetType": {
+      "type": "string",
+      "enum": [
+        "terrestrial",
+        "ocean",
+        "archipelago",
+        "desert",
+        "arctic",
+        "tundra",
+        "jungle",
+        "swamp",
+        "savanna",
+        "steppe",
+        "mountainous",
+        "volcanic",
+        "barren",
+        "toxic",
+        "storm",
+        "tidally_locked",
+        "garden",
+        "fungal",
+        "ash",
+        "glass",
+        "moon_world",
+        "ecumenopolis",
+        "crystal",
+        "hollow",
+        "shattered",
+        "living",
+        "machine"
+      ]
+    },
+    "Biome": {
+      "type": "string",
+      "enum": [
+        "ocean",
+        "desert",
+        "tundra",
+        "savanna",
+        "steppe",
+        "shallow_sea",
+        "reef",
+        "coast",
+        "temperate_forest",
+        "rainforest",
+        "boreal_forest",
+        "grassland",
+        "dunes",
+        "badlands",
+        "salt_flats",
+        "ice_sheet",
+        "mountains",
+        "highlands",
+        "wetland",
+        "volcanic_fields",
+        "ash_wastes",
+        "caverns",
+        "crystal_fields",
+        "fungal_forest",
+        "toxic_marsh",
+        "glass_plains",
+        "storm_plains",
+        "floating_isles",
+        "flesh_plains",
+        "machine_wastes",
+        "urban_sprawl",
+        "shard_fields"
+      ]
+    },
+    "AtmospherePressure": { "type": "string", "enum": ["none", "trace", "thin", "standard", "dense", "crushing"] },
+    "Biosphere": {
+      "type": "string",
+      "enum": ["none", "exotic", "microbial", "sparse", "complex", "lush", "synthetic", "dying"]
+    },
+    "SizeClass": { "type": "string", "enum": ["tiny", "small", "medium", "large", "huge"] },
+    "SettlementOrigin": { "type": "string", "enum": ["native", "mixed", "colonial", "lost_colony"] },
+    "GovernmentType": {
+      "type": "string",
+      "enum": [
+        "absolute_monarchy",
+        "constitutional_monarchy",
+        "elective_monarchy",
+        "theocracy",
+        "republic",
+        "democracy",
+        "direct_democracy",
+        "oligarchy",
+        "plutocracy",
+        "corporate_state",
+        "military_junta",
+        "dictatorship",
+        "technocracy",
+        "meritocracy",
+        "tribal_confederacy",
+        "clan_council",
+        "feudal_realm",
+        "merchant_republic",
+        "gerontocracy",
+        "colonial_administration",
+        "raider_kingdom",
+        "anarcho_commune",
+        "hive_council",
+        "ai_administration",
+        "psionic_conclave",
+        "oracle_rule"
+      ]
+    },
+    "SpecialAbilityType": {
+      "type": "string",
+      "enum": [
+        "psionics",
+        "precognition",
+        "telepathy",
+        "biokinesis",
+        "technopathy",
+        "empathic_bonding",
+        "weather_sense",
+        "beast_speech",
+        "longevity",
+        "regeneration",
+        "shapeshifting",
+        "dream_walking",
+        "gravity_shaping",
+        "light_weaving",
+        "void_sight"
+      ]
+    },
+    "BodyPlan": {
+      "type": "string",
+      "enum": [
+        "colonial",
+        "humanoid",
+        "quadruped",
+        "avian",
+        "insectoid",
+        "serpentine",
+        "cephalopod",
+        "amorphous",
+        "crystalline",
+        "mechanical",
+        "plantlike",
+        "floating"
+      ]
+    },
+    "GalacticConnectivity": {
+      "type": "string",
+      "enum": ["uncontacted", "quarantined", "isolated", "peripheral", "connected", "hub"]
+    },
+    "HistoricalEventType": {
+      "type": "string",
+      "enum": [
+        "war",
+        "civil_war",
+        "founding",
+        "colonization",
+        "disaster",
+        "discovery",
+        "revolution",
+        "treaty",
+        "plague",
+        "contact",
+        "collapse",
+        "golden_age",
+        "invasion",
+        "migration",
+        "famine",
+        "schism",
+        "unification",
+        "secession",
+        "assassination",
+        "coup",
+        "reform",
+        "exodus",
+        "awakening",
+        "cataclysm",
+        "renaissance",
+        "uprising",
+        "trade_boom",
+        "persecution",
+        "miracle",
+        "birth",
+        "apprenticeship",
+        "marriage",
+        "loss",
+        "exile",
+        "promotion",
+        "crime",
+        "journey",
+        "conversion",
+        "injury"
+      ]
+    }
+  }
+}

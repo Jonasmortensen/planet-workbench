@@ -1,30 +1,15 @@
 import { CONFIG } from '../config';
-import { ORG_TYPE_TABLE, SETTLEMENT_TYPE_TABLE } from '../content';
+import { BODY_OCCUPATION, ORG_TYPE_TABLE, RULER_OCCUPATION, SETTLEMENT_TYPE_TABLE } from '../content';
 import type { Rng } from '../rng';
 import { canReuseLeader, leadEntry, type SlotRef } from '../rules/leadership';
 import type { Npc, Organization, PlanetBundle, Settlement } from '../types/entities';
 import {
   SOCIAL_RANKS,
-  type GoverningBody, type GovernmentType, type Occupation, type SocialRank,
+  type Occupation, type SocialRank,
 } from '../types/enums';
 import { PLANET_ID } from '../types/ids';
 import { createNpc, type NpcOptions } from './npcFactory';
 import { makeMotive } from './organizations';
-
-const RULER_OCCUPATION: Partial<Record<GovernmentType, Occupation>> = {
-  absolute_monarchy: 'noble', constitutional_monarchy: 'noble', elective_monarchy: 'noble', feudal_realm: 'noble',
-  theocracy: 'priest', oracle_rule: 'prophet', psionic_conclave: 'scholar', military_junta: 'soldier', dictatorship: 'soldier',
-  corporate_state: 'banker', plutocracy: 'banker', merchant_republic: 'merchant', technocracy: 'engineer', meritocracy: 'scholar',
-  tribal_confederacy: 'hunter', clan_council: 'herder', gerontocracy: 'judge', raider_kingdom: 'mercenary',
-  colonial_administration: 'administrator', ai_administration: 'administrator', oligarchy: 'noble',
-};
-
-const BODY_OCCUPATION: Record<GoverningBody, Occupation> = {
-  mayor: 'administrator', council: 'administrator', noble_lord: 'noble', military_governor: 'soldier',
-  guild_council: 'merchant', elders: 'judge', corporate_board: 'banker', high_priest: 'priest', assembly: 'diplomat',
-  warlord: 'mercenary', appointed_administrator: 'administrator', ai_steward: 'engineer', crime_boss: 'crime_lord',
-  collective: 'administrator',
-};
 
 interface Slot extends SlotRef {
   title: string;

@@ -1,0 +1,138 @@
+{
+  "$id": "world/biomes.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/BiomesContent",
+  "definitions": {
+    "BiomesContent": {
+      "type": "object",
+      "properties": {
+        "$schema": { "type": "string" },
+        "biome_table": {
+          "type": "object",
+          "properties": {
+            "ocean": { "$ref": "#/definitions/BiomeDef" },
+            "desert": { "$ref": "#/definitions/BiomeDef" },
+            "tundra": { "$ref": "#/definitions/BiomeDef" },
+            "savanna": { "$ref": "#/definitions/BiomeDef" },
+            "steppe": { "$ref": "#/definitions/BiomeDef" },
+            "shallow_sea": { "$ref": "#/definitions/BiomeDef" },
+            "reef": { "$ref": "#/definitions/BiomeDef" },
+            "coast": { "$ref": "#/definitions/BiomeDef" },
+            "temperate_forest": { "$ref": "#/definitions/BiomeDef" },
+            "rainforest": { "$ref": "#/definitions/BiomeDef" },
+            "boreal_forest": { "$ref": "#/definitions/BiomeDef" },
+            "grassland": { "$ref": "#/definitions/BiomeDef" },
+            "dunes": { "$ref": "#/definitions/BiomeDef" },
+            "badlands": { "$ref": "#/definitions/BiomeDef" },
+            "salt_flats": { "$ref": "#/definitions/BiomeDef" },
+            "ice_sheet": { "$ref": "#/definitions/BiomeDef" },
+            "mountains": { "$ref": "#/definitions/BiomeDef" },
+            "highlands": { "$ref": "#/definitions/BiomeDef" },
+            "wetland": { "$ref": "#/definitions/BiomeDef" },
+            "volcanic_fields": { "$ref": "#/definitions/BiomeDef" },
+            "ash_wastes": { "$ref": "#/definitions/BiomeDef" },
+            "caverns": { "$ref": "#/definitions/BiomeDef" },
+            "crystal_fields": { "$ref": "#/definitions/BiomeDef" },
+            "fungal_forest": { "$ref": "#/definitions/BiomeDef" },
+            "toxic_marsh": { "$ref": "#/definitions/BiomeDef" },
+            "glass_plains": { "$ref": "#/definitions/BiomeDef" },
+            "storm_plains": { "$ref": "#/definitions/BiomeDef" },
+            "floating_isles": { "$ref": "#/definitions/BiomeDef" },
+            "flesh_plains": { "$ref": "#/definitions/BiomeDef" },
+            "machine_wastes": { "$ref": "#/definitions/BiomeDef" },
+            "urban_sprawl": { "$ref": "#/definitions/BiomeDef" },
+            "shard_fields": { "$ref": "#/definitions/BiomeDef" }
+          },
+          "required": [
+            "ocean",
+            "desert",
+            "tundra",
+            "savanna",
+            "steppe",
+            "shallow_sea",
+            "reef",
+            "coast",
+            "temperate_forest",
+            "rainforest",
+            "boreal_forest",
+            "grassland",
+            "dunes",
+            "badlands",
+            "salt_flats",
+            "ice_sheet",
+            "mountains",
+            "highlands",
+            "wetland",
+            "volcanic_fields",
+            "ash_wastes",
+            "caverns",
+            "crystal_fields",
+            "fungal_forest",
+            "toxic_marsh",
+            "glass_plains",
+            "storm_plains",
+            "floating_isles",
+            "flesh_plains",
+            "machine_wastes",
+            "urban_sprawl",
+            "shard_fields"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": ["biome_table"],
+      "additionalProperties": false,
+      "description": "Shape of content/world/biomes.json."
+    },
+    "BiomeDef": {
+      "type": "object",
+      "properties": {
+        "temp": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Local temperature range (°C) in which this biome can exist."
+        },
+        "water": {
+          "$ref": "#/definitions/BiomeWater",
+          "description": "'sea' biomes take their share from water coverage; the rest share the land."
+        },
+        "habitability": { "type": "number", "description": "0..1, how well this biome supports dense population." },
+        "frozen": { "type": "boolean", "description": "Frozen water counts as surface water but is not liquid." },
+        "exotic": { "type": "boolean" },
+        "terrains": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Terrain" },
+          "description": "Typical terrains for settlements in this biome (used from milestone 2)."
+        }
+      },
+      "required": ["temp", "water", "habitability", "terrains"],
+      "additionalProperties": false
+    },
+    "BiomeWater": { "type": "string", "enum": ["sea", "wet", "dry", "any"] },
+    "Terrain": {
+      "type": "string",
+      "enum": [
+        "floating",
+        "flat",
+        "hills",
+        "mountain",
+        "valley",
+        "coastal",
+        "riverside",
+        "island",
+        "cliffside",
+        "underground",
+        "crater",
+        "plateau",
+        "canyon",
+        "lakeside",
+        "delta",
+        "glacier",
+        "orbit",
+        "submerged"
+      ]
+    }
+  }
+}

@@ -1,0 +1,532 @@
+{
+  "$id": "society/organizations.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/OrganizationsContent",
+  "definitions": {
+    "OrganizationsContent": {
+      "type": "object",
+      "properties": {
+        "$schema": { "type": "string" },
+        "org_type_table": {
+          "type": "object",
+          "properties": {
+            "guild": { "$ref": "#/definitions/OrgTypeDef" },
+            "church": { "$ref": "#/definitions/OrgTypeDef" },
+            "corporation": { "$ref": "#/definitions/OrgTypeDef" },
+            "criminal_syndicate": { "$ref": "#/definitions/OrgTypeDef" },
+            "secret_society": { "$ref": "#/definitions/OrgTypeDef" },
+            "military_order": { "$ref": "#/definitions/OrgTypeDef" },
+            "academy": { "$ref": "#/definitions/OrgTypeDef" },
+            "rebel_movement": { "$ref": "#/definitions/OrgTypeDef" },
+            "political_party": { "$ref": "#/definitions/OrgTypeDef" },
+            "noble_house": { "$ref": "#/definitions/OrgTypeDef" },
+            "cult": { "$ref": "#/definitions/OrgTypeDef" },
+            "mercenary_company": { "$ref": "#/definitions/OrgTypeDef" },
+            "trade_consortium": { "$ref": "#/definitions/OrgTypeDef" },
+            "monastic_order": { "$ref": "#/definitions/OrgTypeDef" },
+            "explorers_society": { "$ref": "#/definitions/OrgTypeDef" },
+            "mutual_aid_society": { "$ref": "#/definitions/OrgTypeDef" },
+            "hacker_collective": { "$ref": "#/definitions/OrgTypeDef" }
+          },
+          "required": [
+            "guild",
+            "church",
+            "corporation",
+            "criminal_syndicate",
+            "secret_society",
+            "military_order",
+            "academy",
+            "rebel_movement",
+            "political_party",
+            "noble_house",
+            "cult",
+            "mercenary_company",
+            "trade_consortium",
+            "monastic_order",
+            "explorers_society",
+            "mutual_aid_society",
+            "hacker_collective"
+          ],
+          "additionalProperties": false
+        },
+        "org_name_patterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+        "org_motto_patterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+        "motto_virtues": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Adjectives fit for mottos (\"Ever watchful, ever faithful\")."
+        },
+        "org_counts": {
+          "$ref": "#/definitions/OrgCounts",
+          "description": "Org counts. Settlement-scope counts depend on settlement size (1..5)."
+        }
+      },
+      "required": ["org_type_table", "org_name_patterns", "org_motto_patterns", "motto_virtues", "org_counts"],
+      "additionalProperties": false,
+      "description": "Shape of content/society/organizations.json."
+    },
+    "OrgTypeDef": {
+      "type": "object",
+      "properties": {
+        "weight": { "type": "number" },
+        "constraints": { "$ref": "#/definitions/Constraints" },
+        "scopes": {
+          "type": "object",
+          "properties": {
+            "planet": { "type": "number" },
+            "country": { "type": "number" },
+            "settlement": { "type": "number" }
+          },
+          "additionalProperties": false,
+          "description": "Weight per scope level (missing = never at that scope)."
+        },
+        "visibility": {
+          "type": "object",
+          "properties": {
+            "public": { "type": "number" },
+            "discreet": { "type": "number" },
+            "secret": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "legality": {
+          "type": "object",
+          "properties": {
+            "official": { "type": "number" },
+            "tolerated": { "type": "number" },
+            "outlawed": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "structures": {
+          "type": "object",
+          "properties": {
+            "meritocracy": { "type": "number" },
+            "hierarchy": { "type": "number" },
+            "hive": { "type": "number" },
+            "council": { "type": "number" },
+            "cell_network": { "type": "number" },
+            "autocracy": { "type": "number" },
+            "democratic": { "type": "number" },
+            "dynasty": { "type": "number" },
+            "loose_network": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "recruitment": {
+          "type": "object",
+          "properties": {
+            "apprenticeship": { "type": "number" },
+            "open": { "type": "number" },
+            "invitation": { "type": "number" },
+            "birthright": { "type": "number" },
+            "coercion": { "type": "number" },
+            "examination": { "type": "number" },
+            "initiation_rite": { "type": "number" },
+            "purchase": { "type": "number" },
+            "conscription": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "leaderTitles": { "type": "array", "items": { "type": "string" } },
+        "ranks": {
+          "type": "array",
+          "items": { "type": "array", "items": { "type": "string" } },
+          "description": "Alternative rank ladders, lowest rank first."
+        },
+        "nouns": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Nouns for names (\"the Ashen {noun}\")."
+        },
+        "activities": {
+          "type": "object",
+          "properties": {
+            "assassination": { "type": "number" },
+            "charity": { "type": "number" },
+            "manufacturing": { "type": "number" },
+            "trade": { "type": "number" },
+            "research": { "type": "number" },
+            "smuggling": { "type": "number" },
+            "relic_hunting": { "type": "number" },
+            "pilgrimages": { "type": "number" },
+            "worship": { "type": "number" },
+            "teaching": { "type": "number" },
+            "extortion": { "type": "number" },
+            "espionage": { "type": "number" },
+            "lobbying": { "type": "number" },
+            "protection": { "type": "number" },
+            "mercenary_contracts": { "type": "number" },
+            "mining_operations": { "type": "number" },
+            "banking": { "type": "number" },
+            "recruitment_drives": { "type": "number" },
+            "propaganda": { "type": "number" },
+            "sabotage": { "type": "number" },
+            "rituals": { "type": "number" },
+            "healing": { "type": "number" },
+            "exploration": { "type": "number" },
+            "data_theft": { "type": "number" },
+            "arbitration": { "type": "number" },
+            "patrols": { "type": "number" },
+            "festivals": { "type": "number" },
+            "moneylending": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "resources": {
+          "type": "object",
+          "properties": {
+            "weapons": { "type": "number" },
+            "relics": { "type": "number" },
+            "wealth": { "type": "number" },
+            "land": { "type": "number" },
+            "ships": { "type": "number" },
+            "informants": { "type": "number" },
+            "archives": { "type": "number" },
+            "political_favors": { "type": "number" },
+            "fanatical_followers": { "type": "number" },
+            "safehouses": { "type": "number" },
+            "trade_routes": { "type": "number" },
+            "laboratories": { "type": "number" },
+            "fortresses": { "type": "number" },
+            "blackmail_material": { "type": "number" },
+            "legal_charters": { "type": "number" },
+            "mercenaries": { "type": "number" },
+            "data_networks": { "type": "number" },
+            "sacred_sites": { "type": "number" },
+            "monopoly_rights": { "type": "number" },
+            "trained_beasts": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "goals": {
+          "type": "object",
+          "properties": {
+            "discovery": { "type": "number" },
+            "secession": { "type": "number" },
+            "reform": { "type": "number" },
+            "survival": { "type": "number" },
+            "freedom": { "type": "number" },
+            "wealth": { "type": "number" },
+            "knowledge": { "type": "number" },
+            "justice": { "type": "number" },
+            "revenge": { "type": "number" },
+            "power": { "type": "number" },
+            "love": { "type": "number" },
+            "redemption": { "type": "number" },
+            "protect_family": { "type": "number" },
+            "overthrow": { "type": "number" },
+            "expand_influence": { "type": "number" },
+            "find_relic": { "type": "number" },
+            "escape": { "type": "number" },
+            "recognition": { "type": "number" },
+            "peace": { "type": "number" },
+            "spread_faith": { "type": "number" },
+            "find_cure": { "type": "number" },
+            "legacy": { "type": "number" },
+            "restore_honor": { "type": "number" },
+            "monopoly": { "type": "number" },
+            "rescue": { "type": "number" },
+            "reunite": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "occupations": {
+          "type": "object",
+          "properties": {
+            "artisan": { "type": "number" },
+            "administrator": { "type": "number" },
+            "merchant": { "type": "number" },
+            "innkeeper": { "type": "number" },
+            "smith": { "type": "number" },
+            "farmer": { "type": "number" },
+            "fisher": { "type": "number" },
+            "miner": { "type": "number" },
+            "soldier": { "type": "number" },
+            "guard": { "type": "number" },
+            "priest": { "type": "number" },
+            "scholar": { "type": "number" },
+            "physician": { "type": "number" },
+            "engineer": { "type": "number" },
+            "pilot": { "type": "number" },
+            "smuggler": { "type": "number" },
+            "thief": { "type": "number" },
+            "assassin": { "type": "number" },
+            "artist": { "type": "number" },
+            "musician": { "type": "number" },
+            "diplomat": { "type": "number" },
+            "spy": { "type": "number" },
+            "courtier": { "type": "number" },
+            "noble": { "type": "number" },
+            "hunter": { "type": "number" },
+            "herder": { "type": "number" },
+            "sailor": { "type": "number" },
+            "scavenger": { "type": "number" },
+            "mechanic": { "type": "number" },
+            "archivist": { "type": "number" },
+            "alchemist": { "type": "number" },
+            "bounty_hunter": { "type": "number" },
+            "mercenary": { "type": "number" },
+            "courier": { "type": "number" },
+            "banker": { "type": "number" },
+            "judge": { "type": "number" },
+            "explorer": { "type": "number" },
+            "prophet": { "type": "number" },
+            "crime_lord": { "type": "number" },
+            "beast_tamer": { "type": "number" }
+          },
+          "additionalProperties": false,
+          "description": "Occupations of leaders and members."
+        },
+        "emblems": { "type": "array", "items": { "type": "string" }, "description": "Emblems for symbol descriptions." }
+      },
+      "required": [
+        "activities",
+        "emblems",
+        "goals",
+        "leaderTitles",
+        "legality",
+        "nouns",
+        "occupations",
+        "ranks",
+        "recruitment",
+        "resources",
+        "scopes",
+        "structures",
+        "visibility",
+        "weight"
+      ],
+      "additionalProperties": false
+    },
+    "Constraints": {
+      "type": "object",
+      "properties": {
+        "minTech": { "type": "number" },
+        "maxTech": { "type": "number" },
+        "planetTypes": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/PlanetType" },
+          "description": "Entry is allowed only on these planet types."
+        },
+        "excludePlanetTypes": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/PlanetType" },
+          "description": "Entry is never used on these planet types."
+        },
+        "anyBiome": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Biome" },
+          "description": "At least one of these biomes must be present."
+        },
+        "requiresAtmosphere": {
+          "type": "boolean",
+          "description": "Planet must have an atmosphere of at least thin pressure."
+        },
+        "pressures": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/AtmospherePressure" },
+          "description": "Atmospheric pressure must be one of these."
+        },
+        "requiresLiquidWater": { "type": "boolean", "description": "Planet must have liquid surface water." },
+        "biospheres": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Biosphere" },
+          "description": "Planet biosphere must be one of these."
+        },
+        "minMeanTemp": { "type": "number" },
+        "maxMeanTemp": { "type": "number" },
+        "minSize": { "$ref": "#/definitions/SizeClass" },
+        "requiresNatives": { "type": "boolean" },
+        "requiresColonists": { "type": "boolean" },
+        "origins": { "type": "array", "items": { "$ref": "#/definitions/SettlementOrigin" } },
+        "requiresPrecursors": { "type": "boolean" },
+        "governments": { "type": "array", "items": { "$ref": "#/definitions/GovernmentType" } },
+        "requiresAbility": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/SpecialAbilityType" },
+          "description": "The planet must have at least one of these special abilities."
+        },
+        "bodyPlans": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/BodyPlan" },
+          "description": "At least one present species must have one of these body plans."
+        },
+        "minConnectivity": {
+          "$ref": "#/definitions/GalacticConnectivity",
+          "description": "Minimum galactic connectivity."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Tags that restrict where a content entry may be used. Every field is optional, and a field only applies when the generator supplies the matching context value. Generators filter pools with `meets()`."
+    },
+    "PlanetType": {
+      "type": "string",
+      "enum": [
+        "terrestrial",
+        "ocean",
+        "archipelago",
+        "desert",
+        "arctic",
+        "tundra",
+        "jungle",
+        "swamp",
+        "savanna",
+        "steppe",
+        "mountainous",
+        "volcanic",
+        "barren",
+        "toxic",
+        "storm",
+        "tidally_locked",
+        "garden",
+        "fungal",
+        "ash",
+        "glass",
+        "moon_world",
+        "ecumenopolis",
+        "crystal",
+        "hollow",
+        "shattered",
+        "living",
+        "machine"
+      ]
+    },
+    "Biome": {
+      "type": "string",
+      "enum": [
+        "ocean",
+        "desert",
+        "tundra",
+        "savanna",
+        "steppe",
+        "shallow_sea",
+        "reef",
+        "coast",
+        "temperate_forest",
+        "rainforest",
+        "boreal_forest",
+        "grassland",
+        "dunes",
+        "badlands",
+        "salt_flats",
+        "ice_sheet",
+        "mountains",
+        "highlands",
+        "wetland",
+        "volcanic_fields",
+        "ash_wastes",
+        "caverns",
+        "crystal_fields",
+        "fungal_forest",
+        "toxic_marsh",
+        "glass_plains",
+        "storm_plains",
+        "floating_isles",
+        "flesh_plains",
+        "machine_wastes",
+        "urban_sprawl",
+        "shard_fields"
+      ]
+    },
+    "AtmospherePressure": { "type": "string", "enum": ["none", "trace", "thin", "standard", "dense", "crushing"] },
+    "Biosphere": {
+      "type": "string",
+      "enum": ["none", "exotic", "microbial", "sparse", "complex", "lush", "synthetic", "dying"]
+    },
+    "SizeClass": { "type": "string", "enum": ["tiny", "small", "medium", "large", "huge"] },
+    "SettlementOrigin": { "type": "string", "enum": ["native", "mixed", "colonial", "lost_colony"] },
+    "GovernmentType": {
+      "type": "string",
+      "enum": [
+        "absolute_monarchy",
+        "constitutional_monarchy",
+        "elective_monarchy",
+        "theocracy",
+        "republic",
+        "democracy",
+        "direct_democracy",
+        "oligarchy",
+        "plutocracy",
+        "corporate_state",
+        "military_junta",
+        "dictatorship",
+        "technocracy",
+        "meritocracy",
+        "tribal_confederacy",
+        "clan_council",
+        "feudal_realm",
+        "merchant_republic",
+        "gerontocracy",
+        "colonial_administration",
+        "raider_kingdom",
+        "anarcho_commune",
+        "hive_council",
+        "ai_administration",
+        "psionic_conclave",
+        "oracle_rule"
+      ]
+    },
+    "SpecialAbilityType": {
+      "type": "string",
+      "enum": [
+        "psionics",
+        "precognition",
+        "telepathy",
+        "biokinesis",
+        "technopathy",
+        "empathic_bonding",
+        "weather_sense",
+        "beast_speech",
+        "longevity",
+        "regeneration",
+        "shapeshifting",
+        "dream_walking",
+        "gravity_shaping",
+        "light_weaving",
+        "void_sight"
+      ]
+    },
+    "BodyPlan": {
+      "type": "string",
+      "enum": [
+        "colonial",
+        "humanoid",
+        "quadruped",
+        "avian",
+        "insectoid",
+        "serpentine",
+        "cephalopod",
+        "amorphous",
+        "crystalline",
+        "mechanical",
+        "plantlike",
+        "floating"
+      ]
+    },
+    "GalacticConnectivity": {
+      "type": "string",
+      "enum": ["uncontacted", "quarantined", "isolated", "peripheral", "connected", "hub"]
+    },
+    "NamePattern": {
+      "type": "object",
+      "properties": { "pattern": { "type": "string" }, "weight": { "type": "number" } },
+      "required": ["pattern", "weight"],
+      "additionalProperties": false,
+      "description": "Naming patterns. Slots:   {root}       a word generated from the relevant language   {Root2}      a second generated word   {adjective}  from ADJECTIVES   {noun}       from NOUNS   {landform}   from LANDFORMS   {feature}    a feature-specific noun (FEATURE_TABLE nouns)   {gov}        government noun   {epithet}    from EPITHETS   {name}       an already generated name   {numeral}    roman numeral Each pattern has a weight."
+    },
+    "OrgCounts": {
+      "type": "object",
+      "properties": {
+        "planet": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+        "country": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+        "settlement": {
+          "type": "object",
+          "additionalProperties": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+          "description": "By settlement size (1..5)."
+        }
+      },
+      "required": ["planet", "country", "settlement"],
+      "additionalProperties": false
+    }
+  }
+}

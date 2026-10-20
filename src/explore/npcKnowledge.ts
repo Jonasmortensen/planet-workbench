@@ -1,5 +1,8 @@
 import type { Npc, Organization, PlanetBundle } from '../generator';
 import { PLANET_ID, kindOf } from '../generator';
+import {
+  CLOSE_RELATIONSHIPS, LEARNED_OCCUPATIONS, MARTIAL_OCCUPATIONS, OUTDOOR_OCCUPATIONS, TRADER_OCCUPATIONS,
+} from './lines';
 
 /**
  * What an NPC can tell the player about an entity, as fact groups.
@@ -8,12 +11,6 @@ import { PLANET_ID, kindOf } from '../generator';
  * Secrets never appear here: no NPC reveals a secret organization, a hidden
  * leadership role or anyone's secret.
  */
-
-const LEARNED = ['scholar', 'archivist', 'priest', 'prophet', 'judge', 'diplomat', 'explorer', 'alchemist', 'physician'];
-const TRADERS = ['merchant', 'banker', 'pilot', 'smuggler', 'courier', 'sailor', 'innkeeper'];
-const MARTIAL = ['soldier', 'guard', 'mercenary', 'bounty_hunter'];
-const OUTDOORS = ['hunter', 'herder', 'farmer', 'fisher', 'explorer', 'beast_tamer', 'scavenger', 'miner'];
-const CLOSE = ['parent', 'child', 'sibling', 'spouse', 'friend', 'lover', 'mentor', 'student'];
 
 /** Organizations anyone may talk about. */
 export function isPublicOrg(o: Organization): boolean {
@@ -24,7 +21,7 @@ function isLeaderish(n: Npc): boolean {
   return n.leads.some((l) => l.public) || ['elite', 'noble', 'sovereign'].includes(n.social_rank);
 }
 
-const isLearned = (n: Npc) => LEARNED.includes(n.occupation) || ['elder', 'ancient'].includes(n.age_category);
+const isLearned = (n: Npc) => LEARNED_OCCUPATIONS.includes(n.occupation) || ['elder', 'ancient'].includes(n.age_category);
 
 /** Hideouts and the seats of secret or outlawed organizations are not visible from the street. */
 export function poiInPlainSight(b: PlanetBundle, poiId: string): boolean {
@@ -43,8 +40,8 @@ export function npcKnows(b: PlanetBundle, n: Npc, entityId: string): string[] {
     case 'planet': {
       add('name', 'politics', 'population', 'faiths_languages', 'species_mix');
       if (isLearned(n)) add('history', 'oddities', 'features');
-      if (TRADERS.includes(n.occupation) || isLeaderish(n)) add('economy', 'galactic', 'resources');
-      if (OUTDOORS.includes(n.occupation)) add('hazards', 'resources', 'features');
+      if (TRADER_OCCUPATIONS.includes(n.occupation) || isLeaderish(n)) add('economy', 'galactic', 'resources');
+      if (OUTDOOR_OCCUPATIONS.includes(n.occupation)) add('hazards', 'resources', 'features');
       break;
     }
     case 'country': {
@@ -53,11 +50,11 @@ export function npcKnows(b: PlanetBundle, n: Npc, entityId: string): string[] {
       if (c.id === country.id) {
         add('flag', 'tech', 'territory', 'population', 'government', 'ruler', 'economy', 'culture');
         if (isLearned(n) || isLeaderish(n)) add('history');
-        if (MARTIAL.includes(n.occupation) || isLeaderish(n)) add('military');
+        if (MARTIAL_OCCUPATIONS.includes(n.occupation) || isLeaderish(n)) add('military');
         if (isLeaderish(n) || ['diplomat', 'merchant', 'banker', 'spy'].includes(n.occupation)) add('relations');
       } else if (country.relations.some((r) => r.target_ref === c.id) || country.neighbor_ids.includes(c.id)) {
         add('government', 'ruler', 'flag');
-        if (isLeaderish(n) || TRADERS.includes(n.occupation)) add('economy');
+        if (isLeaderish(n) || TRADER_OCCUPATIONS.includes(n.occupation)) add('economy');
       }
       break;
     }
@@ -67,7 +64,7 @@ export function npcKnows(b: PlanetBundle, n: Npc, entityId: string): string[] {
         add('name', 'appearance', 'people', 'connections', 'faiths', 'governance', 'economy', 'events', 'organizations', 'history');
       } else if (home.connections.some((c) => c.settlement_id === s.id) || s.country_id === home.country_id) {
         add('name', 'appearance', 'people', 'governance');
-        if (TRADERS.includes(n.occupation)) add('economy', 'connections');
+        if (TRADER_OCCUPATIONS.includes(n.occupation)) add('economy', 'connections');
       } else if (s.settlement_type === 'capital') {
         add('name');
       }
@@ -82,7 +79,7 @@ export function npcKnows(b: PlanetBundle, n: Npc, entityId: string): string[] {
         add('name', 'purpose', 'scope', 'leadership');
       } else if (o.scope_level === 'planet' || (o.scope_level === 'country' && o.home_ref === country.id)) {
         add('name');
-        if (isLearned(n) || TRADERS.includes(n.occupation) || isLeaderish(n)) add('purpose', 'scope');
+        if (isLearned(n) || TRADER_OCCUPATIONS.includes(n.occupation) || isLeaderish(n)) add('purpose', 'scope');
       }
       break;
     }
@@ -95,7 +92,7 @@ export function npcKnows(b: PlanetBundle, n: Npc, entityId: string): string[] {
       const rel = n.relationships.find((r) => r.npc_id === x.id);
       if (rel) {
         add('name', 'role', 'appearance', 'affiliations');
-        if (CLOSE.includes(rel.type)) add('personality');
+        if (CLOSE_RELATIONSHIPS.includes(rel.type)) add('personality');
       }
       if (x.settlement_id === home.id) add('name', 'role');
       // Neighbors and friends know where someone can usually be found, if it is no secret.

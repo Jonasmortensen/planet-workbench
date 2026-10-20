@@ -1,6 +1,7 @@
 import { CONFIG } from '../config';
 import type { Rng } from '../rng';
-import { CLAIMS_BY_KIND, rumorTruth } from '../rules/rumors';
+import { CLAIMS_BY_KIND, FEAR_REASONS } from '../content';
+import { rumorTruth } from '../rules/rumors';
 import type { Country, Motive, Npc, PlanetBundle, QuestHook, Rumor } from '../types/entities';
 import {
   MOTIVE_REASONS, WEALTH_LEVELS,
@@ -59,20 +60,6 @@ class MotiveContext {
 function pickOption<T extends string>(rng: Rng, options: Option<T>[]): Option<T> {
   return rng.weighted(options.filter((o) => o.weight > 0).map((o) => ({ value: o, weight: o.weight })));
 }
-
-const FEAR_REASONS: Partial<Record<FearType, Partial<Record<MotiveReason, number>>>> = {
-  exposure: { guilt: 4, fear: 2, debt: 1 },
-  death: { fear: 4, survival: 3 },
-  poverty: { financial_ruin: 4, debt: 3, fear: 1 },
-  loss_of_power: { ambition: 4, fear: 2 },
-  betrayal: { betrayal: 5, jealousy: 1 },
-  war: { family_death: 3, fear: 3, duty: 1 },
-  disease: { family_death: 3, fear: 3 },
-  rival_success: { jealousy: 5, ambition: 2 },
-  divine_wrath: { faith: 5, guilt: 2, prophecy: 1 },
-  the_past: { guilt: 5, fear: 2 },
-  scandal: { honor: 3, ambition: 2, guilt: 1 },
-};
 
 function motive<T extends string>(rng: Rng, type: T, target: Target = {}, reasons?: Partial<Record<MotiveReason, number>>): Motive<T> {
   if (!reasons) return makeMotive(rng, type, target);

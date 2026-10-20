@@ -2,7 +2,7 @@ import { CONFIG } from '../config';
 import {
   ADJECTIVES, AESTHETIC_TABLE, BIOME_TABLE, COUNTRY_NAME_PATTERNS, CULTURE_VALUE_TABLE, CURRENCY_NOUNS, CURRENCY_PATTERNS,
   CUSTOM_TABLE, DEMONYM_SUFFIXES, FEATURE_NAME_PATTERNS, FEATURE_TABLE, FLAG_COLORS, FLAG_EMBLEMS, FLAG_LAYOUTS,
-  GOVERNMENT_TABLE, HISTORICAL_EVENT_TABLE, INDUSTRY_TABLE, MILITARY_DOCTRINE_TABLE, MOTTO_PATTERNS, RELIGION_KIND_TABLE,
+  GOVERNMENT_TABLE, MULTI_COUNTRY_EVENTS, SINGLE_COUNTRY_EVENTS, HISTORICAL_EVENT_TABLE, INDUSTRY_TABLE, MILITARY_DOCTRINE_TABLE, MOTTO_PATTERNS, RELIGION_KIND_TABLE,
   eligible,
 } from '../content';
 import { attachSuffix, fillPattern, makeBareName, makePlaceName, makeRoot, pickPattern } from '../naming';
@@ -22,13 +22,6 @@ import { bundleContext } from './context';
 import { gabrielEdges, spreadPoints } from './geometry';
 import { addLanguage, addReligion } from './planet/peoples';
 import { biased, clamp, floorSig, scaleAt, shiftScale } from './util';
-
-/** Event types that pull several countries in when they happen planet-wide. */
-const MULTI_COUNTRY_EVENTS: HistoricalEventType[] = ['war', 'invasion', 'treaty', 'unification', 'schism'];
-const SINGLE_COUNTRY_EVENTS: HistoricalEventType[] = [
-  'civil_war', 'revolution', 'secession', 'golden_age', 'renaissance', 'plague', 'famine', 'disaster', 'migration',
-  'uprising', 'persecution', 'trade_boom', 'cataclysm', 'awakening', 'discovery', 'reform', 'exodus', 'miracle',
-];
 
 /**
  * Pipeline step 2: countries. Territory layout first (centers, shares,

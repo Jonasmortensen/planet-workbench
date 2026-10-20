@@ -1,0 +1,309 @@
+{
+  "$id": "society/religion.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/ReligionContent",
+  "definitions": {
+    "ReligionContent": {
+      "type": "object",
+      "properties": {
+        "$schema": { "type": "string" },
+        "religion_kind_table": {
+          "type": "object",
+          "properties": {
+            "monotheism": { "$ref": "#/definitions/ReligionKindDef" },
+            "polytheism": { "$ref": "#/definitions/ReligionKindDef" },
+            "ancestor_veneration": { "$ref": "#/definitions/ReligionKindDef" },
+            "animism": { "$ref": "#/definitions/ReligionKindDef" },
+            "philosophy": { "$ref": "#/definitions/ReligionKindDef" },
+            "machine_cult": { "$ref": "#/definitions/ReligionKindDef" },
+            "star_worship": { "$ref": "#/definitions/ReligionKindDef" },
+            "void_mysticism": { "$ref": "#/definitions/ReligionKindDef" },
+            "dualism": { "$ref": "#/definitions/ReligionKindDef" },
+            "nature_cult": { "$ref": "#/definitions/ReligionKindDef" },
+            "secular_ideology": { "$ref": "#/definitions/ReligionKindDef" },
+            "prophet_cult": { "$ref": "#/definitions/ReligionKindDef" },
+            "precursor_worship": { "$ref": "#/definitions/ReligionKindDef" },
+            "death_cult": { "$ref": "#/definitions/ReligionKindDef" },
+            "revolutionary_ideology": { "$ref": "#/definitions/ReligionKindDef" },
+            "mercantile_creed": { "$ref": "#/definitions/ReligionKindDef" },
+            "world_soul": { "$ref": "#/definitions/ReligionKindDef" }
+          },
+          "required": [
+            "monotheism",
+            "polytheism",
+            "ancestor_veneration",
+            "animism",
+            "philosophy",
+            "machine_cult",
+            "star_worship",
+            "void_mysticism",
+            "dualism",
+            "nature_cult",
+            "secular_ideology",
+            "prophet_cult",
+            "precursor_worship",
+            "death_cult",
+            "revolutionary_ideology",
+            "mercantile_creed",
+            "world_soul"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": ["religion_kind_table"],
+      "additionalProperties": false,
+      "description": "Shape of content/society/religion.json."
+    },
+    "ReligionKindDef": {
+      "type": "object",
+      "properties": {
+        "weight": { "type": "number" },
+        "constraints": { "$ref": "#/definitions/Constraints" },
+        "family": {
+          "type": "string",
+          "enum": ["theistic", "mystic", "secular", "folk"],
+          "description": "Which naming pattern family to use."
+        },
+        "hasFocus": {
+          "type": "boolean",
+          "description": "Whether the faith centers on a named deity, prophet or principle."
+        },
+        "tenets": {
+          "type": "object",
+          "properties": {
+            "conversion": { "type": "number" },
+            "pacifism": { "type": "number" },
+            "asceticism": { "type": "number" },
+            "charity": { "type": "number" },
+            "purity": { "type": "number" },
+            "sacrifice": { "type": "number" },
+            "pilgrimage": { "type": "number" },
+            "ancestor_rites": { "type": "number" },
+            "tech_reverence": { "type": "number" },
+            "tech_rejection": { "type": "number" },
+            "cyclical_rebirth": { "type": "number" },
+            "prophecy": { "type": "number" },
+            "hierarchy": { "type": "number" },
+            "equality": { "type": "number" },
+            "secrecy": { "type": "number" },
+            "stewardship": { "type": "number" },
+            "martial_duty": { "type": "number" },
+            "contemplation": { "type": "number" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": ["family", "hasFocus", "tenets", "weight"],
+      "additionalProperties": false
+    },
+    "Constraints": {
+      "type": "object",
+      "properties": {
+        "minTech": { "type": "number" },
+        "maxTech": { "type": "number" },
+        "planetTypes": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/PlanetType" },
+          "description": "Entry is allowed only on these planet types."
+        },
+        "excludePlanetTypes": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/PlanetType" },
+          "description": "Entry is never used on these planet types."
+        },
+        "anyBiome": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Biome" },
+          "description": "At least one of these biomes must be present."
+        },
+        "requiresAtmosphere": {
+          "type": "boolean",
+          "description": "Planet must have an atmosphere of at least thin pressure."
+        },
+        "pressures": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/AtmospherePressure" },
+          "description": "Atmospheric pressure must be one of these."
+        },
+        "requiresLiquidWater": { "type": "boolean", "description": "Planet must have liquid surface water." },
+        "biospheres": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Biosphere" },
+          "description": "Planet biosphere must be one of these."
+        },
+        "minMeanTemp": { "type": "number" },
+        "maxMeanTemp": { "type": "number" },
+        "minSize": { "$ref": "#/definitions/SizeClass" },
+        "requiresNatives": { "type": "boolean" },
+        "requiresColonists": { "type": "boolean" },
+        "origins": { "type": "array", "items": { "$ref": "#/definitions/SettlementOrigin" } },
+        "requiresPrecursors": { "type": "boolean" },
+        "governments": { "type": "array", "items": { "$ref": "#/definitions/GovernmentType" } },
+        "requiresAbility": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/SpecialAbilityType" },
+          "description": "The planet must have at least one of these special abilities."
+        },
+        "bodyPlans": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/BodyPlan" },
+          "description": "At least one present species must have one of these body plans."
+        },
+        "minConnectivity": {
+          "$ref": "#/definitions/GalacticConnectivity",
+          "description": "Minimum galactic connectivity."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Tags that restrict where a content entry may be used. Every field is optional, and a field only applies when the generator supplies the matching context value. Generators filter pools with `meets()`."
+    },
+    "PlanetType": {
+      "type": "string",
+      "enum": [
+        "terrestrial",
+        "ocean",
+        "archipelago",
+        "desert",
+        "arctic",
+        "tundra",
+        "jungle",
+        "swamp",
+        "savanna",
+        "steppe",
+        "mountainous",
+        "volcanic",
+        "barren",
+        "toxic",
+        "storm",
+        "tidally_locked",
+        "garden",
+        "fungal",
+        "ash",
+        "glass",
+        "moon_world",
+        "ecumenopolis",
+        "crystal",
+        "hollow",
+        "shattered",
+        "living",
+        "machine"
+      ]
+    },
+    "Biome": {
+      "type": "string",
+      "enum": [
+        "ocean",
+        "desert",
+        "tundra",
+        "savanna",
+        "steppe",
+        "shallow_sea",
+        "reef",
+        "coast",
+        "temperate_forest",
+        "rainforest",
+        "boreal_forest",
+        "grassland",
+        "dunes",
+        "badlands",
+        "salt_flats",
+        "ice_sheet",
+        "mountains",
+        "highlands",
+        "wetland",
+        "volcanic_fields",
+        "ash_wastes",
+        "caverns",
+        "crystal_fields",
+        "fungal_forest",
+        "toxic_marsh",
+        "glass_plains",
+        "storm_plains",
+        "floating_isles",
+        "flesh_plains",
+        "machine_wastes",
+        "urban_sprawl",
+        "shard_fields"
+      ]
+    },
+    "AtmospherePressure": { "type": "string", "enum": ["none", "trace", "thin", "standard", "dense", "crushing"] },
+    "Biosphere": {
+      "type": "string",
+      "enum": ["none", "exotic", "microbial", "sparse", "complex", "lush", "synthetic", "dying"]
+    },
+    "SizeClass": { "type": "string", "enum": ["tiny", "small", "medium", "large", "huge"] },
+    "SettlementOrigin": { "type": "string", "enum": ["native", "mixed", "colonial", "lost_colony"] },
+    "GovernmentType": {
+      "type": "string",
+      "enum": [
+        "absolute_monarchy",
+        "constitutional_monarchy",
+        "elective_monarchy",
+        "theocracy",
+        "republic",
+        "democracy",
+        "direct_democracy",
+        "oligarchy",
+        "plutocracy",
+        "corporate_state",
+        "military_junta",
+        "dictatorship",
+        "technocracy",
+        "meritocracy",
+        "tribal_confederacy",
+        "clan_council",
+        "feudal_realm",
+        "merchant_republic",
+        "gerontocracy",
+        "colonial_administration",
+        "raider_kingdom",
+        "anarcho_commune",
+        "hive_council",
+        "ai_administration",
+        "psionic_conclave",
+        "oracle_rule"
+      ]
+    },
+    "SpecialAbilityType": {
+      "type": "string",
+      "enum": [
+        "psionics",
+        "precognition",
+        "telepathy",
+        "biokinesis",
+        "technopathy",
+        "empathic_bonding",
+        "weather_sense",
+        "beast_speech",
+        "longevity",
+        "regeneration",
+        "shapeshifting",
+        "dream_walking",
+        "gravity_shaping",
+        "light_weaving",
+        "void_sight"
+      ]
+    },
+    "BodyPlan": {
+      "type": "string",
+      "enum": [
+        "colonial",
+        "humanoid",
+        "quadruped",
+        "avian",
+        "insectoid",
+        "serpentine",
+        "cephalopod",
+        "amorphous",
+        "crystalline",
+        "mechanical",
+        "plantlike",
+        "floating"
+      ]
+    },
+    "GalacticConnectivity": {
+      "type": "string",
+      "enum": ["uncontacted", "quarantined", "isolated", "peripheral", "connected", "hub"]
+    }
+  }
+}

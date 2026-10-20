@@ -1,0 +1,89 @@
+{
+  "$id": "prose/templates.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/TemplatesContent",
+  "definitions": {
+    "TemplatesContent": {
+      "type": "object",
+      "properties": {
+        "$schema": { "type": "string" },
+        "planet_taglines": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
+        "planet_description": { "$ref": "#/definitions/TemplateGroups" },
+        "country_taglines": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
+        "country_description": { "$ref": "#/definitions/TemplateGroups" },
+        "settlement_taglines": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
+        "settlement_description": { "$ref": "#/definitions/TemplateGroups" },
+        "district_descriptions": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
+        "poi_descriptions": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
+        "wild_descriptions": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Template" },
+          "description": "Places out in the wilds: {status} is \"abandoned\" or \"forgotten\", {near} the nearest settlement."
+        },
+        "home_descriptions": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Template" },
+          "description": "Homes: {owner} is the head of the household."
+        },
+        "treasure_descriptions": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Template" },
+          "description": "Treasures. {where} is \"kept at X in Y\" or \"carried by X\"; {detail} explains a fact-based treasure."
+        },
+        "org_taglines": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
+        "org_description": { "$ref": "#/definitions/TemplateGroups" },
+        "npc_taglines": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
+        "npc_description": { "$ref": "#/definitions/TemplateGroups" },
+        "npc_backstory_openings": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
+        "npc_backstory_events": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
+        "npc_backstory_roles": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
+        "npc_backstory_motives": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
+        "npc_greetings": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Template" },
+          "description": "Greeting tone groups: cold (hostile, suspicious, wary), neutral (neutral, curious), warm (friendly, welcoming)."
+        }
+      },
+      "required": [
+        "planet_taglines",
+        "planet_description",
+        "country_taglines",
+        "country_description",
+        "settlement_taglines",
+        "settlement_description",
+        "district_descriptions",
+        "poi_descriptions",
+        "wild_descriptions",
+        "home_descriptions",
+        "treasure_descriptions",
+        "org_taglines",
+        "org_description",
+        "npc_taglines",
+        "npc_description",
+        "npc_backstory_openings",
+        "npc_backstory_events",
+        "npc_backstory_roles",
+        "npc_backstory_motives",
+        "npc_greetings"
+      ],
+      "additionalProperties": false,
+      "description": "Shape of content/prose/templates.json."
+    },
+    "Template": {
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "weight": { "type": "number" },
+        "when": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "string" } } }
+      },
+      "required": ["text"],
+      "additionalProperties": false,
+      "description": "Prose templates. Syntax (see render/engine.ts):   {slot}            value of a slot; missing slots are an error   {slot|cap}        capitalize first letter; also |a (add a/an), |lower   [ ... ]           optional segment, dropped if any slot inside is empty   <sing/plur>       verb form chosen by the subject's grammatical number   when: {...}       the template is eligible only if every listed fact matches A rendered field picks one eligible template by weight and seeded RNG."
+    },
+    "TemplateGroups": {
+      "type": "array",
+      "items": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
+      "description": "A description is a sequence of sentence groups, each its own template pool."
+    }
+  }
+}

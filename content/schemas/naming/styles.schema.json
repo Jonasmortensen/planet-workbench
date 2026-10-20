@@ -1,0 +1,96 @@
+{
+  "$id": "naming/styles.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/StylesContent",
+  "definitions": {
+    "StylesContent": {
+      "type": "object",
+      "properties": {
+        "$schema": { "type": "string" },
+        "name_styles": {
+          "type": "object",
+          "properties": {
+            "mechanical": { "$ref": "#/definitions/NameStyleDef" },
+            "harsh": { "$ref": "#/definitions/NameStyleDef" },
+            "flowing": { "$ref": "#/definitions/NameStyleDef" },
+            "clipped": { "$ref": "#/definitions/NameStyleDef" },
+            "melodic": { "$ref": "#/definitions/NameStyleDef" },
+            "guttural": { "$ref": "#/definitions/NameStyleDef" },
+            "alien": { "$ref": "#/definitions/NameStyleDef" },
+            "sibilant": { "$ref": "#/definitions/NameStyleDef" }
+          },
+          "required": ["mechanical", "harsh", "flowing", "clipped", "melodic", "guttural", "alien", "sibilant"],
+          "additionalProperties": false
+        },
+        "name_blocklist": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Substrings that generated words must never contain: real-world words that read badly and names from existing fiction. Checked case-insensitively."
+        }
+      },
+      "required": ["name_styles", "name_blocklist"],
+      "additionalProperties": false,
+      "description": "Shape of content/naming/styles.json."
+    },
+    "NameStyleDef": {
+      "type": "object",
+      "properties": {
+        "label": { "type": "string" },
+        "description": { "type": "string" },
+        "onsets": { "type": "object", "additionalProperties": { "type": "number" } },
+        "nuclei": { "type": "object", "additionalProperties": { "type": "number" } },
+        "codas": { "type": "object", "additionalProperties": { "type": "number" } },
+        "syllables": {
+          "type": "object",
+          "additionalProperties": { "type": "number" },
+          "description": "Syllables per root word."
+        },
+        "codaChance": { "type": "number", "description": "Chance a non-final syllable has a coda." },
+        "finalCodaChance": { "type": "number", "description": "Chance the final syllable has a coda." },
+        "apostropheChance": { "type": "number", "description": "Chance of an apostrophe between two syllables." },
+        "reduplicationChance": {
+          "type": "number",
+          "description": "Chance a word repeats one of its syllables (\"lalimo\")."
+        },
+        "keep": { "type": "number", "description": "Fraction of onsets/nuclei/codas each language keeps." },
+        "placeSuffixes": { "type": "array", "items": { "type": "string" } },
+        "givenFemale": { "type": "array", "items": { "type": "string" } },
+        "givenMale": { "type": "array", "items": { "type": "string" } },
+        "givenNeutral": { "type": "array", "items": { "type": "string" } },
+        "familySuffixes": { "type": "array", "items": { "type": "string" } },
+        "languageSuffixes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Suffix for the language's own name (\"Kethric\")."
+        },
+        "nameOrder": {
+          "type": "string",
+          "enum": ["given_family", "family_given", "given_only", "designation"],
+          "description": "How a full name is assembled."
+        }
+      },
+      "required": [
+        "label",
+        "description",
+        "onsets",
+        "nuclei",
+        "codas",
+        "syllables",
+        "codaChance",
+        "finalCodaChance",
+        "apostropheChance",
+        "reduplicationChance",
+        "keep",
+        "placeSuffixes",
+        "givenFemale",
+        "givenMale",
+        "givenNeutral",
+        "familySuffixes",
+        "languageSuffixes",
+        "nameOrder"
+      ],
+      "additionalProperties": false,
+      "description": "Phonology templates for each language style. A concrete language is built from a style by sampling and re-weighting these pools (see naming/language.ts), so every language of a style sounds related but distinct.\n\nStrings in onsets/nuclei/codas are joined directly; '' means \"empty\"."
+    }
+  }
+}

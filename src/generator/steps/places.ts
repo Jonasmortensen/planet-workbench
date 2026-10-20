@@ -2,18 +2,18 @@ import { CONFIG } from '../config';
 import {
   ABILITY_TREASURE_NAMES, ACCESS_NAMES, ADJECTIVES, INDUSTRY_WORK, INTEL_NAMES, KNOWLEDGE_NAMES, LEVERAGE_NAMES, MAP_NAMES, NOUNS,
   OCCUPATION_TABLE, PHYSICAL_NAME_PATTERNS, POI_TABLE, POSSESSION_TREASURE, RELIC_NAME_PATTERNS, RESOURCE_NAME_PATTERNS,
-  SETTLEMENT_TYPE_TABLE, SETTLEMENT_TYPE_WORK, STREET_PATTERNS, TREASURE_EPITHETS, TREASURE_NOUNS, TREASURE_TABLE, WEALTH_NAME_PATTERNS, eligible,
+  GOVERNMENT_SEATS, GUARDS, HIDDEN_DEPTHS, ORG_SEATS, OWNERS, REASON_PLACES, SETTLEMENT_TYPE_TABLE, SINGLE_POI_TYPES, TREASURES_BY_SIGNIFICANCE, SETTLEMENT_TYPE_WORK, STREET_PATTERNS, TREASURE_EPITHETS, TREASURE_NOUNS, TREASURE_TABLE, WEALTH_NAME_PATTERNS, eligible,
 } from '../content';
 import type { NamePattern } from '../content/naming/patterns';
 import { fillPattern, makeBareName, pickPattern } from '../naming';
 import type { Rng } from '../rng';
 import {
-  GOVERNMENT_SEATS, ORG_SEATS, REASON_PLACES, TREASURES_BY_SIGNIFICANCE, needsSubject, residencesFor,
+  needsSubject, residencesFor,
 } from '../rules/places';
 import type { Npc, Organization, PlanetBundle, PointOfInterest, Settlement, Treasure, TreasureHolder } from '../types/entities';
 import {
   AGE_CATEGORIES, POI_SIGNIFICANCES, POI_TYPES, SOCIAL_RANKS, TREASURE_CATEGORIES, TREASURE_RARITIES, VISIBILITY_LEVELS, WEALTH_LEVELS,
-  type LocationReason, type Occupation, type PoiStatus, type PoiType, type TreasureCategory, type TreasureRarity, type Visibility,
+  type LocationReason, type PoiStatus, type PoiType, type TreasureCategory, type TreasureRarity, type Visibility,
 } from '../types/enums';
 import { PLANET_ID, entityName, kindOf } from '../types/ids';
 import { words } from '../render/words';
@@ -78,18 +78,6 @@ interface Intent {
 }
 
 interface Option { intent: Intent; weight: number }
-
-/** Occupations that run a business of their own. */
-const OWNERS: Occupation[] = [
-  'innkeeper', 'smith', 'merchant', 'artisan', 'alchemist', 'crime_lord', 'banker', 'physician', 'farmer', 'herder',
-  'mechanic', 'beast_tamer',
-];
-const GUARDS: Occupation[] = ['guard', 'soldier', 'mercenary', 'bounty_hunter', 'assassin'];
-/** One of these per settlement is enough. */
-const SINGLE: PoiType[] = ['city_hall', 'palace', 'prison', 'spaceport', 'courthouse', 'college', 'citadel', 'embassy', 'docks'];
-
-/** Places in a settlement with hidden depths a map can show the way into. */
-const HIDDEN_DEPTHS: PoiType[] = ['crypt', 'ruin', 'mine', 'hideout'];
 
 const isPublic = (o: Organization) => o.visibility !== 'secret' && o.legality !== 'outlawed';
 const motiveTarget = (n: Npc) => {
@@ -324,7 +312,7 @@ function placeNpcs(b: PlanetBundle, r: Rng, s: Settlement, locals: Npc[], ids: {
       }
     } else if (!intent.key) {
       const same = here().filter((p) => intent.types.includes(p.type) && !POI_TABLE[p.type].residence);
-      if (same.length && (same.some((p) => SINGLE.includes(p.type)) || pr.chance(CONFIG.places.reuseVenue))) poi = pr.pick(same);
+      if (same.length && (same.some((p) => SINGLE_POI_TYPES.includes(p.type)) || pr.chance(CONFIG.places.reuseVenue))) poi = pr.pick(same);
     }
     poi ??= create(pr, intent);
     if (intent.key) byKey.set(intent.key, poi);

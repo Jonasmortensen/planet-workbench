@@ -1,0 +1,36 @@
+{
+  "$id": "enums.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/EnumsFile",
+  "definitions": {
+    "EnumsFile": {
+      "type": "object",
+      "properties": {
+        "$schema": { "type": "string" },
+        "enums": { "type": "object", "additionalProperties": { "$ref": "#/definitions/EnumDef" } }
+      },
+      "required": ["enums"],
+      "additionalProperties": false
+    },
+    "EnumDef": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "description": "TypeScript union type name." },
+        "group": { "type": "string", "description": "Section heading the enum is listed under." },
+        "ordered": {
+          "type": "boolean",
+          "description": "Index order is meaningful (a scale, low to high unless the comment says otherwise)."
+        },
+        "extensible": {
+          "type": "boolean",
+          "description": "Safe to add values from content alone; false when code refers to values by name."
+        },
+        "comment": { "type": "string" },
+        "values": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["type", "group", "ordered", "extensible", "values"],
+      "additionalProperties": false,
+      "description": "content/enums.json is the source of every enum. This module renders it as src/generator/types/enums.ts so TypeScript gets literal union types; a test fails when the generated file is stale (`npm run content:enums`)."
+    }
+  }
+}

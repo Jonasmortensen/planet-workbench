@@ -1,0 +1,48 @@
+{
+  "$id": "naming/patterns.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/PatternsContent",
+  "definitions": {
+    "PatternsContent": {
+      "type": "object",
+      "properties": {
+        "$schema": { "type": "string" },
+        "planet_name_patterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+        "star_system_patterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+        "feature_name_patterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+        "moon_name_patterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+        "world_government_patterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+        "megastructure_name_patterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+        "religion_name_patterns": {
+          "type": "object",
+          "properties": {
+            "theistic": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "mystic": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "secular": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "folk": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } }
+          },
+          "required": ["theistic", "mystic", "secular", "folk"],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "planet_name_patterns",
+        "star_system_patterns",
+        "feature_name_patterns",
+        "moon_name_patterns",
+        "world_government_patterns",
+        "megastructure_name_patterns",
+        "religion_name_patterns"
+      ],
+      "additionalProperties": false,
+      "description": "Shape of content/naming/patterns.json."
+    },
+    "NamePattern": {
+      "type": "object",
+      "properties": { "pattern": { "type": "string" }, "weight": { "type": "number" } },
+      "required": ["pattern", "weight"],
+      "additionalProperties": false,
+      "description": "Naming patterns. Slots:   {root}       a word generated from the relevant language   {Root2}      a second generated word   {adjective}  from ADJECTIVES   {noun}       from NOUNS   {landform}   from LANDFORMS   {feature}    a feature-specific noun (FEATURE_TABLE nouns)   {gov}        government noun   {epithet}    from EPITHETS   {name}       an already generated name   {numeral}    roman numeral Each pattern has a weight."
+    }
+  }
+}

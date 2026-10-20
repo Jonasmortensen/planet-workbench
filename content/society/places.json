@@ -1,0 +1,969 @@
+{
+  "$schema": "../schemas/society/places.schema.json",
+  "poi_table": {
+    "tavern": {
+      "weight": 8,
+      "minSize": 1,
+      "significance": 0,
+      "districts": ["market", "docks", "residential", "entertainment", "slums"],
+      "treasures": { "intel": 3, "wealth": 1, "map": 1 },
+      "namePatterns": [
+        { "pattern": "The {adjective} {noun}", "weight": 4 },
+        { "pattern": "The {noun} and {noun2}", "weight": 2 },
+        { "pattern": "{root}'s Tavern", "weight": 1.5 },
+        { "pattern": "{root}'s Taproom", "weight": 1.5 },
+        { "pattern": "{root}'s Alehouse", "weight": 1.5 }
+      ]
+    },
+    "temple": {
+      "weight": 5,
+      "minSize": 1,
+      "significance": 1,
+      "districts": ["temple", "old_town"],
+      "treasures": { "relic": 5, "knowledge": 3, "wealth": 1, "artifact": 1 },
+      "wild": {
+        "weight": 1,
+        "forgotten": 0.5,
+        "namePatterns": [
+          { "pattern": "the Sunken Temple of {root}", "weight": 2 },
+          { "pattern": "the {adjective} Temple", "weight": 1.5 }
+        ]
+      },
+      "namePatterns": [
+        { "pattern": "Temple of the {adjective} {noun}", "weight": 3 },
+        { "pattern": "the {root} Temple", "weight": 2 },
+        { "pattern": "House of {root}", "weight": 1 }
+      ]
+    },
+    "guild_hall": {
+      "weight": 4,
+      "minSize": 2,
+      "significance": 1,
+      "districts": ["artisan", "market", "industrial"],
+      "treasures": { "wealth": 3, "knowledge": 2, "access": 2, "technology": 1 },
+      "namePatterns": [
+        { "pattern": "the {noun} Guildhall", "weight": 3 },
+        { "pattern": "Hall of the {adjective} {noun}", "weight": 2 }
+      ]
+    },
+    "ruin": {
+      "weight": 2,
+      "minSize": 1,
+      "significance": 1,
+      "districts": ["ruins", "old_town"],
+      "treasures": { "artifact": 5, "relic": 2, "map": 2, "technology": 1, "weapon": 1 },
+      "wild": { "weight": 5, "forgotten": 0.5 },
+      "namePatterns": [
+        { "pattern": "the {adjective} Ruin", "weight": 2 },
+        { "pattern": "the Ruins of {root}", "weight": 3 }
+      ]
+    },
+    "spaceport": {
+      "weight": 3,
+      "minSize": 2,
+      "significance": 2,
+      "districts": ["spaceport"],
+      "constraints": { "minTech": 6 },
+      "treasures": { "technology": 3, "map": 3, "resource": 2, "access": 2 },
+      "namePatterns": [
+        { "pattern": "{root} Starport", "weight": 3 },
+        { "pattern": "the {adjective} Landing", "weight": 2 }
+      ]
+    },
+    "black_market": {
+      "weight": 2,
+      "minSize": 2,
+      "significance": 1,
+      "districts": ["slums", "undercity", "docks"],
+      "treasures": { "weapon": 3, "technology": 2, "resource": 2, "intel": 2, "artifact": 1 },
+      "namePatterns": [
+        { "pattern": "the {adjective} Market", "weight": 2 },
+        { "pattern": "the Underbazaar", "weight": 1 },
+        { "pattern": "{root}'s Back Room", "weight": 1.5 }
+      ]
+    },
+    "market": {
+      "weight": 5,
+      "minSize": 1,
+      "significance": 1,
+      "districts": ["market"],
+      "treasures": { "resource": 4, "wealth": 2, "artifact": 1 },
+      "namePatterns": [
+        { "pattern": "the {adjective} Market", "weight": 3 },
+        { "pattern": "{root} Square", "weight": 2 }
+      ]
+    },
+    "palace": {
+      "weight": 1,
+      "minSize": 3,
+      "significance": 3,
+      "districts": ["noble_quarter", "administrative"],
+      "treasures": { "wealth": 4, "artifact": 2, "leverage": 2, "access": 2, "armor": 1, "weapon": 1 },
+      "namePatterns": [
+        { "pattern": "the {adjective} Palace", "weight": 3 },
+        { "pattern": "the Palace of {root}", "weight": 2 },
+        { "pattern": "the {noun} Seat", "weight": 1 }
+      ]
+    },
+    "barracks": {
+      "weight": 2,
+      "minSize": 2,
+      "significance": 1,
+      "districts": ["military"],
+      "treasures": { "weapon": 4, "armor": 3, "map": 2, "access": 1 },
+      "namePatterns": [
+        { "pattern": "the {adjective} Barracks", "weight": 2 },
+        { "pattern": "{root} Garrison", "weight": 2 }
+      ]
+    },
+    "library": {
+      "weight": 2,
+      "minSize": 3,
+      "significance": 1,
+      "districts": ["academic", "temple", "old_town"],
+      "treasures": { "knowledge": 5, "map": 2, "relic": 1 },
+      "namePatterns": [
+        { "pattern": "the {adjective} Library", "weight": 2 },
+        { "pattern": "the {root} Athenaeum", "weight": 1 }
+      ]
+    },
+    "laboratory": {
+      "weight": 1.5,
+      "minSize": 2,
+      "significance": 1,
+      "districts": ["laboratory", "academic"],
+      "constraints": { "minTech": 5 },
+      "treasures": { "technology": 5, "knowledge": 2, "resource": 1 },
+      "namePatterns": [
+        { "pattern": "the {root} Laboratory", "weight": 2 },
+        { "pattern": "{adjective} {noun} Research", "weight": 1 }
+      ]
+    },
+    "hospital": {
+      "weight": 2,
+      "minSize": 3,
+      "significance": 1,
+      "districts": ["residential", "temple", "academic"],
+      "treasures": { "knowledge": 3, "technology": 2, "resource": 2 },
+      "namePatterns": [
+        { "pattern": "the {adjective} Infirmary", "weight": 2 },
+        { "pattern": "House of Mercy {root}", "weight": 1 },
+        { "pattern": "{root} Hospice", "weight": 1.5 }
+      ]
+    },
+    "arena": {
+      "weight": 1.5,
+      "minSize": 3,
+      "significance": 2,
+      "districts": ["entertainment"],
+      "treasures": { "weapon": 4, "armor": 3, "wealth": 2 },
+      "namePatterns": [
+        { "pattern": "the {adjective} Arena", "weight": 2 },
+        { "pattern": "the {root} Pit", "weight": 1.5 }
+      ]
+    },
+    "bathhouse": {
+      "weight": 1.5,
+      "minSize": 2,
+      "significance": 0,
+      "districts": ["entertainment", "residential", "noble_quarter"],
+      "constraints": { "requiresLiquidWater": true },
+      "treasures": { "intel": 3, "wealth": 1 },
+      "namePatterns": [
+        { "pattern": "the {adjective} Baths", "weight": 2 },
+        { "pattern": "{root} Springs", "weight": 1.5 }
+      ]
+    },
+    "workshop": {
+      "weight": 4,
+      "minSize": 1,
+      "significance": 0,
+      "districts": ["artisan", "industrial"],
+      "treasures": { "weapon": 3, "armor": 2, "technology": 3, "resource": 2 },
+      "namePatterns": [
+        { "pattern": "{root}'s Workshop", "weight": 3 },
+        { "pattern": "the {adjective} {noun} Works", "weight": 1.5 }
+      ]
+    },
+    "shrine": {
+      "weight": 3,
+      "minSize": 1,
+      "significance": 0,
+      "districts": ["temple", "gardens", "farmland"],
+      "treasures": { "relic": 5, "knowledge": 1 },
+      "wild": {
+        "weight": 2,
+        "forgotten": 0.5,
+        "namePatterns": [
+          { "pattern": "the Lost Shrine of the {noun}", "weight": 2 },
+          { "pattern": "{root}'s Forgotten Shrine", "weight": 1.5 }
+        ]
+      },
+      "namePatterns": [
+        { "pattern": "the Shrine of the {noun}", "weight": 3 },
+        { "pattern": "{root}'s Shrine", "weight": 2 }
+      ]
+    },
+    "prison": {
+      "weight": 1,
+      "minSize": 2,
+      "significance": 1,
+      "districts": ["military", "administrative"],
+      "treasures": { "intel": 3, "access": 2, "leverage": 2 },
+      "namePatterns": [{ "pattern": "the {adjective} Gaol", "weight": 2 }, { "pattern": "{root} Hold", "weight": 2 }]
+    },
+    "embassy": {
+      "weight": 1,
+      "minSize": 4,
+      "significance": 2,
+      "districts": ["foreign_quarter", "administrative"],
+      "treasures": { "intel": 4, "leverage": 2, "access": 2, "wealth": 1 },
+      "namePatterns": [{ "pattern": "the {root} Embassy", "weight": 3 }]
+    },
+    "observatory": {
+      "weight": 1,
+      "minSize": 2,
+      "significance": 1,
+      "districts": ["academic", "temple"],
+      "constraints": { "minTech": 2 },
+      "treasures": { "map": 4, "knowledge": 3, "technology": 1 },
+      "wild": {
+        "weight": 0.7,
+        "forgotten": 0.5,
+        "namePatterns": [
+          { "pattern": "the Old {root} Observatory", "weight": 2 },
+          { "pattern": "the {adjective} Tower", "weight": 1.5 }
+        ]
+      },
+      "namePatterns": [
+        { "pattern": "the {adjective} Observatory", "weight": 2 },
+        { "pattern": "{root} Watch", "weight": 1.5 }
+      ]
+    },
+    "museum": {
+      "weight": 1,
+      "minSize": 3,
+      "significance": 1,
+      "districts": ["academic", "old_town", "administrative"],
+      "constraints": { "minTech": 4 },
+      "treasures": { "artifact": 4, "relic": 2, "weapon": 1, "armor": 1, "map": 1 },
+      "namePatterns": [
+        { "pattern": "the {root} Collection", "weight": 2 },
+        { "pattern": "the Museum of the {adjective} {noun}", "weight": 1.5 }
+      ]
+    },
+    "gambling_den": {
+      "weight": 2,
+      "minSize": 2,
+      "significance": 0,
+      "districts": ["entertainment", "slums", "docks"],
+      "treasures": { "wealth": 4, "leverage": 2, "intel": 2 },
+      "namePatterns": [
+        { "pattern": "the {adjective} Wheel", "weight": 2 },
+        { "pattern": "{root}'s Tables", "weight": 2 },
+        { "pattern": "the {noun} and Dice", "weight": 1 }
+      ]
+    },
+    "inn": {
+      "weight": 5,
+      "minSize": 1,
+      "significance": 0,
+      "districts": ["market", "residential", "foreign_quarter"],
+      "treasures": { "intel": 2, "map": 2, "wealth": 1 },
+      "namePatterns": [
+        { "pattern": "The {adjective} {noun}", "weight": 4 },
+        { "pattern": "The {noun} and {noun2}", "weight": 2 },
+        { "pattern": "{root}'s Inn", "weight": 1.5 },
+        { "pattern": "{root}'s Rest", "weight": 1.5 },
+        { "pattern": "{root}'s Lodge", "weight": 1.5 }
+      ]
+    },
+    "docks": {
+      "weight": 2,
+      "minSize": 2,
+      "significance": 1,
+      "districts": ["docks"],
+      "constraints": { "requiresLiquidWater": true },
+      "treasures": { "resource": 3, "map": 3, "wealth": 1 },
+      "namePatterns": [{ "pattern": "{root} Wharf", "weight": 2 }, { "pattern": "the {adjective} Quay", "weight": 2 }]
+    },
+    "monument": {
+      "weight": 2,
+      "minSize": 2,
+      "significance": 2,
+      "districts": ["administrative", "old_town", "gardens"],
+      "treasures": { "relic": 2, "artifact": 2, "knowledge": 1 },
+      "namePatterns": [
+        { "pattern": "the {adjective} Monument", "weight": 2 },
+        { "pattern": "the Statue of {root}", "weight": 2 },
+        { "pattern": "the {noun} Pillar", "weight": 1 }
+      ]
+    },
+    "archive": {
+      "weight": 1.5,
+      "minSize": 3,
+      "significance": 1,
+      "districts": ["administrative", "academic"],
+      "treasures": { "knowledge": 4, "intel": 3, "leverage": 2, "map": 1 },
+      "namePatterns": [
+        { "pattern": "the {adjective} Archive", "weight": 2 },
+        { "pattern": "the {root} Records", "weight": 1 }
+      ]
+    },
+    "shipyard": {
+      "weight": 1.5,
+      "minSize": 2,
+      "significance": 1,
+      "districts": ["docks", "spaceport", "industrial"],
+      "constraints": { "minTech": 2 },
+      "treasures": { "technology": 4, "resource": 2, "map": 1 },
+      "namePatterns": [
+        { "pattern": "{root} Yards", "weight": 2 },
+        { "pattern": "the {adjective} Slipway", "weight": 1 }
+      ]
+    },
+    "salvage_yard": {
+      "weight": 2,
+      "minSize": 1,
+      "significance": 0,
+      "districts": ["industrial", "slums", "ruins", "warehouse"],
+      "treasures": { "technology": 3, "artifact": 2, "resource": 2 },
+      "namePatterns": [
+        { "pattern": "{root}'s Salvage", "weight": 2 },
+        { "pattern": "the {adjective} Scrapyard", "weight": 1.5 }
+      ]
+    },
+    "theater": {
+      "weight": 1.5,
+      "minSize": 3,
+      "significance": 1,
+      "districts": ["entertainment", "noble_quarter"],
+      "treasures": { "intel": 2, "wealth": 2, "artifact": 1 },
+      "namePatterns": [
+        { "pattern": "the {adjective} Stage", "weight": 2 },
+        { "pattern": "the {root} Playhouse", "weight": 2 }
+      ]
+    },
+    "garden": {
+      "weight": 2,
+      "minSize": 2,
+      "significance": 1,
+      "districts": ["gardens", "noble_quarter"],
+      "constraints": { "biospheres": ["sparse", "complex", "lush", "exotic", "dying"] },
+      "treasures": { "resource": 3, "relic": 1, "knowledge": 1 },
+      "namePatterns": [
+        { "pattern": "the {adjective} Garden", "weight": 2 },
+        { "pattern": "{root}'s Garden", "weight": 1.5 }
+      ]
+    },
+    "crypt": {
+      "weight": 1.5,
+      "minSize": 2,
+      "significance": 1,
+      "districts": ["necropolis", "temple", "old_town"],
+      "treasures": { "relic": 4, "artifact": 2, "knowledge": 2, "wealth": 1 },
+      "wild": {
+        "weight": 1.5,
+        "forgotten": 0.6,
+        "namePatterns": [
+          { "pattern": "the Crypt of {root}", "weight": 2 },
+          { "pattern": "the {adjective} Catacombs", "weight": 1.5 }
+        ]
+      },
+      "namePatterns": [
+        { "pattern": "the Crypt of {root}", "weight": 2 },
+        { "pattern": "the {adjective} Vault", "weight": 1.5 }
+      ]
+    },
+    "city_hall": {
+      "weight": 3,
+      "minSize": 2,
+      "significance": 2,
+      "districts": ["administrative", "old_town"],
+      "treasures": { "access": 3, "leverage": 3, "intel": 2, "wealth": 1 },
+      "namePatterns": [
+        { "pattern": "{root} Town Hall", "weight": 2 },
+        { "pattern": "the {adjective} Hall", "weight": 1.5 },
+        { "pattern": "the Hall of {root}", "weight": 1 }
+      ]
+    },
+    "courthouse": {
+      "weight": 1.5,
+      "minSize": 3,
+      "significance": 1,
+      "districts": ["administrative"],
+      "treasures": { "leverage": 3, "intel": 3, "access": 1 },
+      "namePatterns": [
+        { "pattern": "the {adjective} Court", "weight": 2 },
+        { "pattern": "the {root} Assizes", "weight": 1 }
+      ]
+    },
+    "counting_house": {
+      "weight": 1.5,
+      "minSize": 3,
+      "significance": 1,
+      "districts": ["market", "noble_quarter", "administrative"],
+      "treasures": { "wealth": 5, "leverage": 2, "intel": 1 },
+      "namePatterns": [
+        { "pattern": "{root}'s Counting House", "weight": 2 },
+        { "pattern": "the {adjective} Exchange", "weight": 1.5 },
+        { "pattern": "the {noun} Bank", "weight": 1 }
+      ]
+    },
+    "trading_house": {
+      "weight": 2,
+      "minSize": 2,
+      "significance": 1,
+      "districts": ["market", "docks", "warehouse"],
+      "treasures": { "wealth": 3, "resource": 3, "map": 2 },
+      "namePatterns": [
+        { "pattern": "{root} and Sons", "weight": 1.5 },
+        { "pattern": "the {adjective} Company House", "weight": 1.5 },
+        { "pattern": "{root}'s Trading House", "weight": 2 }
+      ]
+    },
+    "warehouse": {
+      "weight": 2,
+      "minSize": 2,
+      "significance": 0,
+      "districts": ["warehouse", "docks", "industrial"],
+      "treasures": { "resource": 4, "wealth": 2, "weapon": 1 },
+      "namePatterns": [
+        { "pattern": "the {adjective} Warehouse", "weight": 2 },
+        { "pattern": "{root}'s Stores", "weight": 2 }
+      ]
+    },
+    "farmstead": {
+      "weight": 3,
+      "minSize": 1,
+      "significance": 0,
+      "districts": ["farmland"],
+      "treasures": { "resource": 4, "map": 1, "relic": 1 },
+      "namePatterns": [
+        { "pattern": "{root}'s Farm", "weight": 3 },
+        { "pattern": "{adjective} {noun} Farm", "weight": 1.5 }
+      ]
+    },
+    "mine": {
+      "weight": 2,
+      "minSize": 1,
+      "significance": 1,
+      "districts": ["industrial", "undercity"],
+      "treasures": { "resource": 5, "artifact": 1, "map": 1 },
+      "wild": {
+        "weight": 2,
+        "forgotten": 0.3,
+        "namePatterns": [
+          { "pattern": "the Old {root} Diggings", "weight": 2 },
+          { "pattern": "the Abandoned {adjective} Shaft", "weight": 2 }
+        ]
+      },
+      "namePatterns": [
+        { "pattern": "the {root} Diggings", "weight": 2 },
+        { "pattern": "the {adjective} Shaft", "weight": 2 }
+      ]
+    },
+    "hunting_lodge": {
+      "weight": 1.5,
+      "minSize": 1,
+      "significance": 0,
+      "districts": ["farmland", "gardens"],
+      "treasures": { "weapon": 3, "resource": 2, "map": 2 },
+      "wild": {
+        "weight": 0.7,
+        "forgotten": 0.2,
+        "namePatterns": [
+          { "pattern": "{root}'s Old Lodge", "weight": 2 },
+          { "pattern": "the Deserted {adjective} Lodge", "weight": 1.5 }
+        ]
+      },
+      "namePatterns": [
+        { "pattern": "{root}'s Lodge", "weight": 2 },
+        { "pattern": "the {adjective} Lodge", "weight": 1.5 }
+      ]
+    },
+    "stables": {
+      "weight": 2,
+      "minSize": 1,
+      "significance": 0,
+      "districts": ["market", "farmland"],
+      "treasures": { "resource": 2, "map": 2, "access": 1 },
+      "namePatterns": [
+        { "pattern": "{root}'s Stables", "weight": 2 },
+        { "pattern": "the {adjective} Stables", "weight": 1.5 }
+      ]
+    },
+    "meeting_hall": {
+      "weight": 2,
+      "minSize": 1,
+      "significance": 1,
+      "districts": ["residential", "old_town", "market"],
+      "treasures": { "intel": 2, "knowledge": 2, "wealth": 1 },
+      "namePatterns": [
+        { "pattern": "the {adjective} Meeting House", "weight": 2 },
+        { "pattern": "{root} Commons", "weight": 1.5 }
+      ]
+    },
+    "monastery": {
+      "weight": 1,
+      "minSize": 1,
+      "significance": 1,
+      "districts": ["temple", "gardens"],
+      "treasures": { "relic": 4, "knowledge": 4, "artifact": 1 },
+      "wild": {
+        "weight": 1,
+        "forgotten": 0.4,
+        "namePatterns": [
+          { "pattern": "the Empty Cloister of {root}", "weight": 2 },
+          { "pattern": "the {adjective} Hermitage", "weight": 1.5 }
+        ]
+      },
+      "namePatterns": [
+        { "pattern": "the Cloister of {root}", "weight": 2 },
+        { "pattern": "the {adjective} Abbey", "weight": 2 }
+      ]
+    },
+    "college": {
+      "weight": 1,
+      "minSize": 3,
+      "significance": 2,
+      "districts": ["academic"],
+      "treasures": { "knowledge": 5, "technology": 2, "map": 1 },
+      "namePatterns": [
+        { "pattern": "the {root} College", "weight": 2 },
+        { "pattern": "the College of the {adjective} {noun}", "weight": 1.5 }
+      ]
+    },
+    "citadel": {
+      "weight": 1,
+      "minSize": 2,
+      "significance": 2,
+      "districts": ["military", "old_town"],
+      "treasures": { "weapon": 4, "armor": 4, "map": 2, "access": 1 },
+      "wild": {
+        "weight": 1,
+        "forgotten": 0.3,
+        "namePatterns": [
+          { "pattern": "the Broken Citadel of {root}", "weight": 2 },
+          { "pattern": "the {adjective} Keep", "weight": 1.5 }
+        ]
+      },
+      "namePatterns": [{ "pattern": "the {adjective} Citadel", "weight": 2 }, { "pattern": "{root} Keep", "weight": 2 }]
+    },
+    "hideout": {
+      "weight": 1,
+      "minSize": 1,
+      "significance": 0,
+      "districts": ["undercity", "slums", "warehouse", "ruins"],
+      "treasures": { "wealth": 3, "weapon": 2, "intel": 3, "leverage": 2 },
+      "namePatterns": [
+        { "pattern": "the cellar under {street}", "weight": 2 },
+        { "pattern": "the {adjective} Den", "weight": 1.5 },
+        { "pattern": "the old {noun} Works", "weight": 1 }
+      ]
+    },
+    "estate": {
+      "weight": 1,
+      "minSize": 1,
+      "significance": 1,
+      "residence": true,
+      "districts": ["noble_quarter"],
+      "treasures": { "wealth": 4, "artifact": 2, "leverage": 1, "weapon": 1, "relic": 1 },
+      "namePatterns": [
+        { "pattern": "the {family} Estate", "weight": 3 },
+        { "pattern": "{family} Hall", "weight": 1.5 },
+        { "pattern": "the {family} family seat", "weight": 1 }
+      ]
+    },
+    "manor": {
+      "weight": 1,
+      "minSize": 1,
+      "significance": 0,
+      "residence": true,
+      "districts": ["noble_quarter", "residential"],
+      "treasures": { "wealth": 4, "artifact": 1, "intel": 1 },
+      "namePatterns": [
+        { "pattern": "{family} Manor", "weight": 3 },
+        { "pattern": "the {adjective} Manor", "weight": 1 }
+      ]
+    },
+    "townhouse": {
+      "weight": 1,
+      "minSize": 2,
+      "significance": 0,
+      "residence": true,
+      "districts": ["residential", "noble_quarter"],
+      "treasures": { "wealth": 3, "knowledge": 1, "intel": 1 },
+      "namePatterns": [
+        { "pattern": "the {family} townhouse", "weight": 3 },
+        { "pattern": "{given}'s townhouse on {street}", "weight": 2 }
+      ]
+    },
+    "house": {
+      "weight": 1,
+      "minSize": 1,
+      "significance": 0,
+      "residence": true,
+      "districts": ["residential"],
+      "treasures": { "wealth": 2, "knowledge": 1, "weapon": 1 },
+      "namePatterns": [
+        { "pattern": "{given}'s house on {street}", "weight": 3 },
+        { "pattern": "the {family} house", "weight": 2 }
+      ]
+    },
+    "cottage": {
+      "weight": 1,
+      "minSize": 1,
+      "significance": 0,
+      "residence": true,
+      "districts": ["residential", "farmland"],
+      "treasures": { "relic": 1, "map": 1, "wealth": 1, "knowledge": 1 },
+      "namePatterns": [
+        { "pattern": "{given}'s cottage on {street}", "weight": 3 },
+        { "pattern": "the {family} cottage", "weight": 1.5 }
+      ]
+    },
+    "tenement": {
+      "weight": 1,
+      "minSize": 3,
+      "significance": 0,
+      "residence": true,
+      "districts": ["slums", "residential"],
+      "treasures": { "intel": 1, "wealth": 1, "map": 1 },
+      "namePatterns": [
+        { "pattern": "{given}'s rooms in the {street} Tenements", "weight": 3 },
+        { "pattern": "a garret above {street}", "weight": 1 }
+      ]
+    },
+    "hovel": {
+      "weight": 1,
+      "minSize": 1,
+      "significance": 0,
+      "residence": true,
+      "districts": ["slums", "undercity", "ruins"],
+      "treasures": { "map": 1, "artifact": 1, "intel": 1 },
+      "namePatterns": [
+        { "pattern": "{given}'s shack off {street}", "weight": 3 },
+        { "pattern": "a lean-to under the {noun} Bridge", "weight": 1 }
+      ]
+    },
+    "cave": {
+      "weight": 1,
+      "minSize": 0,
+      "significance": 0,
+      "districts": [],
+      "wildOnly": true,
+      "wild": { "weight": 3, "forgotten": 0.5 },
+      "treasures": { "resource": 3, "artifact": 2, "wealth": 2, "map": 1 },
+      "namePatterns": [
+        { "pattern": "the {adjective} Cave", "weight": 2 },
+        { "pattern": "{root}'s Hollow", "weight": 1.5 },
+        { "pattern": "the Caves of {root}", "weight": 1.5 }
+      ]
+    },
+    "tomb": {
+      "weight": 1,
+      "minSize": 0,
+      "significance": 1,
+      "districts": [],
+      "wildOnly": true,
+      "wild": { "weight": 2.5, "forgotten": 0.6 },
+      "treasures": { "relic": 4, "wealth": 3, "artifact": 2, "weapon": 1, "armor": 1 },
+      "namePatterns": [
+        { "pattern": "the Tomb of {root}", "weight": 3 },
+        { "pattern": "the {adjective} Barrow", "weight": 2 },
+        { "pattern": "the Sepulchre of {root}", "weight": 1 }
+      ]
+    },
+    "wreck": {
+      "weight": 1,
+      "minSize": 0,
+      "significance": 1,
+      "districts": [],
+      "wildOnly": true,
+      "wild": { "weight": 2, "forgotten": 0.5 },
+      "treasures": { "wealth": 3, "technology": 3, "resource": 2, "map": 2, "weapon": 1 },
+      "namePatterns": [
+        { "pattern": "the Wreck of the {adjective} {noun}", "weight": 3 },
+        { "pattern": "the {root} Wreck", "weight": 1.5 }
+      ]
+    },
+    "battlefield": {
+      "weight": 1,
+      "minSize": 0,
+      "significance": 1,
+      "districts": [],
+      "wildOnly": true,
+      "wild": { "weight": 1.5, "forgotten": 0.2 },
+      "treasures": { "weapon": 4, "armor": 4, "relic": 1, "map": 1 },
+      "namePatterns": [
+        { "pattern": "the Field of {root}", "weight": 2 },
+        { "pattern": "the {adjective} Field", "weight": 2 },
+        { "pattern": "{root}'s Last Stand", "weight": 1 }
+      ]
+    },
+    "outpost": {
+      "weight": 1,
+      "minSize": 0,
+      "significance": 0,
+      "districts": [],
+      "wildOnly": true,
+      "wild": { "weight": 1.5, "forgotten": 0.4 },
+      "treasures": { "map": 3, "weapon": 2, "technology": 2, "knowledge": 1, "resource": 1 },
+      "namePatterns": [
+        { "pattern": "the {adjective} Outpost", "weight": 2 },
+        { "pattern": "Fort {root}", "weight": 2 },
+        { "pattern": "the {root} Waystation", "weight": 1.5 }
+      ]
+    },
+    "precursor_site": {
+      "weight": 1,
+      "minSize": 0,
+      "significance": 2,
+      "districts": [],
+      "wildOnly": true,
+      "constraints": { "requiresPrecursors": true },
+      "wild": { "weight": 3, "forgotten": 0.8 },
+      "treasures": { "technology": 4, "artifact": 4, "knowledge": 2, "map": 1 },
+      "namePatterns": [
+        { "pattern": "the {adjective} Spire", "weight": 2 },
+        { "pattern": "the {root} Vault", "weight": 2 },
+        { "pattern": "the Gate of {root}", "weight": 1.5 }
+      ]
+    }
+  },
+  "street_patterns": [
+    { "pattern": "{root} Row", "weight": 3 },
+    { "pattern": "{adjective} Lane", "weight": 3 },
+    { "pattern": "{noun} Street", "weight": 3 },
+    { "pattern": "{root} Way", "weight": 2 },
+    { "pattern": "the {adjective} Steps", "weight": 1 }
+  ],
+  "settlement_type_work": {
+    "capital": {
+      "occupations": { "administrator": 2, "courtier": 2, "diplomat": 1.5, "noble": 1 },
+      "pois": { "palace": 3, "city_hall": 2, "embassy": 2, "courthouse": 1.5 }
+    },
+    "city": {
+      "occupations": { "merchant": 1.5, "banker": 1, "judge": 1 },
+      "pois": { "city_hall": 2, "courthouse": 1.5, "counting_house": 1.5, "townhouse": 1 }
+    },
+    "town": {
+      "occupations": { "artisan": 1, "innkeeper": 1 },
+      "pois": { "city_hall": 1.5, "meeting_hall": 1, "house": 1 }
+    },
+    "village": {
+      "occupations": { "farmer": 3, "herder": 2, "hunter": 1 },
+      "pois": { "farmstead": 3, "cottage": 2, "meeting_hall": 2, "shrine": 1 }
+    },
+    "outpost": {
+      "occupations": { "guard": 2, "soldier": 1.5, "courier": 1.5, "hunter": 1 },
+      "pois": { "barracks": 2, "stables": 1.5, "inn": 1.5 }
+    },
+    "orbital_station": {
+      "occupations": { "engineer": 2, "pilot": 2, "mechanic": 2 },
+      "pois": { "spaceport": 3, "laboratory": 1.5, "workshop": 1.5 }
+    },
+    "floating_city": {
+      "occupations": { "pilot": 1.5, "engineer": 1.5, "merchant": 1 },
+      "pois": { "docks": 2, "trading_house": 1.5, "garden": 1 }
+    },
+    "underground": {
+      "occupations": { "miner": 2, "engineer": 1.5, "smuggler": 1 },
+      "pois": { "mine": 2, "hideout": 1.5, "tenement": 1.5 }
+    },
+    "fortress": {
+      "occupations": { "soldier": 3, "guard": 2, "mercenary": 1.5, "smith": 1.5 },
+      "pois": { "citadel": 3, "barracks": 2.5, "workshop": 1, "prison": 1.5 }
+    },
+    "port": {
+      "occupations": { "sailor": 3, "merchant": 2, "fisher": 2, "smuggler": 1 },
+      "pois": { "docks": 3, "warehouse": 2, "tavern": 1.5, "trading_house": 1.5, "shipyard": 1 }
+    },
+    "mining_colony": {
+      "occupations": { "miner": 4, "engineer": 1.5, "mechanic": 1 },
+      "pois": { "mine": 4, "salvage_yard": 1, "tenement": 1.5, "tavern": 1 }
+    },
+    "research_station": {
+      "occupations": { "scholar": 3, "engineer": 2, "physician": 1.5, "alchemist": 1 },
+      "pois": { "laboratory": 4, "observatory": 2, "college": 1.5, "archive": 1 }
+    },
+    "monastery": {
+      "occupations": { "priest": 4, "scholar": 1.5, "prophet": 1 },
+      "pois": { "monastery": 5, "shrine": 2, "library": 1.5, "garden": 1 }
+    },
+    "nomad_camp": {
+      "occupations": { "herder": 3, "hunter": 2, "beast_tamer": 2 },
+      "pois": { "stables": 2.5, "hunting_lodge": 1.5, "market": 1 }
+    },
+    "arcology": {
+      "occupations": { "engineer": 2, "administrator": 1.5 },
+      "pois": { "laboratory": 1.5, "garden": 1.5, "city_hall": 1.5 }
+    },
+    "submerged_city": {
+      "occupations": { "fisher": 2, "engineer": 1.5 },
+      "pois": { "docks": 2, "laboratory": 1, "bathhouse": 1.5 }
+    },
+    "trade_hub": {
+      "occupations": { "merchant": 4, "banker": 2, "courier": 1.5, "smuggler": 1 },
+      "pois": { "market": 3, "trading_house": 3, "warehouse": 2, "counting_house": 2, "inn": 1.5 }
+    },
+    "ruin_town": {
+      "occupations": { "scavenger": 4, "explorer": 2, "thief": 1 },
+      "pois": { "ruin": 4, "salvage_yard": 2, "hovel": 1.5 }
+    },
+    "frontier_camp": {
+      "occupations": { "hunter": 2, "mercenary": 1.5, "explorer": 1.5, "scavenger": 1 },
+      "pois": { "hunting_lodge": 2, "stables": 1.5, "tavern": 1.5 }
+    },
+    "hive_city": {
+      "occupations": { "administrator": 1.5, "guard": 1.5, "thief": 1 },
+      "pois": { "tenement": 2.5, "city_hall": 1.5, "black_market": 1.5 }
+    },
+    "tree_city": {
+      "occupations": { "hunter": 1.5, "artisan": 1.5, "beast_tamer": 1 },
+      "pois": { "garden": 2.5, "shrine": 1.5, "hunting_lodge": 1 }
+    },
+    "cliff_city": {
+      "occupations": { "miner": 1.5, "beast_tamer": 1, "guard": 1 },
+      "pois": { "monastery": 1.5, "mine": 1.5, "citadel": 1 }
+    }
+  },
+  "industry_work": {
+    "agriculture": { "occupations": { "farmer": 3, "herder": 1 }, "pois": { "farmstead": 3, "market": 1 } },
+    "fishing": { "occupations": { "fisher": 3, "sailor": 1 }, "pois": { "docks": 3, "market": 1 } },
+    "mining": { "occupations": { "miner": 3, "engineer": 1 }, "pois": { "mine": 3 } },
+    "forestry": { "occupations": { "hunter": 2, "artisan": 1 }, "pois": { "hunting_lodge": 2, "workshop": 1 } },
+    "manufacturing": {
+      "occupations": { "engineer": 2, "mechanic": 2, "smith": 1 },
+      "pois": { "workshop": 3, "warehouse": 1.5 }
+    },
+    "shipbuilding": {
+      "occupations": { "engineer": 2, "mechanic": 2, "sailor": 1 },
+      "pois": { "shipyard": 4, "docks": 1 }
+    },
+    "trade": {
+      "occupations": { "merchant": 3, "courier": 1 },
+      "pois": { "market": 2, "trading_house": 2, "warehouse": 1 }
+    },
+    "finance": { "occupations": { "banker": 3, "merchant": 1 }, "pois": { "counting_house": 4, "trading_house": 1 } },
+    "tourism": {
+      "occupations": { "innkeeper": 3, "musician": 1, "artist": 1 },
+      "pois": { "inn": 3, "bathhouse": 1.5, "theater": 1 }
+    },
+    "research": {
+      "occupations": { "scholar": 3, "engineer": 1, "alchemist": 1 },
+      "pois": { "laboratory": 3, "college": 2, "observatory": 1 }
+    },
+    "mercenary_work": {
+      "occupations": { "mercenary": 3, "bounty_hunter": 1.5 },
+      "pois": { "barracks": 2, "tavern": 1.5 }
+    },
+    "crafts": { "occupations": { "artisan": 3, "smith": 1.5 }, "pois": { "workshop": 3, "guild_hall": 1.5 } },
+    "herding": { "occupations": { "herder": 3, "beast_tamer": 1 }, "pois": { "stables": 2, "farmstead": 2 } },
+    "energy": { "occupations": { "engineer": 3, "mechanic": 1 }, "pois": { "workshop": 1.5, "laboratory": 1 } },
+    "biotech": {
+      "occupations": { "physician": 2, "alchemist": 2, "scholar": 1 },
+      "pois": { "laboratory": 3, "hospital": 1 }
+    },
+    "salvage": { "occupations": { "scavenger": 3, "mechanic": 1 }, "pois": { "salvage_yard": 4 } },
+    "entertainment": {
+      "occupations": { "musician": 2, "artist": 2, "innkeeper": 1 },
+      "pois": { "theater": 3, "arena": 1.5, "gambling_den": 1, "tavern": 1 }
+    },
+    "pilgrimage": {
+      "occupations": { "priest": 3, "prophet": 1, "innkeeper": 1 },
+      "pois": { "temple": 3, "shrine": 2, "inn": 1.5, "monastery": 1 }
+    },
+    "smuggling": {
+      "occupations": { "smuggler": 3, "thief": 1 },
+      "pois": { "black_market": 3, "warehouse": 1.5, "hideout": 1 }
+    },
+    "data_services": {
+      "occupations": { "engineer": 2, "archivist": 2, "spy": 1 },
+      "pois": { "archive": 2, "laboratory": 1.5 }
+    },
+    "arms": { "occupations": { "smith": 3, "engineer": 1, "mercenary": 1 }, "pois": { "workshop": 3, "warehouse": 1 } },
+    "textiles": { "occupations": { "artisan": 3, "merchant": 1 }, "pois": { "workshop": 2.5, "market": 1.5 } },
+    "construction": { "occupations": { "engineer": 2, "artisan": 1.5 }, "pois": { "workshop": 2, "guild_hall": 1.5 } },
+    "education": { "occupations": { "scholar": 3, "archivist": 1 }, "pois": { "college": 3, "library": 2 } },
+    "medicine": { "occupations": { "physician": 3, "alchemist": 1 }, "pois": { "hospital": 4 } },
+    "relic_hunting": { "occupations": { "explorer": 3, "scavenger": 2 }, "pois": { "ruin": 3, "museum": 1.5 } }
+  },
+  "owners": [
+    "innkeeper",
+    "smith",
+    "merchant",
+    "artisan",
+    "alchemist",
+    "crime_lord",
+    "banker",
+    "physician",
+    "farmer",
+    "herder",
+    "mechanic",
+    "beast_tamer"
+  ],
+  "guards": ["guard", "soldier", "mercenary", "bounty_hunter", "assassin"],
+  "single_poi_types": [
+    "city_hall",
+    "palace",
+    "prison",
+    "spaceport",
+    "courthouse",
+    "college",
+    "citadel",
+    "embassy",
+    "docks"
+  ],
+  "hidden_depths": ["crypt", "ruin", "mine", "hideout"],
+  "ordinary_reasons": ["works_here", "lives_here", "owns_it"],
+  "treasures_by_significance": { "minor": [1, 1], "notable": [1, 2], "major": [2, 3], "landmark": [3, 5] },
+  "government_seats": {
+    "mayor": ["city_hall", "meeting_hall"],
+    "council": ["city_hall", "meeting_hall"],
+    "noble_lord": ["palace", "estate", "manor"],
+    "military_governor": ["citadel", "barracks"],
+    "guild_council": ["guild_hall", "city_hall"],
+    "elders": ["meeting_hall", "temple"],
+    "corporate_board": ["counting_house", "trading_house"],
+    "high_priest": ["temple", "monastery"],
+    "assembly": ["city_hall", "meeting_hall"],
+    "warlord": ["citadel", "barracks", "hideout"],
+    "appointed_administrator": ["city_hall", "meeting_hall"],
+    "ai_steward": ["city_hall", "laboratory"],
+    "crime_boss": ["gambling_den", "hideout"],
+    "collective": ["meeting_hall", "city_hall"]
+  },
+  "org_seats": {
+    "guild": ["guild_hall", "workshop"],
+    "church": ["temple", "monastery"],
+    "corporation": ["trading_house", "counting_house", "shipyard", "laboratory"],
+    "criminal_syndicate": ["hideout", "gambling_den", "black_market"],
+    "secret_society": ["hideout", "crypt", "library"],
+    "military_order": ["citadel", "barracks"],
+    "academy": ["college", "library", "observatory"],
+    "rebel_movement": ["hideout", "warehouse"],
+    "political_party": ["meeting_hall", "theater"],
+    "noble_house": ["estate", "manor", "palace"],
+    "cult": ["hideout", "crypt", "shrine"],
+    "mercenary_company": ["barracks", "tavern"],
+    "trade_consortium": ["trading_house", "warehouse", "docks"],
+    "monastic_order": ["monastery", "temple"],
+    "explorers_society": ["museum", "observatory", "trading_house"],
+    "mutual_aid_society": ["meeting_hall", "hospital"],
+    "hacker_collective": ["hideout", "workshop", "salvage_yard"]
+  },
+  "reason_places": {
+    "worshipping": ["temple", "shrine", "monastery"],
+    "drinking": ["tavern", "inn"],
+    "gambling": ["gambling_den", "tavern"],
+    "training": ["barracks", "arena", "citadel"],
+    "recovering": ["hospital", "monastery", "bathhouse"],
+    "studying": ["library", "archive", "college", "observatory"],
+    "secret_meeting": ["crypt", "warehouse", "bathhouse", "garden", "ruin", "hideout"],
+    "hiding": ["hideout", "ruin", "crypt", "hovel"],
+    "imprisoned": ["prison"],
+    "negotiating": ["meeting_hall", "guild_hall", "city_hall", "trading_house"]
+  }
+}

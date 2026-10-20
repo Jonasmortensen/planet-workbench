@@ -1,29 +1,13 @@
 import type { Npc, Organization, PlanetBundle, Rumor } from '../types/entities';
-import { CORRUPTION_LEVELS, MILITARY_STRENGTHS, type RumorClaim, type SecretType } from '../types/enums';
-import { kindOf, type EntityKind } from '../types/ids';
+import { CORRUPTION_LEVELS, MILITARY_STRENGTHS, type RumorClaim } from '../types/enums';
+import { SECRET_CLAIMS } from '../content';
+import { kindOf } from '../types/ids';
 
 /**
  * Rumor truth rules. A rumor is true exactly when the structured data backs
  * it up; this module is the single source of that judgement, used by the
  * motives step (to label rumors) and the validator (to check the labels).
  */
-
-/** Claims that make sense for each kind of subject. */
-export const CLAIMS_BY_KIND: Partial<Record<EntityKind, RumorClaim[]>> = {
-  planet: ['alien_infiltration', 'buried_ruins', 'forbidden_tech', 'prophecy', 'monster', 'conspiracy', 'secret_weapon', 'curse'],
-  country: ['corruption', 'conspiracy', 'secret_weapon', 'assassination_plot', 'lost_heir', 'double_agent', 'smuggling', 'forbidden_tech', 'hidden_wealth'],
-  settlement: ['monster', 'haunting', 'curse', 'buried_ruins', 'treasure', 'smuggling', 'cult_activity', 'corruption', 'illness', 'conspiracy'],
-  organization: ['conspiracy', 'corruption', 'smuggling', 'cult_activity', 'betrayal', 'forbidden_tech', 'hidden_wealth', 'assassination_plot', 'secret_weapon', 'double_agent'],
-  npc: ['affair', 'hidden_identity', 'corruption', 'betrayal', 'impostor', 'lost_heir', 'illness', 'hidden_wealth', 'double_agent', 'cult_activity', 'curse', 'treasure', 'smuggling', 'assassination_plot', 'prophecy', 'conspiracy'],
-};
-
-/** Which NPC secrets make which claims true. */
-const SECRET_CLAIMS: Partial<Record<SecretType, RumorClaim>> = {
-  affair: 'affair', hidden_identity: 'hidden_identity', false_credentials: 'impostor', double_agent: 'double_agent',
-  stolen_wealth: 'hidden_wealth', smuggling: 'smuggling', secret_leadership: 'conspiracy', true_loyalty: 'betrayal',
-  hidden_illness: 'illness', prophecy_knowledge: 'prophecy', relic_possession: 'treasure', forbidden_faith: 'cult_activity',
-  illegitimate_child: 'lost_heir', forbidden_power: 'curse',
-};
 
 export interface Truth {
   target: string | null;

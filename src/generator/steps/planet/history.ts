@@ -1,5 +1,5 @@
 import { CONFIG } from '../../config';
-import { HISTORICAL_EVENT_TABLE, meets } from '../../content';
+import { FAITH_EVENTS, HISTORICAL_EVENT_TABLE, SPECIES_EVENTS, meets } from '../../content';
 import type { Rng } from '../../rng';
 import type { HistoricalEvent, PlanetBundle } from '../../types/entities';
 import { EVENT_OUTCOMES, HISTORICAL_EVENT_TYPES, type HistoricalEventType } from '../../types/enums';
@@ -11,11 +11,6 @@ interface Draft {
   date: number;
   refs: string[];
 }
-
-/** Event types that naturally involve a faith. */
-const FAITH_EVENTS: HistoricalEventType[] = ['schism', 'persecution', 'miracle', 'renaissance', 'revolution'];
-/** Event types that naturally involve a species. */
-const SPECIES_EVENTS: HistoricalEventType[] = ['migration', 'plague', 'exodus', 'uprising', 'invasion', 'golden_age'];
 
 /**
  * Planet history: 3 to 5 events in chronological order. Origin fixes the

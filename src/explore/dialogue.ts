@@ -16,7 +16,7 @@ import { Rng } from '../generator/rng';
 import { knows, learn, meet, whereabouts, type FactRef, type HeardRumor, type Knowledge } from './knowledge';
 import {
   ANSWER_OPENERS, DONT_KNOW, FACT_LINES, NOTHING_NEW, NO_RUMORS, NO_WORK, REFERRALS, REFUSALS, REWARD_PHRASE, RUMOR_LINES,
-  SELF_LINES, WORK_LINES,
+  SELF_LINES, TOPIC_MIN, WORK_LINES,
 } from './lines';
 import { isPublicOrg, npcKnows, poiInPlainSight } from './npcKnowledge';
 
@@ -45,25 +45,11 @@ export interface DialogueTurn {
   refused: boolean;
 }
 
-/** Minimum disposition (index into DISPOSITIONS) for an NPC to discuss each topic. */
-const TOPIC_MIN: Record<Topic, number> = {
-  place: 1, leaders: 1, self: 2, news: 2, powers: 2, country: 2, world: 2, about: 2, rumors: 3, work: 3,
-};
 const FRIENDLY = DISPOSITIONS.indexOf('friendly');
 const WELCOMING = DISPOSITIONS.indexOf('welcoming');
 const REFERS_FROM = DISPOSITIONS.indexOf('wary');
 
-export const GENERIC_OPTIONS: DialogueOption[] = [
-  { topic: 'self', label: 'Tell me about yourself.' },
-  { topic: 'place', label: 'Tell me about this place.' },
-  { topic: 'leaders', label: 'Who’s in charge around here?' },
-  { topic: 'news', label: 'What’s been happening lately?' },
-  { topic: 'powers', label: 'Who has power in this town?' },
-  { topic: 'rumors', label: 'Heard any rumors?' },
-  { topic: 'country', label: 'Tell me about your country.' },
-  { topic: 'world', label: 'What should I know about this world?' },
-  { topic: 'work', label: 'Any work for me?' },
-];
+export { GENERIC_OPTIONS } from './lines';
 
 export function aboutOption(b: PlanetBundle, target: string): DialogueOption {
   return { topic: 'about', target, label: `What do you know about ${entityName(b, target)}?` };

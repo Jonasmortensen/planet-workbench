@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   POI_SIGNIFICANCES, generatePlanet, isSurprising, npcsAt, treasuresAt, validate, type PlanetBundle,
 } from '../src/generator';
-import { TREASURES_BY_SIGNIFICANCE, needsSubject } from '../src/generator/rules/places';
+import { TREASURES_BY_SIGNIFICANCE } from '../src/generator/content';
+import { needsSubject } from '../src/generator/rules/places';
 
 const SEEDS = Array.from({ length: 40 }, (_, i) => String(i));
 const bundles = SEEDS.map((s) => generatePlanet(s));

@@ -1,5 +1,5 @@
 import {
-  ADJECTIVES, CULTURE_VALUE_TABLE, FLAG_COLORS, HISTORICAL_EVENT_TABLE, MOTTO_VIRTUES, NOUNS, ORG_COUNTS, ORG_MOTTO_PATTERNS,
+  ADJECTIVES, CULTURE_VALUE_TABLE, GOAL_REASONS, FLAG_COLORS, HISTORICAL_EVENT_TABLE, MOTTO_VIRTUES, NOUNS, ORG_COUNTS, ORG_MOTTO_PATTERNS,
   ORG_NAME_PATTERNS, ORG_TYPE_TABLE, RELIGION_KIND_TABLE, SETTLEMENT_TYPE_TABLE, meets,
 } from '../content';
 import { fillPattern, makeBareName, makeFamilyName, pickPattern } from '../naming';
@@ -25,36 +25,6 @@ interface OrgSpec {
   stateRole: StateRole;
   religionId: string | null;
 }
-
-/** Reasons that fit each goal; anything else falls back to a general pool. */
-const GOAL_REASONS: Partial<Record<GoalType, Partial<Record<MotiveReason, number>>>> = {
-  revenge: { betrayal: 4, humiliation: 3, family_death: 2, injustice: 2 },
-  wealth: { greed: 4, ambition: 3, debt: 1, survival: 1 },
-  power: { ambition: 5, ideology: 2, fear: 1 },
-  overthrow: { injustice: 4, ideology: 4, ambition: 2 },
-  spread_faith: { faith: 6, prophecy: 2, duty: 1 },
-  monopoly: { greed: 4, ambition: 3 },
-  freedom: { injustice: 4, ideology: 3 },
-  secession: { injustice: 3, ideology: 3, loyalty: 1 },
-  knowledge: { curiosity: 5, duty: 1 },
-  discovery: { curiosity: 5, ambition: 1, prophecy: 1 },
-  justice: { injustice: 5, duty: 2, honor: 2 },
-  legacy: { honor: 3, ambition: 2, duty: 2 },
-  restore_honor: { humiliation: 4, honor: 4 },
-  find_relic: { prophecy: 3, curiosity: 3, greed: 2 },
-  love: { love: 6, loyalty: 1 },
-  redemption: { guilt: 6, faith: 2, honor: 1 },
-  protect_family: { love: 4, duty: 3, fear: 2 },
-  expand_influence: { ambition: 5, greed: 2, ideology: 1 },
-  escape: { fear: 4, debt: 3, injustice: 2, boredom: 1 },
-  recognition: { ambition: 4, humiliation: 2, jealousy: 2 },
-  peace: { duty: 3, faith: 2, fear: 2, guilt: 1, ideology: 2 },
-  find_cure: { love: 3, duty: 3, fear: 2, curiosity: 1 },
-  survival: { fear: 4, survival: 5 },
-  rescue: { love: 4, loyalty: 3, duty: 2, oath: 1 },
-  reform: { injustice: 4, ideology: 4, duty: 1 },
-  reunite: { love: 4, loyalty: 3, guilt: 1 },
-};
 
 export interface MotiveTargets {
   target_npc_id?: string | null;

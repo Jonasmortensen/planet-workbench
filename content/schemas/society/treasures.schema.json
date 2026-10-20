@@ -1,0 +1,331 @@
+{
+  "$id": "society/treasures.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/TreasuresContent",
+  "definitions": {
+    "TreasuresContent": {
+      "type": "object",
+      "properties": {
+        "$schema": { "type": "string" },
+        "treasure_table": {
+          "type": "object",
+          "properties": {
+            "wealth": { "$ref": "#/definitions/TreasureCategoryDef" },
+            "knowledge": { "$ref": "#/definitions/TreasureCategoryDef" },
+            "weapon": { "$ref": "#/definitions/TreasureCategoryDef" },
+            "armor": { "$ref": "#/definitions/TreasureCategoryDef" },
+            "artifact": { "$ref": "#/definitions/TreasureCategoryDef" },
+            "technology": { "$ref": "#/definitions/TreasureCategoryDef" },
+            "resource": { "$ref": "#/definitions/TreasureCategoryDef" },
+            "relic": { "$ref": "#/definitions/TreasureCategoryDef" },
+            "intel": { "$ref": "#/definitions/TreasureCategoryDef" },
+            "leverage": { "$ref": "#/definitions/TreasureCategoryDef" },
+            "access": { "$ref": "#/definitions/TreasureCategoryDef" },
+            "map": { "$ref": "#/definitions/TreasureCategoryDef" }
+          },
+          "required": [
+            "wealth",
+            "knowledge",
+            "weapon",
+            "armor",
+            "artifact",
+            "technology",
+            "resource",
+            "relic",
+            "intel",
+            "leverage",
+            "access",
+            "map"
+          ],
+          "additionalProperties": false
+        },
+        "treasure_epithets": { "type": "array", "items": { "type": "string" } },
+        "treasure_nouns": {
+          "type": "object",
+          "properties": {
+            "wealth": {
+              "type": "array",
+              "items": { "type": "array", "items": { "type": "string" } },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "knowledge": {
+              "type": "array",
+              "items": { "type": "array", "items": { "type": "string" } },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "weapon": {
+              "type": "array",
+              "items": { "type": "array", "items": { "type": "string" } },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "armor": {
+              "type": "array",
+              "items": { "type": "array", "items": { "type": "string" } },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "artifact": {
+              "type": "array",
+              "items": { "type": "array", "items": { "type": "string" } },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "technology": {
+              "type": "array",
+              "items": { "type": "array", "items": { "type": "string" } },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "resource": {
+              "type": "array",
+              "items": { "type": "array", "items": { "type": "string" } },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "relic": {
+              "type": "array",
+              "items": { "type": "array", "items": { "type": "string" } },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "intel": {
+              "type": "array",
+              "items": { "type": "array", "items": { "type": "string" } },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "leverage": {
+              "type": "array",
+              "items": { "type": "array", "items": { "type": "string" } },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "access": {
+              "type": "array",
+              "items": { "type": "array", "items": { "type": "string" } },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "map": {
+              "type": "array",
+              "items": { "type": "array", "items": { "type": "string" } },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "additionalProperties": false,
+          "description": "Physical nouns per category, by tech band: [low (0-3), mid (4-6), high (7+)]."
+        },
+        "physical_name_patterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+        "wealth_name_patterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+        "relic_name_patterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+        "resource_name_patterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+        "leverage_names": {
+          "type": "object",
+          "properties": {
+            "smuggling": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "secret_leadership": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "hidden_identity": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "affair": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "past_crime": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "crippling_debt": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "forbidden_faith": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "double_agent": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "illegitimate_child": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "stolen_wealth": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "false_credentials": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "addiction": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "murder": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "forbidden_power": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "offworld_heritage": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "cowardice": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "blackmailed": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "true_loyalty": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "hidden_illness": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "prophecy_knowledge": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "relic_possession": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } }
+          },
+          "required": [
+            "smuggling",
+            "secret_leadership",
+            "hidden_identity",
+            "affair",
+            "past_crime",
+            "crippling_debt",
+            "forbidden_faith",
+            "double_agent",
+            "illegitimate_child",
+            "stolen_wealth",
+            "false_credentials",
+            "addiction",
+            "murder",
+            "forbidden_power",
+            "offworld_heritage",
+            "cowardice",
+            "blackmailed",
+            "true_loyalty",
+            "hidden_illness",
+            "prophecy_knowledge",
+            "relic_possession"
+          ],
+          "additionalProperties": false,
+          "description": "Leverage: evidence of an NPC's secret. {npc} is the NPC, {target} the secret's target if any."
+        },
+        "intel_names": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/NamePattern" },
+          "description": "Intel about an organization, settlement, country or person."
+        },
+        "knowledge_names": {
+          "type": "object",
+          "properties": {
+            "religion": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "species": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "planet": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "settlement": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "organization": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "country": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } }
+          },
+          "required": ["religion", "species", "planet", "settlement", "organization", "country"],
+          "additionalProperties": false
+        },
+        "access_names": {
+          "type": "object",
+          "properties": {
+            "organization": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "poi": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "country": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "settlement": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } }
+          },
+          "required": ["organization", "poi", "country", "settlement"],
+          "additionalProperties": false
+        },
+        "map_names": {
+          "type": "object",
+          "properties": {
+            "wild": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+            "hidden": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } }
+          },
+          "required": ["wild", "hidden"],
+          "additionalProperties": false,
+          "description": "Maps always lead to a real point of interest: out in the wilds, or hidden ways into one in a settlement."
+        },
+        "ability_treasure_names": {
+          "type": "object",
+          "properties": {
+            "psionics": { "type": "string" },
+            "precognition": { "type": "string" },
+            "telepathy": { "type": "string" },
+            "biokinesis": { "type": "string" },
+            "technopathy": { "type": "string" },
+            "empathic_bonding": { "type": "string" },
+            "weather_sense": { "type": "string" },
+            "beast_speech": { "type": "string" },
+            "longevity": { "type": "string" },
+            "regeneration": { "type": "string" },
+            "shapeshifting": { "type": "string" },
+            "dream_walking": { "type": "string" },
+            "gravity_shaping": { "type": "string" },
+            "light_weaving": { "type": "string" },
+            "void_sight": { "type": "string" }
+          },
+          "additionalProperties": false,
+          "description": "NPCs who are a treasure because of what they can do or know."
+        },
+        "possession_treasure": {
+          "type": "object",
+          "properties": {
+            "heirloom_blade": { "$ref": "#/definitions/TreasureCategory" },
+            "sidearm": { "$ref": "#/definitions/TreasureCategory" },
+            "rifle": { "$ref": "#/definitions/TreasureCategory" },
+            "family_signet": { "$ref": "#/definitions/TreasureCategory" },
+            "ledger_of_debts": { "$ref": "#/definitions/TreasureCategory" },
+            "star_charts": { "$ref": "#/definitions/TreasureCategory" },
+            "relic_fragment": { "$ref": "#/definitions/TreasureCategory" },
+            "sacred_text": { "$ref": "#/definitions/TreasureCategory" },
+            "personal_ship": { "$ref": "#/definitions/TreasureCategory" },
+            "trained_beast": { "$ref": "#/definitions/TreasureCategory" },
+            "forged_papers": { "$ref": "#/definitions/TreasureCategory" },
+            "medical_kit": { "$ref": "#/definitions/TreasureCategory" },
+            "hidden_cache": { "$ref": "#/definitions/TreasureCategory" },
+            "rare_instrument": { "$ref": "#/definitions/TreasureCategory" },
+            "encrypted_datacore": { "$ref": "#/definitions/TreasureCategory" },
+            "land_deed": { "$ref": "#/definitions/TreasureCategory" },
+            "jeweled_ornament": { "$ref": "#/definitions/TreasureCategory" },
+            "toolkit": { "$ref": "#/definitions/TreasureCategory" },
+            "old_map": { "$ref": "#/definitions/TreasureCategory" },
+            "poison_vial": { "$ref": "#/definitions/TreasureCategory" },
+            "prototype_device": { "$ref": "#/definitions/TreasureCategory" },
+            "letter_of_marque": { "$ref": "#/definitions/TreasureCategory" }
+          },
+          "additionalProperties": false,
+          "description": "Possessions that make an NPC's treasure, and what kind of treasure it is."
+        }
+      },
+      "required": [
+        "treasure_table",
+        "treasure_epithets",
+        "treasure_nouns",
+        "physical_name_patterns",
+        "wealth_name_patterns",
+        "relic_name_patterns",
+        "resource_name_patterns",
+        "leverage_names",
+        "intel_names",
+        "knowledge_names",
+        "access_names",
+        "map_names",
+        "ability_treasure_names",
+        "possession_treasure"
+      ],
+      "additionalProperties": false,
+      "description": "Shape of content/society/treasures.json."
+    },
+    "TreasureCategoryDef": {
+      "type": "object",
+      "properties": {
+        "needsSubject": { "type": "boolean", "description": "Must name the real entities it is about (subject_refs)." },
+        "visibility": {
+          "type": "object",
+          "properties": {
+            "public": { "type": "number" },
+            "discreet": { "type": "number" },
+            "secret": { "type": "number" }
+          },
+          "additionalProperties": false,
+          "description": "How widely its existence is known."
+        }
+      },
+      "required": ["needsSubject", "visibility"],
+      "additionalProperties": false,
+      "description": "Treasures: rare, valuable or dangerous things worth a journey. Physical treasures get coined names; knowledge, intel, leverage, access and maps are built from facts already in the bundle and named after their subjects.\n\nName slots: {epithet} {noun} {root}, and per kind {subject} {npc} {target} {org} {family} {resource} {feature}."
+    },
+    "NamePattern": {
+      "type": "object",
+      "properties": { "pattern": { "type": "string" }, "weight": { "type": "number" } },
+      "required": ["pattern", "weight"],
+      "additionalProperties": false,
+      "description": "Naming patterns. Slots:   {root}       a word generated from the relevant language   {Root2}      a second generated word   {adjective}  from ADJECTIVES   {noun}       from NOUNS   {landform}   from LANDFORMS   {feature}    a feature-specific noun (FEATURE_TABLE nouns)   {gov}        government noun   {epithet}    from EPITHETS   {name}       an already generated name   {numeral}    roman numeral Each pattern has a weight."
+    },
+    "TreasureCategory": {
+      "type": "string",
+      "enum": [
+        "wealth",
+        "knowledge",
+        "weapon",
+        "armor",
+        "artifact",
+        "technology",
+        "resource",
+        "relic",
+        "intel",
+        "leverage",
+        "access",
+        "map"
+      ]
+    }
+  }
+}

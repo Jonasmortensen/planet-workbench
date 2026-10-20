@@ -1,24 +1,16 @@
 import { CONFIG } from '../../config';
 import {
-  BASE_EQUILIBRIUM_K, COMPOSITION_GREENHOUSE, MOON_COUNT_WEIGHTS, MOON_TYPE_TABLE, PLANET_TYPE_TABLE,
-  PRESSURE_GREENHOUSE, SEASONALITY_BY_TILT, SIZE_CLASS_TABLE,
+  COMPOSITION_GREENHOUSE, MOON_COUNT_WEIGHTS, MOON_TYPE_TABLE, PLANET_TYPE_TABLE,
+  PRESSURE_GREENHOUSE, SEASONALITY_BY_TILT, SIZE_CLASS_TABLE, SPREAD_BY_PRESSURE, SPREAD_BY_SEASON,
 } from '../../content';
 import type { Rng } from '../../rng';
 import type { Planet } from '../../types/entities';
 import {
   ATMOSPHERE_COMPOSITIONS, ATMOSPHERE_PRESSURES, MOON_TYPES, PLANET_TYPES, SIZE_CLASSES,
-  type AtmospherePressure, type Seasonality,
+  type AtmospherePressure,
 } from '../../types/enums';
-import { expectedGravity } from '../../rules/physical';
+import { BASE_EQUILIBRIUM_K, expectedGravity } from '../../rules/physical';
 import { biased, clamp, pickCount, round } from '../util';
-
-const SPREAD_BY_PRESSURE: Record<AtmospherePressure, number> = {
-  none: 6, trace: 4.5, thin: 2, standard: 1, dense: 0.6, crushing: 0.2,
-};
-
-const SPREAD_BY_SEASON: Record<Seasonality, number> = {
-  none: 0.7, mild: 0.9, moderate: 1, strong: 1.3, extreme: 1.6, erratic: 1.8,
-};
 
 /** Hidden stellar parameters; not stored in the bundle (star systems are out of scope). */
 export interface StarContext {

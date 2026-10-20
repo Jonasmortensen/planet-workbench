@@ -1,0 +1,215 @@
+{
+  "$id": "explore/lines.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/LinesContent",
+  "definitions": {
+    "LinesContent": {
+      "type": "object",
+      "properties": {
+        "$schema": { "type": "string" },
+        "answer_openers": {
+          "type": "object",
+          "properties": {
+            "academic": { "type": "array", "items": { "type": "string" } },
+            "formal": { "type": "array", "items": { "type": "string" } },
+            "blunt": { "type": "array", "items": { "type": "string" } },
+            "flowery": { "type": "array", "items": { "type": "string" } },
+            "terse": { "type": "array", "items": { "type": "string" } },
+            "rambling": { "type": "array", "items": { "type": "string" } },
+            "sarcastic": { "type": "array", "items": { "type": "string" } },
+            "cryptic": { "type": "array", "items": { "type": "string" } },
+            "folksy": { "type": "array", "items": { "type": "string" } },
+            "nervous": { "type": "array", "items": { "type": "string" } },
+            "menacing": { "type": "array", "items": { "type": "string" } },
+            "cheerful": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": [
+            "academic",
+            "formal",
+            "blunt",
+            "flowery",
+            "terse",
+            "rambling",
+            "sarcastic",
+            "cryptic",
+            "folksy",
+            "nervous",
+            "menacing",
+            "cheerful"
+          ],
+          "additionalProperties": false,
+          "description": "How an answer opens, by speech style. An empty line means \"no preamble\"."
+        },
+        "refusals": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Template" },
+          "description": "Refusals, by tone (cold: hostile/suspicious/wary, neutral otherwise)."
+        },
+        "referrals": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
+        "dont_know": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
+        "nothing_new": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
+        "no_rumors": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
+        "no_work": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
+        "rumor_lines": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
+        "work_lines": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
+        "reward_phrase": {
+          "type": "object",
+          "properties": {
+            "money": { "type": "string" },
+            "item": { "type": "string" },
+            "information": { "type": "string" },
+            "favor": { "type": "string" },
+            "membership": { "type": "string" }
+          },
+          "required": ["money", "item", "information", "favor", "membership"],
+          "additionalProperties": false
+        },
+        "fact_lines": {
+          "type": "object",
+          "additionalProperties": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
+          "description": "Fact sentences: one pool per entity kind and fact group, in the speaker's voice. Where the speaker could be the person named (a leader, ruler or member), the `speaker`/`member` facts pick a first-person line. Self-description uses SELF_LINES."
+        },
+        "self_lines": {
+          "type": "object",
+          "additionalProperties": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
+          "description": "The NPC talking about themself."
+        },
+        "topic_min": {
+          "type": "object",
+          "properties": {
+            "self": { "type": "number" },
+            "place": { "type": "number" },
+            "leaders": { "type": "number" },
+            "news": { "type": "number" },
+            "rumors": { "type": "number" },
+            "powers": { "type": "number" },
+            "country": { "type": "number" },
+            "world": { "type": "number" },
+            "work": { "type": "number" },
+            "about": { "type": "number" }
+          },
+          "required": ["self", "place", "leaders", "news", "rumors", "powers", "country", "world", "work", "about"],
+          "additionalProperties": false,
+          "description": "Minimum disposition (index into DISPOSITIONS) for an NPC to discuss each topic."
+        },
+        "generic_options": { "type": "array", "items": { "$ref": "#/definitions/DialogueOption" } },
+        "learned_occupations": { "type": "array", "items": { "$ref": "#/definitions/Occupation" } },
+        "trader_occupations": { "type": "array", "items": { "$ref": "#/definitions/Occupation" } },
+        "martial_occupations": { "type": "array", "items": { "$ref": "#/definitions/Occupation" } },
+        "outdoor_occupations": { "type": "array", "items": { "$ref": "#/definitions/Occupation" } },
+        "close_relationships": { "type": "array", "items": { "$ref": "#/definitions/RelationshipType" } }
+      },
+      "required": [
+        "answer_openers",
+        "refusals",
+        "referrals",
+        "dont_know",
+        "nothing_new",
+        "no_rumors",
+        "no_work",
+        "rumor_lines",
+        "work_lines",
+        "reward_phrase",
+        "fact_lines",
+        "self_lines",
+        "topic_min",
+        "generic_options",
+        "learned_occupations",
+        "trader_occupations",
+        "martial_occupations",
+        "outdoor_occupations",
+        "close_relationships"
+      ],
+      "additionalProperties": false,
+      "description": "Shape of content/explore/lines.json."
+    },
+    "Template": {
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "weight": { "type": "number" },
+        "when": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "string" } } }
+      },
+      "required": ["text"],
+      "additionalProperties": false,
+      "description": "Prose templates. Syntax (see render/engine.ts):   {slot}            value of a slot; missing slots are an error   {slot|cap}        capitalize first letter; also |a (add a/an), |lower   [ ... ]           optional segment, dropped if any slot inside is empty   <sing/plur>       verb form chosen by the subject's grammatical number   when: {...}       the template is eligible only if every listed fact matches A rendered field picks one eligible template by weight and seeded RNG."
+    },
+    "DialogueOption": {
+      "type": "object",
+      "properties": {
+        "topic": { "$ref": "#/definitions/Topic" },
+        "target": { "type": "string" },
+        "label": { "type": "string" }
+      },
+      "required": ["topic", "label"],
+      "additionalProperties": false
+    },
+    "Topic": {
+      "type": "string",
+      "enum": ["self", "place", "leaders", "news", "rumors", "powers", "country", "world", "work", "about"],
+      "description": "Template-driven dialogue: the player picks a topic, the NPC answers from what they know, and everything they state becomes known. Pure functions; the caller keeps the Knowledge object."
+    },
+    "Occupation": {
+      "type": "string",
+      "enum": [
+        "artisan",
+        "administrator",
+        "merchant",
+        "innkeeper",
+        "smith",
+        "farmer",
+        "fisher",
+        "miner",
+        "soldier",
+        "guard",
+        "priest",
+        "scholar",
+        "physician",
+        "engineer",
+        "pilot",
+        "smuggler",
+        "thief",
+        "assassin",
+        "artist",
+        "musician",
+        "diplomat",
+        "spy",
+        "courtier",
+        "noble",
+        "hunter",
+        "herder",
+        "sailor",
+        "scavenger",
+        "mechanic",
+        "archivist",
+        "alchemist",
+        "bounty_hunter",
+        "mercenary",
+        "courier",
+        "banker",
+        "judge",
+        "explorer",
+        "prophet",
+        "crime_lord",
+        "beast_tamer"
+      ]
+    },
+    "RelationshipType": {
+      "type": "string",
+      "enum": [
+        "rival",
+        "mentor",
+        "parent",
+        "child",
+        "sibling",
+        "spouse",
+        "friend",
+        "lover",
+        "employer",
+        "employee",
+        "enemy",
+        "student"
+      ]
+    }
+  }
+}

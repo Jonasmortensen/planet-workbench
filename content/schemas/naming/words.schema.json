@@ -1,0 +1,45 @@
+{
+  "$id": "naming/words.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/WordsContent",
+  "definitions": {
+    "WordsContent": {
+      "type": "object",
+      "properties": {
+        "$schema": { "type": "string" },
+        "adjectives": { "type": "array", "items": { "type": "string" } },
+        "nouns": { "type": "array", "items": { "type": "string" } },
+        "epithets": { "type": "array", "items": { "type": "string" } },
+        "landforms": { "type": "array", "items": { "type": "string" } },
+        "government_nouns": {
+          "type": "object",
+          "properties": {
+            "unified": { "type": "array", "items": { "type": "string" } },
+            "federation": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": ["unified", "federation"],
+          "additionalProperties": false,
+          "description": "Nouns for planetary governments (\"The Concord of X\")."
+        },
+        "world_leader_titles": {
+          "type": "object",
+          "properties": {
+            "unified": { "type": "array", "items": { "type": "string" } },
+            "federation": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": ["unified", "federation"],
+          "additionalProperties": false,
+          "description": "Titles for world-government leaders."
+        },
+        "roman": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Roman numerals for catalog designations (\"Teshvar IV\")."
+        }
+      },
+      "required": ["adjectives", "nouns", "epithets", "landforms", "government_nouns", "world_leader_titles", "roman"],
+      "additionalProperties": false,
+      "description": "Shape of content/naming/words.json: word pools for compound names (\"The Ashen Concord\", \"Sela the Unbowed\", \"Glimmering Reach\"). Used alongside language-generated roots. Every pool has at least 50 entries."
+    }
+  }
+}

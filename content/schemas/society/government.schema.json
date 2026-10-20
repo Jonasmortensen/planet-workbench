@@ -1,0 +1,459 @@
+{
+  "$id": "society/government.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/GovernmentContent",
+  "definitions": {
+    "GovernmentContent": {
+      "type": "object",
+      "properties": {
+        "$schema": { "type": "string" },
+        "government_table": {
+          "type": "object",
+          "properties": {
+            "absolute_monarchy": { "$ref": "#/definitions/GovernmentDef" },
+            "constitutional_monarchy": { "$ref": "#/definitions/GovernmentDef" },
+            "elective_monarchy": { "$ref": "#/definitions/GovernmentDef" },
+            "theocracy": { "$ref": "#/definitions/GovernmentDef" },
+            "republic": { "$ref": "#/definitions/GovernmentDef" },
+            "democracy": { "$ref": "#/definitions/GovernmentDef" },
+            "direct_democracy": { "$ref": "#/definitions/GovernmentDef" },
+            "oligarchy": { "$ref": "#/definitions/GovernmentDef" },
+            "plutocracy": { "$ref": "#/definitions/GovernmentDef" },
+            "corporate_state": { "$ref": "#/definitions/GovernmentDef" },
+            "military_junta": { "$ref": "#/definitions/GovernmentDef" },
+            "dictatorship": { "$ref": "#/definitions/GovernmentDef" },
+            "technocracy": { "$ref": "#/definitions/GovernmentDef" },
+            "meritocracy": { "$ref": "#/definitions/GovernmentDef" },
+            "tribal_confederacy": { "$ref": "#/definitions/GovernmentDef" },
+            "clan_council": { "$ref": "#/definitions/GovernmentDef" },
+            "feudal_realm": { "$ref": "#/definitions/GovernmentDef" },
+            "merchant_republic": { "$ref": "#/definitions/GovernmentDef" },
+            "gerontocracy": { "$ref": "#/definitions/GovernmentDef" },
+            "colonial_administration": { "$ref": "#/definitions/GovernmentDef" },
+            "raider_kingdom": { "$ref": "#/definitions/GovernmentDef" },
+            "anarcho_commune": { "$ref": "#/definitions/GovernmentDef" },
+            "hive_council": { "$ref": "#/definitions/GovernmentDef" },
+            "ai_administration": { "$ref": "#/definitions/GovernmentDef" },
+            "psionic_conclave": { "$ref": "#/definitions/GovernmentDef" },
+            "oracle_rule": { "$ref": "#/definitions/GovernmentDef" }
+          },
+          "required": [
+            "absolute_monarchy",
+            "constitutional_monarchy",
+            "elective_monarchy",
+            "theocracy",
+            "republic",
+            "democracy",
+            "direct_democracy",
+            "oligarchy",
+            "plutocracy",
+            "corporate_state",
+            "military_junta",
+            "dictatorship",
+            "technocracy",
+            "meritocracy",
+            "tribal_confederacy",
+            "clan_council",
+            "feudal_realm",
+            "merchant_republic",
+            "gerontocracy",
+            "colonial_administration",
+            "raider_kingdom",
+            "anarcho_commune",
+            "hive_council",
+            "ai_administration",
+            "psionic_conclave",
+            "oracle_rule"
+          ],
+          "additionalProperties": false
+        },
+        "military_doctrine_table": {
+          "type": "object",
+          "properties": {
+            "fortification": { "$ref": "#/definitions/MilitaryDoctrineDef" },
+            "standing_army": { "$ref": "#/definitions/MilitaryDoctrineDef" },
+            "citizen_militia": { "$ref": "#/definitions/MilitaryDoctrineDef" },
+            "mercenary_reliance": { "$ref": "#/definitions/MilitaryDoctrineDef" },
+            "naval_power": { "$ref": "#/definitions/MilitaryDoctrineDef" },
+            "air_power": { "$ref": "#/definitions/MilitaryDoctrineDef" },
+            "guerrilla": { "$ref": "#/definitions/MilitaryDoctrineDef" },
+            "orbital_supremacy": { "$ref": "#/definitions/MilitaryDoctrineDef" },
+            "mechanized": { "$ref": "#/definitions/MilitaryDoctrineDef" },
+            "feudal_levy": { "$ref": "#/definitions/MilitaryDoctrineDef" },
+            "elite_warriors": { "$ref": "#/definitions/MilitaryDoctrineDef" },
+            "drone_swarms": { "$ref": "#/definitions/MilitaryDoctrineDef" },
+            "psionic_corps": { "$ref": "#/definitions/MilitaryDoctrineDef" },
+            "deterrence": { "$ref": "#/definitions/MilitaryDoctrineDef" },
+            "expansionist": { "$ref": "#/definitions/MilitaryDoctrineDef" },
+            "pacifist": { "$ref": "#/definitions/MilitaryDoctrineDef" },
+            "beast_cavalry": { "$ref": "#/definitions/MilitaryDoctrineDef" }
+          },
+          "required": [
+            "fortification",
+            "standing_army",
+            "citizen_militia",
+            "mercenary_reliance",
+            "naval_power",
+            "air_power",
+            "guerrilla",
+            "orbital_supremacy",
+            "mechanized",
+            "feudal_levy",
+            "elite_warriors",
+            "drone_swarms",
+            "psionic_corps",
+            "deterrence",
+            "expansionist",
+            "pacifist",
+            "beast_cavalry"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": ["government_table", "military_doctrine_table"],
+      "additionalProperties": false,
+      "description": "Shape of content/society/government.json."
+    },
+    "GovernmentDef": {
+      "type": "object",
+      "properties": {
+        "weight": { "type": "number" },
+        "constraints": { "$ref": "#/definitions/Constraints" },
+        "structures": {
+          "type": "object",
+          "properties": {
+            "unified": { "type": "number" },
+            "federation": { "type": "number" },
+            "rival_powers": { "type": "number" },
+            "fragmented": { "type": "number" },
+            "anarchic": { "type": "number" }
+          },
+          "additionalProperties": false,
+          "description": "Weight multipliers by planetary political structure (missing = 1)."
+        },
+        "origins": {
+          "type": "object",
+          "properties": {
+            "native": { "type": "number" },
+            "mixed": { "type": "number" },
+            "colonial": { "type": "number" },
+            "lost_colony": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "rulerTitles": { "type": "array", "items": { "type": "string" }, "description": "Gender-neutral ruler titles." },
+        "stateNouns": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Nouns for the state in country names (\"Kingdom of X\", \"X Republic\")."
+        },
+        "law": { "type": "number", "description": "Shifts on ordered scales relative to the planet baseline." },
+        "freedom": { "type": "number" },
+        "stability": { "type": "number" },
+        "values": {
+          "type": "object",
+          "properties": {
+            "independence": { "type": "number" },
+            "survival": { "type": "number" },
+            "secrecy": { "type": "number" },
+            "honor": { "type": "number" },
+            "tradition": { "type": "number" },
+            "progress": { "type": "number" },
+            "freedom": { "type": "number" },
+            "order": { "type": "number" },
+            "faith": { "type": "number" },
+            "family": { "type": "number" },
+            "wealth": { "type": "number" },
+            "knowledge": { "type": "number" },
+            "strength": { "type": "number" },
+            "harmony": { "type": "number" },
+            "community": { "type": "number" },
+            "loyalty": { "type": "number" },
+            "justice": { "type": "number" },
+            "beauty": { "type": "number" },
+            "ambition": { "type": "number" },
+            "hospitality": { "type": "number" },
+            "curiosity": { "type": "number" },
+            "discipline": { "type": "number" },
+            "compassion": { "type": "number" },
+            "glory": { "type": "number" },
+            "nature": { "type": "number" },
+            "craftsmanship": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "socialStructures": {
+          "type": "object",
+          "properties": {
+            "caste": { "type": "number" },
+            "class": { "type": "number" },
+            "egalitarian": { "type": "number" },
+            "clan": { "type": "number" },
+            "guild_based": { "type": "number" },
+            "meritocratic": { "type": "number" },
+            "feudal": { "type": "number" },
+            "hive": { "type": "number" },
+            "religious_hierarchy": { "type": "number" },
+            "wealth_tiers": { "type": "number" },
+            "age_hierarchy": { "type": "number" },
+            "communal": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "governingBodies": {
+          "type": "object",
+          "properties": {
+            "mayor": { "type": "number" },
+            "council": { "type": "number" },
+            "noble_lord": { "type": "number" },
+            "military_governor": { "type": "number" },
+            "guild_council": { "type": "number" },
+            "elders": { "type": "number" },
+            "corporate_board": { "type": "number" },
+            "high_priest": { "type": "number" },
+            "assembly": { "type": "number" },
+            "warlord": { "type": "number" },
+            "appointed_administrator": { "type": "number" },
+            "ai_steward": { "type": "number" },
+            "crime_boss": { "type": "number" },
+            "collective": { "type": "number" }
+          },
+          "additionalProperties": false,
+          "description": "Default governing bodies for settlements in a country of this type."
+        }
+      },
+      "required": [
+        "freedom",
+        "governingBodies",
+        "law",
+        "rulerTitles",
+        "socialStructures",
+        "stability",
+        "stateNouns",
+        "structures",
+        "values",
+        "weight"
+      ],
+      "additionalProperties": false
+    },
+    "Constraints": {
+      "type": "object",
+      "properties": {
+        "minTech": { "type": "number" },
+        "maxTech": { "type": "number" },
+        "planetTypes": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/PlanetType" },
+          "description": "Entry is allowed only on these planet types."
+        },
+        "excludePlanetTypes": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/PlanetType" },
+          "description": "Entry is never used on these planet types."
+        },
+        "anyBiome": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Biome" },
+          "description": "At least one of these biomes must be present."
+        },
+        "requiresAtmosphere": {
+          "type": "boolean",
+          "description": "Planet must have an atmosphere of at least thin pressure."
+        },
+        "pressures": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/AtmospherePressure" },
+          "description": "Atmospheric pressure must be one of these."
+        },
+        "requiresLiquidWater": { "type": "boolean", "description": "Planet must have liquid surface water." },
+        "biospheres": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Biosphere" },
+          "description": "Planet biosphere must be one of these."
+        },
+        "minMeanTemp": { "type": "number" },
+        "maxMeanTemp": { "type": "number" },
+        "minSize": { "$ref": "#/definitions/SizeClass" },
+        "requiresNatives": { "type": "boolean" },
+        "requiresColonists": { "type": "boolean" },
+        "origins": { "type": "array", "items": { "$ref": "#/definitions/SettlementOrigin" } },
+        "requiresPrecursors": { "type": "boolean" },
+        "governments": { "type": "array", "items": { "$ref": "#/definitions/GovernmentType" } },
+        "requiresAbility": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/SpecialAbilityType" },
+          "description": "The planet must have at least one of these special abilities."
+        },
+        "bodyPlans": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/BodyPlan" },
+          "description": "At least one present species must have one of these body plans."
+        },
+        "minConnectivity": {
+          "$ref": "#/definitions/GalacticConnectivity",
+          "description": "Minimum galactic connectivity."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Tags that restrict where a content entry may be used. Every field is optional, and a field only applies when the generator supplies the matching context value. Generators filter pools with `meets()`."
+    },
+    "PlanetType": {
+      "type": "string",
+      "enum": [
+        "terrestrial",
+        "ocean",
+        "archipelago",
+        "desert",
+        "arctic",
+        "tundra",
+        "jungle",
+        "swamp",
+        "savanna",
+        "steppe",
+        "mountainous",
+        "volcanic",
+        "barren",
+        "toxic",
+        "storm",
+        "tidally_locked",
+        "garden",
+        "fungal",
+        "ash",
+        "glass",
+        "moon_world",
+        "ecumenopolis",
+        "crystal",
+        "hollow",
+        "shattered",
+        "living",
+        "machine"
+      ]
+    },
+    "Biome": {
+      "type": "string",
+      "enum": [
+        "ocean",
+        "desert",
+        "tundra",
+        "savanna",
+        "steppe",
+        "shallow_sea",
+        "reef",
+        "coast",
+        "temperate_forest",
+        "rainforest",
+        "boreal_forest",
+        "grassland",
+        "dunes",
+        "badlands",
+        "salt_flats",
+        "ice_sheet",
+        "mountains",
+        "highlands",
+        "wetland",
+        "volcanic_fields",
+        "ash_wastes",
+        "caverns",
+        "crystal_fields",
+        "fungal_forest",
+        "toxic_marsh",
+        "glass_plains",
+        "storm_plains",
+        "floating_isles",
+        "flesh_plains",
+        "machine_wastes",
+        "urban_sprawl",
+        "shard_fields"
+      ]
+    },
+    "AtmospherePressure": { "type": "string", "enum": ["none", "trace", "thin", "standard", "dense", "crushing"] },
+    "Biosphere": {
+      "type": "string",
+      "enum": ["none", "exotic", "microbial", "sparse", "complex", "lush", "synthetic", "dying"]
+    },
+    "SizeClass": { "type": "string", "enum": ["tiny", "small", "medium", "large", "huge"] },
+    "SettlementOrigin": { "type": "string", "enum": ["native", "mixed", "colonial", "lost_colony"] },
+    "GovernmentType": {
+      "type": "string",
+      "enum": [
+        "absolute_monarchy",
+        "constitutional_monarchy",
+        "elective_monarchy",
+        "theocracy",
+        "republic",
+        "democracy",
+        "direct_democracy",
+        "oligarchy",
+        "plutocracy",
+        "corporate_state",
+        "military_junta",
+        "dictatorship",
+        "technocracy",
+        "meritocracy",
+        "tribal_confederacy",
+        "clan_council",
+        "feudal_realm",
+        "merchant_republic",
+        "gerontocracy",
+        "colonial_administration",
+        "raider_kingdom",
+        "anarcho_commune",
+        "hive_council",
+        "ai_administration",
+        "psionic_conclave",
+        "oracle_rule"
+      ]
+    },
+    "SpecialAbilityType": {
+      "type": "string",
+      "enum": [
+        "psionics",
+        "precognition",
+        "telepathy",
+        "biokinesis",
+        "technopathy",
+        "empathic_bonding",
+        "weather_sense",
+        "beast_speech",
+        "longevity",
+        "regeneration",
+        "shapeshifting",
+        "dream_walking",
+        "gravity_shaping",
+        "light_weaving",
+        "void_sight"
+      ]
+    },
+    "BodyPlan": {
+      "type": "string",
+      "enum": [
+        "colonial",
+        "humanoid",
+        "quadruped",
+        "avian",
+        "insectoid",
+        "serpentine",
+        "cephalopod",
+        "amorphous",
+        "crystalline",
+        "mechanical",
+        "plantlike",
+        "floating"
+      ]
+    },
+    "GalacticConnectivity": {
+      "type": "string",
+      "enum": ["uncontacted", "quarantined", "isolated", "peripheral", "connected", "hub"]
+    },
+    "MilitaryDoctrineDef": {
+      "type": "object",
+      "properties": {
+        "weight": { "type": "number" },
+        "constraints": { "$ref": "#/definitions/Constraints" },
+        "strength": { "type": "number", "description": "Multiplier on military strength." }
+      },
+      "required": ["strength", "weight"],
+      "additionalProperties": false
+    }
+  }
+}

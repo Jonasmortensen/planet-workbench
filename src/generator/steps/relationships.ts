@@ -1,11 +1,11 @@
 import { CONFIG } from '../config';
 import {
-  ATTITUDE_THRESHOLDS, GOVERNMENT_FAMILY, ORG_AFFINITY, RELIGION_KIND_TABLE, RELATIONSHIP_NOTE_TABLE, SAME_TYPE_RIVALRY,
+  ATTITUDE_THRESHOLDS, GOVERNMENT_FAMILY, ORG_AFFINITY, RELATIONSHIP_INVERSE, RELATIONSHIP_NOTE_TABLE, RELIGION_KIND_TABLE, SAME_TYPE_RIVALRY,
 } from '../content';
 import type { Rng } from '../rng';
 import type { Country, Npc, Organization, PlanetBundle, Relation } from '../types/entities';
 import {
-  RELATIONSHIP_INVERSE, RELATIONSHIP_NOTES, STABILITY_LEVELS,
+  RELATIONSHIP_NOTES, STABILITY_LEVELS,
   type Attitude, type RelationReason, type RelationshipType,
 } from '../types/enums';
 import { fullName } from './npcFactory';

@@ -1,0 +1,266 @@
+{
+  "$id": "config.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/GeneratorConfig",
+  "definitions": {
+    "GeneratorConfig": {
+      "type": "object",
+      "properties": {
+        "$schema": { "type": "string" },
+        "spaceflightTech": {
+          "type": "number",
+          "description": "Tech level at which a people can travel and trade between worlds (6 = early spaceflight)."
+        },
+        "countryCount": {
+          "type": "object",
+          "properties": {
+            "unified": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "federation": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "rival_powers": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "fragmented": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "anarchic": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+          },
+          "required": ["unified", "federation", "rival_powers", "fragmented", "anarchic"],
+          "additionalProperties": false,
+          "description": "Country count range per political structure."
+        },
+        "planet": {
+          "type": "object",
+          "properties": {
+            "historyEvents": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "notableFeatures": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "resources": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "hazards": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "exports": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "imports": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "maxLanguages": { "type": "number", "description": "Languages on the planet (before dominance filtering)." },
+            "religions": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+          },
+          "required": [
+            "historyEvents",
+            "notableFeatures",
+            "resources",
+            "hazards",
+            "exports",
+            "imports",
+            "maxLanguages",
+            "religions"
+          ],
+          "additionalProperties": false
+        },
+        "deviation": {
+          "type": "object",
+          "properties": {
+            "gravity": { "type": "number" },
+            "atmosphereRetention": { "type": "number" },
+            "liquidWater": { "type": "number" },
+            "biosphere": { "type": "number" },
+            "rotation": { "type": "number" }
+          },
+          "required": ["gravity", "atmosphereRetention", "liquidWater", "biosphere", "rotation"],
+          "additionalProperties": false,
+          "description": "Chance that a physical roll ignores its usual constraints (produces an anomaly)."
+        },
+        "country": {
+          "type": "object",
+          "properties": {
+            "biomes": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "values": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "customs": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "industries": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "keyEvents": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "dialectChance": {
+              "type": "number",
+              "description": "Chance a country speaks its own dialect, distinct from the planet's languages."
+            },
+            "localFaithChance": { "type": "number", "description": "Chance a country has a local faith of its own." },
+            "techDeviationChance": {
+              "type": "number",
+              "description": "Chance a country's tech level deviates from the planet's."
+            },
+            "maxLanguages": { "type": "number" },
+            "maxReligions": { "type": "number" }
+          },
+          "required": [
+            "biomes",
+            "values",
+            "customs",
+            "industries",
+            "keyEvents",
+            "dialectChance",
+            "localFaithChance",
+            "techDeviationChance",
+            "maxLanguages",
+            "maxReligions"
+          ],
+          "additionalProperties": false
+        },
+        "settlement": {
+          "type": "object",
+          "properties": {
+            "perCountry": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "districts": {
+              "type": "object",
+              "additionalProperties": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+              "description": "Districts by settlement size (1..5)."
+            },
+            "pois": {
+              "type": "object",
+              "additionalProperties": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+              "description": "Points of interest by settlement size (1..5)."
+            },
+            "urbanFraction": {
+              "type": "array",
+              "items": { "type": "number" },
+              "description": "Fraction of a country's population living in its notable settlements, by tech level."
+            },
+            "keyEvents": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+          },
+          "required": ["perCountry", "districts", "pois", "urbanFraction", "keyEvents"],
+          "additionalProperties": false
+        },
+        "leaders": {
+          "type": "object",
+          "properties": {
+            "overlapChance": {
+              "type": "number",
+              "description": "Chance to reuse an existing leader for a new leadership slot (spec: 10 to 15%)."
+            },
+            "maxLeads": { "type": "number", "description": "Maximum leadership roles one NPC can hold." },
+            "livesAtHeadquarters": {
+              "type": "number",
+              "description": "Chance an organization leader lives in its headquarters."
+            },
+            "royalHouseChance": { "type": "number", "description": "Chance a monarchy has a royal noble house." }
+          },
+          "required": ["overlapChance", "maxLeads", "livesAtHeadquarters", "royalHouseChance"],
+          "additionalProperties": false
+        },
+        "notables": {
+          "type": "object",
+          "properties": {
+            "perSettlement": {
+              "type": "object",
+              "additionalProperties": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+              "description": "Notable NPCs per settlement, by settlement size (1..5)."
+            },
+            "joinOrgChance": { "type": "number" },
+            "currentEventChance": { "type": "number" },
+            "epithetChance": { "type": "number" }
+          },
+          "required": ["perSettlement", "joinOrgChance", "currentEventChance", "epithetChance"],
+          "additionalProperties": false
+        },
+        "places": {
+          "type": "object",
+          "properties": {
+            "wild": {
+              "type": "object",
+              "properties": {
+                "base": { "type": "number" },
+                "ruinBoost": { "type": "number" },
+                "precursorBoost": { "type": "number" },
+                "distance": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+                "greater": { "type": "number" }
+              },
+              "required": ["base", "ruinBoost", "precursorBoost", "distance", "greater"],
+              "additionalProperties": false,
+              "description": "Abandoned and forgotten places outside settlements, per settlement: base expected count, plus more around ruinous settlements and on worlds the precursors left behind. They lie distance (planet units) away; greater is the chance one is a step more significant than its type."
+            },
+            "atWork": {
+              "type": "number",
+              "description": "Chance an NPC is at work rather than home, before adjustments (elders and nobles stay home more)."
+            },
+            "leaderAtWork": { "type": "number", "description": "The same for NPCs who publicly lead something." },
+            "ownsBusiness": {
+              "type": "number",
+              "description": "Chance an NPC whose occupation runs a business owns their own place."
+            },
+            "reuseVenue": {
+              "type": "number",
+              "description": "Chance to share an existing place of a fitting type instead of opening another."
+            },
+            "surprising": {
+              "type": "object",
+              "properties": {
+                "base": { "type": "number" },
+                "perWeight": { "type": "number" },
+                "max": { "type": "number" }
+              },
+              "required": ["base", "perWeight", "max"],
+              "additionalProperties": false,
+              "description": "Chance of a surprising location for an NPC whose data offers one: base + perWeight x (total weight of their options), capped. Tuned for 20 to 30% overall."
+            },
+            "npcTreasure": {
+              "type": "object",
+              "properties": {
+                "base": { "type": "number" },
+                "perScore": { "type": "number" },
+                "max": { "type": "number" }
+              },
+              "required": ["base", "perScore", "max"],
+              "additionalProperties": false,
+              "description": "NPC-carried treasures: chance = base + perScore x power score, capped. Tuned for 10 to 20% of NPCs."
+            }
+          },
+          "required": ["wild", "atWork", "leaderAtWork", "ownsBusiness", "reuseVenue", "surprising", "npcTreasure"],
+          "additionalProperties": false
+        },
+        "relationships": {
+          "type": "object",
+          "properties": {
+            "distantCountryRelation": {
+              "type": "number",
+              "description": "Chance two non-neighboring countries have a relation at all."
+            },
+            "maxPerNpc": { "type": "number", "description": "Target relationships per NPC (soft cap)." },
+            "familyChance": { "type": "number" },
+            "leaderLinkChance": { "type": "number" },
+            "randomLinks": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+          },
+          "required": ["distantCountryRelation", "maxPerNpc", "familyChance", "leaderLinkChance", "randomLinks"],
+          "additionalProperties": false
+        },
+        "rumors": {
+          "type": "object",
+          "properties": {
+            "planet": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "country": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "settlement": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "organization": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "leader": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "notable": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+          },
+          "required": ["planet", "country", "settlement", "organization", "leader", "notable"],
+          "additionalProperties": false,
+          "description": "Rumors per entity."
+        },
+        "nativeSapientsChance": {
+          "type": "object",
+          "properties": {
+            "rich": { "type": "number", "description": "Biosphere complex, lush, exotic or synthetic." },
+            "poor": { "type": "number", "description": "Any other biosphere with life." }
+          },
+          "required": ["rich", "poor"],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "spaceflightTech",
+        "countryCount",
+        "planet",
+        "deviation",
+        "country",
+        "settlement",
+        "leaders",
+        "notables",
+        "places",
+        "relationships",
+        "rumors",
+        "nativeSapientsChance"
+      ],
+      "additionalProperties": false,
+      "description": "Generator tuning: counts and probabilities, loaded from content/config.json. Content (what values exist and how common they are) lives in the other content files; this controls how much of it each planet gets."
+    }
+  }
+}

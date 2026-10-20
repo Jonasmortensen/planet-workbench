@@ -1,4 +1,5 @@
 import { CULTURE_VALUE_TABLE, CURRENT_EVENT_TABLE, FACTION_TABLE } from '../content';
+import { DISPOSITION_TONE } from '../content/prose/lexicon';
 import {
   AGE_ADJ, ANOMALY_PHRASE, APPEARANCE_PHRASE, ATMOSPHERE_ADJ, ATTITUDE_PHRASE, BIOME_PHRASE, BIOSPHERE_SENTENCES, CLOTHING_PHRASE,
   CURRENT_EVENT_PHRASE, DISPOSITION_PHRASE, DISTRICT_FLAVOR, DOCTRINE_PHRASE, ORG_STRUCTURE_PHRASE, EVENT_NOUN, GOVERNMENT_NOUN, LEGALITY_PHRASE, LIFE_EVENT_CLAUSE,
@@ -206,10 +207,6 @@ function renderOrg(b: PlanetBundle, rng: Rng, o: Organization): void {
 
 // ---------------------------------------------------------------------------
 
-const TONE: Record<string, 'cold' | 'neutral' | 'warm'> = {
-  hostile: 'cold', suspicious: 'cold', wary: 'cold', neutral: 'neutral', curious: 'neutral', friendly: 'warm', welcoming: 'warm',
-};
-
 function renderNpc(b: PlanetBundle, rng: Rng, n: Npc, events: ReturnType<typeof eventIndex>): void {
   const s = b.settlements[n.settlement_id];
   const country = b.countries[s.country_id];
@@ -239,7 +236,7 @@ function renderNpc(b: PlanetBundle, rng: Rng, n: Npc, events: ReturnType<typeof 
   };
   const facts = {
     category: publicLead ? 'leader' : 'notable', has_org: yes(orgs.length > 0), has_faith: yes(!!n.religion_or_ideology),
-    tone: TONE[n.disposition_to_outsiders], speech: n.speech_style,
+    tone: DISPOSITION_TONE[n.disposition_to_outsiders], speech: n.speech_style,
   };
   const ctx: RenderContext = { facts, slots, plural: pr.plural };
 
