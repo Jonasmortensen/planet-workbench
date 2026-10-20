@@ -37,13 +37,7 @@
             "religions": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
           },
           "required": [
-            "historyEvents",
-            "notableFeatures",
-            "resources",
-            "hazards",
-            "exports",
-            "imports",
-            "maxLanguages",
+            "historyEvents", "notableFeatures", "resources", "hazards", "exports", "imports", "maxLanguages",
             "religions"
           ],
           "additionalProperties": false
@@ -82,16 +76,8 @@
             "maxReligions": { "type": "number" }
           },
           "required": [
-            "biomes",
-            "values",
-            "customs",
-            "industries",
-            "keyEvents",
-            "dialectChance",
-            "localFaithChance",
-            "techDeviationChance",
-            "maxLanguages",
-            "maxReligions"
+            "biomes", "values", "customs", "industries", "keyEvents", "dialectChance", "localFaithChance",
+            "techDeviationChance", "maxLanguages", "maxReligions"
           ],
           "additionalProperties": false
         },
@@ -246,18 +232,8 @@
         }
       },
       "required": [
-        "spaceflightTech",
-        "countryCount",
-        "planet",
-        "deviation",
-        "country",
-        "settlement",
-        "leaders",
-        "notables",
-        "places",
-        "relationships",
-        "rumors",
-        "nativeSapientsChance"
+        "spaceflightTech", "countryCount", "planet", "deviation", "country", "settlement", "leaders", "notables",
+        "places", "relationships", "rumors", "nativeSapientsChance"
       ],
       "additionalProperties": false,
       "description": "Generator tuning: counts and probabilities, loaded from content/config.json. Content (what values exist and how common they are) lives in the other content files; this controls how much of it each planet gets."

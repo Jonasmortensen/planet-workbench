@@ -1,17 +1,8 @@
 {
   "$schema": "../schemas/world/civilization.schema.json",
   "tech_level_labels": [
-    "Stone age",
-    "Bronze age",
-    "Iron age",
-    "Age of sail",
-    "Industrial",
-    "Information age",
-    "Early spaceflight",
-    "Interplanetary",
-    "Interstellar",
-    "Advanced interstellar",
-    "Post-scarcity"
+    "Stone age", "Bronze age", "Iron age", "Age of sail", "Industrial", "Information age", "Early spaceflight",
+    "Interplanetary", "Interstellar", "Advanced interstellar", "Post-scarcity"
   ],
   "tech_weights_by_origin": {
     "native": [3, 4, 5, 5, 4, 3, 2, 1.5, 1, 0.4, 0.1],

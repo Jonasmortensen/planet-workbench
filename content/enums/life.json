@@ -1,0 +1,51 @@
+{
+  "$schema": "../schemas/enums.schema.json",
+  "title": "Planet: life",
+  "enums": {
+    "biosphere_types": {
+      "type": "Biosphere",
+      "ordered": false,
+      "extensible": true,
+      "values": ["none", "microbial", "sparse", "complex", "lush", "exotic", "synthetic", "dying"]
+    },
+    "biology_types": {
+      "type": "Biology",
+      "ordered": false,
+      "extensible": true,
+      "values": ["carbon", "silicon", "synthetic", "fungal", "crystalline", "energy", "gaseous", "symbiotic"]
+    },
+    "body_plans": {
+      "type": "BodyPlan",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "humanoid", "quadruped", "avian", "insectoid", "serpentine", "cephalopod", "amorphous", "colonial",
+        "crystalline", "mechanical", "plantlike", "floating"
+      ]
+    },
+    "gender_systems": {
+      "type": "GenderSystem",
+      "ordered": false,
+      "extensible": false,
+      "values": ["binary", "varied", "none", "multiple", "fluid"]
+    },
+    "genders": {
+      "type": "Gender",
+      "ordered": false,
+      "extensible": false,
+      "values": ["female", "male", "nonbinary", "none", "other"]
+    },
+    "species_origins": {
+      "type": "SpeciesOrigin",
+      "ordered": false,
+      "extensible": false,
+      "values": ["galactic", "native"]
+    },
+    "settlement_origins": {
+      "type": "SettlementOrigin",
+      "ordered": false,
+      "extensible": false,
+      "values": ["native", "mixed", "colonial", "lost_colony"]
+    }
+  }
+}

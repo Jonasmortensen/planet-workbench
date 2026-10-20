@@ -165,37 +165,13 @@
     { "pattern": "Ever {value1}", "weight": 1 }
   ],
   "flag_colors": [
-    "crimson",
-    "gold",
-    "white",
-    "black",
-    "azure",
-    "emerald",
-    "violet",
-    "silver",
-    "amber",
-    "ochre",
-    "teal",
-    "scarlet",
-    "ivory",
-    "indigo",
-    "rust",
-    "sky blue",
-    "forest green",
-    "gray",
-    "copper",
-    "rose"
+    "crimson", "gold", "white", "black", "azure", "emerald", "violet", "silver", "amber", "ochre", "teal", "scarlet",
+    "ivory", "indigo", "rust", "sky blue", "forest green", "gray", "copper", "rose"
   ],
   "flag_layouts": [
-    "a field of {c1}",
-    "horizontal bands of {c1} and {c2}",
-    "vertical bands of {c1} and {c2}",
-    "a {c1} field split diagonally with {c2}",
-    "a {c1} field with a {c2} border",
-    "quarters of {c1} and {c2}",
-    "a {c1} field with a {c2} chevron",
-    "a {c1} disc on {c2}",
-    "three stripes of {c1}, {c2} and {c1}",
+    "a field of {c1}", "horizontal bands of {c1} and {c2}", "vertical bands of {c1} and {c2}",
+    "a {c1} field split diagonally with {c2}", "a {c1} field with a {c2} border", "quarters of {c1} and {c2}",
+    "a {c1} field with a {c2} chevron", "a {c1} disc on {c2}", "three stripes of {c1}, {c2} and {c1}",
     "a {c1} cross on {c2}"
   ],
   "flag_emblems": {
@@ -207,18 +183,7 @@
     "nature": ["tree", "leaf", "wave", "mountain", "beast", "sun"]
   },
   "currency_nouns": [
-    "Mark",
-    "Crown",
-    "Shell",
-    "Bit",
-    "Scrip",
-    "Ring",
-    "Talent",
-    "Bar",
-    "Credit",
-    "Chit",
-    "Weight",
-    "Stamp"
+    "Mark", "Crown", "Shell", "Bit", "Scrip", "Ring", "Talent", "Bar", "Credit", "Chit", "Weight", "Stamp"
   ],
   "currency_patterns": [
     { "pattern": "{root}", "weight": 4 },

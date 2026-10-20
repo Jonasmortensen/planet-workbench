@@ -154,20 +154,8 @@
       "size": 2,
       "pop": { "fixed": [200, 40000] },
       "biomes": [
-        "mountains",
-        "highlands",
-        "badlands",
-        "caverns",
-        "desert",
-        "volcanic_fields",
-        "ice_sheet",
-        "crystal_fields",
-        "salt_flats",
-        "machine_wastes",
-        "shard_fields",
-        "glass_plains",
-        "ash_wastes",
-        "tundra"
+        "mountains", "highlands", "badlands", "caverns", "desert", "volcanic_fields", "ice_sheet", "crystal_fields",
+        "salt_flats", "machine_wastes", "shard_fields", "glass_plains", "ash_wastes", "tundra"
       ],
       "constraints": { "minTech": 3 },
       "governingBodies": { "corporate_board": 4, "appointed_administrator": 2, "council": 1 },

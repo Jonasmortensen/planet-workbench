@@ -24,18 +24,8 @@
             "map": { "$ref": "#/definitions/TreasureCategoryDef" }
           },
           "required": [
-            "wealth",
-            "knowledge",
-            "weapon",
-            "armor",
-            "artifact",
-            "technology",
-            "resource",
-            "relic",
-            "intel",
-            "leverage",
-            "access",
-            "map"
+            "wealth", "knowledge", "weapon", "armor", "artifact", "technology", "resource", "relic", "intel", "leverage",
+            "access", "map"
           ],
           "additionalProperties": false
         },
@@ -149,27 +139,10 @@
             "relic_possession": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } }
           },
           "required": [
-            "smuggling",
-            "secret_leadership",
-            "hidden_identity",
-            "affair",
-            "past_crime",
-            "crippling_debt",
-            "forbidden_faith",
-            "double_agent",
-            "illegitimate_child",
-            "stolen_wealth",
-            "false_credentials",
-            "addiction",
-            "murder",
-            "forbidden_power",
-            "offworld_heritage",
-            "cowardice",
-            "blackmailed",
-            "true_loyalty",
-            "hidden_illness",
-            "prophecy_knowledge",
-            "relic_possession"
+            "smuggling", "secret_leadership", "hidden_identity", "affair", "past_crime", "crippling_debt",
+            "forbidden_faith", "double_agent", "illegitimate_child", "stolen_wealth", "false_credentials", "addiction",
+            "murder", "forbidden_power", "offworld_heritage", "cowardice", "blackmailed", "true_loyalty",
+            "hidden_illness", "prophecy_knowledge", "relic_possession"
           ],
           "additionalProperties": false,
           "description": "Leverage: evidence of an NPC's secret. {npc} is the NPC, {target} the secret's target if any."
@@ -266,20 +239,9 @@
         }
       },
       "required": [
-        "treasure_table",
-        "treasure_epithets",
-        "treasure_nouns",
-        "physical_name_patterns",
-        "wealth_name_patterns",
-        "relic_name_patterns",
-        "resource_name_patterns",
-        "leverage_names",
-        "intel_names",
-        "knowledge_names",
-        "access_names",
-        "map_names",
-        "ability_treasure_names",
-        "possession_treasure"
+        "treasure_table", "treasure_epithets", "treasure_nouns", "physical_name_patterns", "wealth_name_patterns",
+        "relic_name_patterns", "resource_name_patterns", "leverage_names", "intel_names", "knowledge_names",
+        "access_names", "map_names", "ability_treasure_names", "possession_treasure"
       ],
       "additionalProperties": false,
       "description": "Shape of content/society/treasures.json."
@@ -313,18 +275,8 @@
     "TreasureCategory": {
       "type": "string",
       "enum": [
-        "wealth",
-        "knowledge",
-        "weapon",
-        "armor",
-        "artifact",
-        "technology",
-        "resource",
-        "relic",
-        "intel",
-        "leverage",
-        "access",
-        "map"
+        "wealth", "knowledge", "weapon", "armor", "artifact", "technology", "resource", "relic", "intel", "leverage",
+        "access", "map"
       ]
     }
   }

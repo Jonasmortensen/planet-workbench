@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import Ajv from 'ajv';
 import { describe, expect, it } from 'vitest';
-import { renderEnumsTs } from '../scripts/content/enums';
+import { readEnumFiles, renderEnumsTs } from '../scripts/content/enums';
 import { CONTENT_SCHEMAS, buildSchemas } from '../scripts/content/schemas';
 import { CONTENT_FILES } from '../src/generator/content/files';
 import { formatContent } from '../src/generator/content/format';
@@ -12,13 +12,14 @@ import { STAR_SYSTEM_PATTERNS } from '../src/generator/content';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const read = (path: string) => readFileSync(resolve(ROOT, path), 'utf8');
-const manifest = JSON.parse(read('content/manifest.json')) as { files: string[]; enums: string };
-const allFiles = ['enums', ...manifest.files];
+const manifest = JSON.parse(read('content/manifest.json')) as { files: string[]; enums: string[] };
+const allFiles = [...manifest.enums, ...manifest.files];
+const schemaOf = (file: string) => (file.startsWith('enums/') ? 'enums' : file);
 
 describe('content files', () => {
   it('manifest, static imports and schema list name the same files', () => {
     expect(Object.keys(CONTENT_FILES)).toEqual(manifest.files);
-    expect(Object.keys(CONTENT_SCHEMAS).sort()).toEqual([...allFiles].sort());
+    expect(Object.keys(CONTENT_SCHEMAS).sort()).toEqual(['enums', ...manifest.files].sort());
     for (const f of allFiles) expect(existsSync(resolve(ROOT, `content/${f}.json`)), f).toBe(true);
   });
 
@@ -31,9 +32,11 @@ describe('content files', () => {
 
   it('every file validates against its schema', () => {
     const ajv = new Ajv({ allErrors: true, strict: false });
+    const validators = new Map<string, ReturnType<typeof ajv.compile>>();
     for (const f of allFiles) {
-      const schema = JSON.parse(read(`content/schemas/${f}.schema.json`));
-      const validate = ajv.compile(schema);
+      const name = schemaOf(f);
+      if (!validators.has(name)) validators.set(name, ajv.compile(JSON.parse(read(`content/schemas/${name}.schema.json`))));
+      const validate = validators.get(name)!;
       const ok = validate(JSON.parse(read(`content/${f}.json`)));
       expect(ok ? [] : validate.errors!.slice(0, 5), f).toEqual([]);
     }
@@ -48,15 +51,21 @@ describe('content files', () => {
     }
   });
 
-  it('enum values are unique within each enum', () => {
-    const { enums } = JSON.parse(read('content/enums.json')) as { enums: Record<string, { values: string[] }> };
-    for (const [k, e] of Object.entries(enums)) expect(new Set(e.values).size, k).toBe(e.values.length);
+  it('enum names are unique, and values are unique within each enum', () => {
+    const names = new Set<string>();
+    for (const file of readEnumFiles(read)) {
+      for (const [k, e] of Object.entries(file.enums)) {
+        expect(names.has(k), `${k} is defined twice`).toBe(false);
+        names.add(k);
+        expect(new Set(e.values).size, k).toBe(e.values.length);
+      }
+    }
   });
 });
 
 describe('generated code', () => {
   it('src/generator/types/enums.ts is up to date (npm run content:build)', () => {
-    expect(read('src/generator/types/enums.ts')).toBe(renderEnumsTs(JSON.parse(read('content/enums.json'))));
+    expect(read('src/generator/types/enums.ts')).toBe(renderEnumsTs(readEnumFiles(read)));
   });
 
   it('content/schemas are up to date (npm run content:build)', () => {

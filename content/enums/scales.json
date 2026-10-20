@@ -1,0 +1,96 @@
+{
+  "$schema": "../schemas/enums.schema.json",
+  "title": "Shared scales",
+  "enums": {
+    "wealth_levels": {
+      "type": "WealthLevel",
+      "ordered": true,
+      "extensible": false,
+      "values": ["destitute", "poor", "modest", "comfortable", "wealthy", "opulent"]
+    },
+    "stability_levels": {
+      "type": "StabilityLevel",
+      "ordered": true,
+      "extensible": false,
+      "values": ["collapsing", "volatile", "unstable", "tense", "stable", "secure"]
+    },
+    "law_levels": {
+      "type": "LawLevel",
+      "ordered": true,
+      "extensible": false,
+      "values": ["lawless", "lax", "moderate", "strict", "oppressive", "absolute"]
+    },
+    "freedom_levels": {
+      "type": "FreedomLevel",
+      "ordered": true,
+      "extensible": false,
+      "values": ["subjugated", "restricted", "guarded", "moderate", "free", "unbounded"]
+    },
+    "danger_levels": {
+      "type": "DangerLevel",
+      "ordered": true,
+      "extensible": false,
+      "values": ["safe", "low", "moderate", "high", "deadly", "extreme"]
+    },
+    "corruption_levels": {
+      "type": "CorruptionLevel",
+      "ordered": true,
+      "extensible": false,
+      "values": ["none", "low", "moderate", "high", "rampant"]
+    },
+    "military_strengths": {
+      "type": "MilitaryStrength",
+      "ordered": true,
+      "extensible": false,
+      "values": ["negligible", "weak", "modest", "strong", "formidable", "overwhelming"]
+    },
+    "garrison_strengths": {
+      "type": "GarrisonStrength",
+      "ordered": true,
+      "extensible": false,
+      "values": ["none", "token", "light", "moderate", "heavy", "fortress"]
+    },
+    "market_sizes": {
+      "type": "MarketSize",
+      "ordered": true,
+      "extensible": false,
+      "values": ["none", "tiny", "small", "medium", "large", "vast"]
+    },
+    "influence_levels": {
+      "type": "InfluenceLevel",
+      "ordered": true,
+      "extensible": false,
+      "values": ["negligible", "minor", "moderate", "major", "dominant"]
+    },
+    "org_sizes": {
+      "type": "OrgSize",
+      "ordered": true,
+      "extensible": false,
+      "values": ["tiny", "small", "medium", "large", "massive"]
+    },
+    "abundance_levels": {
+      "type": "Abundance",
+      "ordered": true,
+      "extensible": false,
+      "values": ["scarce", "modest", "plentiful", "abundant"]
+    },
+    "severity_levels": {
+      "type": "Severity",
+      "ordered": true,
+      "extensible": false,
+      "values": ["minor", "moderate", "severe", "catastrophic"]
+    },
+    "prevalence_levels": {
+      "type": "Prevalence",
+      "ordered": true,
+      "extensible": false,
+      "values": ["rare", "uncommon", "common", "universal"]
+    },
+    "connectivity_levels": {
+      "type": "GalacticConnectivity",
+      "ordered": true,
+      "extensible": false,
+      "values": ["uncontacted", "quarantined", "isolated", "peripheral", "connected", "hub"]
+    }
+  }
+}

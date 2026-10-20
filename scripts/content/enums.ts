@@ -1,24 +1,26 @@
 /**
- * content/enums.json is the source of every enum. This module renders it as
+ * content/enums/*.json (one file per category, listed in the manifest) are
+ * the source of every enum. This module renders them as
  * src/generator/types/enums.ts so TypeScript gets literal union types; a
- * test fails when the generated file is stale (`npm run content:enums`).
+ * test fails when the generated file is stale (`npm run content:build`).
  */
 
 export interface EnumDef {
   /** TypeScript union type name. */
   type: string;
-  /** Section heading the enum is listed under. */
-  group: string;
   /** Index order is meaningful (a scale, low to high unless the comment says otherwise). */
   ordered: boolean;
-  /** Safe to add values from content alone; false when code refers to values by name. */
+  /** Safe to add values from content alone; false when code gives specific values their meaning. */
   extensible: boolean;
   comment?: string;
   values: string[];
 }
 
+/** One category of enums. */
 export interface EnumsFile {
   $schema?: string;
+  /** Category heading, shown as a section in the generated code. */
+  title: string;
   enums: Record<string, EnumDef>;
 }
 
@@ -26,7 +28,7 @@ const WIDTH = 120;
 const RULE = `// ${'-'.repeat(75)}`;
 
 const HEADER = `/**
- * GENERATED from content/enums.json by \`npm run content:enums\`. Do not edit.
+ * GENERATED from content/enums/*.json by \`npm run content:build\`. Do not edit.
  *
  * Every enum used for branching logic, as a const array plus a derived union
  * type. Content tables are typed as Record<EnumValue, Def>, and the content
@@ -64,16 +66,21 @@ function constLine(name: string, values: string[]): string {
   return `export const ${name} = e(\n${lines.join('\n')}\n);`;
 }
 
-export function renderEnumsTs(file: EnumsFile): string {
+/** Render the enum files, in manifest order, as one TypeScript module. */
+export function renderEnumsTs(files: EnumsFile[]): string {
   let out = HEADER;
-  let group = '';
-  for (const [key, def] of Object.entries(file.enums)) {
-    if (def.group !== group) {
-      group = def.group;
-      out += `\n${RULE}\n// ${group}\n${RULE}\n`;
+  for (const file of files) {
+    out += `\n${RULE}\n// ${file.title}\n${RULE}\n`;
+    for (const [key, def] of Object.entries(file.enums)) {
+      const name = key.toUpperCase();
+      out += `\n${docComment(def)}${constLine(name, def.values)}\nexport type ${def.type} = Of<typeof ${name}>;\n`;
     }
-    const name = key.toUpperCase();
-    out += `\n${docComment(def)}${constLine(name, def.values)}\nexport type ${def.type} = Of<typeof ${name}>;\n`;
   }
   return out;
+}
+
+/** Read the enum files listed in content/manifest.json, in order. */
+export function readEnumFiles(read: (path: string) => string): EnumsFile[] {
+  const manifest = JSON.parse(read('content/manifest.json')) as { enums: string[] };
+  return manifest.enums.map((f) => JSON.parse(read(`content/${f}.json`)) as EnumsFile);
 }

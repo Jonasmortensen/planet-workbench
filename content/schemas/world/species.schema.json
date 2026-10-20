@@ -537,10 +537,7 @@
         }
       },
       "required": [
-        "galactic_species",
-        "native_biology_by_type",
-        "native_biology_by_biosphere",
-        "native_biology_table",
+        "galactic_species", "native_biology_by_type", "native_biology_by_biosphere", "native_biology_table",
         "species_name_suffixes"
       ],
       "additionalProperties": false,
@@ -616,16 +613,7 @@
         "blurb": { "type": "string" }
       },
       "required": [
-        "weight",
-        "name",
-        "plural",
-        "biology",
-        "body_plan",
-        "gender_system",
-        "lifespan",
-        "comfort",
-        "breathes",
-        "styles",
+        "weight", "name", "plural", "biology", "body_plan", "gender_system", "lifespan", "comfort", "breathes", "styles",
         "blurb"
       ],
       "additionalProperties": false
@@ -637,18 +625,8 @@
     "BodyPlan": {
       "type": "string",
       "enum": [
-        "colonial",
-        "humanoid",
-        "quadruped",
-        "avian",
-        "insectoid",
-        "serpentine",
-        "cephalopod",
-        "amorphous",
-        "crystalline",
-        "mechanical",
-        "plantlike",
-        "floating"
+        "colonial", "humanoid", "quadruped", "avian", "insectoid", "serpentine", "cephalopod", "amorphous",
+        "crystalline", "mechanical", "plantlike", "floating"
       ]
     },
     "GenderSystem": { "type": "string", "enum": ["none", "binary", "varied", "multiple", "fluid"] },

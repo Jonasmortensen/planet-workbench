@@ -70,24 +70,9 @@
         }
       },
       "required": [
-        "label",
-        "description",
-        "onsets",
-        "nuclei",
-        "codas",
-        "syllables",
-        "codaChance",
-        "finalCodaChance",
-        "apostropheChance",
-        "reduplicationChance",
-        "keep",
-        "placeSuffixes",
-        "givenFemale",
-        "givenMale",
-        "givenNeutral",
-        "familySuffixes",
-        "languageSuffixes",
-        "nameOrder"
+        "label", "description", "onsets", "nuclei", "codas", "syllables", "codaChance", "finalCodaChance",
+        "apostropheChance", "reduplicationChance", "keep", "placeSuffixes", "givenFemale", "givenMale", "givenNeutral",
+        "familySuffixes", "languageSuffixes", "nameOrder"
       ],
       "additionalProperties": false,
       "description": "Phonology templates for each language style. A concrete language is built from a style by sampling and re-weighting these pools (see naming/language.ts), so every language of a style sounds related but distinct.\n\nStrings in onsets/nuclei/codas are joined directly; '' means \"empty\"."

@@ -1,5 +1,5 @@
 /**
- * GENERATED from content/enums.json by `npm run content:enums`. Do not edit.
+ * GENERATED from content/enums/*.json by `npm run content:build`. Do not edit.
  *
  * Every enum used for branching logic, as a const array plus a derived union
  * type. Content tables are typed as Record<EnumValue, Def>, and the content
@@ -12,7 +12,7 @@ const e = <T extends string>(...values: T[]) => values as readonly T[];
 type Of<A extends readonly string[]> = A[number];
 
 // ---------------------------------------------------------------------------
-// Shared scales (ordered)
+// Shared scales
 // ---------------------------------------------------------------------------
 
 /** ordered */

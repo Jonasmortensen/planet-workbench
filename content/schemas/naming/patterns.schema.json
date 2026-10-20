@@ -26,13 +26,8 @@
         }
       },
       "required": [
-        "planet_name_patterns",
-        "star_system_patterns",
-        "feature_name_patterns",
-        "moon_name_patterns",
-        "world_government_patterns",
-        "megastructure_name_patterns",
-        "religion_name_patterns"
+        "planet_name_patterns", "star_system_patterns", "feature_name_patterns", "moon_name_patterns",
+        "world_government_patterns", "megastructure_name_patterns", "religion_name_patterns"
       ],
       "additionalProperties": false,
       "description": "Shape of content/naming/patterns.json."

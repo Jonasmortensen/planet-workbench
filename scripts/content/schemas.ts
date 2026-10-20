@@ -8,7 +8,7 @@ import { createGenerator } from 'ts-json-schema-generator';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 
-/** Content file (without .json) to its root type in schema-roots.ts. */
+/** Schema name (content file without .json; `enums` covers every file in content/enums/) to its root type. */
 export const CONTENT_SCHEMAS: Record<string, string> = {
   enums: 'EnumsFile',
   config: 'GeneratorConfig',

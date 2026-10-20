@@ -1,0 +1,54 @@
+{
+  "$schema": "../schemas/enums.schema.json",
+  "title": "History, rumors, relations",
+  "enums": {
+    "historical_event_types": {
+      "type": "HistoricalEventType",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "war", "civil_war", "founding", "colonization", "disaster", "discovery", "revolution", "treaty", "plague",
+        "contact", "collapse", "golden_age", "invasion", "migration", "famine", "schism", "unification", "secession",
+        "assassination", "coup", "reform", "exodus", "awakening", "cataclysm", "renaissance", "uprising", "trade_boom",
+        "persecution", "miracle", "birth", "apprenticeship", "marriage", "loss", "exile", "promotion", "crime",
+        "journey", "conversion", "injury"
+      ]
+    },
+    "event_outcomes": {
+      "type": "EventOutcome",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "victory", "defeat", "stalemate", "prosperity", "devastation", "unification", "division", "independence",
+        "subjugation", "recovery", "transformation", "unresolved", "exodus", "reform", "decline", "survival"
+      ]
+    },
+    "rumor_claims": {
+      "type": "RumorClaim",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "corruption", "affair", "hidden_identity", "treasure", "monster", "conspiracy", "betrayal", "curse", "haunting",
+        "secret_weapon", "smuggling", "assassination_plot", "impostor", "lost_heir", "cult_activity",
+        "alien_infiltration", "forbidden_tech", "hidden_wealth", "illness", "prophecy", "double_agent", "buried_ruins"
+      ]
+    },
+    "attitudes": {
+      "type": "Attitude",
+      "ordered": true,
+      "extensible": false,
+      "comment": "ordered from best to worst",
+      "values": ["allied", "friendly", "neutral", "rival", "hostile", "at_war"]
+    },
+    "relation_reasons": {
+      "type": "RelationReason",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "border_dispute", "trade", "religion", "history", "ideology", "resources", "marriage", "betrayal",
+        "shared_enemy", "debt", "cultural_ties", "competition", "territorial_claim", "refugees", "espionage",
+        "alliance_treaty", "succession", "technology", "piracy"
+      ]
+    }
+  }
+}

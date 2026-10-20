@@ -331,26 +331,8 @@
     { "pattern": "Stand {virtue}", "weight": 1 }
   ],
   "motto_virtues": [
-    "faithful",
-    "vigilant",
-    "free",
-    "true",
-    "loyal",
-    "unbroken",
-    "steadfast",
-    "silent",
-    "patient",
-    "unbowed",
-    "just",
-    "humble",
-    "fearless",
-    "generous",
-    "hungry",
-    "awake",
-    "resolute",
-    "merciful",
-    "proud",
-    "united"
+    "faithful", "vigilant", "free", "true", "loyal", "unbroken", "steadfast", "silent", "patient", "unbowed", "just",
+    "humble", "fearless", "generous", "hungry", "awake", "resolute", "merciful", "proud", "united"
   ],
   "org_counts": {
     "planet": [2, 4],

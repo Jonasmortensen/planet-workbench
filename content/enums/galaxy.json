@@ -1,0 +1,15 @@
+{
+  "$schema": "../schemas/enums.schema.json",
+  "title": "Galaxy",
+  "enums": {
+    "galactic_factions": {
+      "type": "GalacticFaction",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "none", "independent", "concord_of_spheres", "ascendant_hegemony", "free_trade_compact", "lattice_directorate",
+        "ember_throne", "pilgrim_synod", "quiet_covenant", "drift_marches"
+      ]
+    }
+  }
+}

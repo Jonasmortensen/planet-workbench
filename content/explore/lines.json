@@ -212,15 +212,7 @@
     { "topic": "work", "label": "Any work for me?" }
   ],
   "learned_occupations": [
-    "scholar",
-    "archivist",
-    "priest",
-    "prophet",
-    "judge",
-    "diplomat",
-    "explorer",
-    "alchemist",
-    "physician"
+    "scholar", "archivist", "priest", "prophet", "judge", "diplomat", "explorer", "alchemist", "physician"
   ],
   "trader_occupations": ["merchant", "banker", "pilot", "smuggler", "courier", "sailor", "innkeeper"],
   "martial_occupations": ["soldier", "guard", "mercenary", "bounty_hunter"],

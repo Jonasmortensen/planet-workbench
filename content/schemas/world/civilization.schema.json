@@ -104,16 +104,8 @@
             "drift_marches": { "$ref": "#/definitions/FactionDef" }
           },
           "required": [
-            "none",
-            "independent",
-            "concord_of_spheres",
-            "ascendant_hegemony",
-            "free_trade_compact",
-            "lattice_directorate",
-            "ember_throne",
-            "pilgrim_synod",
-            "quiet_covenant",
-            "drift_marches"
+            "none", "independent", "concord_of_spheres", "ascendant_hegemony", "free_trade_compact",
+            "lattice_directorate", "ember_throne", "pilgrim_synod", "quiet_covenant", "drift_marches"
           ],
           "additionalProperties": false
         },
@@ -131,14 +123,8 @@
         }
       },
       "required": [
-        "tech_level_labels",
-        "tech_weights_by_origin",
-        "settlement_origin_weights",
-        "political_structure_table",
-        "connectivity_by_origin",
-        "faction_table",
-        "tech_goods",
-        "density_by_tech"
+        "tech_level_labels", "tech_weights_by_origin", "settlement_origin_weights", "political_structure_table",
+        "connectivity_by_origin", "faction_table", "tech_goods", "density_by_tech"
       ],
       "additionalProperties": false,
       "description": "Shape of content/world/civilization.json."
@@ -216,40 +202,10 @@
     "TradeGood": {
       "type": "string",
       "enum": [
-        "iron",
-        "copper",
-        "rare_earths",
-        "precious_metals",
-        "gemstones",
-        "fresh_water",
-        "timber",
-        "livestock",
-        "spices",
-        "salt",
-        "exotic_matter",
-        "bio_compounds",
-        "stone",
-        "grain",
-        "preserved_food",
-        "luxury_food",
-        "textiles",
-        "fuel",
-        "fusion_fuel",
-        "machinery",
-        "weapons",
-        "medicine",
-        "narcotics",
-        "luxury_goods",
-        "art",
-        "crafts",
-        "data",
-        "starship_parts",
-        "electronics",
-        "crystals",
-        "relics",
-        "labor",
-        "chemicals",
-        "tourism"
+        "iron", "copper", "rare_earths", "precious_metals", "gemstones", "fresh_water", "timber", "livestock", "spices",
+        "salt", "exotic_matter", "bio_compounds", "stone", "grain", "preserved_food", "luxury_food", "textiles", "fuel",
+        "fusion_fuel", "machinery", "weapons", "medicine", "narcotics", "luxury_goods", "art", "crafts", "data",
+        "starship_parts", "electronics", "crystals", "relics", "labor", "chemicals", "tourism"
       ]
     }
   }

@@ -10,9 +10,10 @@ Content is English only.
 
 ## Files
 
-- `manifest.json` lists every content file (`files`) plus `enums`. `format` is
-  bumped whenever a schema change would break an existing reader.
-- `enums.json` defines every enum (see below).
+- `manifest.json` lists every content file (`files`) and every enum file
+  (`enums`). `format` is bumped whenever a schema change would break an
+  existing reader.
+- `enums/` defines every enum, one file per category (see below).
 - `config.json` holds counts and probabilities: how much of each kind of
   content a planet gets.
 - Every other file groups related tables by topic: `world/`, `society/`,
@@ -36,27 +37,30 @@ Content is English only.
 
 ## Formatting
 
-All files use one canonical layout so diffs stay small: 2-space indent, and an
-object or array is written on a single line when it fits in 120 columns. Key
+All files use one canonical layout so diffs stay small: 2-space indent; an
+object or array is written on a single line when it fits in 120 columns;
+otherwise objects get one member per line and lists of plain values (strings,
+numbers) are packed onto as few lines as fit. Key
 order is meaningful only where noted below, but writers must preserve it. The
 TypeScript formatter is `formatContent()` in `src/generator/content/format.ts`.
 A test fails if a file is not in canonical form.
 
 ## Enums
 
-`enums.json` maps each enum (snake_case, e.g. `planet_types`) to:
+Each file in `enums/` covers one category (`scales`, `planet`, `npcs`, ...)
+and has a `title` plus `enums`, which maps each enum (snake_case, e.g.
+`planet_types`) to:
 
 | Field | Meaning |
 | --- | --- |
 | `type` | The TypeScript type name (`PlanetType`). |
-| `group` | Section heading, for display only. |
 | `values` | The allowed values, in order. |
 | `ordered` | `true` for scales. Index order is meaningful (low to high unless `comment` says otherwise); code compares and shifts by index. |
 | `extensible` | `true` when a new value can be added from content alone: some table is keyed by the enum, the generator draws from it by weight, and no code needs a case for every value. `false` means code gives values specific meaning; a new value would need code changes. |
 | `comment` | Optional note. |
 
-Every enum value used as a key or value in a table must be listed in
-`enums.json`; the schemas enforce this. Tables keyed by a full enum (in the
+Enum names are unique across all enum files. Every enum value used as a key
+or value in a table must be listed in its enum; the schemas enforce this. Tables keyed by a full enum (in the
 schemas, objects that list every value as required) must have an entry for
 every value, so adding an enum value means adding its entries everywhere the
 validator asks for them.
@@ -67,7 +71,7 @@ validator asks for them.
   probability `weight / sum(weights)`; entries with weight 0 never appear.
   Weights are relative, not percentages.
 - Weight maps (`{ "unified": 1.5, "anarchic": 0.2 }`) are usually read by
-  iterating the enum's values in `enums.json` order and looking each key up,
+  iterating the enum's values in the order its enum file lists them and looking each key up,
   with a missing key meaning 0. Fields documented as **multipliers** or
   **bias** (`biosphereBias`, `resourceBias`, `structures`) treat a missing key
   as 1.

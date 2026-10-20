@@ -1,0 +1,160 @@
+{
+  "$schema": "../schemas/enums.schema.json",
+  "title": "NPCs",
+  "enums": {
+    "npc_categories": { "type": "NpcCategory", "ordered": false, "extensible": false, "values": ["leader", "notable"] },
+    "lead_entity_types": {
+      "type": "LeadEntityType",
+      "ordered": false,
+      "extensible": false,
+      "values": ["world_government", "country", "settlement", "organization"]
+    },
+    "age_categories": {
+      "type": "AgeCategory",
+      "ordered": true,
+      "extensible": false,
+      "values": ["youth", "young_adult", "adult", "middle_aged", "elder", "ancient"]
+    },
+    "social_ranks": {
+      "type": "SocialRank",
+      "ordered": true,
+      "extensible": false,
+      "values": ["outcast", "lowborn", "commoner", "skilled", "notable", "elite", "noble", "sovereign"]
+    },
+    "role_types": {
+      "type": "RoleType",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "ruler", "quest_giver", "merchant", "rival", "informant", "mentor", "villain", "ally", "guard", "healer",
+        "scholar", "smuggler", "priest", "artisan", "wanderer", "enforcer", "fixer"
+      ]
+    },
+    "occupations": {
+      "type": "Occupation",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "administrator", "merchant", "innkeeper", "smith", "farmer", "fisher", "miner", "soldier", "guard", "priest",
+        "scholar", "physician", "engineer", "pilot", "smuggler", "thief", "assassin", "artist", "musician", "diplomat",
+        "spy", "courtier", "noble", "hunter", "herder", "sailor", "scavenger", "mechanic", "archivist", "alchemist",
+        "bounty_hunter", "mercenary", "courier", "banker", "judge", "explorer", "prophet", "crime_lord", "artisan",
+        "beast_tamer"
+      ]
+    },
+    "appearance_details": {
+      "type": "AppearanceDetail",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "towering", "diminutive", "wiry", "broad", "scarred", "weathered", "youthful_looking", "gaunt", "striking_eyes",
+        "graceful", "hunched", "ornate_markings", "cybernetic_limb", "missing_eye", "luminous_patterns", "braided_crest",
+        "faded_colors", "restless_hands", "perfect_posture", "heavy_build", "iridescent", "cracked_plating",
+        "flowing_movements", "piercing_voice", "soft_spoken_presence", "elaborate_adornments", "unsettling_stillness",
+        "fresh_wounds"
+      ]
+    },
+    "clothing_styles": {
+      "type": "ClothingStyle",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "fine_robes", "practical_workwear", "military_uniform", "patched_rags", "ceremonial_vestments",
+        "travel_leathers", "sleek_synthetics", "armor_plating", "flamboyant_silks", "hooded_cloak", "nothing_notable",
+        "tribal_regalia", "stolen_finery", "lab_coat", "environment_suit"
+      ]
+    },
+    "distinguishing_marks": {
+      "type": "DistinguishingMark",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "none", "facial_scar", "brand", "tattoo", "missing_finger", "heterochromia", "burn_marks", "prosthetic",
+        "birthmark", "ritual_piercings", "gold_tooth", "limp", "unusual_voice", "silvered_hair", "old_wound",
+        "glowing_implant"
+      ]
+    },
+    "traits": {
+      "type": "Trait",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "brave", "cowardly", "greedy", "generous", "cunning", "honest", "deceitful", "ambitious", "lazy", "curious",
+        "paranoid", "loyal", "ruthless", "compassionate", "proud", "humble", "impulsive", "patient", "cynical",
+        "idealistic", "charming", "cold", "zealous", "pragmatic", "reckless", "cautious", "jovial", "melancholic",
+        "vain", "stubborn"
+      ]
+    },
+    "quirks": {
+      "type": "Quirk",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "collects_trinkets", "hums_constantly", "never_sits", "counts_things", "speaks_in_third_person", "overly_polite",
+        "chews_something", "superstitious_rituals", "quotes_proverbs", "laughs_at_wrong_moments", "avoids_eye_contact",
+        "fidgets_with_coin", "keeps_odd_pet", "talks_to_self", "insists_on_titles", "always_eating", "tells_tall_tales",
+        "mispronounces_names", "distrusts_machines", "overdressed", "whispers", "quotes_scripture", "sketches_people",
+        "sniffs_everything", "corrects_grammar"
+      ]
+    },
+    "speech_styles": {
+      "type": "SpeechStyle",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "formal", "blunt", "flowery", "terse", "rambling", "sarcastic", "cryptic", "folksy", "academic", "nervous",
+        "menacing", "cheerful"
+      ]
+    },
+    "dispositions": {
+      "type": "Disposition",
+      "ordered": true,
+      "extensible": false,
+      "comment": "ordered from worst to best",
+      "values": ["hostile", "suspicious", "wary", "neutral", "curious", "friendly", "welcoming"]
+    },
+    "skills": {
+      "type": "Skill",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "melee", "marksmanship", "piloting", "negotiation", "deception", "stealth", "medicine", "engineering", "hacking",
+        "lore", "leadership", "survival", "animal_handling", "trade", "crafting", "navigation", "intimidation",
+        "persuasion", "investigation", "tactics", "theology", "chemistry", "performance", "forgery", "lockpicking",
+        "linguistics", "xenobiology", "etiquette", "psionics"
+      ]
+    },
+    "possessions": {
+      "type": "Possession",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "heirloom_blade", "sidearm", "rifle", "family_signet", "ledger_of_debts", "star_charts", "relic_fragment",
+        "sacred_text", "personal_ship", "trained_beast", "forged_papers", "medical_kit", "hidden_cache",
+        "rare_instrument", "encrypted_datacore", "land_deed", "jeweled_ornament", "toolkit", "old_map", "poison_vial",
+        "prototype_device", "letter_of_marque"
+      ]
+    },
+    "relationship_types": {
+      "type": "RelationshipType",
+      "ordered": false,
+      "extensible": true,
+      "comment": "Relationship types. Asymmetric pairs mirror to their inverse\n(parent <-> child, mentor <-> student, employer <-> employee);\nall others mirror to themselves. See RELATIONSHIP_INVERSE in content.",
+      "values": [
+        "parent", "child", "sibling", "spouse", "friend", "rival", "lover", "employer", "employee", "enemy", "mentor",
+        "student"
+      ]
+    },
+    "relationship_notes": {
+      "type": "RelationshipNote",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "childhood_friends", "old_debt", "saved_life", "business_partners", "bitter_separation", "shared_secret",
+        "unrequited_love", "betrayed_trust", "comrades_in_arms", "blood_feud", "political_alliance",
+        "inheritance_dispute", "estranged", "devoted", "uneasy_truce", "blackmail", "professional_respect", "protective",
+        "competitive", "owes_favor"
+      ]
+    }
+  }
+}

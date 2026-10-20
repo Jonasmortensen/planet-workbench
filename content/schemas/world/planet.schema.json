@@ -39,33 +39,9 @@
             "machine": { "$ref": "#/definitions/PlanetTypeDef" }
           },
           "required": [
-            "terrestrial",
-            "ocean",
-            "archipelago",
-            "desert",
-            "arctic",
-            "tundra",
-            "jungle",
-            "swamp",
-            "savanna",
-            "steppe",
-            "mountainous",
-            "volcanic",
-            "barren",
-            "toxic",
-            "storm",
-            "tidally_locked",
-            "garden",
-            "fungal",
-            "ash",
-            "glass",
-            "moon_world",
-            "ecumenopolis",
-            "crystal",
-            "hollow",
-            "shattered",
-            "living",
-            "machine"
+            "terrestrial", "ocean", "archipelago", "desert", "arctic", "tundra", "jungle", "swamp", "savanna", "steppe",
+            "mountainous", "volcanic", "barren", "toxic", "storm", "tidally_locked", "garden", "fungal", "ash", "glass",
+            "moon_world", "ecumenopolis", "crystal", "hollow", "shattered", "living", "machine"
           ],
           "additionalProperties": false
         },
@@ -109,15 +85,7 @@
             "exotic": { "type": "number" }
           },
           "required": [
-            "toxic",
-            "none",
-            "breathable",
-            "tainted",
-            "corrosive",
-            "inert",
-            "methane",
-            "spore_laden",
-            "exotic"
+            "toxic", "none", "breathable", "tainted", "corrosive", "inert", "methane", "spore_laden", "exotic"
           ],
           "additionalProperties": false
         },
@@ -137,17 +105,8 @@
             "metallic": { "$ref": "#/definitions/MoonTypeDef" }
           },
           "required": [
-            "volcanic",
-            "shattered",
-            "crystalline",
-            "rocky",
-            "icy",
-            "captured_asteroid",
-            "dusty",
-            "oceanic",
-            "artificial",
-            "habitable",
-            "metallic"
+            "volcanic", "shattered", "crystalline", "rocky", "icy", "captured_asteroid", "dusty", "oceanic",
+            "artificial", "habitable", "metallic"
           ],
           "additionalProperties": false
         },
@@ -197,15 +156,8 @@
         }
       },
       "required": [
-        "planet_type_table",
-        "size_class_table",
-        "pressure_greenhouse",
-        "composition_greenhouse",
-        "moon_type_table",
-        "moon_count_weights",
-        "seasonality_by_tilt",
-        "spread_by_pressure",
-        "spread_by_season"
+        "planet_type_table", "size_class_table", "pressure_greenhouse", "composition_greenhouse", "moon_type_table",
+        "moon_count_weights", "seasonality_by_tilt", "spread_by_pressure", "spread_by_season"
       ],
       "additionalProperties": false,
       "description": "Shape of content/world/planet.json."
@@ -509,70 +461,19 @@
     "PlanetType": {
       "type": "string",
       "enum": [
-        "terrestrial",
-        "ocean",
-        "archipelago",
-        "desert",
-        "arctic",
-        "tundra",
-        "jungle",
-        "swamp",
-        "savanna",
-        "steppe",
-        "mountainous",
-        "volcanic",
-        "barren",
-        "toxic",
-        "storm",
-        "tidally_locked",
-        "garden",
-        "fungal",
-        "ash",
-        "glass",
-        "moon_world",
-        "ecumenopolis",
-        "crystal",
-        "hollow",
-        "shattered",
-        "living",
-        "machine"
+        "terrestrial", "ocean", "archipelago", "desert", "arctic", "tundra", "jungle", "swamp", "savanna", "steppe",
+        "mountainous", "volcanic", "barren", "toxic", "storm", "tidally_locked", "garden", "fungal", "ash", "glass",
+        "moon_world", "ecumenopolis", "crystal", "hollow", "shattered", "living", "machine"
       ]
     },
     "Biome": {
       "type": "string",
       "enum": [
-        "ocean",
-        "desert",
-        "tundra",
-        "savanna",
-        "steppe",
-        "shallow_sea",
-        "reef",
-        "coast",
-        "temperate_forest",
-        "rainforest",
-        "boreal_forest",
-        "grassland",
-        "dunes",
-        "badlands",
-        "salt_flats",
-        "ice_sheet",
-        "mountains",
-        "highlands",
-        "wetland",
-        "volcanic_fields",
-        "ash_wastes",
-        "caverns",
-        "crystal_fields",
-        "fungal_forest",
-        "toxic_marsh",
-        "glass_plains",
-        "storm_plains",
-        "floating_isles",
-        "flesh_plains",
-        "machine_wastes",
-        "urban_sprawl",
-        "shard_fields"
+        "ocean", "desert", "tundra", "savanna", "steppe", "shallow_sea", "reef", "coast", "temperate_forest",
+        "rainforest", "boreal_forest", "grassland", "dunes", "badlands", "salt_flats", "ice_sheet", "mountains",
+        "highlands", "wetland", "volcanic_fields", "ash_wastes", "caverns", "crystal_fields", "fungal_forest",
+        "toxic_marsh", "glass_plains", "storm_plains", "floating_isles", "flesh_plains", "machine_wastes",
+        "urban_sprawl", "shard_fields"
       ]
     },
     "AtmospherePressure": { "type": "string", "enum": ["none", "trace", "thin", "standard", "dense", "crushing"] },
@@ -585,69 +486,26 @@
     "GovernmentType": {
       "type": "string",
       "enum": [
-        "absolute_monarchy",
-        "constitutional_monarchy",
-        "elective_monarchy",
-        "theocracy",
-        "republic",
-        "democracy",
-        "direct_democracy",
-        "oligarchy",
-        "plutocracy",
-        "corporate_state",
-        "military_junta",
-        "dictatorship",
-        "technocracy",
-        "meritocracy",
-        "tribal_confederacy",
-        "clan_council",
-        "feudal_realm",
-        "merchant_republic",
-        "gerontocracy",
-        "colonial_administration",
-        "raider_kingdom",
-        "anarcho_commune",
-        "hive_council",
-        "ai_administration",
-        "psionic_conclave",
-        "oracle_rule"
+        "absolute_monarchy", "constitutional_monarchy", "elective_monarchy", "theocracy", "republic", "democracy",
+        "direct_democracy", "oligarchy", "plutocracy", "corporate_state", "military_junta", "dictatorship",
+        "technocracy", "meritocracy", "tribal_confederacy", "clan_council", "feudal_realm", "merchant_republic",
+        "gerontocracy", "colonial_administration", "raider_kingdom", "anarcho_commune", "hive_council",
+        "ai_administration", "psionic_conclave", "oracle_rule"
       ]
     },
     "SpecialAbilityType": {
       "type": "string",
       "enum": [
-        "psionics",
-        "precognition",
-        "telepathy",
-        "biokinesis",
-        "technopathy",
-        "empathic_bonding",
-        "weather_sense",
-        "beast_speech",
-        "longevity",
-        "regeneration",
-        "shapeshifting",
-        "dream_walking",
-        "gravity_shaping",
-        "light_weaving",
-        "void_sight"
+        "psionics", "precognition", "telepathy", "biokinesis", "technopathy", "empathic_bonding", "weather_sense",
+        "beast_speech", "longevity", "regeneration", "shapeshifting", "dream_walking", "gravity_shaping",
+        "light_weaving", "void_sight"
       ]
     },
     "BodyPlan": {
       "type": "string",
       "enum": [
-        "colonial",
-        "humanoid",
-        "quadruped",
-        "avian",
-        "insectoid",
-        "serpentine",
-        "cephalopod",
-        "amorphous",
-        "crystalline",
-        "mechanical",
-        "plantlike",
-        "floating"
+        "colonial", "humanoid", "quadruped", "avian", "insectoid", "serpentine", "cephalopod", "amorphous",
+        "crystalline", "mechanical", "plantlike", "floating"
       ]
     },
     "GalacticConnectivity": {

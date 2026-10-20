@@ -60,28 +60,9 @@
     "RumorClaim": {
       "type": "string",
       "enum": [
-        "cult_activity",
-        "prophecy",
-        "smuggling",
-        "hidden_identity",
-        "affair",
-        "double_agent",
-        "betrayal",
-        "treasure",
-        "corruption",
-        "monster",
-        "conspiracy",
-        "curse",
-        "haunting",
-        "secret_weapon",
-        "assassination_plot",
-        "impostor",
-        "lost_heir",
-        "alien_infiltration",
-        "forbidden_tech",
-        "hidden_wealth",
-        "illness",
-        "buried_ruins"
+        "cult_activity", "prophecy", "smuggling", "hidden_identity", "affair", "double_agent", "betrayal", "treasure",
+        "corruption", "monster", "conspiracy", "curse", "haunting", "secret_weapon", "assassination_plot", "impostor",
+        "lost_heir", "alien_infiltration", "forbidden_tech", "hidden_wealth", "illness", "buried_ruins"
       ]
     }
   }

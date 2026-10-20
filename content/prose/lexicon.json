@@ -584,8 +584,7 @@
     "tavern": ["Its regulars know everyone’s business.", "Drinks are cheap and fights are cheaper."],
     "temple": ["Its doors are always open to the faithful.", "Pilgrims leave offerings at its steps."],
     "guild_hall": [
-      "Deals are struck here that shape the whole settlement.",
-      "Its members guard their secrets jealously."
+      "Deals are struck here that shape the whole settlement.", "Its members guard their secrets jealously."
     ],
     "ruin": ["Nobody agrees on who built it.", "Locals avoid it after dark."],
     "spaceport": ["Ships from across the stars set down here.", "Customs officers here can be persuaded."],
@@ -644,14 +643,11 @@
   },
   "wild_flavor": {
     "abandoned": [
-      "Locals know the way, but few go there.",
-      "People still speak of it, and keep their distance.",
+      "Locals know the way, but few go there.", "People still speak of it, and keep their distance.",
       "Its last keepers left long ago."
     ],
     "forgotten": [
-      "Few remember it was ever there.",
-      "Only old maps still mark it.",
-      "The paths that led there are long overgrown."
+      "Few remember it was ever there.", "Only old maps still mark it.", "The paths that led there are long overgrown."
     ]
   },
   "wild_significance_phrase": {

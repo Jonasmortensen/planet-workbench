@@ -1,0 +1,65 @@
+{
+  "$schema": "../schemas/enums.schema.json",
+  "title": "Oddities",
+  "enums": {
+    "anomaly_types": {
+      "type": "AnomalyType",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "gravity_mismatch", "atmosphere_retention", "anomalous_liquid_water", "life_against_odds", "unexplained_oxygen",
+        "climate_mismatch", "rotation_anomaly", "time_dilation_zone", "gravity_wells", "psychic_resonance",
+        "phantom_signals", "shifting_geography", "null_zones", "perpetual_aurora", "mirrored_sky", "temporal_echoes",
+        "silent_zones", "reversed_rivers", "memory_fog", "wandering_lights", "impossible_geometry",
+        "artificial_daylight", "spontaneous_growth", "dead_satellites"
+      ]
+    },
+    "explanation_keys": {
+      "type": "ExplanationKey",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "unknown", "precursor_engineering", "terraforming", "natural_rarity", "living_world", "dimensional_breach",
+        "ancient_war", "stellar_event", "experimental_accident", "divine_belief", "misclassified_data", "captured_world"
+      ]
+    },
+    "precursor_presence": {
+      "type": "PrecursorPresence",
+      "ordered": false,
+      "extensible": false,
+      "values": ["none", "ruins", "active_tech"]
+    },
+    "megastructure_types": {
+      "type": "MegastructureType",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "space_elevator", "orbital_ring", "planetary_shield", "weather_engine", "world_engine", "great_wall",
+        "arcology_spire", "colossal_statue", "terraforming_spire", "core_tap", "mass_driver", "sky_bridge",
+        "grounded_ark", "portal_gate", "signal_beacon", "tidal_dam", "sunshade", "data_vault", "orbital_mirror"
+      ]
+    },
+    "megastructure_conditions": {
+      "type": "MegastructureCondition",
+      "ordered": false,
+      "extensible": true,
+      "values": ["pristine", "active", "dormant", "damaged", "ruined"]
+    },
+    "builders": {
+      "type": "Builder",
+      "ordered": false,
+      "extensible": false,
+      "values": ["precursors", "natives", "colonists", "offworld_power", "unknown"]
+    },
+    "special_ability_types": {
+      "type": "SpecialAbilityType",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "psionics", "precognition", "telepathy", "biokinesis", "technopathy", "empathic_bonding", "weather_sense",
+        "beast_speech", "longevity", "regeneration", "shapeshifting", "dream_walking", "gravity_shaping",
+        "light_weaving", "void_sight"
+      ]
+    }
+  }
+}

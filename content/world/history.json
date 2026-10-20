@@ -127,38 +127,13 @@
   },
   "multi_country_events": ["war", "invasion", "treaty", "unification", "schism"],
   "single_country_events": [
-    "civil_war",
-    "revolution",
-    "secession",
-    "golden_age",
-    "renaissance",
-    "plague",
-    "famine",
-    "disaster",
-    "migration",
-    "uprising",
-    "persecution",
-    "trade_boom",
-    "cataclysm",
-    "awakening",
-    "discovery",
-    "reform",
-    "exodus",
-    "miracle"
+    "civil_war", "revolution", "secession", "golden_age", "renaissance", "plague", "famine", "disaster", "migration",
+    "uprising", "persecution", "trade_boom", "cataclysm", "awakening", "discovery", "reform", "exodus", "miracle"
   ],
   "faith_events": ["schism", "persecution", "miracle", "renaissance", "revolution"],
   "species_events": ["migration", "plague", "exodus", "uprising", "invasion", "golden_age"],
   "personal_events": [
-    "apprenticeship",
-    "marriage",
-    "loss",
-    "exile",
-    "promotion",
-    "crime",
-    "journey",
-    "conversion",
-    "injury",
-    "discovery",
+    "apprenticeship", "marriage", "loss", "exile", "promotion", "crime", "journey", "conversion", "injury", "discovery",
     "miracle"
   ]
 }

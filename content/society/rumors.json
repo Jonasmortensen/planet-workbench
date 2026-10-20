@@ -2,67 +2,24 @@
   "$schema": "../schemas/society/rumors.schema.json",
   "claims_by_kind": {
     "planet": [
-      "alien_infiltration",
-      "buried_ruins",
-      "forbidden_tech",
-      "prophecy",
-      "monster",
-      "conspiracy",
-      "secret_weapon",
+      "alien_infiltration", "buried_ruins", "forbidden_tech", "prophecy", "monster", "conspiracy", "secret_weapon",
       "curse"
     ],
     "country": [
-      "corruption",
-      "conspiracy",
-      "secret_weapon",
-      "assassination_plot",
-      "lost_heir",
-      "double_agent",
-      "smuggling",
-      "forbidden_tech",
-      "hidden_wealth"
+      "corruption", "conspiracy", "secret_weapon", "assassination_plot", "lost_heir", "double_agent", "smuggling",
+      "forbidden_tech", "hidden_wealth"
     ],
     "settlement": [
-      "monster",
-      "haunting",
-      "curse",
-      "buried_ruins",
-      "treasure",
-      "smuggling",
-      "cult_activity",
-      "corruption",
-      "illness",
+      "monster", "haunting", "curse", "buried_ruins", "treasure", "smuggling", "cult_activity", "corruption", "illness",
       "conspiracy"
     ],
     "organization": [
-      "conspiracy",
-      "corruption",
-      "smuggling",
-      "cult_activity",
-      "betrayal",
-      "forbidden_tech",
-      "hidden_wealth",
-      "assassination_plot",
-      "secret_weapon",
-      "double_agent"
+      "conspiracy", "corruption", "smuggling", "cult_activity", "betrayal", "forbidden_tech", "hidden_wealth",
+      "assassination_plot", "secret_weapon", "double_agent"
     ],
     "npc": [
-      "affair",
-      "hidden_identity",
-      "corruption",
-      "betrayal",
-      "impostor",
-      "lost_heir",
-      "illness",
-      "hidden_wealth",
-      "double_agent",
-      "cult_activity",
-      "curse",
-      "treasure",
-      "smuggling",
-      "assassination_plot",
-      "prophecy",
-      "conspiracy"
+      "affair", "hidden_identity", "corruption", "betrayal", "impostor", "lost_heir", "illness", "hidden_wealth",
+      "double_agent", "cult_activity", "curse", "treasure", "smuggling", "assassination_plot", "prophecy", "conspiracy"
     ]
   },
   "secret_claims": {

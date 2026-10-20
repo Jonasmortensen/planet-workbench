@@ -891,30 +891,12 @@
     "relic_hunting": { "occupations": { "explorer": 3, "scavenger": 2 }, "pois": { "ruin": 3, "museum": 1.5 } }
   },
   "owners": [
-    "innkeeper",
-    "smith",
-    "merchant",
-    "artisan",
-    "alchemist",
-    "crime_lord",
-    "banker",
-    "physician",
-    "farmer",
-    "herder",
-    "mechanic",
-    "beast_tamer"
+    "innkeeper", "smith", "merchant", "artisan", "alchemist", "crime_lord", "banker", "physician", "farmer", "herder",
+    "mechanic", "beast_tamer"
   ],
   "guards": ["guard", "soldier", "mercenary", "bounty_hunter", "assassin"],
   "single_poi_types": [
-    "city_hall",
-    "palace",
-    "prison",
-    "spaceport",
-    "courthouse",
-    "college",
-    "citadel",
-    "embassy",
-    "docks"
+    "city_hall", "palace", "prison", "spaceport", "courthouse", "college", "citadel", "embassy", "docks"
   ],
   "hidden_depths": ["crypt", "ruin", "mine", "hideout"],
   "ordinary_reasons": ["works_here", "lives_here", "owns_it"],

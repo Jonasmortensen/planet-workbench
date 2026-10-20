@@ -1,0 +1,87 @@
+{
+  "$schema": "../schemas/enums.schema.json",
+  "title": "Civilization",
+  "enums": {
+    "political_structures": {
+      "type": "PoliticalStructure",
+      "ordered": false,
+      "extensible": false,
+      "values": ["unified", "federation", "rival_powers", "fragmented", "anarchic"]
+    },
+    "government_types": {
+      "type": "GovernmentType",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "absolute_monarchy", "constitutional_monarchy", "elective_monarchy", "theocracy", "republic", "democracy",
+        "direct_democracy", "oligarchy", "plutocracy", "corporate_state", "military_junta", "dictatorship",
+        "technocracy", "meritocracy", "tribal_confederacy", "clan_council", "feudal_realm", "merchant_republic",
+        "gerontocracy", "colonial_administration", "raider_kingdom", "anarcho_commune", "hive_council",
+        "ai_administration", "psionic_conclave", "oracle_rule"
+      ]
+    },
+    "military_doctrines": {
+      "type": "MilitaryDoctrine",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "fortification", "standing_army", "citizen_militia", "mercenary_reliance", "naval_power", "air_power",
+        "guerrilla", "orbital_supremacy", "mechanized", "feudal_levy", "elite_warriors", "drone_swarms", "psionic_corps",
+        "deterrence", "expansionist", "pacifist", "beast_cavalry"
+      ]
+    },
+    "industries": {
+      "type": "Industry",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "agriculture", "fishing", "mining", "forestry", "manufacturing", "shipbuilding", "trade", "finance", "tourism",
+        "research", "mercenary_work", "crafts", "herding", "energy", "biotech", "salvage", "entertainment", "pilgrimage",
+        "smuggling", "data_services", "arms", "textiles", "construction", "education", "medicine", "relic_hunting"
+      ]
+    },
+    "trade_goods": {
+      "type": "TradeGood",
+      "ordered": false,
+      "extensible": false,
+      "values": [
+        "grain", "preserved_food", "luxury_food", "fresh_water", "timber", "textiles", "iron", "copper", "rare_earths",
+        "precious_metals", "gemstones", "fuel", "fusion_fuel", "machinery", "weapons", "medicine", "narcotics",
+        "luxury_goods", "art", "crafts", "data", "starship_parts", "electronics", "livestock", "spices", "crystals",
+        "exotic_matter", "relics", "bio_compounds", "labor", "salt", "stone", "chemicals", "tourism"
+      ]
+    },
+    "culture_values": {
+      "type": "CultureValue",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "honor", "tradition", "progress", "freedom", "order", "faith", "family", "wealth", "knowledge", "strength",
+        "harmony", "community", "independence", "loyalty", "justice", "beauty", "ambition", "hospitality", "survival",
+        "curiosity", "discipline", "compassion", "glory", "nature", "craftsmanship", "secrecy"
+      ]
+    },
+    "customs": {
+      "type": "Custom",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "ritual_greetings", "gift_exchange", "ancestor_shrines", "communal_meals", "blood_oaths", "masked_festivals",
+        "storytelling_nights", "pilgrimages", "coming_of_age_trials", "tattooed_lineages", "ritual_duels",
+        "fasting_seasons", "sky_burials", "name_taboos", "guest_right", "song_contests", "tea_ceremonies", "silent_days",
+        "star_vigils", "trade_blessings", "beast_bonding", "debt_ledgers", "mourning_colors", "water_sharing",
+        "machine_naming"
+      ]
+    },
+    "aesthetics": {
+      "type": "Aesthetic",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "brutalist", "ornate", "organic", "minimalist", "gothic", "crystalline", "ramshackle", "industrial", "pastoral",
+        "monumental", "neon", "nomadic", "austere", "baroque", "biomechanical", "stilted", "terraced", "ancestral",
+        "salvaged", "luminous"
+      ]
+    }
+  }
+}
