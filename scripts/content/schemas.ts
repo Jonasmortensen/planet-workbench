@@ -36,8 +36,6 @@ export const CONTENT_SCHEMAS: Record<string, string> = {
   'naming/patterns': 'PatternsContent',
   'prose/lexicon': 'LexiconContent',
   'prose/templates': 'TemplatesContent',
-  'explore/facts': 'FactsContent',
-  'explore/lines': 'LinesContent',
 };
 
 type Schema = Record<string, unknown> & { definitions?: Record<string, Record<string, unknown>> };

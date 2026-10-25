@@ -28,5 +28,3 @@ export type { WordsContent } from '../../src/generator/content/naming/words';
 export type { PatternsContent } from '../../src/generator/content/naming/patterns';
 export type { LexiconContent } from '../../src/generator/content/prose/lexicon';
 export type { TemplatesContent } from '../../src/generator/content/prose/templates';
-export type { FactsContent } from '../../src/explore/facts';
-export type { LinesContent } from '../../src/explore/lines';

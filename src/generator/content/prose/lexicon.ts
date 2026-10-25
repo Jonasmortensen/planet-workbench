@@ -1,8 +1,8 @@
 import type {
-  LocationReason, PoiSignificance, TreasureCategory, TreasureRarity,
+  PoiSignificance, TreasureCategory, TreasureRarity,
   AgeCategory, AnomalyType, AppearanceDetail, AtmosphereComposition, Attitude, Biome, Biosphere, ClothingStyle, CurrentEventType,
   Disposition, DistinguishingMark, DistrictType, EventOutcome, FearType, GoalType, GovernmentType, HistoricalEventType,
-  Legality, MegastructureCondition, MilitaryDoctrine, MotiveReason, OrgStructure, OrgType, PlanetType, PoiType, PoliticalStructure, QuestType, RelationReason, RumorClaim,
+  Legality, MegastructureCondition, MilitaryDoctrine, MotiveReason, OrgStructure, OrgType, PlanetType, PoiType, PoliticalStructure, RelationReason,
   ScopeLevel, SecretType, SettlementType, SizeClass, SpeechStyle, Terrain, Visibility,
 } from '../../types/enums';
 import { contentFile } from '../store';
@@ -48,8 +48,6 @@ export interface LexiconContent {
   attitude_phrase: Record<Attitude, string>;
   relation_reason_phrase: Record<RelationReason, string>;
   current_event_phrase: Record<CurrentEventType, string>;
-  quest_phrase: Record<QuestType, string>;
-  rumor_phrase: Record<RumorClaim, string>;
   district_flavor: Record<DistrictType, string[]>;
   poi_flavor: Record<PoiType, string[]>;
   /** Flavor for places out in the wilds, by status. */
@@ -57,8 +55,6 @@ export interface LexiconContent {
   wild_significance_phrase: Record<PoiSignificance, string>;
   /** How well known a treasure at a place in the wilds is. */
   wild_treasure_visibility_line: Record<Visibility, string>;
-  /** Why someone is where they are, as a clause after their name ("Varn is at X, {phrase}"). */
-  location_reason_phrase: Record<LocationReason, string>;
   significance_phrase: Record<PoiSignificance, string>;
   treasure_category_noun: Record<TreasureCategory, string>;
   rarity_phrase: Record<TreasureRarity, string>;
@@ -101,14 +97,11 @@ export const LIFE_EVENT_CLAUSE = data.life_event_clause;
 export const ATTITUDE_PHRASE = data.attitude_phrase;
 export const RELATION_REASON_PHRASE = data.relation_reason_phrase;
 export const CURRENT_EVENT_PHRASE = data.current_event_phrase;
-export const QUEST_PHRASE = data.quest_phrase;
-export const RUMOR_PHRASE = data.rumor_phrase;
 export const DISTRICT_FLAVOR = data.district_flavor;
 export const POI_FLAVOR = data.poi_flavor;
 export const WILD_FLAVOR = data.wild_flavor;
 export const WILD_SIGNIFICANCE_PHRASE = data.wild_significance_phrase;
 export const WILD_TREASURE_VISIBILITY_LINE = data.wild_treasure_visibility_line;
-export const LOCATION_REASON_PHRASE = data.location_reason_phrase;
 export const SIGNIFICANCE_PHRASE = data.significance_phrase;
 export const TREASURE_CATEGORY_NOUN = data.treasure_category_noun;
 export const RARITY_PHRASE = data.rarity_phrase;

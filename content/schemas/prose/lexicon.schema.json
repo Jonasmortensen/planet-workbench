@@ -1137,55 +1137,6 @@
           ],
           "additionalProperties": false
         },
-        "quest_phrase": {
-          "type": "object",
-          "properties": {
-            "sabotage": { "type": "string" },
-            "deliver": { "type": "string" },
-            "retrieve": { "type": "string" },
-            "investigate": { "type": "string" },
-            "eliminate": { "type": "string" },
-            "escort": { "type": "string" },
-            "persuade": { "type": "string" },
-            "protect": { "type": "string" }
-          },
-          "required": ["sabotage", "deliver", "retrieve", "investigate", "eliminate", "escort", "persuade", "protect"],
-          "additionalProperties": false
-        },
-        "rumor_phrase": {
-          "type": "object",
-          "properties": {
-            "cult_activity": { "type": "string" },
-            "prophecy": { "type": "string" },
-            "smuggling": { "type": "string" },
-            "hidden_identity": { "type": "string" },
-            "affair": { "type": "string" },
-            "double_agent": { "type": "string" },
-            "betrayal": { "type": "string" },
-            "treasure": { "type": "string" },
-            "corruption": { "type": "string" },
-            "monster": { "type": "string" },
-            "conspiracy": { "type": "string" },
-            "curse": { "type": "string" },
-            "haunting": { "type": "string" },
-            "secret_weapon": { "type": "string" },
-            "assassination_plot": { "type": "string" },
-            "impostor": { "type": "string" },
-            "lost_heir": { "type": "string" },
-            "alien_infiltration": { "type": "string" },
-            "forbidden_tech": { "type": "string" },
-            "hidden_wealth": { "type": "string" },
-            "illness": { "type": "string" },
-            "buried_ruins": { "type": "string" }
-          },
-          "required": [
-            "cult_activity", "prophecy", "smuggling", "hidden_identity", "affair", "double_agent", "betrayal",
-            "treasure", "corruption", "monster", "conspiracy", "curse", "haunting", "secret_weapon",
-            "assassination_plot", "impostor", "lost_heir", "alien_infiltration", "forbidden_tech", "hidden_wealth",
-            "illness", "buried_ruins"
-          ],
-          "additionalProperties": false
-        },
         "district_flavor": {
           "type": "object",
           "properties": {
@@ -1322,35 +1273,6 @@
           "required": ["public", "discreet", "secret"],
           "additionalProperties": false,
           "description": "How well known a treasure at a place in the wilds is."
-        },
-        "location_reason_phrase": {
-          "type": "object",
-          "properties": {
-            "works_here": { "type": "string" },
-            "lives_here": { "type": "string" },
-            "owns_it": { "type": "string" },
-            "visiting_family": { "type": "string" },
-            "visiting_lover": { "type": "string" },
-            "visiting_friend": { "type": "string" },
-            "secret_meeting": { "type": "string" },
-            "hiding": { "type": "string" },
-            "worshipping": { "type": "string" },
-            "drinking": { "type": "string" },
-            "gambling": { "type": "string" },
-            "training": { "type": "string" },
-            "imprisoned": { "type": "string" },
-            "guarding": { "type": "string" },
-            "negotiating": { "type": "string" },
-            "recovering": { "type": "string" },
-            "studying": { "type": "string" }
-          },
-          "required": [
-            "works_here", "lives_here", "owns_it", "visiting_family", "visiting_lover", "visiting_friend",
-            "secret_meeting", "hiding", "worshipping", "drinking", "gambling", "training", "imprisoned", "guarding",
-            "negotiating", "recovering", "studying"
-          ],
-          "additionalProperties": false,
-          "description": "Why someone is where they are, as a clause after their name (\"Varn is at X, {phrase}\")."
         },
         "significance_phrase": {
           "type": "object",
@@ -1512,10 +1434,9 @@
         "legality_phrase", "age_adj", "goal_phrase", "fear_phrase", "secret_phrase", "reason_phrase",
         "appearance_phrase", "clothing_phrase", "mark_phrase", "speech_phrase", "disposition_phrase", "event_noun",
         "outcome_phrase", "life_event_clause", "attitude_phrase", "relation_reason_phrase", "current_event_phrase",
-        "quest_phrase", "rumor_phrase", "district_flavor", "poi_flavor", "wild_flavor", "wild_significance_phrase",
-        "wild_treasure_visibility_line", "location_reason_phrase", "significance_phrase", "treasure_category_noun",
-        "rarity_phrase", "treasure_visibility_line", "anomaly_phrase", "megastructure_condition_phrase",
-        "doctrine_phrase", "org_structure_phrase", "disposition_tone"
+        "district_flavor", "poi_flavor", "wild_flavor", "wild_significance_phrase", "wild_treasure_visibility_line",
+        "significance_phrase", "treasure_category_noun", "rarity_phrase", "treasure_visibility_line", "anomaly_phrase",
+        "megastructure_condition_phrase", "doctrine_phrase", "org_structure_phrase", "disposition_tone"
       ],
       "additionalProperties": false,
       "description": "Shape of content/prose/lexicon.json: how each enum value reads in prose. Records are keyed by the full enum, so the schema requires a phrase for every value. Phrases with {target}, {their}, {them} or {they} are filled by the renderer."

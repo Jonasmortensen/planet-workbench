@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { ENTITY_KINDS, type EntityKind, type PlanetBundle } from '../../generator';
 import { useBundle } from '../context';
-import { useKnow } from '../know';
 import { humanize } from '../format';
 import { KIND_ICON } from './Ref';
 
@@ -41,12 +40,9 @@ function buildIndex(b: PlanetBundle): Entry[] {
 /** Filter all entities of the current planet by name or type. */
 export function SearchResults({ query, kind }: { query: string; kind: 'all' | EntityKind }) {
   const { bundle, open, selectedId } = useBundle();
-  const { isKnown } = useKnow();
   const index = useMemo(() => buildIndex(bundle), [bundle]);
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
-  // In the explorer only known entities are searchable.
-  const results = index.filter((e) => isKnown(e.id)
-    && (kind === 'all' || e.kind === kind) && terms.every((t) => e.text.includes(t)));
+  const results = index.filter((e) => (kind === 'all' || e.kind === kind) && terms.every((t) => e.text.includes(t)));
   return (
     <div className="search-results">
       <div className="tree-empty">{results.length} match{results.length === 1 ? '' : 'es'}</div>

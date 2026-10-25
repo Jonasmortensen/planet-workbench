@@ -27,8 +27,6 @@ import namingWords from '../../../content/naming/words.json';
 import namingPatterns from '../../../content/naming/patterns.json';
 import proseLexicon from '../../../content/prose/lexicon.json';
 import proseTemplates from '../../../content/prose/templates.json';
-import exploreFacts from '../../../content/explore/facts.json';
-import exploreLines from '../../../content/explore/lines.json';
 
 export const CONTENT_FILES = {
   'config': config,
@@ -56,8 +54,6 @@ export const CONTENT_FILES = {
   'naming/patterns': namingPatterns,
   'prose/lexicon': proseLexicon,
   'prose/templates': proseTemplates,
-  'explore/facts': exploreFacts,
-  'explore/lines': exploreLines,
 };
 
 export type ContentFileName = keyof typeof CONTENT_FILES;

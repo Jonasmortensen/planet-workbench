@@ -17,7 +17,7 @@ Content is English only.
 - `config.json` holds counts and probabilities: how much of each kind of
   content a planet gets.
 - Every other file groups related tables by topic: `world/`, `society/`,
-  `naming/`, `prose/`, `explore/`. A file is one JSON object mapping
+  `naming/`, `prose/`. A file is one JSON object mapping
   **table names** (snake_case) to their data:
 
   ```json
@@ -111,7 +111,7 @@ planet traits).
 
 ## Prose templates
 
-Used in `prose/templates.json` and `explore/lines.json`. A template is
+Used in `prose/templates.json`. A template is
 `{ "text": "...", "weight"?: number, "when"?: { "fact": ["value", ...] } }`.
 
 - `when`: the template is eligible only if, for every listed fact, the fact's
@@ -135,7 +135,7 @@ commas or periods left by dropped segments are removed, and a name starting
 with "The " mid-sentence becomes "the ".
 
 Which slots and facts exist for each template pool is defined by the
-renderer (`src/generator/render/`, `src/explore/dialogue.ts`).
+renderer (`src/generator/render/`).
 
 ## Name patterns
 

@@ -10,6 +10,6 @@
     "world/history", "world/events", "society/religion", "society/government", "society/culture", "society/settlement",
     "society/places", "society/treasures", "society/organizations", "society/npc", "society/relations",
     "society/motives", "society/rumors", "naming/styles", "naming/words", "naming/patterns", "prose/lexicon",
-    "prose/templates", "explore/facts", "explore/lines"
+    "prose/templates"
   ]
 }
