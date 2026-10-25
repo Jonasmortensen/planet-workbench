@@ -9,7 +9,6 @@
   },
   "planet": { "historyEvents": [3, 5], "hazards": [1, 4], "maxLanguages": 5, "religions": [1, 4] },
   "country": {
-    "biomes": [1, 4],
     "values": [2, 3],
     "customs": [1, 3],
     "industries": [2, 4],

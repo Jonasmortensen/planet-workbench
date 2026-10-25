@@ -19,7 +19,6 @@ export interface GeneratorConfig {
   };
 
   country: {
-    biomes: [number, number];
     values: [number, number];
     customs: [number, number];
     industries: [number, number];

@@ -125,21 +125,18 @@
   "settlement_taglines": [
     { "text": "{nickname|cap}: the {mood} {type_noun} of {country}." },
     { "text": "{wealth|a|cap} {type_noun} known for {goods}." },
-    { "text": "The {mood} {type_noun} {terrain}, home of {poi}.", "when": { "has_poi": ["yes"] } },
+    { "text": "The {mood} {type_noun} of {country}, home of {poi}.", "when": { "has_poi": ["yes"] } },
     { "text": "Gripped by {event}, {name} waits to see what comes next.", "when": { "has_event": ["yes"] } },
     { "text": "The beating heart of {country}.", "when": { "capital": ["yes"] } },
-    { "text": "{type_noun|a|cap} {terrain}, where {species_main} live by {industry}." },
+    { "text": "{type_noun|a|cap} where {species_main} live by {industry}." },
     { "text": "Where {org} holds sway.", "when": { "has_org": ["yes"] } }
   ],
   "settlement_description": [
     [
-      { "text": "{name} is {type_noun|a} of {population} people, built {terrain} amid {biome}." },
-      { "text": "Built {terrain} in {biome}, {name} is {type_noun|a} of {population}." },
-      { "text": "Known locally as {nickname}, {name} is {type_noun|a} {terrain}." },
-      {
-        "text": "The capital of {country}, {name} sits {terrain} amid {biome} and holds {population} people.",
-        "when": { "capital": ["yes"] }
-      }
+      { "text": "{name} is {type_noun|a} of {population} people in {country}." },
+      { "text": "One of the settlements of {country}, {name} is {type_noun|a} of {population}." },
+      { "text": "Known locally as {nickname}, {name} is {type_noun|a} in {country}." },
+      { "text": "The capital of {country}, {name} holds {population} people.", "when": { "capital": ["yes"] } }
     ],
     [
       { "text": "Its people are mostly {species_main}[, with {species_minor} among them], and most speak {language}." },

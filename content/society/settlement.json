@@ -7,7 +7,7 @@
       "pop": { "urbanShare": [0.12, 0.3] },
       "governingBodies": {},
       "industries": { "trade": 3, "finance": 2, "crafts": 1, "manufacturing": 1 },
-      "namePatterns": [{ "pattern": "{place}", "weight": 8 }, { "pattern": "{root} {landform}", "weight": 1 }]
+      "namePatterns": [{ "pattern": "{place}", "weight": 8 }]
     },
     "city": {
       "weight": 10,
@@ -16,11 +16,7 @@
       "constraints": {},
       "governingBodies": {},
       "industries": { "trade": 3, "manufacturing": 2, "crafts": 2 },
-      "namePatterns": [
-        { "pattern": "{place}", "weight": 6 },
-        { "pattern": "{root} {landform}", "weight": 1.5 },
-        { "pattern": "{adjective} {landform}", "weight": 1 }
-      ]
+      "namePatterns": [{ "pattern": "{place}", "weight": 6 }]
     },
     "town": {
       "weight": 14,
@@ -28,11 +24,7 @@
       "pop": { "fixed": [2000, 60000] },
       "governingBodies": { "mayor": 3, "council": 2 },
       "industries": { "agriculture": 2, "crafts": 2, "trade": 2 },
-      "namePatterns": [
-        { "pattern": "{place}", "weight": 6 },
-        { "pattern": "{root} {landform}", "weight": 1.5 },
-        { "pattern": "{adjective} {landform}", "weight": 1 }
-      ]
+      "namePatterns": [{ "pattern": "{place}", "weight": 6 }]
     },
     "village": {
       "weight": 12,
@@ -41,12 +33,7 @@
       "constraints": {},
       "governingBodies": { "elders": 4, "mayor": 2 },
       "industries": { "agriculture": 4, "herding": 2, "fishing": 2, "forestry": 1 },
-      "namePatterns": [
-        { "pattern": "{place}", "weight": 6 },
-        { "pattern": "{root} {landform}", "weight": 1.5 },
-        { "pattern": "{adjective} {landform}", "weight": 1 },
-        { "pattern": "{suffixed}", "weight": 2 }
-      ]
+      "namePatterns": [{ "pattern": "{place}", "weight": 6 }, { "pattern": "{suffixed}", "weight": 2 }]
     },
     "outpost": {
       "weight": 6,
@@ -54,11 +41,7 @@
       "pop": { "fixed": [20, 600] },
       "governingBodies": { "appointed_administrator": 3, "military_governor": 2 },
       "industries": { "mining": 2, "research": 1, "trade": 1 },
-      "namePatterns": [
-        { "pattern": "{place}", "weight": 3 },
-        { "pattern": "{place} Outpost", "weight": 2 },
-        { "pattern": "{adjective} {landform} Post", "weight": 1 }
-      ]
+      "namePatterns": [{ "pattern": "{place}", "weight": 3 }, { "pattern": "{place} Outpost", "weight": 2 }]
     },
     "orbital_station": {
       "weight": 4,
@@ -253,8 +236,7 @@
       "namePatterns": [
         { "pattern": "{root}'s Landing", "weight": 2 },
         { "pattern": "{place}", "weight": 2 },
-        { "pattern": "Camp {root}", "weight": 1 },
-        { "pattern": "Last {landform}", "weight": 1 }
+        { "pattern": "Camp {root}", "weight": 1 }
       ]
     },
     "hive_city": {
@@ -340,11 +322,7 @@
     "beast_guardians": { "weight": 1, "constraints": { "biospheres": ["complex", "lush", "exotic"] } },
     "hidden_location": { "weight": 1 }
   },
-  "nickname_patterns": [
-    { "pattern": "the {adjective} {epithetNoun}", "weight": 5 },
-    { "pattern": "the {epithetNoun} of the {landform}", "weight": 2 },
-    { "pattern": "the {adjective} {landform}", "weight": 1.5 }
-  ],
+  "nickname_patterns": [{ "pattern": "the {adjective} {epithetNoun}", "weight": 5 }],
   "nickname_nouns": {
     "1": ["Hamlet", "Hollow", "Stead", "Corner", "Nook", "Camp"],
     "2": ["Hold", "Gate", "Watch", "Post", "Den"],
@@ -368,25 +346,5 @@
     "mournful": [3, 2, 1.5, 1, 0.5, 0.3],
     "defiant": [3, 3, 2, 1, 0.5, 0.2],
     "serene": [0.1, 0.2, 0.5, 1, 2, 3]
-  },
-  "terrain_landforms": {
-    "flat": ["Flats", "Plain", "Expanse", "Downs", "Fields", "Reach"],
-    "hills": ["Hills", "Downs", "Knoll", "Rise", "Fells", "Wold"],
-    "mountain": ["Peak", "Crag", "Tor", "Spur", "Heights", "Pass"],
-    "valley": ["Vale", "Dell", "Hollow", "Glen", "Basin", "Run"],
-    "coastal": ["Shore", "Strand", "Cove", "Point", "Sound", "Bay"],
-    "riverside": ["Ford", "Crossing", "Bend", "Run", "Banks", "Falls"],
-    "island": ["Isle", "Atoll", "Key", "Shoals", "Rock", "Holm"],
-    "cliffside": ["Cliffs", "Bluff", "Scarp", "Ledge", "Stair", "Edge"],
-    "underground": ["Deep", "Delve", "Caverns", "Hollow", "Vault", "Undercroft"],
-    "floating": ["Drift", "Skyreach", "Heights", "Cloudline", "Float", "Span"],
-    "crater": ["Crater", "Bowl", "Basin", "Rim", "Scar", "Ring"],
-    "plateau": ["Mesa", "Tableland", "Shelf", "Plateau", "Heights", "Terrace"],
-    "canyon": ["Canyon", "Gorge", "Gulch", "Cut", "Chasm", "Narrows"],
-    "lakeside": ["Mere", "Lake", "Pools", "Shore", "Waters", "Tarn"],
-    "delta": ["Delta", "Mouths", "Fens", "Marsh", "Braids", "Mire"],
-    "glacier": ["Ice", "Glacier", "Shelf", "Floe", "Icefall", "Rime"],
-    "orbit": ["High", "Orbit", "Ring", "Anchorage", "Height", "Station"],
-    "submerged": ["Deep", "Depths", "Trench", "Dome", "Reef", "Abyss"]
   }
 }

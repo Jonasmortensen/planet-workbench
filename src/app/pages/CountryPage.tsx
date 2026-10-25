@@ -35,7 +35,7 @@ export function CountryPage({ country: c }: { country: Country }) {
 
       <Section title="Territory">
         <Field label="Area share"><ShareBar share={c.area_share} /></Field>
-        <Field label="Center" hint="Normalized planet-surface coordinates">{c.center.x.toFixed(2)}, {c.center.y.toFixed(2)}</Field>
+        <Field label="Center" hint="Normalized planet-surface coordinates">{c.center && `${c.center.x.toFixed(2)}, ${c.center.y.toFixed(2)}`}</Field>
         <Field label="Biomes">
           <Table head={['Biome', 'Share']} rows={c.biomes.map((b) => [<Enum value={b.biome} />, <ShareBar share={b.share} />])} />
         </Field>
@@ -92,11 +92,10 @@ export function CountryPage({ country: c }: { country: Country }) {
 
       <Section title="Settlements" wide>
         <Table
-          head={['Settlement', 'Type', 'Population', 'Biome', 'Mood', 'Founded']}
+          head={['Settlement', 'Type', 'Population', 'Mood', 'Founded']}
           rows={settlements.map((s) => [
             <Ref id={s.id} />, <Enum value={s.settlement_type} />,
             formatPopulation(s.population),
-            <Enum value={s.biome} />,
             <Enum value={s.mood} />,
             formatYearsAgo(s.founding_date),
           ])}

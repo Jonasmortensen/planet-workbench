@@ -2,7 +2,7 @@ import { CURRENT_EVENT_COUNTS, CURRENT_EVENT_TABLE, SETTLEMENT_TYPE_TABLE, meets
 import type { Rng } from '../rng';
 import type { CurrentEvent, PlanetBundle } from '../types/entities';
 import { CURRENT_EVENT_TYPES, STABILITY_LEVELS } from '../types/enums';
-import { bundleContext } from './context';
+import { settlementContext } from './context';
 
 /**
  * Pipeline step 5: current events in each settlement. Runs after
@@ -16,7 +16,7 @@ export function generateCurrentEventsStep(bundle: PlanetBundle, rng: Rng): void 
     const r = rng.fork(s.id);
     const country = bundle.countries[s.country_id];
     const size = SETTLEMENT_TYPE_TABLE[s.settlement_type].size;
-    const ctx = bundleContext(bundle, { techLevel: country.tech_level, biomes: [s.biome] });
+    const ctx = settlementContext(bundle, s);
     const unrest = (STABILITY_LEVELS.length - 1 - STABILITY_LEVELS.indexOf(country.stability)) / 2.5 - 1; // -1 secure .. +1 collapsing
     const foreign = countries.filter((c) => c.id !== country.id);
     const pool = CURRENT_EVENT_TYPES.map((t) => {

@@ -145,40 +145,11 @@
           },
           "additionalProperties": false,
           "description": "Mood weights by stability index (0 collapsing .. 5 secure); refined in code by wealth and settlement type."
-        },
-        "terrain_landforms": {
-          "type": "object",
-          "properties": {
-            "floating": { "type": "array", "items": { "type": "string" } },
-            "flat": { "type": "array", "items": { "type": "string" } },
-            "hills": { "type": "array", "items": { "type": "string" } },
-            "mountain": { "type": "array", "items": { "type": "string" } },
-            "valley": { "type": "array", "items": { "type": "string" } },
-            "coastal": { "type": "array", "items": { "type": "string" } },
-            "riverside": { "type": "array", "items": { "type": "string" } },
-            "island": { "type": "array", "items": { "type": "string" } },
-            "cliffside": { "type": "array", "items": { "type": "string" } },
-            "underground": { "type": "array", "items": { "type": "string" } },
-            "crater": { "type": "array", "items": { "type": "string" } },
-            "plateau": { "type": "array", "items": { "type": "string" } },
-            "canyon": { "type": "array", "items": { "type": "string" } },
-            "lakeside": { "type": "array", "items": { "type": "string" } },
-            "delta": { "type": "array", "items": { "type": "string" } },
-            "glacier": { "type": "array", "items": { "type": "string" } },
-            "orbit": { "type": "array", "items": { "type": "string" } },
-            "submerged": { "type": "array", "items": { "type": "string" } }
-          },
-          "required": [
-            "floating", "flat", "hills", "mountain", "valley", "coastal", "riverside", "island", "cliffside",
-            "underground", "crater", "plateau", "canyon", "lakeside", "delta", "glacier", "orbit", "submerged"
-          ],
-          "additionalProperties": false,
-          "description": "Landform words that fit each terrain, for settlement names and nicknames (\"the Jewel of the {landform}\")."
         }
       },
       "required": [
         "settlement_type_table", "governing_body_table", "link_type_table", "defense_table", "nickname_patterns",
-        "nickname_nouns", "mood_by_stability", "terrain_landforms"
+        "nickname_nouns", "mood_by_stability"
       ],
       "additionalProperties": false,
       "description": "Shape of content/society/settlement.json."

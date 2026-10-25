@@ -2,10 +2,9 @@ import { CULTURE_VALUE_TABLE, CURRENT_EVENT_TABLE } from '../content';
 import { DISPOSITION_TONE } from '../content/prose/lexicon';
 import {
   AGE_ADJ, APPEARANCE_PHRASE, ATMOSPHERE_ADJ, ATTITUDE_PHRASE, BIOME_PHRASE, BIOSPHERE_SENTENCES, CLOTHING_PHRASE,
-  CURRENT_EVENT_PHRASE, DISPOSITION_PHRASE, DOCTRINE_PHRASE, ORG_STRUCTURE_PHRASE, EVENT_NOUN, GOVERNMENT_NOUN, LEGALITY_PHRASE, LIFE_EVENT_CLAUSE,
-  MARK_PHRASE, ORG_NOUN, OUTCOME_PHRASE, PLANET_TYPE_NOUN, POLITICAL_PHRASE,
-  REASON_PHRASE, RELATION_REASON_PHRASE, SCOPE_PHRASE, SETTLEMENT_NOUN, SIZE_ADJ, SPEECH_PHRASE, TERRAIN_PHRASE,
-  VISIBILITY_PHRASE,
+  CURRENT_EVENT_PHRASE, DISPOSITION_PHRASE, DOCTRINE_PHRASE, ORG_STRUCTURE_PHRASE, EVENT_NOUN, GOVERNMENT_NOUN,
+  LEGALITY_PHRASE, LIFE_EVENT_CLAUSE, MARK_PHRASE, ORG_NOUN, OUTCOME_PHRASE, PLANET_TYPE_NOUN, POLITICAL_PHRASE,
+  REASON_PHRASE, RELATION_REASON_PHRASE, SCOPE_PHRASE, SETTLEMENT_NOUN, SIZE_ADJ, SPEECH_PHRASE, VISIBILITY_PHRASE,
 } from '../content/prose/lexicon';
 import {
   COUNTRY_DESCRIPTION, COUNTRY_TAGLINES, NPC_BACKSTORY_EVENTS, NPC_BACKSTORY_MOTIVES,
@@ -138,10 +137,10 @@ function renderSettlement(b: PlanetBundle, rng: Rng, s: Settlement): void {
     plural: orgs.length > 1,
     slots: {
       name: s.name, nickname: s.nickname, type_noun: SETTLEMENT_NOUN[s.settlement_type], country: country.name, mood: s.mood,
-      wealth: s.wealth_level, goods: listOf(s.notable_goods.map(words)), terrain: TERRAIN_PHRASE[s.terrain],
+      wealth: s.wealth_level, goods: listOf(s.notable_goods.map(words)),
       poi: showcase[0]?.name ?? '', event: event ? CURRENT_EVENT_PHRASE[event.type] : '',
       species_main: species[0], species_minor: listOf(species.slice(1)), industry: words(s.primary_industries[0]),
-      org: orgs[0]?.name ?? '', population: populationWords(s.population), biome: BIOME_PHRASE[s.biome],
+      org: orgs[0]?.name ?? '', population: populationWords(s.population),
       language: b.languages[s.languages[0]].name,
       faith: s.religions_or_ideologies[0] ? b.religions[s.religions_or_ideologies[0].religion_id].name : '',
       leader_title: s.leader_title, leader_name: leader?.name ?? '', corruption: s.corruption_level === 'none' ? '' : s.corruption_level,

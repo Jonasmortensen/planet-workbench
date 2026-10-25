@@ -39,8 +39,6 @@ export interface SettlementContent {
   nickname_nouns: Record<1 | 2 | 3 | 4 | 5, string[]>;
   /** Mood weights by stability index (0 collapsing .. 5 secure); refined in code by wealth and settlement type. */
   mood_by_stability: Partial<Record<Mood, number[]>>;
-  /** Landform words that fit each terrain, for settlement names and nicknames ("the Jewel of the {landform}"). */
-  terrain_landforms: Record<Terrain, string[]>;
 }
 
 const data = contentFile<SettlementContent>('society/settlement');
@@ -52,7 +50,6 @@ export const DEFENSE_TABLE = data.defense_table;
 export const NICKNAME_PATTERNS = data.nickname_patterns;
 export const NICKNAME_NOUNS = data.nickname_nouns;
 export const MOOD_BY_STABILITY = data.mood_by_stability;
-export const TERRAIN_LANDFORMS = data.terrain_landforms;
 
 
 

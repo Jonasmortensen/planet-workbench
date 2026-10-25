@@ -3,7 +3,7 @@ import { INDUSTRY_WORK, OCCUPATION_TABLE, PRESENCE_WEIGHT, ORG_TYPE_TABLE, SETTL
 import type { Rng } from '../rng';
 import type { Npc, PlanetBundle } from '../types/entities';
 import { OCCUPATIONS, type Occupation } from '../types/enums';
-import { bundleContext } from './context';
+import { settlementContext } from './context';
 import { createNpc } from './npcFactory';
 
 /**
@@ -17,7 +17,7 @@ export function generateNotablesStep(bundle: PlanetBundle, rng: Rng): void {
     const size = SETTLEMENT_TYPE_TABLE[s.settlement_type].size;
     const count = r.int(...CONFIG.notables.perSettlement[size]);
     // The settlement's signature trades: a mining colony's miners, a port's sailors.
-    const ctx = bundleContext(bundle, { techLevel: bundle.countries[s.country_id].tech_level, biomes: [s.biome] });
+    const ctx = settlementContext(bundle, s);
     const flavor = [SETTLEMENT_TYPE_WORK[s.settlement_type], ...s.primary_industries.map((x) => INDUSTRY_WORK[x])];
     const signature = eligible(OCCUPATIONS, OCCUPATION_TABLE, ctx, (k) => flavor.reduce((a, f) => a + (f.occupations[k] ?? 0), 0));
 

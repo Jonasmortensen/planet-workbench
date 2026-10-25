@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { generatePlanet } from '../src/generator';
+import { generatePlanet } from '../src/mock';
 import { NPC_GREETINGS } from '../src/generator/content/prose/templates';
 import { TemplateError, fill, listOf, render } from '../src/generator/render/engine';
 import { Rng } from '../src/generator/rng';

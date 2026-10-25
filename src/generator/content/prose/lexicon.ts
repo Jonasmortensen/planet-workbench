@@ -1,9 +1,9 @@
 import type {
-  PoiSignificance, TreasureCategory, TreasureRarity,
-  AgeCategory, AppearanceDetail, AtmosphereComposition, Attitude, Biome, Biosphere, ClothingStyle, CurrentEventType,
-  Disposition, DistinguishingMark, EventOutcome, FearType, GoalType, GovernmentType, HistoricalEventType,
-  Legality, MilitaryDoctrine, MotiveReason, OrgStructure, OrgType, PlanetType, PoiType, PoliticalStructure, RelationReason,
-  ScopeLevel, SecretType, SettlementType, SizeClass, SpeechStyle, Terrain, Visibility,
+  PoiSignificance, TreasureCategory, TreasureRarity, AgeCategory, AppearanceDetail, AtmosphereComposition, Attitude,
+  Biome, Biosphere, ClothingStyle, CurrentEventType, Disposition, DistinguishingMark, EventOutcome, FearType, GoalType,
+  GovernmentType, HistoricalEventType, Legality, MilitaryDoctrine, MotiveReason, OrgStructure, OrgType, PlanetType,
+  PoiType, PoliticalStructure, RelationReason, ScopeLevel, SecretType, SettlementType, SizeClass, SpeechStyle,
+  Visibility,
 } from '../../types/enums';
 import { contentFile } from '../store';
 
@@ -22,7 +22,6 @@ export interface LexiconContent {
   political_phrase: Record<PoliticalStructure, string>;
   government_noun: Record<GovernmentType, string>;
   settlement_noun: Record<SettlementType, string>;
-  terrain_phrase: Record<Terrain, string>;
   org_noun: Record<OrgType, string>;
   scope_phrase: Record<ScopeLevel, string>;
   visibility_phrase: Record<Visibility, string>;
@@ -73,7 +72,6 @@ export const BIOSPHERE_SENTENCES = data.biosphere_sentences;
 export const POLITICAL_PHRASE = data.political_phrase;
 export const GOVERNMENT_NOUN = data.government_noun;
 export const SETTLEMENT_NOUN = data.settlement_noun;
-export const TERRAIN_PHRASE = data.terrain_phrase;
 export const ORG_NOUN = data.org_noun;
 export const SCOPE_PHRASE = data.scope_phrase;
 export const VISIBILITY_PHRASE = data.visibility_phrase;

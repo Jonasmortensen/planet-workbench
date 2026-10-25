@@ -218,34 +218,6 @@
           ],
           "additionalProperties": false
         },
-        "terrain_phrase": {
-          "type": "object",
-          "properties": {
-            "floating": { "type": "string" },
-            "flat": { "type": "string" },
-            "hills": { "type": "string" },
-            "mountain": { "type": "string" },
-            "valley": { "type": "string" },
-            "coastal": { "type": "string" },
-            "riverside": { "type": "string" },
-            "island": { "type": "string" },
-            "cliffside": { "type": "string" },
-            "underground": { "type": "string" },
-            "crater": { "type": "string" },
-            "plateau": { "type": "string" },
-            "canyon": { "type": "string" },
-            "lakeside": { "type": "string" },
-            "delta": { "type": "string" },
-            "glacier": { "type": "string" },
-            "orbit": { "type": "string" },
-            "submerged": { "type": "string" }
-          },
-          "required": [
-            "floating", "flat", "hills", "mountain", "valley", "coastal", "riverside", "island", "cliffside",
-            "underground", "crater", "plateau", "canyon", "lakeside", "delta", "glacier", "orbit", "submerged"
-          ],
-          "additionalProperties": false
-        },
         "org_noun": {
           "type": "object",
           "properties": {
@@ -1341,11 +1313,11 @@
       },
       "required": [
         "planet_type_noun", "size_adj", "atmosphere_adj", "biome_phrase", "biosphere_sentences", "political_phrase",
-        "government_noun", "settlement_noun", "terrain_phrase", "org_noun", "scope_phrase", "visibility_phrase",
-        "legality_phrase", "age_adj", "goal_phrase", "fear_phrase", "secret_phrase", "reason_phrase",
-        "appearance_phrase", "clothing_phrase", "mark_phrase", "speech_phrase", "disposition_phrase", "event_noun",
-        "outcome_phrase", "life_event_clause", "attitude_phrase", "relation_reason_phrase", "current_event_phrase",
-        "poi_flavor", "wild_flavor", "wild_significance_phrase", "wild_treasure_visibility_line", "significance_phrase",
+        "government_noun", "settlement_noun", "org_noun", "scope_phrase", "visibility_phrase", "legality_phrase",
+        "age_adj", "goal_phrase", "fear_phrase", "secret_phrase", "reason_phrase", "appearance_phrase",
+        "clothing_phrase", "mark_phrase", "speech_phrase", "disposition_phrase", "event_noun", "outcome_phrase",
+        "life_event_clause", "attitude_phrase", "relation_reason_phrase", "current_event_phrase", "poi_flavor",
+        "wild_flavor", "wild_significance_phrase", "wild_treasure_visibility_line", "significance_phrase",
         "treasure_category_noun", "rarity_phrase", "treasure_visibility_line", "doctrine_phrase", "org_structure_phrase",
         "disposition_tone"
       ],

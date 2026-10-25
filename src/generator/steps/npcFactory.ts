@@ -15,7 +15,7 @@ import {
   type SocialRank, type Trait,
 } from '../types/enums';
 import { makeId } from '../types/ids';
-import { bundleContext } from './context';
+import { settlementContext } from './context';
 import { biased, clamp, scaleAt } from './util';
 
 export interface NpcOptions {
@@ -51,7 +51,7 @@ export function createNpc(bundle: PlanetBundle, rng: Rng, opts: NpcOptions): Npc
   const r = rng.fork(id);
   const settlement: Settlement = bundle.settlements[opts.settlementId];
   const country = bundle.countries[settlement.country_id];
-  const ctx: ConstraintContext = bundleContext(bundle, { techLevel: country.tech_level, biomes: [settlement.biome] });
+  const ctx: ConstraintContext = settlementContext(bundle, settlement);
 
   // Species, gender, age
   const speciesId = r.weighted(settlement.species.map((s) => ({ value: s.species_id, weight: s.share })));

@@ -203,11 +203,10 @@ const checkSettlements: Check = (bundle) => {
     const ctx = bundleContext(bundle, { techLevel: c.tech_level, biomes: c.biomes.map((b) => b.biome) });
     for (const s of settlements) {
       if (s.settlement_type === 'capital') continue;
-      for (const problem of settlementTypeProblems(s.settlement_type, s.biome, bundle.planet, ctx)) {
-        issues.push(warning('settlement.type', s.id, problem));
-      }
-      if (!c.biomes.some((b) => b.biome === s.biome)) {
-        issues.push(warning('settlement.biome', s.id, `Biome ${s.biome} is not one of ${c.id}'s biomes`));
+      // The type must fit at least one of the country's biomes, so the placement system has somewhere to put it.
+      const fits = c.biomes.map((b) => settlementTypeProblems(s.settlement_type, b.biome, bundle.planet, ctx));
+      if (!fits.some((problems) => problems.length === 0)) {
+        for (const problem of fits[0] ?? []) issues.push(warning('settlement.type', s.id, problem));
       }
     }
     for (const b of c.biomes) {

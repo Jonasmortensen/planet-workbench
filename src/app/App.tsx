@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { generatePlanet } from '../generator';
+import { generatePlanet } from '../mock';
 import { collectRefs } from '../generator/validate';
 import { Sidebar, VALIDATION_VIEW } from './components/Sidebar';
 import { BundleContext, buildReverseIndex, type BundleContextValue } from './context';

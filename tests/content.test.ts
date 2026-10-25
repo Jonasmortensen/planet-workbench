@@ -6,7 +6,7 @@ import { readEnumFiles, renderEnumsTs } from '../scripts/content/enums';
 import { CONTENT_SCHEMAS, buildSchemas } from '../scripts/content/schemas';
 import { CONTENT_FILES } from '../src/generator/content/files';
 import { formatContent } from '../src/generator/content/format';
-import { generatePlanet } from '../src/generator';
+import { generatePlanet } from '../src/mock';
 import { contentFile, replaceContent } from '../src/generator/content/store';
 import { STAR_SYSTEM_PATTERNS } from '../src/generator/content';
 

@@ -1,5 +1,5 @@
 /// <reference lib="webworker" />
-import { generatePlanet } from '../../generator';
+import { generatePlanet } from '../../mock';
 import { summarize, type PlanetSummary } from './summary';
 
 /** Messages to the worker. */

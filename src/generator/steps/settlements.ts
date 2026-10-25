@@ -1,28 +1,23 @@
 import { CONFIG } from '../config';
 import {
-  ADJECTIVES, AESTHETIC_TABLE, BIOME_TABLE, CUSTOM_TABLE, DEFENSE_TABLE,
-  GOVERNING_BODY_TABLE, GOVERNMENT_TABLE, HISTORICAL_EVENT_TABLE, INDUSTRY_TABLE, LINK_TYPE_TABLE,
-  MOOD_BY_STABILITY, NICKNAME_NOUNS, NICKNAME_PATTERNS, NOUNS, SETTLEMENT_TYPE_TABLE, TERRAIN_LANDFORMS, eligible,
-  techWithin, type ConstraintContext,
+  ADJECTIVES, AESTHETIC_TABLE, CUSTOM_TABLE, DEFENSE_TABLE, GOVERNING_BODY_TABLE, GOVERNMENT_TABLE,
+  HISTORICAL_EVENT_TABLE, INDUSTRY_TABLE, MOOD_BY_STABILITY, NICKNAME_NOUNS, NICKNAME_PATTERNS, NOUNS,
+  SETTLEMENT_TYPE_TABLE, eligible, type ConstraintContext,
 } from '../content';
 import { attachSuffix, fillPattern, makeBareName, makePlaceName, pickPattern } from '../naming';
 import { normalizeShares, type Rng } from '../rng';
-import { hasLiquidWater } from '../rules/physical';
-import { settlementTypeProblems, typeAllowsBiome } from '../rules/settlement';
+import { settlementTypeProblems } from '../rules/settlement';
 import type {
   Country, HistoricalEvent, PlanetBundle, ReligionShare, Settlement, SpeciesShare,
 } from '../types/entities';
 import {
-  AESTHETICS, CORRUPTION_LEVELS, CUSTOMS, DEFENSE_TYPES, EVENT_OUTCOMES, GARRISON_STRENGTHS,
-  HISTORICAL_EVENT_TYPES, INDUSTRIES, LAW_LEVELS, LINK_TYPES, MARKET_SIZES, MILITARY_STRENGTHS, MOODS,
-  SETTLEMENT_TYPES, SOCIAL_STRUCTURES, STABILITY_LEVELS, TECH_LEVELS, WEALTH_LEVELS,
-  type Biome, type LinkType, type SettlementType, type Terrain,
+  AESTHETICS, CORRUPTION_LEVELS, CUSTOMS, DEFENSE_TYPES, EVENT_OUTCOMES, GARRISON_STRENGTHS, HISTORICAL_EVENT_TYPES,
+  INDUSTRIES, LAW_LEVELS, MARKET_SIZES, MILITARY_STRENGTHS, MOODS, SETTLEMENT_TYPES, SOCIAL_STRUCTURES,
+  STABILITY_LEVELS, WEALTH_LEVELS, type SettlementType,
 } from '../types/enums';
 import { makeId } from '../types/ids';
 import { bundleContext } from './context';
-import { dist, spanningTree, spreadPoints, type Point } from './geometry';
 import { biased, clamp, floorSig, scaleAt, shiftScale } from './util';
-import { techIndex } from '../rules/tech';
 
 interface Counters {
   settlement: number;
@@ -30,8 +25,8 @@ interface Counters {
 
 /**
  * Pipeline step 3: settlements. Per country: count, types (capital first),
- * populations within the country's total, then names and history.
- * Connections are built once every settlement exists.
+ * populations within the country's total, then names and history. Where
+ * each one stands is left to the external distribution system.
  */
 export function generateSettlementsStep(bundle: PlanetBundle, rng: Rng): void {
   const counters: Counters = { settlement: 0 };
@@ -39,7 +34,6 @@ export function generateSettlementsStep(bundle: PlanetBundle, rng: Rng): void {
   for (const country of Object.values(bundle.countries)) {
     buildCountrySettlements(bundle, rng.fork(country.id), country, counters, usedNames);
   }
-  connect(bundle, rng.fork('connections'));
 }
 
 function settlementCount(rng: Rng, country: Country, countryCount: number): number {
@@ -69,10 +63,6 @@ function buildCountrySettlements(
   // Big settlement types first so the capital and cities get the central spots.
   const order = types.map((t, i) => ({ t, i })).sort((a, b) => SETTLEMENT_TYPE_TABLE[b.t].size - SETTLEMENT_TYPE_TABLE[a.t].size || a.i - b.i);
 
-  // Positions inside the country's territory.
-  const radius = clamp(0.32 * Math.sqrt(country.area_share), 0.03, 0.45);
-  const points = spreadPoints(rng.fork('positions'), count, country.center, radius);
-  points.sort((a, b) => dist(a, country.center) - dist(b, country.center));
 
   // Populations: capital and cities take shares of the urban population; the rest use fixed ranges.
   const popRng = rng.fork('population');
@@ -92,7 +82,7 @@ function buildCountrySettlements(
   order.forEach(({ t }, k) => {
     const id = makeId('settlement', counters.settlement++);
     ids.push(id);
-    const s = buildSettlement(bundle, rng.fork(`settlement:${k}`), id, t, country, points[k], Math.max(5, floorSig(pops[k] * scale, 3)), ctx, usedNames);
+    const s = buildSettlement(bundle, rng.fork(`settlement:${k}`), id, t, country, Math.max(5, floorSig(pops[k] * scale, 3)), ctx, usedNames);
     bundle.settlements[id] = s;
   });
   country.capital_settlement_id = ids[0];
@@ -115,22 +105,12 @@ function typeWeight(t: SettlementType, country: Country, bundle: PlanetBundle): 
 // ---------------------------------------------------------------------------
 
 function buildSettlement(
-  bundle: PlanetBundle, rng: Rng, id: string, type: SettlementType, country: Country, position: Point,
+  bundle: PlanetBundle, rng: Rng, id: string, type: SettlementType, country: Country,
   population: number, ctx: ConstraintContext, usedNames: Set<string>,
 ): Settlement {
-  const p = bundle.planet;
   const def = SETTLEMENT_TYPE_TABLE[type];
   const gov = GOVERNMENT_TABLE[country.government_type];
   const size = def.size;
-
-  // Location
-  const lRng = rng.fork('location');
-  const biomePool = country.biomes
-    .filter((b) => typeAllowsBiome(type, b.biome, p))
-    .map((b) => ({ value: b.biome, weight: b.share * BIOME_TABLE[b.biome].habitability + 0.01 }));
-  const biome: Biome = biomePool.length ? lRng.weighted(biomePool) : country.biomes[0].biome;
-  const terrainPool = def.terrains ?? BIOME_TABLE[biome].terrains;
-  const terrain: Terrain = lRng.pick(terrainPool);
 
   // Population mix
   const species = inheritSpecies(rng.fork('species'), country.species);
@@ -157,7 +137,7 @@ function buildSettlement(
   const ecoRng = rng.fork('economy');
   const sizeWealth = type === 'capital' ? 1 : size >= 4 ? 0.5 : size === 1 ? -0.7 : 0;
   const wealth = shiftScale(ecoRng, WEALTH_LEVELS, country.wealth_level, sizeWealth, 0.7);
-  const industryPool = eligible(INDUSTRIES, INDUSTRY_TABLE, { ...ctx, biomes: [biome] }, (k, d) => {
+  const industryPool = eligible(INDUSTRIES, INDUSTRY_TABLE, ctx, (k, d) => {
     const typeAffinity = def.industries[k] ?? 0;
     const countryAffinity = country.primary_industries.includes(k) ? 2 : 0;
     return (typeAffinity * 2 + countryAffinity + d.weight * 0.15);
@@ -173,8 +153,8 @@ function buildSettlement(
   const defenseCount = clamp(Math.round((type === 'fortress' ? 3 : size >= 4 ? 2 : 1) + (stabilityIdx <= 2 ? 1 : 0) + dRng.normal(0, 0.7)), 0, 4);
   const defensePool = eligible(DEFENSE_TYPES, DEFENSE_TABLE, ctx, (k, d) => {
     let w = d.weight;
-    if (k === 'natural_barrier' && ['mountain', 'cliffside', 'island', 'canyon', 'underground'].includes(terrain)) w *= 4;
-    if (k === 'hidden_location' && (terrain === 'underground' || type === 'monastery')) w *= 4;
+    if (k === 'natural_barrier' && (type === 'cliff_city' || type === 'underground')) w *= 4;
+    if (k === 'hidden_location' && (type === 'underground' || type === 'monastery')) w *= 4;
     if (k === 'orbital_defense' && type !== 'capital' && type !== 'orbital_station') w *= 0.2;
     return w;
   });
@@ -191,7 +171,6 @@ function buildSettlement(
     place: () => makePlaceName(ph, r),
     root: () => makeBareName(ph, r),
     suffixed: () => attachSuffix(makeBareName(ph, r), r.pick(ph.place_suffixes)),
-    landform: () => r.pick(TERRAIN_LANDFORMS[terrain]),
     adjective: () => r.pick(ADJECTIVES),
     noun: () => r.pick(NOUNS),
   });
@@ -201,7 +180,6 @@ function buildSettlement(
   const nickname = fillPattern(pickPattern(nRng, NICKNAME_PATTERNS), {
     adjective: () => nRng.pick(ADJECTIVES),
     epithetNoun: () => nRng.pick(NICKNAME_NOUNS[size]),
-    landform: () => nRng.pick(TERRAIN_LANDFORMS[terrain]),
   });
 
   // Atmosphere
@@ -219,7 +197,7 @@ function buildSettlement(
   });
   const aesthetic = aRng.chance(0.7)
     ? country.aesthetic
-    : aRng.weighted(eligible(AESTHETICS, AESTHETIC_TABLE, { ...ctx, biomes: [biome] }));
+    : aRng.weighted(eligible(AESTHETICS, AESTHETIC_TABLE, ctx));
   const customs = aRng.sample(country.customs, aRng.int(1, Math.min(2, country.customs.length)));
   if (aRng.chance(0.25)) {
     const local = aRng.weighted(eligible(CUSTOMS, CUSTOM_TABLE, ctx).filter((c) => !customs.includes(c.value)));
@@ -236,9 +214,6 @@ function buildSettlement(
     name,
     nickname,
     settlement_type: type,
-    biome,
-    terrain,
-    position,
     connections: [],
     population,
     species,
@@ -323,78 +298,4 @@ function settlementHistory(rng: Rng, id: string, type: SettlementType, country: 
   events.sort((a, b) => a.date - b.date);
   events.forEach((e, i) => { e.id = `event_${id}_${i}`; });
   return { founding: foundingDate, events };
-}
-
-// ---------------------------------------------------------------------------
-
-/**
- * Connections: a spanning tree inside each country plus a few extra short
- * links, then border crossings between neighboring countries. Always symmetric.
- */
-function connect(bundle: PlanetBundle, rng: Rng): void {
-  const link = (a: Settlement, b: Settlement, r: Rng) => {
-    if (a.id === b.id || a.connections.some((c) => c.settlement_id === b.id)) return;
-    const type = linkType(a, b, bundle, r);
-    a.connections.push({ settlement_id: b.id, link_type: type });
-    b.connections.push({ settlement_id: a.id, link_type: type });
-  };
-  const surface = (s: Settlement) => s.settlement_type !== 'orbital_station';
-
-  for (const country of Object.values(bundle.countries)) {
-    const r = rng.fork(country.id);
-    const all = Object.values(bundle.settlements).filter((s) => s.country_id === country.id);
-    const ground = all.filter(surface);
-    const points = ground.map((s) => s.position);
-    for (const [i, j] of spanningTree(points)) link(ground[i], ground[j], r);
-    for (let i = 0; i < ground.length; i++) {
-      for (let j = i + 1; j < ground.length; j++) {
-        if (dist(points[i], points[j]) < 0.08 && r.chance(0.3)) link(ground[i], ground[j], r);
-      }
-    }
-    // Orbital stations dock with the capital (or the nearest ground settlement).
-    const capital = bundle.settlements[country.capital_settlement_id!];
-    for (const st of all.filter((s) => !surface(s))) {
-      const anchor = surface(capital) ? capital : ground[0] ?? capital;
-      link(st, anchor, r);
-    }
-  }
-
-  // Border crossings
-  for (const country of Object.values(bundle.countries)) {
-    for (const nid of country.neighbor_ids) {
-      if (nid < country.id) continue;
-      const r = rng.fork(`${country.id}:${nid}`);
-      const mine = Object.values(bundle.settlements).filter((s) => s.country_id === country.id && surface(s));
-      const theirs = Object.values(bundle.settlements).filter((s) => s.country_id === nid && surface(s));
-      let best: [Settlement, Settlement] | null = null;
-      let bestD = Infinity;
-      for (const a of mine) for (const b of theirs) {
-        const d = dist(a.position, b.position);
-        if (d < bestD) { bestD = d; best = [a, b]; }
-      }
-      if (best) link(best[0], best[1], r);
-    }
-  }
-}
-
-function linkType(a: Settlement, b: Settlement, bundle: PlanetBundle, rng: Rng): LinkType {
-  const p = bundle.planet;
-  const tech = TECH_LEVELS[Math.min(techIndex(bundle.countries[a.country_id].tech_level), techIndex(bundle.countries[b.country_id].tech_level))];
-  const terrains = [a.terrain, b.terrain];
-  if (terrains.includes('orbit')) return tech === 'space_faring' ? 'orbital_shuttle' : 'air_route';
-  const water = hasLiquidWater(p);
-  return rng.weightedBy(LINK_TYPES, (t) => {
-    const d = LINK_TYPE_TABLE[t];
-    if (!techWithin(tech, d.minTech, d.maxTech)) return 0;
-    let w = d.weight;
-    if (t === 'orbital_shuttle') return 0;
-    if (t === 'portal' && p.precursor_presence !== 'active_tech') return 0;
-    if ((t === 'sea_route' || t === 'river') && !water) return 0;
-    if (t === 'tunnel' && terrains.some((x) => x === 'underground' || x === 'submerged' || x === 'mountain')) w *= 6;
-    if (t === 'sea_route' && terrains.some((x) => x === 'coastal' || x === 'island' || x === 'submerged' || x === 'delta')) w *= 4;
-    if (t === 'river' && terrains.some((x) => x === 'riverside' || x === 'delta' || x === 'lakeside')) w *= 4;
-    if (t === 'air_route' && terrains.includes('floating')) w *= 6;
-    if (t === 'caravan_trail' && [a.biome, b.biome].some((x) => ['desert', 'dunes', 'steppe', 'salt_flats', 'savanna'].includes(x))) w *= 3;
-    return w;
-  });
 }

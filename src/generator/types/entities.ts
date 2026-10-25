@@ -1,4 +1,5 @@
 import type * as E from './enums';
+import type { Point } from './placement';
 
 // ---------------------------------------------------------------------------
 // Ids. All ids are prefixed strings ("country_3", "npc_12") so the entity kind
@@ -221,12 +222,13 @@ export interface Country {
   demonym: string;
   motto: string;
 
+  // Territory: set from the landscape system's answer (see types/placement.ts). Empty in the world stage.
   area_share: number;
   /** Normalized planet-surface coordinates of the country's heartland, in [0, 1]. */
-  center: { x: number; y: number };
+  center: Point | null;
   biomes: BiomeShare[];
-  capital_settlement_id: SettlementId | null;
   neighbor_ids: CountryId[];
+  capital_settlement_id: SettlementId | null;
 
   population: number;
   species: SpeciesShare[];
@@ -323,10 +325,7 @@ export interface Settlement {
   nickname: string;
   settlement_type: E.SettlementType;
 
-  biome: E.Biome;
-  terrain: E.Terrain;
-  /** Normalized planet-surface coordinates in [0, 1]. */
-  position: { x: number; y: number };
+  /** Built from the distribution system's positions (see types/placement.ts). Empty before the society stage. */
   connections: { settlement_id: SettlementId; link_type: E.LinkType }[];
 
   population: number;
@@ -520,9 +519,16 @@ export interface ValidationIssue {
   message: string;
 }
 
+/**
+ * How far generation has come. Each stage is a separate call, with the
+ * external placement system in between (see src/generator/index.ts).
+ */
+export type GenerationStage = 'world' | 'settlements' | 'complete';
+
 export interface PlanetBundle {
   generator_version: string;
   seed: string;
+  stage: GenerationStage;
   planet: Planet;
   countries: Record<CountryId, Country>;
   settlements: Record<SettlementId, Settlement>;

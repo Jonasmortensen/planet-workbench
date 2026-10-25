@@ -6,9 +6,8 @@ import {
 } from '../content';
 import { attachSuffix, fillPattern, makePlaceName, makeRoot, pickPattern } from '../naming';
 import { normalizeShares, type Rng } from '../rng';
-import { isSettleableLand, planetHasLand } from '../rules/settlement';
 import type {
-  BiomeShare, Country, HistoricalEvent, Language, PlanetBundle, ReligionShare, SpeciesShare,
+  Country, HistoricalEvent, Language, PlanetBundle, ReligionShare, SpeciesShare,
 } from '../types/entities';
 import {
   AESTHETICS, CULTURE_VALUES, CUSTOMS, EVENT_OUTCOMES, FREEDOM_LEVELS, GOVERNMENT_TYPES,
@@ -18,66 +17,37 @@ import {
 } from '../types/enums';
 import { PLANET_ID, makeId } from '../types/ids';
 import { bundleContext } from './context';
-import { gabrielEdges, spreadPoints } from './geometry';
 import { addLanguage, addReligion } from './planet/peoples';
 import { biased, clamp, floorSig, scaleAt, shiftScale } from './util';
 import { techIndex } from '../rules/tech';
 
 /**
- * Pipeline step 2: countries. Territory layout first (centers, shares,
- * neighbors), then each country inherits planet defaults with occasional
- * deviation, then populations are allocated and planet history is linked.
+ * World stage: the nations. Each country inherits planet defaults with
+ * occasional deviation. Territory (area, center, biomes, neighbors) is left
+ * empty for the external landscape system to fill in.
  */
 export function generateCountriesStep(bundle: PlanetBundle, rng: Rng): void {
-  const p = bundle.planet;
-  const n = p.country_count;
-
-  // Territory layout
-  const geo = rng.fork('layout');
-  const centers = spreadPoints(geo.fork('centers'), n);
-  const evenness = p.political_structure === 'rival_powers' ? 1.6 : p.political_structure === 'fragmented' ? 0.7 : 1;
-  const areaShares = geo.fork('shares').shares(n, evenness);
-  const neighborSets = centers.map(() => new Set<number>());
-  const edgeRng = geo.fork('edges');
-  for (const [a, b] of gabrielEdges(centers)) {
-    // Seas separate some territories on watery worlds.
-    if (edgeRng.chance(p.water_coverage * 0.5)) continue;
-    neighborSets[a].add(b);
-    neighborSets[b].add(a);
+  for (let i = 0; i < bundle.planet.country_count; i++) {
+    const id = makeId('country', i);
+    bundle.countries[id] = buildCountry(bundle, rng.fork(id), id);
   }
+}
 
-  const ids = centers.map((_, i) => makeId('country', i));
-  for (let i = 0; i < n; i++) {
-    const country = buildCountry(bundle, rng.fork(ids[i]), ids[i], areaShares[i], centers[i]);
-    country.neighbor_ids = [...neighborSets[i]].sort((a, b) => a - b).map((j) => ids[j]);
-    bundle.countries[country.id] = country;
-  }
-
+/**
+ * Settlements stage, once the landscape is known: populations follow
+ * territory size and habitability, and planet history is linked to the
+ * countries (wars and treaties prefer neighbors).
+ */
+export function settleCountriesStep(bundle: PlanetBundle, rng: Rng): void {
   allocatePopulation(bundle, rng.fork('population'));
   linkHistory(bundle, rng.fork('history'));
 }
 
 // ---------------------------------------------------------------------------
 
-function buildCountry(bundle: PlanetBundle, rng: Rng, id: string, areaShare: number, center: { x: number; y: number }): Country {
+function buildCountry(bundle: PlanetBundle, rng: Rng, id: string): Country {
   const p = bundle.planet;
   const unified = p.country_count === 1;
-
-  // Territory biomes: a subset of the planet's, weighted by planet share.
-  const bRng = rng.fork('biomes');
-  let biomes: BiomeShare[];
-  if (unified) {
-    biomes = p.biomes.map((b) => ({ ...b }));
-  } else {
-    const hasLand = planetHasLand(p);
-    const pool = p.biomes.filter((b) => !hasLand || isSettleableLand(b.biome)).map((b) => ({ value: b.biome, weight: b.share }));
-    const chosen = bRng.weightedSample(pool, bRng.int(...CONFIG.country.biomes));
-    const sea = p.biomes.find((b) => !isSettleableLand(b.biome) && !chosen.includes(b.biome));
-    if (hasLand && sea && bRng.chance(0.2 + 0.6 * p.water_coverage)) chosen.push(sea.biome);
-    const weights = chosen.map((b) => (p.biomes.find((x) => x.biome === b)?.share ?? 0.1) * bRng.float(0.5, 1.5));
-    const shares = normalizeShares(weights);
-    biomes = chosen.map((b, i) => ({ biome: b, share: shares[i] })).sort((a, b) => b.share - a.share);
-  }
 
   // Peoples: inherit planet mix, with deviation.
   const species = inheritSpecies(rng.fork('species'), p.species);
@@ -92,7 +62,8 @@ function buildCountry(bundle: PlanetBundle, rng: Rng, id: string, areaShare: num
     tech = TECH_LEVELS[clamp(techIndex(tech) + tRng.pick([-1, -1, 1]), 0, TECH_LEVELS.length - 1)];
   }
 
-  const ctx = bundleContext(bundle, { techLevel: tech, biomes: biomes.map((b) => b.biome) });
+  // Territory is not known yet, so content constraints see the planet's biomes.
+  const ctx = bundleContext(bundle, { techLevel: tech });
 
   // Government
   const gRng = rng.fork('government');
@@ -174,11 +145,11 @@ function buildCountry(bundle: PlanetBundle, rng: Rng, id: string, areaShare: num
     name,
     demonym,
     motto,
-    area_share: areaShare,
-    center,
-    biomes,
-    capital_settlement_id: null,
+    area_share: 0,
+    center: null,
+    biomes: [],
     neighbor_ids: [],
+    capital_settlement_id: null,
     population: 0,
     species,
     languages,

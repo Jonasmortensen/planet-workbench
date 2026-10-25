@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { generatePlanet } from '../src/generator';
+import { generatePlanet } from '../src/mock';
 
 describe('determinism', () => {
   it('generates deeply equal bundles for the same seed', () => {

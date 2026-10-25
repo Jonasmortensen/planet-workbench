@@ -43,10 +43,7 @@ export function SettlementPage({ settlement: s }: { settlement: Settlement }) {
         <Field label="Seed"><code>{s.seed}</code></Field>
       </Section>
 
-      <Section title="Location">
-        <Field label="Biome"><Enum value={s.biome} /></Field>
-        <Field label="Terrain"><Enum value={s.terrain} /></Field>
-        <Field label="Position" hint="Normalized planet-surface coordinates">{s.position.x.toFixed(3)}, {s.position.y.toFixed(3)}</Field>
+      <Section title="Connections">
         <Field label="Connections">
           {s.connections.length > 0 && (
             <Table

@@ -143,6 +143,25 @@ TypeScript type docs (for example `{root}` is a word in the relevant language,
 `{adjective}` / `{noun}` / `{epithet}` / `{landform}` come from
 `naming/words.json`). An unknown slot is left as written.
 
+## Placement
+
+The generator does not decide where anything lies. An external placement
+system builds the landscape between generation stages: it places the
+countries (area share, center, biomes, neighbors) after the world stage, and
+the settlements after the settlements stage. The hand-off types are in
+`src/generator/types/placement.ts`. Content it should respect:
+
+- `world/biomes.json` `biome_table`: `habitability` (where people crowd),
+  `water` (sea biomes lie on the water share), `terrains` (typical terrain for
+  a settlement in that biome).
+- `society/settlement.json` `settlement_type_table`: `biomes` (the only biomes
+  a type may stand in) and `terrains` (the terrain a type implies: an orbital
+  station is in orbit, a port on the coast). Every settlement must be placed
+  in one of its country's biomes that its type allows; the generator only
+  creates types that fit at least one.
+- Places in the wilds have no position: each names the settlement it lies
+  near (`near_settlement_id`), and the placement system puts it there.
+
 ## Editing content
 
 - In this repo, edit the JSON and run `npm test`. The golden test fails if

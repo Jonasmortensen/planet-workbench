@@ -17,7 +17,7 @@ import {
 } from '../types/enums';
 import { PLANET_ID, entityName, kindOf } from '../types/ids';
 import { words } from '../render/words';
-import { bundleContext } from './context';
+import { settlementContext } from './context';
 
 /**
  * Pipeline step: places and treasures. Runs after motives, because where
@@ -88,8 +88,7 @@ const motiveTarget = (n: Npc) => {
 function placeNpcs(b: PlanetBundle, r: Rng, s: Settlement, locals: Npc[], ids: { poi: number }): void {
   if (locals.length === 0) return;
   const size = SETTLEMENT_TYPE_TABLE[s.settlement_type].size;
-  const country = b.countries[s.country_id];
-  const ctx = bundleContext(b, { techLevel: country.tech_level, biomes: [s.biome] });
+  const ctx = settlementContext(b, s);
   const allowed = (t: PoiType) => !POI_TABLE[t].wildOnly && POI_TABLE[t].minSize <= size && eligible([t], POI_TABLE, ctx).length > 0;
   const fit = (types: PoiType[]) => types.filter(allowed);
   const localIds = new Set(locals.map((n) => n.id));
@@ -389,7 +388,7 @@ function placeWilds(b: PlanetBundle, r: Rng, s: Settlement, ids: { poi: number }
   const expected = cfg.base + (ruinous ? cfg.ruinBoost : 0) + (b.planet.precursor_presence !== 'none' ? cfg.precursorBoost : 0);
   const count = Math.floor(expected) + (r.chance(expected % 1) ? 1 : 0);
   if (count === 0) return;
-  const options = eligible(POI_TYPES.filter((t) => POI_TABLE[t].wild), POI_TABLE, bundleContext(b, { biomes: [s.biome] }), (_t, d) => d.wild!.weight);
+  const options = eligible(POI_TYPES.filter((t) => POI_TABLE[t].wild), POI_TABLE, settlementContext(b, s, { techLevel: undefined }), (_t, d) => d.wild!.weight);
   if (options.length === 0) return;
   const ph = b.languages[s.languages[0]].phonology;
   for (let i = 0; i < count; i++) {

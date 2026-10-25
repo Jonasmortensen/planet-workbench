@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { generatePlanet, validate, type PlanetBundle } from '../src/generator';
+import { validate, type PlanetBundle } from '../src/generator';
+import { generatePlanet } from '../src/mock';
 
 /** Each case breaks a fresh bundle in one way and expects the validator to name it. */
 function codesAfter(mutate: (b: PlanetBundle) => void, seed = '7'): string[] {

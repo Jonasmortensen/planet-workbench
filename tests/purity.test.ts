@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const ROOTS = [join(__dirname, '..', 'src', 'generator')];
+const ROOTS = [join(__dirname, '..', 'src', 'generator'), join(__dirname, '..', 'src', 'mock')];
 
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((f) => {

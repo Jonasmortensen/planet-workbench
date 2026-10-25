@@ -143,26 +143,6 @@
     "tree_city": "city in the trees",
     "cliff_city": "cliff city"
   },
-  "terrain_phrase": {
-    "flat": "on open ground",
-    "hills": "among low hills",
-    "mountain": "high on a mountainside",
-    "valley": "in a sheltered valley",
-    "coastal": "on the coast",
-    "riverside": "on a river",
-    "island": "on an island",
-    "cliffside": "into a cliff face",
-    "underground": "underground",
-    "floating": "in the sky",
-    "crater": "inside a great crater",
-    "plateau": "on a high plateau",
-    "canyon": "in a canyon",
-    "lakeside": "beside a lake",
-    "delta": "on a river delta",
-    "glacier": "on the ice",
-    "orbit": "in orbit",
-    "submerged": "beneath the waves"
-  },
   "org_noun": {
     "guild": "guild",
     "church": "church",

@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { generatePlanet } from '../src/generator';
+import { generatePlanet } from '../src/mock';
 
 /**
  * Golden outputs: a hash per seed of the full bundle (including rendered

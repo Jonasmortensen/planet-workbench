@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { generatePlanet } from '../src/generator';
+import { generatePlanet } from '../src/mock';
 
 const SEEDS = Array.from({ length: 200 }, (_, i) => String(i));
 const bundles = SEEDS.map((s) => generatePlanet(s));

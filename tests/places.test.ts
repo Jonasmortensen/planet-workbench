@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import {
-  POI_SIGNIFICANCES, generatePlanet, isSurprising, npcsAt, treasuresAt, validate, type PlanetBundle,
-} from '../src/generator';
+import { POI_SIGNIFICANCES, isSurprising, npcsAt, treasuresAt, validate, type PlanetBundle } from '../src/generator';
+import { generatePlanet } from '../src/mock';
 import { TREASURES_BY_SIGNIFICANCE } from '../src/generator/content';
 import { needsSubject } from '../src/generator/rules/places';
 

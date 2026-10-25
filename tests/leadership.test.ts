@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { generatePlanet, type Npc, type PlanetBundle } from '../src/generator';
+import { type Npc, type PlanetBundle } from '../src/generator';
+import { generatePlanet } from '../src/mock';
 import { SETTLEMENT_TYPE_TABLE } from '../src/generator/content';
 import {
   canReuseLeader, isHiddenSlot, livesNear, scopesCompatible, slotTier, type SlotRef,
