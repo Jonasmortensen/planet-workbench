@@ -1,4 +1,3 @@
-import { allRumors, rumorTruth } from '../rules/rumors';
 import type { PlanetBundle, ValidationIssue } from '../types/entities';
 
 type Check = (bundle: PlanetBundle) => ValidationIssue[];
@@ -6,29 +5,12 @@ type Check = (bundle: PlanetBundle) => ValidationIssue[];
 const error = (code: string, entity_ref: string, message: string): ValidationIssue => ({ severity: 'error', code, entity_ref, message });
 const warning = (code: string, entity_ref: string, message: string): ValidationIssue => ({ severity: 'warning', code, entity_ref, message });
 
-/** Rumors: each lives on its subject, and is_true matches what the data says. */
-export const checkRumors: Check = (bundle) => {
-  const issues: ValidationIssue[] = [];
-  for (const { holder, rumor } of allRumors(bundle)) {
-    if (rumor.subject_ref !== holder) issues.push(error('rumor.subject', holder, `Rumor about ${rumor.subject_ref} is stored on ${holder}`));
-    const truth = rumorTruth(bundle, rumor.subject_ref, rumor.claim_type);
-    if (rumor.is_true !== (truth !== null)) {
-      issues.push(error('rumor.truth', holder, `Rumor "${rumor.claim_type}" is marked ${rumor.is_true ? 'true' : 'false'} but the data says ${truth ? 'true' : 'false'}`));
-    } else if (truth && rumor.target_ref !== truth.target) {
-      issues.push(error('rumor.target', holder, `True rumor "${rumor.claim_type}" targets ${rumor.target_ref}, expected ${truth.target}`));
-    }
-  }
-  return issues;
-};
-
-/** Motives and hooks: present, and coherent with allegiances. */
+/** Motives: present, and coherent with allegiances. */
 export const checkMotives: Check = (bundle) => {
   const issues: ValidationIssue[] = [];
   for (const n of Object.values(bundle.npcs)) {
     if (!n.goal) issues.push(warning('motive.missing', n.id, 'NPC has no goal'));
     if (!n.fear) issues.push(warning('motive.missing', n.id, 'NPC has no fear'));
-    if (n.quest_hooks.length < 1 || n.quest_hooks.length > 2) issues.push(warning('hook.count', n.id, `NPC has ${n.quest_hooks.length} quest hooks, expected 1-2`));
-    for (const h of n.quest_hooks) if (h.target_refs.length === 0) issues.push(error('hook.target', n.id, `Quest hook "${h.type}" has no targets`));
     if (n.secret?.type === 'double_agent' && n.allegiance_ref !== n.secret.target_country_id) {
       issues.push(error('secret.allegiance', n.id, 'Double agent whose allegiance does not match the country they spy for'));
     }
@@ -53,11 +35,7 @@ export const checkProse: Check = (bundle) => {
   check(p.id, 'tagline', p.tagline);
   check(p.id, 'description', p.description);
   for (const c of Object.values(bundle.countries)) { check(c.id, 'tagline', c.tagline); check(c.id, 'description', c.description); }
-  for (const s of Object.values(bundle.settlements)) {
-    check(s.id, 'tagline', s.tagline);
-    check(s.id, 'description', s.description);
-    s.districts.forEach((d, i) => check(s.id, `districts[${i}].description`, d.description));
-  }
+  for (const s of Object.values(bundle.settlements)) { check(s.id, 'tagline', s.tagline); check(s.id, 'description', s.description); }
   for (const poi of Object.values(bundle.pois)) check(poi.id, 'description', poi.description);
   for (const t of Object.values(bundle.treasures)) check(t.id, 'description', t.description);
   for (const o of Object.values(bundle.organizations)) { check(o.id, 'tagline', o.tagline); check(o.id, 'description', o.description); }

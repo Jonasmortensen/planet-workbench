@@ -30,8 +30,8 @@
       "values": [
         "secret_leadership", "hidden_identity", "affair", "past_crime", "crippling_debt", "forbidden_faith",
         "double_agent", "illegitimate_child", "stolen_wealth", "false_credentials", "addiction", "murder",
-        "forbidden_power", "offworld_heritage", "cowardice", "blackmailed", "smuggling", "true_loyalty",
-        "hidden_illness", "prophecy_knowledge", "relic_possession"
+        "offworld_heritage", "cowardice", "blackmailed", "smuggling", "true_loyalty", "hidden_illness",
+        "prophecy_knowledge", "relic_possession"
       ]
     },
     "motive_reasons": {
@@ -43,18 +43,6 @@
         "ideology", "curiosity", "jealousy", "humiliation", "prophecy", "debt", "survival", "loyalty", "guilt", "oath",
         "injustice", "boredom"
       ]
-    },
-    "quest_types": {
-      "type": "QuestType",
-      "ordered": false,
-      "extensible": true,
-      "values": ["deliver", "retrieve", "investigate", "eliminate", "escort", "persuade", "protect", "sabotage"]
-    },
-    "reward_types": {
-      "type": "RewardType",
-      "ordered": false,
-      "extensible": false,
-      "values": ["money", "item", "information", "favor", "membership"]
     }
   }
 }

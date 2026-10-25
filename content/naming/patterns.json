@@ -14,13 +14,6 @@
     { "pattern": "{root} Minor", "weight": 1 },
     { "pattern": "{adjective} {root}", "weight": 1 }
   ],
-  "feature_name_patterns": [
-    { "pattern": "the {adjective} {feature}", "weight": 5 },
-    { "pattern": "the {root} {feature}", "weight": 5 },
-    { "pattern": "the {feature} of {root}", "weight": 3 },
-    { "pattern": "{root}", "weight": 1 },
-    { "pattern": "{root}'s {feature}", "weight": 2 }
-  ],
   "moon_name_patterns": [
     { "pattern": "{root}", "weight": 8 },
     { "pattern": "the {adjective} Moon", "weight": 1 },
@@ -31,12 +24,6 @@
     { "pattern": "The {gov} of {native}", "weight": 4 },
     { "pattern": "The {adjective} {gov}", "weight": 2 },
     { "pattern": "United {gov} of {native}", "weight": 1.5 }
-  ],
-  "megastructure_name_patterns": [
-    { "pattern": "the {adjective} {mega}", "weight": 4 },
-    { "pattern": "the {root} {mega}", "weight": 4 },
-    { "pattern": "{root}", "weight": 1 },
-    { "pattern": "{root}'s {mega}", "weight": 1 }
   ],
   "religion_name_patterns": {
     "theistic": [

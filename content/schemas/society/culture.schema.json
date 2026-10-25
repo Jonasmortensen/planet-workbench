@@ -10,10 +10,6 @@
         "industry_table": {
           "type": "object",
           "properties": {
-            "textiles": { "$ref": "#/definitions/IndustryDef" },
-            "medicine": { "$ref": "#/definitions/IndustryDef" },
-            "crafts": { "$ref": "#/definitions/IndustryDef" },
-            "tourism": { "$ref": "#/definitions/IndustryDef" },
             "energy": { "$ref": "#/definitions/IndustryDef" },
             "construction": { "$ref": "#/definitions/IndustryDef" },
             "pilgrimage": { "$ref": "#/definitions/IndustryDef" },
@@ -25,8 +21,10 @@
             "shipbuilding": { "$ref": "#/definitions/IndustryDef" },
             "trade": { "$ref": "#/definitions/IndustryDef" },
             "finance": { "$ref": "#/definitions/IndustryDef" },
+            "tourism": { "$ref": "#/definitions/IndustryDef" },
             "research": { "$ref": "#/definitions/IndustryDef" },
             "mercenary_work": { "$ref": "#/definitions/IndustryDef" },
+            "crafts": { "$ref": "#/definitions/IndustryDef" },
             "herding": { "$ref": "#/definitions/IndustryDef" },
             "biotech": { "$ref": "#/definitions/IndustryDef" },
             "salvage": { "$ref": "#/definitions/IndustryDef" },
@@ -34,14 +32,16 @@
             "smuggling": { "$ref": "#/definitions/IndustryDef" },
             "data_services": { "$ref": "#/definitions/IndustryDef" },
             "arms": { "$ref": "#/definitions/IndustryDef" },
+            "textiles": { "$ref": "#/definitions/IndustryDef" },
             "education": { "$ref": "#/definitions/IndustryDef" },
+            "medicine": { "$ref": "#/definitions/IndustryDef" },
             "relic_hunting": { "$ref": "#/definitions/IndustryDef" }
           },
           "required": [
-            "textiles", "medicine", "crafts", "tourism", "energy", "construction", "pilgrimage", "agriculture",
-            "fishing", "mining", "forestry", "manufacturing", "shipbuilding", "trade", "finance", "research",
-            "mercenary_work", "herding", "biotech", "salvage", "entertainment", "smuggling", "data_services", "arms",
-            "education", "relic_hunting"
+            "energy", "construction", "pilgrimage", "agriculture", "fishing", "mining", "forestry", "manufacturing",
+            "shipbuilding", "trade", "finance", "tourism", "research", "mercenary_work", "crafts", "herding", "biotech",
+            "salvage", "entertainment", "smuggling", "data_services", "arms", "textiles", "education", "medicine",
+            "relic_hunting"
           ],
           "additionalProperties": false
         },
@@ -168,27 +168,12 @@
         },
         "motto_patterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
         "flag_colors": { "type": "array", "items": { "type": "string" } },
-        "flag_layouts": { "type": "array", "items": { "type": "string" } },
-        "flag_emblems": {
-          "type": "object",
-          "properties": {
-            "default": { "type": "array", "items": { "type": "string" } },
-            "faith": { "type": "array", "items": { "type": "string" } },
-            "martial": { "type": "array", "items": { "type": "string" } },
-            "trade": { "type": "array", "items": { "type": "string" } },
-            "knowledge": { "type": "array", "items": { "type": "string" } },
-            "nature": { "type": "array", "items": { "type": "string" } }
-          },
-          "required": ["default", "faith", "martial", "trade", "knowledge", "nature"],
-          "additionalProperties": false
-        },
         "currency_nouns": { "type": "array", "items": { "type": "string" } },
         "currency_patterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } }
       },
       "required": [
         "industry_table", "culture_value_table", "custom_table", "aesthetic_table", "country_name_patterns",
-        "demonym_suffixes", "motto_patterns", "flag_colors", "flag_layouts", "flag_emblems", "currency_nouns",
-        "currency_patterns"
+        "demonym_suffixes", "motto_patterns", "flag_colors", "currency_nouns", "currency_patterns"
       ],
       "additionalProperties": false,
       "description": "Shape of content/society/culture.json."
@@ -198,12 +183,7 @@
       "properties": {
         "weight": { "type": "number" },
         "constraints": { "$ref": "#/definitions/Constraints" },
-        "goods": { "type": "array", "items": { "$ref": "#/definitions/TradeGood" } },
-        "resources": {
-          "type": "array",
-          "items": { "$ref": "#/definitions/ResourceType" },
-          "description": "Resources that make this industry much more likely (x3 each)."
-        }
+        "goods": { "type": "array", "items": { "$ref": "#/definitions/TradeGood" } }
       },
       "required": ["goods", "weight"],
       "additionalProperties": false
@@ -251,19 +231,10 @@
         "origins": { "type": "array", "items": { "$ref": "#/definitions/SettlementOrigin" } },
         "requiresPrecursors": { "type": "boolean" },
         "governments": { "type": "array", "items": { "$ref": "#/definitions/GovernmentType" } },
-        "requiresAbility": {
-          "type": "array",
-          "items": { "$ref": "#/definitions/SpecialAbilityType" },
-          "description": "The planet must have at least one of these special abilities."
-        },
         "bodyPlans": {
           "type": "array",
           "items": { "$ref": "#/definitions/BodyPlan" },
           "description": "At least one present species must have one of these body plans."
-        },
-        "minConnectivity": {
-          "$ref": "#/definitions/GalacticConnectivity",
-          "description": "Minimum galactic connectivity."
         }
       },
       "additionalProperties": false,
@@ -273,8 +244,8 @@
       "type": "string",
       "enum": [
         "terrestrial", "ocean", "archipelago", "desert", "arctic", "tundra", "jungle", "swamp", "savanna", "steppe",
-        "mountainous", "volcanic", "barren", "toxic", "storm", "tidally_locked", "garden", "fungal", "ash", "glass",
-        "moon_world", "ecumenopolis", "crystal", "hollow", "shattered", "living", "machine"
+        "mountainous", "volcanic", "barren", "toxic", "storm", "garden", "fungal", "ash", "glass", "moon_world",
+        "ecumenopolis", "crystal", "hollow", "shattered", "living", "machine"
       ]
     },
     "Biome": {
@@ -304,14 +275,6 @@
         "ai_administration", "psionic_conclave", "oracle_rule"
       ]
     },
-    "SpecialAbilityType": {
-      "type": "string",
-      "enum": [
-        "psionics", "precognition", "telepathy", "biokinesis", "technopathy", "empathic_bonding", "weather_sense",
-        "beast_speech", "longevity", "regeneration", "shapeshifting", "dream_walking", "gravity_shaping",
-        "light_weaving", "void_sight"
-      ]
-    },
     "BodyPlan": {
       "type": "string",
       "enum": [
@@ -319,26 +282,13 @@
         "crystalline", "mechanical", "plantlike", "floating"
       ]
     },
-    "GalacticConnectivity": {
-      "type": "string",
-      "enum": ["uncontacted", "quarantined", "isolated", "peripheral", "connected", "hub"]
-    },
     "TradeGood": {
       "type": "string",
       "enum": [
-        "iron", "copper", "rare_earths", "precious_metals", "gemstones", "fresh_water", "timber", "livestock", "spices",
-        "salt", "exotic_matter", "bio_compounds", "stone", "grain", "preserved_food", "luxury_food", "textiles", "fuel",
-        "fusion_fuel", "machinery", "weapons", "medicine", "narcotics", "luxury_goods", "art", "crafts", "data",
-        "starship_parts", "electronics", "crystals", "relics", "labor", "chemicals", "tourism"
-      ]
-    },
-    "ResourceType": {
-      "type": "string",
-      "enum": [
-        "iron", "copper", "rare_earths", "uranium", "precious_metals", "gemstones", "hydrocarbons", "water_ice",
-        "fresh_water", "timber", "fertile_soil", "fish", "livestock", "spices", "medicinal_flora", "fibers", "salt",
-        "volcanic_glass", "helium3", "deuterium", "resonant_crystals", "exotic_matter", "precursor_relics",
-        "bio_compounds", "psychoactive_spores", "living_alloy", "geothermal_energy", "stone", "silicates", "rare_gases"
+        "tourism", "crafts", "textiles", "medicine", "grain", "preserved_food", "luxury_food", "fresh_water", "timber",
+        "iron", "copper", "rare_earths", "precious_metals", "gemstones", "fuel", "fusion_fuel", "machinery", "weapons",
+        "narcotics", "luxury_goods", "art", "data", "starship_parts", "electronics", "livestock", "spices", "crystals",
+        "exotic_matter", "relics", "bio_compounds", "labor", "salt", "stone", "chemicals"
       ]
     },
     "CultureValueDef": {
@@ -362,7 +312,7 @@
       "properties": { "pattern": { "type": "string" }, "weight": { "type": "number" } },
       "required": ["pattern", "weight"],
       "additionalProperties": false,
-      "description": "Naming patterns. Slots:   {root}       a word generated from the relevant language   {Root2}      a second generated word   {adjective}  from ADJECTIVES   {noun}       from NOUNS   {landform}   from LANDFORMS   {feature}    a feature-specific noun (FEATURE_TABLE nouns)   {gov}        government noun   {epithet}    from EPITHETS   {name}       an already generated name   {numeral}    roman numeral Each pattern has a weight."
+      "description": "Naming patterns. Slots:   {root}       a word generated from the relevant language   {Root2}      a second generated word   {adjective}  from ADJECTIVES   {noun}       from NOUNS   {landform}   from LANDFORMS   {gov}        government noun   {epithet}    from EPITHETS   {name}       an already generated name   {numeral}    roman numeral Each pattern has a weight."
     }
   }
 }

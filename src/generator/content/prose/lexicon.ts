@@ -1,8 +1,8 @@
 import type {
   PoiSignificance, TreasureCategory, TreasureRarity,
-  AgeCategory, AnomalyType, AppearanceDetail, AtmosphereComposition, Attitude, Biome, Biosphere, ClothingStyle, CurrentEventType,
-  Disposition, DistinguishingMark, DistrictType, EventOutcome, FearType, GoalType, GovernmentType, HistoricalEventType,
-  Legality, MegastructureCondition, MilitaryDoctrine, MotiveReason, OrgStructure, OrgType, PlanetType, PoiType, PoliticalStructure, RelationReason,
+  AgeCategory, AppearanceDetail, AtmosphereComposition, Attitude, Biome, Biosphere, ClothingStyle, CurrentEventType,
+  Disposition, DistinguishingMark, EventOutcome, FearType, GoalType, GovernmentType, HistoricalEventType,
+  Legality, MilitaryDoctrine, MotiveReason, OrgStructure, OrgType, PlanetType, PoiType, PoliticalStructure, RelationReason,
   ScopeLevel, SecretType, SettlementType, SizeClass, SpeechStyle, Terrain, Visibility,
 } from '../../types/enums';
 import { contentFile } from '../store';
@@ -48,7 +48,6 @@ export interface LexiconContent {
   attitude_phrase: Record<Attitude, string>;
   relation_reason_phrase: Record<RelationReason, string>;
   current_event_phrase: Record<CurrentEventType, string>;
-  district_flavor: Record<DistrictType, string[]>;
   poi_flavor: Record<PoiType, string[]>;
   /** Flavor for places out in the wilds, by status. */
   wild_flavor: Record<'abandoned' | 'forgotten', string[]>;
@@ -59,8 +58,6 @@ export interface LexiconContent {
   treasure_category_noun: Record<TreasureCategory, string>;
   rarity_phrase: Record<TreasureRarity, string>;
   treasure_visibility_line: Record<Visibility, string>;
-  anomaly_phrase: Record<AnomalyType, string>;
-  megastructure_condition_phrase: Record<MegastructureCondition, string>;
   doctrine_phrase: Record<MilitaryDoctrine, string>;
   org_structure_phrase: Record<OrgStructure, string>;
   disposition_tone: Record<string, 'cold' | 'neutral' | 'warm'>;
@@ -97,7 +94,6 @@ export const LIFE_EVENT_CLAUSE = data.life_event_clause;
 export const ATTITUDE_PHRASE = data.attitude_phrase;
 export const RELATION_REASON_PHRASE = data.relation_reason_phrase;
 export const CURRENT_EVENT_PHRASE = data.current_event_phrase;
-export const DISTRICT_FLAVOR = data.district_flavor;
 export const POI_FLAVOR = data.poi_flavor;
 export const WILD_FLAVOR = data.wild_flavor;
 export const WILD_SIGNIFICANCE_PHRASE = data.wild_significance_phrase;
@@ -106,8 +102,6 @@ export const SIGNIFICANCE_PHRASE = data.significance_phrase;
 export const TREASURE_CATEGORY_NOUN = data.treasure_category_noun;
 export const RARITY_PHRASE = data.rarity_phrase;
 export const TREASURE_VISIBILITY_LINE = data.treasure_visibility_line;
-export const ANOMALY_PHRASE = data.anomaly_phrase;
-export const MEGASTRUCTURE_CONDITION_PHRASE = data.megastructure_condition_phrase;
 export const DOCTRINE_PHRASE = data.doctrine_phrase;
 export const ORG_STRUCTURE_PHRASE = data.org_structure_phrase;
 export const DISPOSITION_TONE = data.disposition_tone;

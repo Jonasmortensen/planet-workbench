@@ -1,5 +1,5 @@
 import type {
-  DistrictType, GoverningBody, Industry, LocationReason, Occupation, OrgType, PoiSignificance, PoiType, SettlementType, TreasureCategory,
+  GoverningBody, Industry, LocationReason, Occupation, OrgType, PoiSignificance, PoiType, SettlementType, TreasureCategory,
 } from '../types/enums';
 import type { WeightedDef } from './constraints';
 import type { NamePattern } from './naming/patterns';
@@ -15,8 +15,6 @@ import { contentFile } from './store';
 export interface PoiDef extends WeightedDef {
   /** Minimum settlement size (1 hamlet .. 5 capital). */
   minSize: number;
-  /** Districts this point of interest is usually found in. */
-  districts: DistrictType[];
   /** Base significance, an index into POI_SIGNIFICANCES (minor .. landmark). */
   significance: number;
   /** A home rather than a venue: NPCs live here. */

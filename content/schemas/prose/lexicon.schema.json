@@ -25,7 +25,6 @@
             "barren": { "type": "string" },
             "toxic": { "type": "string" },
             "storm": { "type": "string" },
-            "tidally_locked": { "type": "string" },
             "garden": { "type": "string" },
             "fungal": { "type": "string" },
             "ash": { "type": "string" },
@@ -40,8 +39,8 @@
           },
           "required": [
             "terrestrial", "ocean", "archipelago", "desert", "arctic", "tundra", "jungle", "swamp", "savanna", "steppe",
-            "mountainous", "volcanic", "barren", "toxic", "storm", "tidally_locked", "garden", "fungal", "ash", "glass",
-            "moon_world", "ecumenopolis", "crystal", "hollow", "shattered", "living", "machine"
+            "mountainous", "volcanic", "barren", "toxic", "storm", "garden", "fungal", "ash", "glass", "moon_world",
+            "ecumenopolis", "crystal", "hollow", "shattered", "living", "machine"
           ],
           "additionalProperties": false
         },
@@ -712,12 +711,6 @@
               "required": ["target", "alone"],
               "additionalProperties": false
             },
-            "forbidden_power": {
-              "type": "object",
-              "properties": { "target": { "type": "string" }, "alone": { "type": "string" } },
-              "required": ["target", "alone"],
-              "additionalProperties": false
-            },
             "offworld_heritage": {
               "type": "object",
               "properties": { "target": { "type": "string" }, "alone": { "type": "string" } },
@@ -764,8 +757,8 @@
           "required": [
             "smuggling", "secret_leadership", "hidden_identity", "affair", "past_crime", "crippling_debt",
             "forbidden_faith", "double_agent", "illegitimate_child", "stolen_wealth", "false_credentials", "addiction",
-            "murder", "forbidden_power", "offworld_heritage", "cowardice", "blackmailed", "true_loyalty",
-            "hidden_illness", "prophecy_knowledge", "relic_possession"
+            "murder", "offworld_heritage", "cowardice", "blackmailed", "true_loyalty", "hidden_illness",
+            "prophecy_knowledge", "relic_possession"
           ],
           "additionalProperties": false,
           "description": "Secrets as noun phrases. Only used where secrets are meant to be known (debug views, future reveals)."
@@ -900,7 +893,6 @@
         "speech_phrase": {
           "type": "object",
           "properties": {
-            "academic": { "type": "string" },
             "formal": { "type": "string" },
             "blunt": { "type": "string" },
             "flowery": { "type": "string" },
@@ -909,12 +901,13 @@
             "sarcastic": { "type": "string" },
             "cryptic": { "type": "string" },
             "folksy": { "type": "string" },
+            "academic": { "type": "string" },
             "nervous": { "type": "string" },
             "menacing": { "type": "string" },
             "cheerful": { "type": "string" }
           },
           "required": [
-            "academic", "formal", "blunt", "flowery", "terse", "rambling", "sarcastic", "cryptic", "folksy", "nervous",
+            "formal", "blunt", "flowery", "terse", "rambling", "sarcastic", "cryptic", "folksy", "academic", "nervous",
             "menacing", "cheerful"
           ],
           "additionalProperties": false,
@@ -1137,58 +1130,23 @@
           ],
           "additionalProperties": false
         },
-        "district_flavor": {
-          "type": "object",
-          "properties": {
-            "ruins": { "type": "array", "items": { "type": "string" } },
-            "entertainment": { "type": "array", "items": { "type": "string" } },
-            "industrial": { "type": "array", "items": { "type": "string" } },
-            "market": { "type": "array", "items": { "type": "string" } },
-            "residential": { "type": "array", "items": { "type": "string" } },
-            "slums": { "type": "array", "items": { "type": "string" } },
-            "noble_quarter": { "type": "array", "items": { "type": "string" } },
-            "temple": { "type": "array", "items": { "type": "string" } },
-            "docks": { "type": "array", "items": { "type": "string" } },
-            "spaceport": { "type": "array", "items": { "type": "string" } },
-            "military": { "type": "array", "items": { "type": "string" } },
-            "academic": { "type": "array", "items": { "type": "string" } },
-            "gardens": { "type": "array", "items": { "type": "string" } },
-            "foreign_quarter": { "type": "array", "items": { "type": "string" } },
-            "administrative": { "type": "array", "items": { "type": "string" } },
-            "artisan": { "type": "array", "items": { "type": "string" } },
-            "undercity": { "type": "array", "items": { "type": "string" } },
-            "farmland": { "type": "array", "items": { "type": "string" } },
-            "warehouse": { "type": "array", "items": { "type": "string" } },
-            "necropolis": { "type": "array", "items": { "type": "string" } },
-            "laboratory": { "type": "array", "items": { "type": "string" } },
-            "old_town": { "type": "array", "items": { "type": "string" } }
-          },
-          "required": [
-            "ruins", "entertainment", "industrial", "market", "residential", "slums", "noble_quarter", "temple", "docks",
-            "spaceport", "military", "academic", "gardens", "foreign_quarter", "administrative", "artisan", "undercity",
-            "farmland", "warehouse", "necropolis", "laboratory", "old_town"
-          ],
-          "additionalProperties": false
-        },
         "poi_flavor": {
           "type": "object",
           "properties": {
             "garden": { "type": "array", "items": { "type": "string" } },
             "outpost": { "type": "array", "items": { "type": "string" } },
             "monastery": { "type": "array", "items": { "type": "string" } },
-            "market": { "type": "array", "items": { "type": "string" } },
-            "temple": { "type": "array", "items": { "type": "string" } },
-            "docks": { "type": "array", "items": { "type": "string" } },
-            "spaceport": { "type": "array", "items": { "type": "string" } },
-            "warehouse": { "type": "array", "items": { "type": "string" } },
-            "laboratory": { "type": "array", "items": { "type": "string" } },
             "tavern": { "type": "array", "items": { "type": "string" } },
+            "temple": { "type": "array", "items": { "type": "string" } },
             "guild_hall": { "type": "array", "items": { "type": "string" } },
             "ruin": { "type": "array", "items": { "type": "string" } },
+            "spaceport": { "type": "array", "items": { "type": "string" } },
             "black_market": { "type": "array", "items": { "type": "string" } },
+            "market": { "type": "array", "items": { "type": "string" } },
             "palace": { "type": "array", "items": { "type": "string" } },
             "barracks": { "type": "array", "items": { "type": "string" } },
             "library": { "type": "array", "items": { "type": "string" } },
+            "laboratory": { "type": "array", "items": { "type": "string" } },
             "hospital": { "type": "array", "items": { "type": "string" } },
             "arena": { "type": "array", "items": { "type": "string" } },
             "bathhouse": { "type": "array", "items": { "type": "string" } },
@@ -1200,6 +1158,7 @@
             "museum": { "type": "array", "items": { "type": "string" } },
             "gambling_den": { "type": "array", "items": { "type": "string" } },
             "inn": { "type": "array", "items": { "type": "string" } },
+            "docks": { "type": "array", "items": { "type": "string" } },
             "monument": { "type": "array", "items": { "type": "string" } },
             "archive": { "type": "array", "items": { "type": "string" } },
             "shipyard": { "type": "array", "items": { "type": "string" } },
@@ -1210,6 +1169,7 @@
             "courthouse": { "type": "array", "items": { "type": "string" } },
             "counting_house": { "type": "array", "items": { "type": "string" } },
             "trading_house": { "type": "array", "items": { "type": "string" } },
+            "warehouse": { "type": "array", "items": { "type": "string" } },
             "farmstead": { "type": "array", "items": { "type": "string" } },
             "mine": { "type": "array", "items": { "type": "string" } },
             "hunting_lodge": { "type": "array", "items": { "type": "string" } },
@@ -1232,13 +1192,13 @@
             "precursor_site": { "type": "array", "items": { "type": "string" } }
           },
           "required": [
-            "garden", "outpost", "monastery", "market", "temple", "docks", "spaceport", "warehouse", "laboratory",
-            "tavern", "guild_hall", "ruin", "black_market", "palace", "barracks", "library", "hospital", "arena",
-            "bathhouse", "workshop", "shrine", "prison", "embassy", "observatory", "museum", "gambling_den", "inn",
-            "monument", "archive", "shipyard", "salvage_yard", "theater", "crypt", "city_hall", "courthouse",
-            "counting_house", "trading_house", "farmstead", "mine", "hunting_lodge", "stables", "meeting_hall",
-            "college", "citadel", "hideout", "estate", "manor", "townhouse", "house", "cottage", "tenement", "hovel",
-            "cave", "tomb", "wreck", "battlefield", "precursor_site"
+            "garden", "outpost", "monastery", "tavern", "temple", "guild_hall", "ruin", "spaceport", "black_market",
+            "market", "palace", "barracks", "library", "laboratory", "hospital", "arena", "bathhouse", "workshop",
+            "shrine", "prison", "embassy", "observatory", "museum", "gambling_den", "inn", "docks", "monument",
+            "archive", "shipyard", "salvage_yard", "theater", "crypt", "city_hall", "courthouse", "counting_house",
+            "trading_house", "warehouse", "farmstead", "mine", "hunting_lodge", "stables", "meeting_hall", "college",
+            "citadel", "hideout", "estate", "manor", "townhouse", "house", "cottage", "tenement", "hovel", "cave",
+            "tomb", "wreck", "battlefield", "precursor_site"
           ],
           "additionalProperties": false
         },
@@ -1327,55 +1287,6 @@
           "required": ["public", "discreet", "secret"],
           "additionalProperties": false
         },
-        "anomaly_phrase": {
-          "type": "object",
-          "properties": {
-            "gravity_mismatch": { "type": "string" },
-            "atmosphere_retention": { "type": "string" },
-            "anomalous_liquid_water": { "type": "string" },
-            "life_against_odds": { "type": "string" },
-            "unexplained_oxygen": { "type": "string" },
-            "climate_mismatch": { "type": "string" },
-            "rotation_anomaly": { "type": "string" },
-            "time_dilation_zone": { "type": "string" },
-            "gravity_wells": { "type": "string" },
-            "psychic_resonance": { "type": "string" },
-            "phantom_signals": { "type": "string" },
-            "shifting_geography": { "type": "string" },
-            "null_zones": { "type": "string" },
-            "perpetual_aurora": { "type": "string" },
-            "mirrored_sky": { "type": "string" },
-            "temporal_echoes": { "type": "string" },
-            "silent_zones": { "type": "string" },
-            "reversed_rivers": { "type": "string" },
-            "memory_fog": { "type": "string" },
-            "wandering_lights": { "type": "string" },
-            "impossible_geometry": { "type": "string" },
-            "artificial_daylight": { "type": "string" },
-            "spontaneous_growth": { "type": "string" },
-            "dead_satellites": { "type": "string" }
-          },
-          "required": [
-            "gravity_mismatch", "atmosphere_retention", "anomalous_liquid_water", "life_against_odds",
-            "unexplained_oxygen", "climate_mismatch", "rotation_anomaly", "time_dilation_zone", "gravity_wells",
-            "psychic_resonance", "phantom_signals", "shifting_geography", "null_zones", "perpetual_aurora",
-            "mirrored_sky", "temporal_echoes", "silent_zones", "reversed_rivers", "memory_fog", "wandering_lights",
-            "impossible_geometry", "artificial_daylight", "spontaneous_growth", "dead_satellites"
-          ],
-          "additionalProperties": false
-        },
-        "megastructure_condition_phrase": {
-          "type": "object",
-          "properties": {
-            "pristine": { "type": "string" },
-            "active": { "type": "string" },
-            "dormant": { "type": "string" },
-            "damaged": { "type": "string" },
-            "ruined": { "type": "string" }
-          },
-          "required": ["pristine", "active", "dormant", "damaged", "ruined"],
-          "additionalProperties": false
-        },
         "doctrine_phrase": {
           "type": "object",
           "properties": {
@@ -1434,9 +1345,9 @@
         "legality_phrase", "age_adj", "goal_phrase", "fear_phrase", "secret_phrase", "reason_phrase",
         "appearance_phrase", "clothing_phrase", "mark_phrase", "speech_phrase", "disposition_phrase", "event_noun",
         "outcome_phrase", "life_event_clause", "attitude_phrase", "relation_reason_phrase", "current_event_phrase",
-        "district_flavor", "poi_flavor", "wild_flavor", "wild_significance_phrase", "wild_treasure_visibility_line",
-        "significance_phrase", "treasure_category_noun", "rarity_phrase", "treasure_visibility_line", "anomaly_phrase",
-        "megastructure_condition_phrase", "doctrine_phrase", "org_structure_phrase", "disposition_tone"
+        "poi_flavor", "wild_flavor", "wild_significance_phrase", "wild_treasure_visibility_line", "significance_phrase",
+        "treasure_category_noun", "rarity_phrase", "treasure_visibility_line", "doctrine_phrase", "org_structure_phrase",
+        "disposition_tone"
       ],
       "additionalProperties": false,
       "description": "Shape of content/prose/lexicon.json: how each enum value reads in prose. Records are keyed by the full enum, so the schema requires a phrase for every value. Phrases with {target}, {their}, {them} or {they} are filled by the renderer."

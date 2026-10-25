@@ -1,4 +1,4 @@
-import type { Possession, SecretType, SpecialAbilityType, TreasureCategory, Visibility } from '../types/enums';
+import type { SecretType, TreasureCategory, Visibility } from '../types/enums';
 import type { NamePattern } from './naming/patterns';
 import { contentFile } from './store';
 
@@ -35,10 +35,6 @@ export interface TreasuresContent {
   access_names: Record<'organization' | 'poi' | 'country' | 'settlement', NamePattern[]>;
   /** Maps always lead to a real point of interest: out in the wilds, or hidden ways into one in a settlement. */
   map_names: Record<'wild' | 'hidden', NamePattern[]>;
-  /** NPCs who are a treasure because of what they can do or know. */
-  ability_treasure_names: Partial<Record<SpecialAbilityType, string>>;
-  /** Possessions that make an NPC's treasure, and what kind of treasure it is. */
-  possession_treasure: Partial<Record<Possession, TreasureCategory>>;
 }
 
 const data = contentFile<TreasuresContent>('society/treasures');
@@ -55,6 +51,4 @@ export const INTEL_NAMES = data.intel_names;
 export const KNOWLEDGE_NAMES = data.knowledge_names;
 export const ACCESS_NAMES = data.access_names;
 export const MAP_NAMES = data.map_names;
-export const ABILITY_TREASURE_NAMES = data.ability_treasure_names;
-export const POSSESSION_TREASURE = data.possession_treasure;
 

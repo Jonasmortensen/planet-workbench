@@ -49,16 +49,6 @@
         "hidden_location"
       ]
     },
-    "district_types": {
-      "type": "DistrictType",
-      "ordered": false,
-      "extensible": true,
-      "values": [
-        "market", "residential", "slums", "noble_quarter", "temple", "industrial", "docks", "spaceport", "military",
-        "academic", "gardens", "ruins", "foreign_quarter", "entertainment", "administrative", "artisan", "undercity",
-        "farmland", "warehouse", "necropolis", "laboratory", "old_town"
-      ]
-    },
     "poi_types": {
       "type": "PoiType",
       "ordered": false,

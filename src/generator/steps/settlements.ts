@@ -1,6 +1,6 @@
 import { CONFIG } from '../config';
 import {
-  ADJECTIVES, AESTHETIC_TABLE, BIOME_TABLE, CUSTOM_TABLE, DEFENSE_TABLE, DISTRICT_NAME_PATTERNS, DISTRICT_TABLE,
+  ADJECTIVES, AESTHETIC_TABLE, BIOME_TABLE, CUSTOM_TABLE, DEFENSE_TABLE,
   GOVERNING_BODY_TABLE, GOVERNMENT_TABLE, HISTORICAL_EVENT_TABLE, INDUSTRY_TABLE, LINK_TYPE_TABLE,
   MOOD_BY_STABILITY, NICKNAME_NOUNS, NICKNAME_PATTERNS, NOUNS, SETTLEMENT_TYPE_TABLE, TERRAIN_LANDFORMS, eligible,
   type ConstraintContext,
@@ -10,10 +10,10 @@ import { normalizeShares, type Rng } from '../rng';
 import { hasLiquidWater } from '../rules/physical';
 import { settlementTypeProblems, typeAllowsBiome } from '../rules/settlement';
 import type {
-  Country, District, HistoricalEvent, PlanetBundle, ReligionShare, Settlement, SpeciesShare,
+  Country, HistoricalEvent, PlanetBundle, ReligionShare, Settlement, SpeciesShare,
 } from '../types/entities';
 import {
-  AESTHETICS, CORRUPTION_LEVELS, CUSTOMS, DEFENSE_TYPES, DISTRICT_TYPES, EVENT_OUTCOMES, GARRISON_STRENGTHS,
+  AESTHETICS, CORRUPTION_LEVELS, CUSTOMS, DEFENSE_TYPES, EVENT_OUTCOMES, GARRISON_STRENGTHS,
   HISTORICAL_EVENT_TYPES, INDUSTRIES, LAW_LEVELS, LINK_TYPES, MARKET_SIZES, MILITARY_STRENGTHS, MOODS,
   SETTLEMENT_TYPES, SOCIAL_STRUCTURES, STABILITY_LEVELS, WEALTH_LEVELS,
   type Biome, type LinkType, type SettlementType, type Terrain,
@@ -29,8 +29,8 @@ interface Counters {
 
 /**
  * Pipeline step 3: settlements. Per country: count, types (capital first),
- * populations within the country's total, then names, districts, points of
- * interest and history. Connections are built once every settlement exists.
+ * populations within the country's total, then names and history.
+ * Connections are built once every settlement exists.
  */
 export function generateSettlementsStep(bundle: PlanetBundle, rng: Rng): void {
   const counters: Counters = { settlement: 0 };
@@ -102,8 +102,6 @@ function typeWeight(t: SettlementType, country: Country, bundle: PlanetBundle): 
   let w = def.weight;
   const p = bundle.planet;
   if (t === 'fortress' && STABILITY_LEVELS.indexOf(country.stability) <= 2) w *= 2.5;
-  if (t === 'trade_hub' && ['connected', 'hub'].includes(p.galactic_connectivity)) w *= 2;
-  if (t === 'orbital_station' && p.galactic_connectivity === 'hub') w *= 2;
   if (t === 'monastery' && country.government_type === 'theocracy') w *= 3;
   if (t === 'underground' && (p.atmosphere.pressure === 'none' || p.atmosphere.pressure === 'trace' || Math.abs(p.temperature_range.mean - 15) > 35)) w *= 4;
   if (t === 'village' && country.tech_level >= 7) w *= 0.3;
@@ -205,30 +203,6 @@ function buildSettlement(
     landform: () => nRng.pick(TERRAIN_LANDFORMS[terrain]),
   });
 
-  // Districts
-  const disRng = rng.fork('districts');
-  const coastal = ['coastal', 'delta', 'island', 'riverside', 'lakeside', 'submerged'].includes(terrain) || type === 'orbital_station' || type === 'port';
-  const districtPool = eligible(DISTRICT_TYPES, DISTRICT_TABLE, ctx, (k, d) => {
-    if (d.minSize > size) return 0;
-    let w = d.weight * (def.districts[k] ?? 1);
-    if (k === 'docks' && !coastal) return 0;
-    if (k === 'noble_quarter' && ['absolute_monarchy', 'constitutional_monarchy', 'elective_monarchy', 'feudal_realm', 'oligarchy'].includes(country.government_type)) w *= 2.5;
-    if (k === 'ruins' && p.precursor_presence !== 'none') w *= 3;
-    if (k === 'temple' && religions.length > 0) w *= 1.5;
-    return w;
-  });
-  const [dMin, dMax] = CONFIG.settlement.districts[size];
-  const districtTypes = disRng.weightedSample(districtPool, disRng.int(dMin, dMax));
-  const districts: District[] = districtTypes.map((dt) => ({
-    name: fillPattern(pickPattern(disRng, DISTRICT_NAME_PATTERNS), {
-      district: () => disRng.pick(DISTRICT_TABLE[dt].nouns),
-      adjective: () => disRng.pick(ADJECTIVES),
-      root: () => makeBareName(ph, disRng, 2),
-    }),
-    type: dt,
-    description: '',
-  }));
-
   // Atmosphere
   const aRng = rng.fork('atmosphere');
   const wealthIdx = WEALTH_LEVELS.indexOf(wealth);
@@ -236,7 +210,6 @@ function buildSettlement(
     let w = MOOD_BY_STABILITY[m]?.[stabilityIdx] ?? 1;
     if (m === 'decadent') w *= wealthIdx >= 4 ? 2.5 : 0.3;
     if (m === 'grim') w *= wealthIdx <= 1 ? 2 : 1;
-    if (m === 'fearful') w *= ['high', 'deadly', 'extreme'].includes(p.danger_level) ? 2 : 1;
     if (m === 'pious') w *= country.government_type === 'theocracy' || type === 'monastery' ? 4 : 1;
     if (m === 'militant') w *= type === 'fortress' ? 4 : 1;
     if (m === 'bustling') w *= size >= 3 ? 1.5 : 0.4;
@@ -282,7 +255,6 @@ function buildSettlement(
     market_size: marketSize,
     defenses,
     garrison_strength: garrison,
-    districts,
     poi_ids: [],
     nearby_poi_ids: [],
     mood,
@@ -294,7 +266,6 @@ function buildSettlement(
     key_events: history.events,
     tagline: '',
     description: '',
-    rumors: [],
   };
 }
 

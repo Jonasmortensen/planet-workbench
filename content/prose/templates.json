@@ -5,7 +5,6 @@
     { "text": "A {stability} {type_noun} divided among {politics}.", "when": { "divided": ["yes"] } },
     { "text": "A {stability} {type_noun} under {world_gov}.", "when": { "has_world_gov": ["yes"] } },
     { "text": "The {size} {type_noun} of the {system} system." },
-    { "text": "Where {feature} looks down on {population} souls.", "when": { "has_feature": ["yes"] } },
     { "text": "{name}: {biome1}, {biome2} and {population} people.", "when": { "two_biomes": ["yes"] } },
     {
       "text": "A {stability} world whose people have never left their own sky.",
@@ -18,12 +17,7 @@
     {
       "text": "A {stability} colony, cut off from the ships that brought it.",
       "when": { "spacefaring": ["no"], "origin": ["colonial"] }
-    },
-    {
-      "text": "A {wealth} world known across the region for {exports}.",
-      "when": { "contacted": ["yes"], "has_exports": ["yes"] }
-    },
-    { "text": "Strange things happen on {name}: {anomaly}.", "when": { "has_anomaly": ["yes"] } }
+    }
   ],
   "planet_description": [
     [
@@ -61,33 +55,14 @@
     ],
     [
       {
-        "text": "Its {wealth} economy exports {exports}[ and depends on imports of {imports}].",
-        "when": { "has_exports": ["yes"] }
-      },
-      {
-        "text": "Traders come for {exports}[ and bring {imports} in return].",
-        "when": { "has_exports": ["yes"], "contacted": ["yes"] }
-      },
-      { "text": "The wider galaxy knows nothing of it yet.", "when": { "contacted": ["no"] } },
-      {
-        "text": "Its people have not yet reached the stars, and offworlders visit only rarely.",
-        "when": { "trades": ["no"], "contacted": ["yes"], "spacefaring": ["no"], "origin": ["native", "mixed"] }
+        "text": "Its people have not yet reached the stars.",
+        "when": { "spacefaring": ["no"], "origin": ["native", "mixed"] }
       },
       {
         "text": "Its founders came from the stars, but their descendants have lost the means to return.",
-        "when": { "trades": ["no"], "contacted": ["yes"], "spacefaring": ["no"], "origin": ["lost_colony", "colonial"] }
+        "when": { "spacefaring": ["no"], "origin": ["lost_colony", "colonial"] }
       },
-      {
-        "text": "Ships from other worlds are a rare sight here, and nothing is traded between the stars.",
-        "when": { "trades": ["no"], "contacted": ["yes"], "spacefaring": ["no"] }
-      },
-      { "text": "It owes its allegiance to {faction}.", "when": { "aligned": ["yes"] } }
-    ],
-    [
-      { "text": "Above everything rises {megastructure}, {mega_condition}.", "when": { "has_megastructure": ["yes"] } },
-      { "text": "Visitors are warned about {anomaly}.", "when": { "has_anomaly": ["yes"] } },
-      { "text": "Its most famous sight is {feature}.", "when": { "has_feature": ["yes"] } },
-      { "text": "", "when": { "has_megastructure": ["no"], "has_anomaly": ["no"], "has_feature": ["no"] } }
+      { "text": "Its ships travel freely between the stars.", "when": { "spacefaring": ["yes"] } }
     ],
     [
       { "text": "Its people still remember {first_event}, {first_ago}[, and {last_event} {last_ago}]." },
@@ -101,8 +76,7 @@
     { "text": "A land of {biome1} and {industry}, under {ruler_title} {ruler_name}." },
     { "text": "{government|a|cap} of {species_main} that prizes {values}." },
     { "text": "{military|cap} and {wealth}, {name} answers to {ruler_title} {ruler_name}." },
-    { "text": "A {wealth} {government} at war with {enemy}.", "when": { "at_war": ["yes"] } },
-    { "text": "{name}, where {feature} marks the border of the known.", "when": { "has_feature": ["yes"] } }
+    { "text": "A {wealth} {government} at war with {enemy}.", "when": { "at_war": ["yes"] } }
   ],
   "country_description": [
     [
@@ -185,7 +159,7 @@
     [
       { "text": "Visitors know it for {pois}.", "when": { "has_poi": ["yes"] } },
       { "text": "Its best-known places are {pois}.", "when": { "has_poi": ["yes"] } },
-      { "text": "Its districts include {districts}." }
+      { "text": "", "when": { "has_poi": ["no"] } }
     ],
     [
       { "text": "The mood is {mood}, not least because of {event}.", "when": { "event_fits": ["yes"] } },
@@ -207,12 +181,6 @@
       { "text": "Founded {founded_ago}, it still remembers {last_event}.", "when": { "has_events": ["yes"] } },
       { "text": "Its founding {founded_ago} is marked every year." }
     ]
-  ],
-  "district_descriptions": [
-    { "text": "{name|cap} is the {district} of {settlement}, {flavor}." },
-    { "text": "In {settlement}, {name} is {flavor}." },
-    { "text": "{name|cap}: {flavor}." },
-    { "text": "The {district} of {settlement}, {flavor}." }
   ],
   "poi_descriptions": [
     { "text": "{name|cap} is {poi|a} in {settlement}[, run by {owner}], and {significance}. {flavor}" },

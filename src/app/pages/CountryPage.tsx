@@ -4,9 +4,9 @@ import {
 import { Enum, EnumList, Field, RawJson, Scale, Section, ShareBar, Table } from '../components/Fields';
 import { Ref, RefList } from '../components/Ref';
 import { RelationTable } from '../components/Relations';
-import { HistoryTable, Prose, ReferencedBy, ReligionTable, RumorTable, SpeciesTable } from '../components/Shared';
+import { HistoryTable, Prose, ReferencedBy, ReligionTable, SpeciesTable } from '../components/Shared';
 import { useBundle } from '../context';
-import { capitalize, formatPopulation, formatYearsAgo } from '../format';
+import { formatPopulation, formatYearsAgo } from '../format';
 
 export function CountryPage({ country: c }: { country: Country }) {
   const { bundle } = useBundle();
@@ -28,7 +28,6 @@ export function CountryPage({ country: c }: { country: Country }) {
       <Section title="Identity">
         <Field label="Name">{c.name}</Field>
         <Field label="Demonym">{c.demonym}</Field>
-        <Field label="Flag">{c.flag_description}</Field>
         <Field label="Motto">“{c.motto}”</Field>
         <Field label="Planet"><Ref id={c.planet_id} /></Field>
         <Field label="Seed"><code>{c.seed}</code></Field>
@@ -42,11 +41,6 @@ export function CountryPage({ country: c }: { country: Country }) {
         </Field>
         <Field label="Capital">{c.capital_settlement_id && <Ref id={c.capital_settlement_id} />}</Field>
         <Field label="Neighbors"><RefList ids={c.neighbor_ids} /></Field>
-        <Field label="Notable features">
-          {c.notable_features.length > 0 && (
-            <Table head={['Name', 'Type']} rows={c.notable_features.map((f) => [capitalize(f.name), <Enum value={f.type} />])} />
-          )}
-        </Field>
       </Section>
 
       <Section title="Population">
@@ -112,10 +106,6 @@ export function CountryPage({ country: c }: { country: Country }) {
       <Section title="History" wide>
         <Field label="Founded">{formatYearsAgo(c.founding_date)}</Field>
         <HistoryTable events={c.key_events} />
-      </Section>
-
-      <Section title="Flavor">
-        <Field label="Rumors">{c.rumors.length > 0 && <RumorTable rumors={c.rumors} />}</Field>
       </Section>
 
       <ReferencedBy id={c.id} />

@@ -1,4 +1,4 @@
-import type { HistoricalEvent, ReligionShare, Rumor, SpeciesShare } from '../../generator';
+import type { HistoricalEvent, ReligionShare, SpeciesShare } from '../../generator';
 import { eventOwner, useBundle } from '../context';
 import { formatYearsAgo } from '../format';
 import { Enum, Section, ShareBar, Table } from './Fields';
@@ -22,19 +22,6 @@ export function HistoryTable({ events }: { events: HistoricalEvent[] }) {
         <Enum value={e.outcome} />,
         <RefList ids={e.involved_refs} />,
         e.parent_event_id ? <span title={e.parent_event_id}><Ref id={eventOwner(e.parent_event_id)} /> event</span> : <span className="muted">-</span>,
-      ])}
-    />
-  );
-}
-
-export function RumorTable({ rumors }: { rumors: Rumor[] }) {
-  return (
-    <Table
-      head={['Claim', 'Involving', 'Truth']}
-      rows={rumors.map((r) => [
-        <span title={`subject: ${r.subject_ref}`}><Enum value={r.claim_type} /></span>,
-        r.target_ref ? <Ref id={r.target_ref} icon /> : <span className="muted">-</span>,
-        r.is_true ? <span className="chip att-allied">true</span> : <span className="chip att-hostile">false</span>,
       ])}
     />
   );

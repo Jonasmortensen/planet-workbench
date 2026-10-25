@@ -13,19 +13,17 @@
             "garden": { "$ref": "#/definitions/PoiDef" },
             "outpost": { "$ref": "#/definitions/PoiDef" },
             "monastery": { "$ref": "#/definitions/PoiDef" },
-            "market": { "$ref": "#/definitions/PoiDef" },
-            "temple": { "$ref": "#/definitions/PoiDef" },
-            "docks": { "$ref": "#/definitions/PoiDef" },
-            "spaceport": { "$ref": "#/definitions/PoiDef" },
-            "warehouse": { "$ref": "#/definitions/PoiDef" },
-            "laboratory": { "$ref": "#/definitions/PoiDef" },
             "tavern": { "$ref": "#/definitions/PoiDef" },
+            "temple": { "$ref": "#/definitions/PoiDef" },
             "guild_hall": { "$ref": "#/definitions/PoiDef" },
             "ruin": { "$ref": "#/definitions/PoiDef" },
+            "spaceport": { "$ref": "#/definitions/PoiDef" },
             "black_market": { "$ref": "#/definitions/PoiDef" },
+            "market": { "$ref": "#/definitions/PoiDef" },
             "palace": { "$ref": "#/definitions/PoiDef" },
             "barracks": { "$ref": "#/definitions/PoiDef" },
             "library": { "$ref": "#/definitions/PoiDef" },
+            "laboratory": { "$ref": "#/definitions/PoiDef" },
             "hospital": { "$ref": "#/definitions/PoiDef" },
             "arena": { "$ref": "#/definitions/PoiDef" },
             "bathhouse": { "$ref": "#/definitions/PoiDef" },
@@ -37,6 +35,7 @@
             "museum": { "$ref": "#/definitions/PoiDef" },
             "gambling_den": { "$ref": "#/definitions/PoiDef" },
             "inn": { "$ref": "#/definitions/PoiDef" },
+            "docks": { "$ref": "#/definitions/PoiDef" },
             "monument": { "$ref": "#/definitions/PoiDef" },
             "archive": { "$ref": "#/definitions/PoiDef" },
             "shipyard": { "$ref": "#/definitions/PoiDef" },
@@ -47,6 +46,7 @@
             "courthouse": { "$ref": "#/definitions/PoiDef" },
             "counting_house": { "$ref": "#/definitions/PoiDef" },
             "trading_house": { "$ref": "#/definitions/PoiDef" },
+            "warehouse": { "$ref": "#/definitions/PoiDef" },
             "farmstead": { "$ref": "#/definitions/PoiDef" },
             "mine": { "$ref": "#/definitions/PoiDef" },
             "hunting_lodge": { "$ref": "#/definitions/PoiDef" },
@@ -69,13 +69,13 @@
             "precursor_site": { "$ref": "#/definitions/PoiDef" }
           },
           "required": [
-            "garden", "outpost", "monastery", "market", "temple", "docks", "spaceport", "warehouse", "laboratory",
-            "tavern", "guild_hall", "ruin", "black_market", "palace", "barracks", "library", "hospital", "arena",
-            "bathhouse", "workshop", "shrine", "prison", "embassy", "observatory", "museum", "gambling_den", "inn",
-            "monument", "archive", "shipyard", "salvage_yard", "theater", "crypt", "city_hall", "courthouse",
-            "counting_house", "trading_house", "farmstead", "mine", "hunting_lodge", "stables", "meeting_hall",
-            "college", "citadel", "hideout", "estate", "manor", "townhouse", "house", "cottage", "tenement", "hovel",
-            "cave", "tomb", "wreck", "battlefield", "precursor_site"
+            "garden", "outpost", "monastery", "tavern", "temple", "guild_hall", "ruin", "spaceport", "black_market",
+            "market", "palace", "barracks", "library", "laboratory", "hospital", "arena", "bathhouse", "workshop",
+            "shrine", "prison", "embassy", "observatory", "museum", "gambling_den", "inn", "docks", "monument",
+            "archive", "shipyard", "salvage_yard", "theater", "crypt", "city_hall", "courthouse", "counting_house",
+            "trading_house", "warehouse", "farmstead", "mine", "hunting_lodge", "stables", "meeting_hall", "college",
+            "citadel", "hideout", "estate", "manor", "townhouse", "house", "cottage", "tenement", "hovel", "cave",
+            "tomb", "wreck", "battlefield", "precursor_site"
           ],
           "additionalProperties": false
         },
@@ -120,10 +120,6 @@
         "industry_work": {
           "type": "object",
           "properties": {
-            "textiles": { "$ref": "#/definitions/WorkFlavor" },
-            "medicine": { "$ref": "#/definitions/WorkFlavor" },
-            "crafts": { "$ref": "#/definitions/WorkFlavor" },
-            "tourism": { "$ref": "#/definitions/WorkFlavor" },
             "energy": { "$ref": "#/definitions/WorkFlavor" },
             "construction": { "$ref": "#/definitions/WorkFlavor" },
             "pilgrimage": { "$ref": "#/definitions/WorkFlavor" },
@@ -135,8 +131,10 @@
             "shipbuilding": { "$ref": "#/definitions/WorkFlavor" },
             "trade": { "$ref": "#/definitions/WorkFlavor" },
             "finance": { "$ref": "#/definitions/WorkFlavor" },
+            "tourism": { "$ref": "#/definitions/WorkFlavor" },
             "research": { "$ref": "#/definitions/WorkFlavor" },
             "mercenary_work": { "$ref": "#/definitions/WorkFlavor" },
+            "crafts": { "$ref": "#/definitions/WorkFlavor" },
             "herding": { "$ref": "#/definitions/WorkFlavor" },
             "biotech": { "$ref": "#/definitions/WorkFlavor" },
             "salvage": { "$ref": "#/definitions/WorkFlavor" },
@@ -144,14 +142,16 @@
             "smuggling": { "$ref": "#/definitions/WorkFlavor" },
             "data_services": { "$ref": "#/definitions/WorkFlavor" },
             "arms": { "$ref": "#/definitions/WorkFlavor" },
+            "textiles": { "$ref": "#/definitions/WorkFlavor" },
             "education": { "$ref": "#/definitions/WorkFlavor" },
+            "medicine": { "$ref": "#/definitions/WorkFlavor" },
             "relic_hunting": { "$ref": "#/definitions/WorkFlavor" }
           },
           "required": [
-            "textiles", "medicine", "crafts", "tourism", "energy", "construction", "pilgrimage", "agriculture",
-            "fishing", "mining", "forestry", "manufacturing", "shipbuilding", "trade", "finance", "research",
-            "mercenary_work", "herding", "biotech", "salvage", "entertainment", "smuggling", "data_services", "arms",
-            "education", "relic_hunting"
+            "energy", "construction", "pilgrimage", "agriculture", "fishing", "mining", "forestry", "manufacturing",
+            "shipbuilding", "trade", "finance", "tourism", "research", "mercenary_work", "crafts", "herding", "biotech",
+            "salvage", "entertainment", "smuggling", "data_services", "arms", "textiles", "education", "medicine",
+            "relic_hunting"
           ],
           "additionalProperties": false
         },
@@ -277,11 +277,6 @@
         "weight": { "type": "number" },
         "constraints": { "$ref": "#/definitions/Constraints" },
         "minSize": { "type": "number", "description": "Minimum settlement size (1 hamlet .. 5 capital)." },
-        "districts": {
-          "type": "array",
-          "items": { "$ref": "#/definitions/DistrictType" },
-          "description": "Districts this point of interest is usually found in."
-        },
         "significance": {
           "type": "number",
           "description": "Base significance, an index into POI_SIGNIFICANCES (minor .. landmark)."
@@ -313,7 +308,7 @@
         },
         "namePatterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } }
       },
-      "required": ["districts", "minSize", "namePatterns", "significance", "treasures", "weight"],
+      "required": ["minSize", "namePatterns", "significance", "treasures", "weight"],
       "additionalProperties": false,
       "description": "Points of interest. They are created to hold NPCs (steps/places.ts), so a type only appears where someone works, lives or turns up.\n\nName slots: {adjective} {noun} {noun2} {root}, and for residences {family} (family name, or a coined root), {given} and {street}."
     },
@@ -360,19 +355,10 @@
         "origins": { "type": "array", "items": { "$ref": "#/definitions/SettlementOrigin" } },
         "requiresPrecursors": { "type": "boolean" },
         "governments": { "type": "array", "items": { "$ref": "#/definitions/GovernmentType" } },
-        "requiresAbility": {
-          "type": "array",
-          "items": { "$ref": "#/definitions/SpecialAbilityType" },
-          "description": "The planet must have at least one of these special abilities."
-        },
         "bodyPlans": {
           "type": "array",
           "items": { "$ref": "#/definitions/BodyPlan" },
           "description": "At least one present species must have one of these body plans."
-        },
-        "minConnectivity": {
-          "$ref": "#/definitions/GalacticConnectivity",
-          "description": "Minimum galactic connectivity."
         }
       },
       "additionalProperties": false,
@@ -382,8 +368,8 @@
       "type": "string",
       "enum": [
         "terrestrial", "ocean", "archipelago", "desert", "arctic", "tundra", "jungle", "swamp", "savanna", "steppe",
-        "mountainous", "volcanic", "barren", "toxic", "storm", "tidally_locked", "garden", "fungal", "ash", "glass",
-        "moon_world", "ecumenopolis", "crystal", "hollow", "shattered", "living", "machine"
+        "mountainous", "volcanic", "barren", "toxic", "storm", "garden", "fungal", "ash", "glass", "moon_world",
+        "ecumenopolis", "crystal", "hollow", "shattered", "living", "machine"
       ]
     },
     "Biome": {
@@ -413,31 +399,11 @@
         "ai_administration", "psionic_conclave", "oracle_rule"
       ]
     },
-    "SpecialAbilityType": {
-      "type": "string",
-      "enum": [
-        "psionics", "precognition", "telepathy", "biokinesis", "technopathy", "empathic_bonding", "weather_sense",
-        "beast_speech", "longevity", "regeneration", "shapeshifting", "dream_walking", "gravity_shaping",
-        "light_weaving", "void_sight"
-      ]
-    },
     "BodyPlan": {
       "type": "string",
       "enum": [
         "colonial", "humanoid", "quadruped", "avian", "insectoid", "serpentine", "cephalopod", "amorphous",
         "crystalline", "mechanical", "plantlike", "floating"
-      ]
-    },
-    "GalacticConnectivity": {
-      "type": "string",
-      "enum": ["uncontacted", "quarantined", "isolated", "peripheral", "connected", "hub"]
-    },
-    "DistrictType": {
-      "type": "string",
-      "enum": [
-        "ruins", "entertainment", "industrial", "market", "residential", "slums", "noble_quarter", "temple", "docks",
-        "spaceport", "military", "academic", "gardens", "foreign_quarter", "administrative", "artisan", "undercity",
-        "farmland", "warehouse", "necropolis", "laboratory", "old_town"
       ]
     },
     "WildDef": {
@@ -460,7 +426,7 @@
       "properties": { "pattern": { "type": "string" }, "weight": { "type": "number" } },
       "required": ["pattern", "weight"],
       "additionalProperties": false,
-      "description": "Naming patterns. Slots:   {root}       a word generated from the relevant language   {Root2}      a second generated word   {adjective}  from ADJECTIVES   {noun}       from NOUNS   {landform}   from LANDFORMS   {feature}    a feature-specific noun (FEATURE_TABLE nouns)   {gov}        government noun   {epithet}    from EPITHETS   {name}       an already generated name   {numeral}    roman numeral Each pattern has a weight."
+      "description": "Naming patterns. Slots:   {root}       a word generated from the relevant language   {Root2}      a second generated word   {adjective}  from ADJECTIVES   {noun}       from NOUNS   {landform}   from LANDFORMS   {gov}        government noun   {epithet}    from EPITHETS   {name}       an already generated name   {numeral}    roman numeral Each pattern has a weight."
     },
     "WorkFlavor": {
       "type": "object",
@@ -468,7 +434,6 @@
         "occupations": {
           "type": "object",
           "properties": {
-            "artisan": { "type": "number" },
             "administrator": { "type": "number" },
             "merchant": { "type": "number" },
             "innkeeper": { "type": "number" },
@@ -507,6 +472,7 @@
             "explorer": { "type": "number" },
             "prophet": { "type": "number" },
             "crime_lord": { "type": "number" },
+            "artisan": { "type": "number" },
             "beast_tamer": { "type": "number" }
           },
           "additionalProperties": false
@@ -517,19 +483,17 @@
             "garden": { "type": "number" },
             "outpost": { "type": "number" },
             "monastery": { "type": "number" },
-            "market": { "type": "number" },
-            "temple": { "type": "number" },
-            "docks": { "type": "number" },
-            "spaceport": { "type": "number" },
-            "warehouse": { "type": "number" },
-            "laboratory": { "type": "number" },
             "tavern": { "type": "number" },
+            "temple": { "type": "number" },
             "guild_hall": { "type": "number" },
             "ruin": { "type": "number" },
+            "spaceport": { "type": "number" },
             "black_market": { "type": "number" },
+            "market": { "type": "number" },
             "palace": { "type": "number" },
             "barracks": { "type": "number" },
             "library": { "type": "number" },
+            "laboratory": { "type": "number" },
             "hospital": { "type": "number" },
             "arena": { "type": "number" },
             "bathhouse": { "type": "number" },
@@ -541,6 +505,7 @@
             "museum": { "type": "number" },
             "gambling_den": { "type": "number" },
             "inn": { "type": "number" },
+            "docks": { "type": "number" },
             "monument": { "type": "number" },
             "archive": { "type": "number" },
             "shipyard": { "type": "number" },
@@ -551,6 +516,7 @@
             "courthouse": { "type": "number" },
             "counting_house": { "type": "number" },
             "trading_house": { "type": "number" },
+            "warehouse": { "type": "number" },
             "farmstead": { "type": "number" },
             "mine": { "type": "number" },
             "hunting_lodge": { "type": "number" },
@@ -582,20 +548,20 @@
     "Occupation": {
       "type": "string",
       "enum": [
-        "artisan", "administrator", "merchant", "innkeeper", "smith", "farmer", "fisher", "miner", "soldier", "guard",
-        "priest", "scholar", "physician", "engineer", "pilot", "smuggler", "thief", "assassin", "artist", "musician",
-        "diplomat", "spy", "courtier", "noble", "hunter", "herder", "sailor", "scavenger", "mechanic", "archivist",
-        "alchemist", "bounty_hunter", "mercenary", "courier", "banker", "judge", "explorer", "prophet", "crime_lord",
+        "administrator", "merchant", "innkeeper", "smith", "farmer", "fisher", "miner", "soldier", "guard", "priest",
+        "scholar", "physician", "engineer", "pilot", "smuggler", "thief", "assassin", "artist", "musician", "diplomat",
+        "spy", "courtier", "noble", "hunter", "herder", "sailor", "scavenger", "mechanic", "archivist", "alchemist",
+        "bounty_hunter", "mercenary", "courier", "banker", "judge", "explorer", "prophet", "crime_lord", "artisan",
         "beast_tamer"
       ]
     },
     "PoiType": {
       "type": "string",
       "enum": [
-        "garden", "outpost", "monastery", "market", "temple", "docks", "spaceport", "warehouse", "laboratory", "tavern",
-        "guild_hall", "ruin", "black_market", "palace", "barracks", "library", "hospital", "arena", "bathhouse",
-        "workshop", "shrine", "prison", "embassy", "observatory", "museum", "gambling_den", "inn", "monument", "archive",
-        "shipyard", "salvage_yard", "theater", "crypt", "city_hall", "courthouse", "counting_house", "trading_house",
+        "garden", "outpost", "monastery", "tavern", "temple", "guild_hall", "ruin", "spaceport", "black_market",
+        "market", "palace", "barracks", "library", "laboratory", "hospital", "arena", "bathhouse", "workshop", "shrine",
+        "prison", "embassy", "observatory", "museum", "gambling_den", "inn", "docks", "monument", "archive", "shipyard",
+        "salvage_yard", "theater", "crypt", "city_hall", "courthouse", "counting_house", "trading_house", "warehouse",
         "farmstead", "mine", "hunting_lodge", "stables", "meeting_hall", "college", "citadel", "hideout", "estate",
         "manor", "townhouse", "house", "cottage", "tenement", "hovel", "cave", "tomb", "wreck", "battlefield",
         "precursor_site"

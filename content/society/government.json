@@ -246,7 +246,7 @@
     },
     "colonial_administration": {
       "weight": 2,
-      "constraints": { "minTech": 5, "origins": ["colonial", "mixed"], "minConnectivity": "peripheral" },
+      "constraints": { "minTech": 5, "origins": ["colonial", "mixed"] },
       "structures": { "federation": 1.2, "rival_powers": 1.2 },
       "rulerTitles": ["Governor-General", "Administrator", "Viceroy"],
       "stateNouns": ["Colony", "Territory", "Mandate"],
@@ -310,7 +310,6 @@
     },
     "psionic_conclave": {
       "weight": 0.5,
-      "constraints": { "requiresAbility": ["psionics", "telepathy", "dream_walking"] },
       "structures": {},
       "rulerTitles": ["First Mind", "Conclave Speaker", "Seer-Sovereign"],
       "stateNouns": ["Conclave", "Mindhold"],
@@ -323,7 +322,6 @@
     },
     "oracle_rule": {
       "weight": 0.5,
-      "constraints": { "requiresAbility": ["precognition", "dream_walking", "void_sight"] },
       "structures": {},
       "rulerTitles": ["Oracle", "Voice of Fate", "Seer"],
       "stateNouns": ["Oracle-State", "Sanctum of Fate"],
@@ -348,11 +346,7 @@
     "feudal_levy": { "weight": 3, "strength": 0.8, "constraints": { "maxTech": 4 } },
     "elite_warriors": { "weight": 3, "strength": 1 },
     "drone_swarms": { "weight": 2, "strength": 1.4, "constraints": { "minTech": 7 } },
-    "psionic_corps": {
-      "weight": 1,
-      "strength": 1.3,
-      "constraints": { "requiresAbility": ["psionics", "telepathy", "gravity_shaping"] }
-    },
+    "psionic_corps": { "weight": 1, "strength": 1.3 },
     "deterrence": { "weight": 2, "strength": 1.2, "constraints": { "minTech": 6 } },
     "expansionist": { "weight": 2, "strength": 1.2 },
     "pacifist": { "weight": 0.8, "strength": 0.4 },

@@ -5,7 +5,7 @@ import {
 import { Enum, EnumList, Field, RawJson, Scale, Section, Table } from '../components/Fields';
 import { PresenceChip, SettlementTreasureTable } from '../components/Places';
 import { Ref, RefList } from '../components/Ref';
-import { HistoryTable, Prose, ReferencedBy, ReligionTable, RumorTable, SpeciesTable } from '../components/Shared';
+import { HistoryTable, Prose, ReferencedBy, ReligionTable, SpeciesTable } from '../components/Shared';
 import { useBundle } from '../context';
 import { formatPopulation, formatYearsAgo, humanize } from '../format';
 
@@ -88,10 +88,6 @@ export function SettlementPage({ settlement: s }: { settlement: Settlement }) {
         <Field label="Garrison"><Scale value={s.garrison_strength} scale={GARRISON_STRENGTHS} /></Field>
       </Section>
 
-      <Section title="Districts" wide>
-        <Table head={['Name', 'Type', 'Description']} rows={s.districts.map((d) => [d.name, <Enum value={d.type} />, <span className="small">{d.description}</span>])} />
-      </Section>
-
       <Section title={`Points of interest (${pois.length})`} wide>
         <Table
           head={['Name', 'Type', 'Significance', 'People', 'Treasures']}
@@ -164,10 +160,6 @@ export function SettlementPage({ settlement: s }: { settlement: Settlement }) {
       <Section title="History" wide>
         <Field label="Founded">{formatYearsAgo(s.founding_date)}</Field>
         <HistoryTable events={s.key_events} />
-      </Section>
-
-      <Section title="Flavor">
-        <Field label="Rumors">{s.rumors.length > 0 && <RumorTable rumors={s.rumors} />}</Field>
       </Section>
 
       <ReferencedBy id={s.id} />

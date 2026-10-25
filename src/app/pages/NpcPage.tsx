@@ -3,7 +3,7 @@ import { Enum, EnumList, Field, RawJson, Scale, Section, Table } from '../compon
 import { PresenceChip, TreasureTable } from '../components/Places';
 import { Ref, RefList } from '../components/Ref';
 import { MotiveView } from '../components/Relations';
-import { HistoryTable, Prose, ReferencedBy, RumorTable } from '../components/Shared';
+import { HistoryTable, Prose, ReferencedBy } from '../components/Shared';
 import { useBundle } from '../context';
 import { humanize } from '../format';
 
@@ -94,8 +94,6 @@ export function NpcPage({ npc: n }: { npc: Npc }) {
 
       <Section title="Capabilities">
         <Field label="Skills"><EnumList values={n.skills} /></Field>
-        <Field label="Special abilities"><EnumList values={n.special_abilities} /></Field>
-        <Field label="Possessions"><EnumList values={n.possessions} /></Field>
         <Field label="Wealth"><Scale value={n.wealth_level} scale={WEALTH_LEVELS} /></Field>
       </Section>
 
@@ -118,16 +116,10 @@ export function NpcPage({ npc: n }: { npc: Npc }) {
           : <span className="muted">none</span>}
       </Section>
 
-      <Section title="Story hooks">
+      <Section title="Current situation">
         <Field label="Current event">
           {event && <><Enum value={event.type} /> <span className="muted">with</span> <RefList ids={event.involved_refs.filter((x) => x !== n.id)} /></>}
         </Field>
-        <Field label="Quest hooks">
-          {n.quest_hooks.length > 0 && (
-            <Table head={['Type', 'Targets', 'Reward']} rows={n.quest_hooks.map((h) => [<Enum value={h.type} />, <RefList ids={h.target_refs} icon />, <Enum value={h.reward_type} />])} />
-          )}
-        </Field>
-        <Field label="Rumors about">{n.rumors_about.length > 0 && <RumorTable rumors={n.rumors_about} />}</Field>
       </Section>
 
       <Section title="Life" wide>

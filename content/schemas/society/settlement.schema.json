@@ -110,40 +110,6 @@
           ],
           "additionalProperties": false
         },
-        "district_table": {
-          "type": "object",
-          "properties": {
-            "ruins": { "$ref": "#/definitions/DistrictDef" },
-            "entertainment": { "$ref": "#/definitions/DistrictDef" },
-            "industrial": { "$ref": "#/definitions/DistrictDef" },
-            "market": { "$ref": "#/definitions/DistrictDef" },
-            "residential": { "$ref": "#/definitions/DistrictDef" },
-            "slums": { "$ref": "#/definitions/DistrictDef" },
-            "noble_quarter": { "$ref": "#/definitions/DistrictDef" },
-            "temple": { "$ref": "#/definitions/DistrictDef" },
-            "docks": { "$ref": "#/definitions/DistrictDef" },
-            "spaceport": { "$ref": "#/definitions/DistrictDef" },
-            "military": { "$ref": "#/definitions/DistrictDef" },
-            "academic": { "$ref": "#/definitions/DistrictDef" },
-            "gardens": { "$ref": "#/definitions/DistrictDef" },
-            "foreign_quarter": { "$ref": "#/definitions/DistrictDef" },
-            "administrative": { "$ref": "#/definitions/DistrictDef" },
-            "artisan": { "$ref": "#/definitions/DistrictDef" },
-            "undercity": { "$ref": "#/definitions/DistrictDef" },
-            "farmland": { "$ref": "#/definitions/DistrictDef" },
-            "warehouse": { "$ref": "#/definitions/DistrictDef" },
-            "necropolis": { "$ref": "#/definitions/DistrictDef" },
-            "laboratory": { "$ref": "#/definitions/DistrictDef" },
-            "old_town": { "$ref": "#/definitions/DistrictDef" }
-          },
-          "required": [
-            "ruins", "entertainment", "industrial", "market", "residential", "slums", "noble_quarter", "temple", "docks",
-            "spaceport", "military", "academic", "gardens", "foreign_quarter", "administrative", "artisan", "undercity",
-            "farmland", "warehouse", "necropolis", "laboratory", "old_town"
-          ],
-          "additionalProperties": false
-        },
-        "district_name_patterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
         "nickname_patterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
         "nickname_nouns": {
           "type": "object",
@@ -178,7 +144,7 @@
             "serene": { "type": "array", "items": { "type": "number" } }
           },
           "additionalProperties": false,
-          "description": "Mood weights by stability index (0 collapsing .. 5 secure); refined in code by wealth and danger."
+          "description": "Mood weights by stability index (0 collapsing .. 5 secure); refined in code by wealth and settlement type."
         },
         "terrain_landforms": {
           "type": "object",
@@ -211,8 +177,8 @@
         }
       },
       "required": [
-        "settlement_type_table", "governing_body_table", "link_type_table", "defense_table", "district_table",
-        "district_name_patterns", "nickname_patterns", "nickname_nouns", "mood_by_stability", "terrain_landforms"
+        "settlement_type_table", "governing_body_table", "link_type_table", "defense_table", "nickname_patterns",
+        "nickname_nouns", "mood_by_stability", "terrain_landforms"
       ],
       "additionalProperties": false,
       "description": "Shape of content/society/settlement.json."
@@ -225,7 +191,7 @@
         "size": {
           "type": "number",
           "enum": [1, 2, 3, 4, 5],
-          "description": "1 (hamlet) to 5 (capital). Drives district, POI and NPC counts."
+          "description": "1 (hamlet) to 5 (capital). Drives POI and NPC counts."
         },
         "pop": {
           "anyOf": [
@@ -281,10 +247,6 @@
         "industries": {
           "type": "object",
           "properties": {
-            "textiles": { "type": "number" },
-            "medicine": { "type": "number" },
-            "crafts": { "type": "number" },
-            "tourism": { "type": "number" },
             "energy": { "type": "number" },
             "construction": { "type": "number" },
             "pilgrimage": { "type": "number" },
@@ -296,8 +258,10 @@
             "shipbuilding": { "type": "number" },
             "trade": { "type": "number" },
             "finance": { "type": "number" },
+            "tourism": { "type": "number" },
             "research": { "type": "number" },
             "mercenary_work": { "type": "number" },
+            "crafts": { "type": "number" },
             "herding": { "type": "number" },
             "biotech": { "type": "number" },
             "salvage": { "type": "number" },
@@ -305,43 +269,16 @@
             "smuggling": { "type": "number" },
             "data_services": { "type": "number" },
             "arms": { "type": "number" },
+            "textiles": { "type": "number" },
             "education": { "type": "number" },
+            "medicine": { "type": "number" },
             "relic_hunting": { "type": "number" }
           },
           "additionalProperties": false
         },
-        "districts": {
-          "type": "object",
-          "properties": {
-            "ruins": { "type": "number" },
-            "entertainment": { "type": "number" },
-            "industrial": { "type": "number" },
-            "market": { "type": "number" },
-            "residential": { "type": "number" },
-            "slums": { "type": "number" },
-            "noble_quarter": { "type": "number" },
-            "temple": { "type": "number" },
-            "docks": { "type": "number" },
-            "spaceport": { "type": "number" },
-            "military": { "type": "number" },
-            "academic": { "type": "number" },
-            "gardens": { "type": "number" },
-            "foreign_quarter": { "type": "number" },
-            "administrative": { "type": "number" },
-            "artisan": { "type": "number" },
-            "undercity": { "type": "number" },
-            "farmland": { "type": "number" },
-            "warehouse": { "type": "number" },
-            "necropolis": { "type": "number" },
-            "laboratory": { "type": "number" },
-            "old_town": { "type": "number" }
-          },
-          "additionalProperties": false,
-          "description": "District weight multipliers for this type."
-        },
         "namePatterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } }
       },
-      "required": ["districts", "governingBodies", "industries", "namePatterns", "pop", "size", "weight"],
+      "required": ["governingBodies", "industries", "namePatterns", "pop", "size", "weight"],
       "additionalProperties": false
     },
     "Constraints": {
@@ -387,19 +324,10 @@
         "origins": { "type": "array", "items": { "$ref": "#/definitions/SettlementOrigin" } },
         "requiresPrecursors": { "type": "boolean" },
         "governments": { "type": "array", "items": { "$ref": "#/definitions/GovernmentType" } },
-        "requiresAbility": {
-          "type": "array",
-          "items": { "$ref": "#/definitions/SpecialAbilityType" },
-          "description": "The planet must have at least one of these special abilities."
-        },
         "bodyPlans": {
           "type": "array",
           "items": { "$ref": "#/definitions/BodyPlan" },
           "description": "At least one present species must have one of these body plans."
-        },
-        "minConnectivity": {
-          "$ref": "#/definitions/GalacticConnectivity",
-          "description": "Minimum galactic connectivity."
         }
       },
       "additionalProperties": false,
@@ -409,8 +337,8 @@
       "type": "string",
       "enum": [
         "terrestrial", "ocean", "archipelago", "desert", "arctic", "tundra", "jungle", "swamp", "savanna", "steppe",
-        "mountainous", "volcanic", "barren", "toxic", "storm", "tidally_locked", "garden", "fungal", "ash", "glass",
-        "moon_world", "ecumenopolis", "crystal", "hollow", "shattered", "living", "machine"
+        "mountainous", "volcanic", "barren", "toxic", "storm", "garden", "fungal", "ash", "glass", "moon_world",
+        "ecumenopolis", "crystal", "hollow", "shattered", "living", "machine"
       ]
     },
     "Biome": {
@@ -440,24 +368,12 @@
         "ai_administration", "psionic_conclave", "oracle_rule"
       ]
     },
-    "SpecialAbilityType": {
-      "type": "string",
-      "enum": [
-        "psionics", "precognition", "telepathy", "biokinesis", "technopathy", "empathic_bonding", "weather_sense",
-        "beast_speech", "longevity", "regeneration", "shapeshifting", "dream_walking", "gravity_shaping",
-        "light_weaving", "void_sight"
-      ]
-    },
     "BodyPlan": {
       "type": "string",
       "enum": [
         "colonial", "humanoid", "quadruped", "avian", "insectoid", "serpentine", "cephalopod", "amorphous",
         "crystalline", "mechanical", "plantlike", "floating"
       ]
-    },
-    "GalacticConnectivity": {
-      "type": "string",
-      "enum": ["uncontacted", "quarantined", "isolated", "peripheral", "connected", "hub"]
     },
     "Terrain": {
       "type": "string",
@@ -471,7 +387,7 @@
       "properties": { "pattern": { "type": "string" }, "weight": { "type": "number" } },
       "required": ["pattern", "weight"],
       "additionalProperties": false,
-      "description": "Naming patterns. Slots:   {root}       a word generated from the relevant language   {Root2}      a second generated word   {adjective}  from ADJECTIVES   {noun}       from NOUNS   {landform}   from LANDFORMS   {feature}    a feature-specific noun (FEATURE_TABLE nouns)   {gov}        government noun   {epithet}    from EPITHETS   {name}       an already generated name   {numeral}    roman numeral Each pattern has a weight."
+      "description": "Naming patterns. Slots:   {root}       a word generated from the relevant language   {Root2}      a second generated word   {adjective}  from ADJECTIVES   {noun}       from NOUNS   {landform}   from LANDFORMS   {gov}        government noun   {epithet}    from EPITHETS   {name}       an already generated name   {numeral}    roman numeral Each pattern has a weight."
     },
     "GoverningBodyDef": {
       "type": "object",
@@ -491,17 +407,6 @@
       "required": ["weight"],
       "additionalProperties": false,
       "description": "A content entry with a base weight and optional constraints."
-    },
-    "DistrictDef": {
-      "type": "object",
-      "properties": {
-        "weight": { "type": "number" },
-        "constraints": { "$ref": "#/definitions/Constraints" },
-        "nouns": { "type": "array", "items": { "type": "string" } },
-        "minSize": { "type": "number", "description": "Minimum settlement size." }
-      },
-      "required": ["minSize", "nouns", "weight"],
-      "additionalProperties": false
     }
   }
 }

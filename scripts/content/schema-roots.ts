@@ -22,7 +22,6 @@ export type { OrganizationsContent } from '../../src/generator/content/organizat
 export type { NpcContent } from '../../src/generator/content/npc';
 export type { RelationsContent } from '../../src/generator/content/relations';
 export type { MotivesContent } from '../../src/generator/content/motives';
-export type { RumorsContent } from '../../src/generator/content/rumors';
 export type { StylesContent } from '../../src/generator/content/naming/styles';
 export type { WordsContent } from '../../src/generator/content/naming/words';
 export type { PatternsContent } from '../../src/generator/content/naming/patterns';

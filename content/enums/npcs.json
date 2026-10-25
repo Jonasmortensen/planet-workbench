@@ -124,17 +124,6 @@
         "linguistics", "xenobiology", "etiquette", "psionics"
       ]
     },
-    "possessions": {
-      "type": "Possession",
-      "ordered": false,
-      "extensible": true,
-      "values": [
-        "heirloom_blade", "sidearm", "rifle", "family_signet", "ledger_of_debts", "star_charts", "relic_fragment",
-        "sacred_text", "personal_ship", "trained_beast", "forged_papers", "medical_kit", "hidden_cache",
-        "rare_instrument", "encrypted_datacore", "land_deed", "jeweled_ornament", "toolkit", "old_map", "poison_vial",
-        "prototype_device", "letter_of_marque"
-      ]
-    },
     "relationship_types": {
       "type": "RelationshipType",
       "ordered": false,

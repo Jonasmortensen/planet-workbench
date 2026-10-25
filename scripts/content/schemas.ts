@@ -30,7 +30,6 @@ export const CONTENT_SCHEMAS: Record<string, string> = {
   'society/npc': 'NpcContent',
   'society/relations': 'RelationsContent',
   'society/motives': 'MotivesContent',
-  'society/rumors': 'RumorsContent',
   'naming/styles': 'StylesContent',
   'naming/words': 'WordsContent',
   'naming/patterns': 'PatternsContent',

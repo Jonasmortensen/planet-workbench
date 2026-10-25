@@ -7,14 +7,6 @@
       "pop": { "urbanShare": [0.12, 0.3] },
       "governingBodies": {},
       "industries": { "trade": 3, "finance": 2, "crafts": 1, "manufacturing": 1 },
-      "districts": {
-        "administrative": 4,
-        "noble_quarter": 2,
-        "market": 2,
-        "temple": 1.5,
-        "foreign_quarter": 1.5,
-        "old_town": 1.5
-      },
       "namePatterns": [{ "pattern": "{place}", "weight": 8 }, { "pattern": "{root} {landform}", "weight": 1 }]
     },
     "city": {
@@ -24,7 +16,6 @@
       "constraints": { "minTech": 1 },
       "governingBodies": {},
       "industries": { "trade": 3, "manufacturing": 2, "crafts": 2 },
-      "districts": { "market": 2, "industrial": 1.5, "slums": 1.5, "residential": 2 },
       "namePatterns": [
         { "pattern": "{place}", "weight": 6 },
         { "pattern": "{root} {landform}", "weight": 1.5 },
@@ -37,7 +28,6 @@
       "pop": { "fixed": [2000, 60000] },
       "governingBodies": { "mayor": 3, "council": 2 },
       "industries": { "agriculture": 2, "crafts": 2, "trade": 2 },
-      "districts": { "market": 2, "residential": 2, "farmland": 1, "artisan": 1.5 },
       "namePatterns": [
         { "pattern": "{place}", "weight": 6 },
         { "pattern": "{root} {landform}", "weight": 1.5 },
@@ -51,7 +41,6 @@
       "constraints": { "maxTech": 8 },
       "governingBodies": { "elders": 4, "mayor": 2 },
       "industries": { "agriculture": 4, "herding": 2, "fishing": 2, "forestry": 1 },
-      "districts": { "farmland": 4, "residential": 3, "market": 1 },
       "namePatterns": [
         { "pattern": "{place}", "weight": 6 },
         { "pattern": "{root} {landform}", "weight": 1.5 },
@@ -65,7 +54,6 @@
       "pop": { "fixed": [20, 600] },
       "governingBodies": { "appointed_administrator": 3, "military_governor": 2 },
       "industries": { "mining": 2, "research": 1, "trade": 1 },
-      "districts": { "military": 2, "warehouse": 2, "residential": 1 },
       "namePatterns": [
         { "pattern": "{place}", "weight": 3 },
         { "pattern": "{place} Outpost", "weight": 2 },
@@ -80,7 +68,6 @@
       "terrains": ["orbit"],
       "governingBodies": { "appointed_administrator": 3, "corporate_board": 2, "council": 1 },
       "industries": { "trade": 3, "shipbuilding": 3, "research": 2, "energy": 1 },
-      "districts": { "spaceport": 5, "docks": 2, "warehouse": 2, "laboratory": 2, "residential": 1 },
       "namePatterns": [
         { "pattern": "{place} Station", "weight": 3 },
         { "pattern": "{place} High", "weight": 2 },
@@ -96,7 +83,6 @@
       "biomes": ["floating_isles", "storm_plains", "ocean", "toxic_marsh", "shallow_sea", "ash_wastes"],
       "governingBodies": { "council": 3, "corporate_board": 2 },
       "industries": { "trade": 2, "energy": 2, "tourism": 2 },
-      "districts": { "gardens": 2, "spaceport": 2, "docks": 1, "entertainment": 1 },
       "namePatterns": [
         { "pattern": "{place}", "weight": 3 },
         { "pattern": "{adjective} {noun}", "weight": 1 },
@@ -110,7 +96,6 @@
       "terrains": ["underground"],
       "governingBodies": { "council": 2, "elders": 2, "mayor": 1 },
       "industries": { "mining": 4, "crafts": 2, "construction": 1 },
-      "districts": { "undercity": 4, "industrial": 2, "residential": 2, "market": 1 },
       "namePatterns": [
         { "pattern": "{place}", "weight": 3 },
         { "pattern": "Deep {place}", "weight": 1.5 },
@@ -124,7 +109,6 @@
       "pop": { "fixed": [300, 25000] },
       "governingBodies": { "military_governor": 6, "noble_lord": 2 },
       "industries": { "arms": 3, "mercenary_work": 2 },
-      "districts": { "military": 6, "market": 1, "temple": 1 },
       "namePatterns": [
         { "pattern": "{place}", "weight": 2 },
         { "pattern": "Fort {place}", "weight": 2 },
@@ -141,7 +125,6 @@
       "constraints": { "requiresLiquidWater": true },
       "governingBodies": { "mayor": 2, "guild_council": 3, "council": 1 },
       "industries": { "fishing": 3, "trade": 4, "shipbuilding": 2, "smuggling": 1 },
-      "districts": { "docks": 6, "market": 2, "warehouse": 2, "foreign_quarter": 1.5, "slums": 1 },
       "namePatterns": [
         { "pattern": "{place}", "weight": 3 },
         { "pattern": "Port {place}", "weight": 2 },
@@ -160,7 +143,6 @@
       "constraints": { "minTech": 3 },
       "governingBodies": { "corporate_board": 4, "appointed_administrator": 2, "council": 1 },
       "industries": { "mining": 6, "energy": 1, "salvage": 1 },
-      "districts": { "industrial": 5, "warehouse": 2, "residential": 2, "slums": 1 },
       "namePatterns": [
         { "pattern": "{place}", "weight": 2 },
         { "pattern": "{place} Dig", "weight": 1 },
@@ -175,7 +157,6 @@
       "constraints": { "minTech": 5 },
       "governingBodies": { "council": 3, "appointed_administrator": 2 },
       "industries": { "research": 6, "biotech": 2 },
-      "districts": { "laboratory": 6, "residential": 1, "academic": 2 },
       "namePatterns": [
         { "pattern": "{place} Station", "weight": 2 },
         { "pattern": "{place} Observatory", "weight": 1 },
@@ -188,7 +169,6 @@
       "pop": { "fixed": [30, 2000] },
       "governingBodies": { "high_priest": 6 },
       "industries": { "pilgrimage": 3, "crafts": 2, "agriculture": 1, "education": 1 },
-      "districts": { "temple": 6, "gardens": 2, "farmland": 1, "necropolis": 1 },
       "namePatterns": [
         { "pattern": "{place}", "weight": 2 },
         { "pattern": "the Cloister of {root}", "weight": 1.5 },
@@ -203,7 +183,6 @@
       "biomes": ["steppe", "desert", "dunes", "tundra", "savanna", "grassland", "salt_flats", "ash_wastes", "badlands"],
       "governingBodies": { "elders": 5, "warlord": 1 },
       "industries": { "herding": 4, "trade": 2, "crafts": 1 },
-      "districts": { "residential": 3, "market": 2, "farmland": 0 },
       "namePatterns": [
         { "pattern": "{place}", "weight": 2 },
         { "pattern": "the {adjective} Camp", "weight": 1 },
@@ -217,7 +196,6 @@
       "constraints": { "minTech": 7 },
       "governingBodies": { "corporate_board": 3, "ai_steward": 1, "council": 2 },
       "industries": { "manufacturing": 2, "data_services": 3, "finance": 2, "entertainment": 2 },
-      "districts": { "residential": 3, "gardens": 2, "entertainment": 2, "administrative": 1, "industrial": 1 },
       "namePatterns": [
         { "pattern": "{place} Arcology", "weight": 2 },
         { "pattern": "{place} Spire", "weight": 1.5 },
@@ -233,7 +211,6 @@
       "terrains": ["submerged"],
       "governingBodies": { "council": 3, "guild_council": 1, "mayor": 1 },
       "industries": { "fishing": 3, "biotech": 2, "energy": 2 },
-      "districts": { "docks": 2, "gardens": 2, "laboratory": 1, "residential": 2 },
       "namePatterns": [
         { "pattern": "{place}", "weight": 2 },
         { "pattern": "{place} Deep", "weight": 1.5 },
@@ -247,7 +224,6 @@
       "constraints": { "minTech": 3 },
       "governingBodies": { "guild_council": 4, "council": 1, "corporate_board": 1 },
       "industries": { "trade": 6, "finance": 2, "smuggling": 1 },
-      "districts": { "market": 5, "warehouse": 3, "foreign_quarter": 3, "entertainment": 1 },
       "namePatterns": [
         { "pattern": "{place}", "weight": 3 },
         { "pattern": "{place} Exchange", "weight": 1 },
@@ -261,7 +237,6 @@
       "constraints": { "requiresPrecursors": true },
       "governingBodies": { "elders": 2, "council": 2, "crime_boss": 1 },
       "industries": { "salvage": 4, "relic_hunting": 3, "trade": 1 },
-      "districts": { "ruins": 6, "market": 2, "residential": 1 },
       "namePatterns": [
         { "pattern": "{place}", "weight": 2 },
         { "pattern": "Old {place}", "weight": 2 },
@@ -275,7 +250,6 @@
       "constraints": { "origins": ["colonial", "mixed", "lost_colony"] },
       "governingBodies": { "appointed_administrator": 2, "mayor": 2, "warlord": 1 },
       "industries": { "mining": 2, "agriculture": 2, "salvage": 1 },
-      "districts": { "residential": 2, "warehouse": 2, "market": 1 },
       "namePatterns": [
         { "pattern": "{root}'s Landing", "weight": 2 },
         { "pattern": "{place}", "weight": 2 },
@@ -290,7 +264,6 @@
       "constraints": { "bodyPlans": ["insectoid", "colonial"] },
       "governingBodies": { "collective": 6 },
       "industries": { "manufacturing": 3, "agriculture": 2, "construction": 2 },
-      "districts": { "residential": 4, "undercity": 2, "industrial": 2, "farmland": 1 },
       "namePatterns": [{ "pattern": "{place}", "weight": 3 }, { "pattern": "{place} Hive", "weight": 2 }]
     },
     "tree_city": {
@@ -301,7 +274,6 @@
       "constraints": { "biospheres": ["complex", "lush", "exotic"] },
       "governingBodies": { "elders": 3, "council": 2 },
       "industries": { "forestry": 3, "crafts": 3, "medicine": 1 },
-      "districts": { "residential": 3, "gardens": 3, "artisan": 2, "temple": 1 },
       "namePatterns": [
         { "pattern": "{place}", "weight": 3 },
         { "pattern": "{root} Canopy", "weight": 1.5 },
@@ -316,7 +288,6 @@
       "terrains": ["cliffside", "canyon"],
       "governingBodies": { "council": 2, "noble_lord": 2, "mayor": 1 },
       "industries": { "mining": 2, "crafts": 2, "trade": 1 },
-      "districts": { "residential": 3, "market": 2, "temple": 1, "old_town": 1 },
       "namePatterns": [
         { "pattern": "{place}", "weight": 3 },
         { "pattern": "{place} Steps", "weight": 1 },
@@ -365,67 +336,10 @@
     "natural_barrier": { "weight": 3 },
     "fortified_gates": { "weight": 3, "constraints": { "maxTech": 8 } },
     "drone_patrols": { "weight": 3, "constraints": { "minTech": 7 } },
-    "psionic_wards": { "weight": 1, "constraints": { "requiresAbility": ["psionics", "telepathy", "light_weaving"] } },
+    "psionic_wards": { "weight": 1 },
     "beast_guardians": { "weight": 1, "constraints": { "biospheres": ["complex", "lush", "exotic"], "maxTech": 7 } },
     "hidden_location": { "weight": 1 }
   },
-  "district_table": {
-    "market": { "weight": 5, "minSize": 1, "nouns": ["Market", "Bazaar", "Exchange", "Souk", "Arcade"] },
-    "residential": { "weight": 5, "minSize": 1, "nouns": ["Rows", "Quarter", "Terraces", "Commons", "Blocks"] },
-    "slums": { "weight": 3, "minSize": 3, "nouns": ["Warrens", "Sprawl", "Stacks", "Shanties", "Pits"] },
-    "noble_quarter": {
-      "weight": 2,
-      "minSize": 3,
-      "nouns": ["Heights", "Crown Quarter", "High Ward", "Gardens", "Palisade"]
-    },
-    "temple": { "weight": 3, "minSize": 1, "nouns": ["Temple Ward", "Sanctum", "Close", "Holy Quarter"] },
-    "industrial": {
-      "weight": 3,
-      "minSize": 2,
-      "nouns": ["Works", "Foundries", "Mills", "Yards", "Forge Ward"],
-      "constraints": { "minTech": 3 }
-    },
-    "docks": { "weight": 3, "minSize": 2, "nouns": ["Docks", "Wharves", "Quays", "Moorings"] },
-    "spaceport": {
-      "weight": 2,
-      "minSize": 2,
-      "nouns": ["Port", "Landing Field", "Skydocks", "Launch Ring"],
-      "constraints": { "minTech": 6 }
-    },
-    "military": { "weight": 2, "minSize": 2, "nouns": ["Garrison", "Barracks Ward", "Citadel", "Bastion"] },
-    "academic": {
-      "weight": 2,
-      "minSize": 3,
-      "nouns": ["Colleges", "Scholars’ Ward", "Academy Row", "Lyceum"],
-      "constraints": { "minTech": 2 }
-    },
-    "gardens": { "weight": 2, "minSize": 2, "nouns": ["Gardens", "Greenway", "Arbors", "Groves"] },
-    "ruins": { "weight": 1, "minSize": 1, "nouns": ["Ruins", "Old Stones", "Broken Ward", "Remnant"] },
-    "foreign_quarter": {
-      "weight": 2,
-      "minSize": 3,
-      "nouns": ["Foreign Quarter", "Strangers’ Ward", "Embassy Row", "Outlanders’ Rows"]
-    },
-    "entertainment": { "weight": 2, "minSize": 3, "nouns": ["Pleasure Quarter", "Lantern Row", "Revels", "Strip"] },
-    "administrative": { "weight": 2, "minSize": 3, "nouns": ["Civic Quarter", "Ministries", "Hall Ward", "Seat"] },
-    "artisan": { "weight": 3, "minSize": 2, "nouns": ["Crafts Row", "Workshops", "Makers’ Quarter", "Kilns"] },
-    "undercity": { "weight": 1.5, "minSize": 3, "nouns": ["Undercity", "Deeps", "Sublevels", "Underways"] },
-    "farmland": { "weight": 3, "minSize": 1, "nouns": ["Fields", "Steads", "Terraces", "Orchards", "Paddocks"] },
-    "warehouse": { "weight": 2, "minSize": 2, "nouns": ["Godowns", "Stores", "Depots", "Holds"] },
-    "necropolis": { "weight": 1, "minSize": 3, "nouns": ["Necropolis", "Boneyard", "Silent Ward", "Tombs"] },
-    "laboratory": {
-      "weight": 1,
-      "minSize": 2,
-      "nouns": ["Labs", "Institute", "Research Ward", "Test Grounds"],
-      "constraints": { "minTech": 5 }
-    },
-    "old_town": { "weight": 2, "minSize": 3, "nouns": ["Old Town", "First Ward", "Founders’ Quarter", "Old Walls"] }
-  },
-  "district_name_patterns": [
-    { "pattern": "the {district}", "weight": 3 },
-    { "pattern": "the {adjective} {district}", "weight": 3 },
-    { "pattern": "{root} {district}", "weight": 3 }
-  ],
   "nickname_patterns": [
     { "pattern": "the {adjective} {epithetNoun}", "weight": 5 },
     { "pattern": "the {epithetNoun} of the {landform}", "weight": 2 },

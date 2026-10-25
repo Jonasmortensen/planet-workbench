@@ -1,18 +1,17 @@
 import { CONFIG } from '../config';
 import {
   ADJECTIVES, AESTHETIC_TABLE, BIOME_TABLE, COUNTRY_NAME_PATTERNS, CULTURE_VALUE_TABLE, CURRENCY_NOUNS, CURRENCY_PATTERNS,
-  CUSTOM_TABLE, DEMONYM_SUFFIXES, FEATURE_NAME_PATTERNS, FEATURE_TABLE, FLAG_COLORS, FLAG_EMBLEMS, FLAG_LAYOUTS,
-  GOVERNMENT_TABLE, MULTI_COUNTRY_EVENTS, SINGLE_COUNTRY_EVENTS, HISTORICAL_EVENT_TABLE, INDUSTRY_TABLE, MILITARY_DOCTRINE_TABLE, MOTTO_PATTERNS, RELIGION_KIND_TABLE,
+  CUSTOM_TABLE, DEMONYM_SUFFIXES, GOVERNMENT_TABLE, MULTI_COUNTRY_EVENTS, SINGLE_COUNTRY_EVENTS, HISTORICAL_EVENT_TABLE, INDUSTRY_TABLE, MILITARY_DOCTRINE_TABLE, MOTTO_PATTERNS, RELIGION_KIND_TABLE,
   eligible,
 } from '../content';
-import { attachSuffix, fillPattern, makeBareName, makePlaceName, makeRoot, pickPattern } from '../naming';
+import { attachSuffix, fillPattern, makePlaceName, makeRoot, pickPattern } from '../naming';
 import { normalizeShares, type Rng } from '../rng';
 import { isSettleableLand, planetHasLand } from '../rules/settlement';
 import type {
-  BiomeShare, Country, HistoricalEvent, Language, NotableFeature, PlanetBundle, ReligionShare, SpeciesShare,
+  BiomeShare, Country, HistoricalEvent, Language, PlanetBundle, ReligionShare, SpeciesShare,
 } from '../types/entities';
 import {
-  AESTHETICS, CULTURE_VALUES, CUSTOMS, EVENT_OUTCOMES, FEATURE_TYPES, FREEDOM_LEVELS, GOVERNMENT_TYPES,
+  AESTHETICS, CULTURE_VALUES, CUSTOMS, EVENT_OUTCOMES, FREEDOM_LEVELS, GOVERNMENT_TYPES,
   HISTORICAL_EVENT_TYPES, INDUSTRIES, LAW_LEVELS, MILITARY_DOCTRINES, MILITARY_STRENGTHS, RELIGION_KINDS,
   STABILITY_LEVELS, TRADE_GOODS, WEALTH_LEVELS,
   type CultureValue, type HistoricalEventType, type TradeGood,
@@ -54,7 +53,6 @@ export function generateCountriesStep(bundle: PlanetBundle, rng: Rng): void {
   }
 
   allocatePopulation(bundle, rng.fork('population'));
-  distributeFeatures(bundle, rng.fork('features'));
   linkHistory(bundle, rng.fork('history'));
 }
 
@@ -109,24 +107,20 @@ function buildCountry(bundle: PlanetBundle, rng: Rng, id: string, areaShare: num
   // Order and freedom
   const oRng = rng.fork('order');
   const stability = shiftScale(oRng, STABILITY_LEVELS, p.stability, gov.stability, 0.8);
-  const law = shiftScale(oRng, LAW_LEVELS, p.law_level, gov.law * 0.6, 0.6);
+  const law = shiftScale(oRng, LAW_LEVELS, 'moderate', gov.law * 0.6, 0.6);
   const lawIdx = LAW_LEVELS.indexOf(law);
   const freedom = scaleAt(FREEDOM_LEVELS, 3 - (lawIdx - 2) * 0.6 + gov.freedom * 0.7 + oRng.normal(0, 0.5));
 
   // Economy
   const eRng = rng.fork('economy');
   const wealth = shiftScale(eRng, WEALTH_LEVELS, p.wealth_level, 0, 0.8);
-  const industryPool = eligible(INDUSTRIES, INDUSTRY_TABLE, ctx, (_k, d) => {
-    const matches = (d.resources ?? []).filter((r) => p.resources.some((pr) => pr.resource === r)).length;
-    return d.weight * Math.pow(3, matches);
-  });
+  const industryPool = eligible(INDUSTRIES, INDUSTRY_TABLE, ctx);
   const industries = eRng.weightedSample(industryPool, eRng.int(...CONFIG.country.industries));
   const exportWeights = new Map<TradeGood, number>();
-  for (const g of p.primary_exports) exportWeights.set(g, 2);
   for (const ind of industries) for (const g of INDUSTRY_TABLE[ind].goods) exportWeights.set(g, (exportWeights.get(g) ?? 0) + 1.5);
   const exports = eRng.weightedSample([...exportWeights].map(([value, weight]) => ({ value, weight })), eRng.int(2, 3));
   const importPool = TRADE_GOODS.filter((g) => !exports.includes(g))
-    .map((g) => ({ value: g, weight: p.primary_imports.includes(g) ? 4 : 0.3 }));
+    .map((g) => ({ value: g, weight: 1 }));
   const imports = eRng.weightedSample(importPool, eRng.int(1, 3));
 
   // Military
@@ -164,7 +158,6 @@ function buildCountry(bundle: PlanetBundle, rng: Rng, id: string, areaShare: num
     });
   const demonym = makeDemonym(nRng.fork('demonym'), root);
   const motto = makeMotto(nRng.fork('motto'), values);
-  const flag = makeFlag(nRng.fork('flag'), values, government);
   const currency = fillPattern(pickPattern(nRng, CURRENCY_PATTERNS), {
     root: () => makeRoot(ph, nRng, { minSyllables: 1, maxSyllables: 2 }),
     coin: () => nRng.pick(CURRENCY_NOUNS),
@@ -177,14 +170,12 @@ function buildCountry(bundle: PlanetBundle, rng: Rng, id: string, areaShare: num
     seed: rng.seed,
     name,
     demonym,
-    flag_description: flag,
     motto,
     area_share: areaShare,
     center,
     biomes,
     capital_settlement_id: null,
     neighbor_ids: [],
-    notable_features: [],
     population: 0,
     species,
     languages,
@@ -212,7 +203,6 @@ function buildCountry(bundle: PlanetBundle, rng: Rng, id: string, areaShare: num
     key_events: [],
     tagline: '',
     description: '',
-    rumors: [],
   };
 }
 
@@ -283,20 +273,6 @@ function makeMotto(rng: Rng, values: CultureValue[]): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-function makeFlag(rng: Rng, values: CultureValue[], government: Country['government_type']): string {
-  const [c1, c2] = rng.sample(FLAG_COLORS, 2);
-  const layout = fillPattern(rng.pick(FLAG_LAYOUTS), { c1: () => c1, c2: () => c2 });
-  const family: keyof typeof FLAG_EMBLEMS =
-    values.includes('faith') || government === 'theocracy' ? 'faith'
-      : values.some((v) => v === 'strength' || v === 'glory') || government === 'military_junta' ? 'martial'
-        : values.includes('wealth') ? 'trade'
-          : values.some((v) => v === 'knowledge' || v === 'progress') ? 'knowledge'
-            : values.includes('nature') ? 'nature' : 'default';
-  const emblemColor = rng.pick(FLAG_COLORS.filter((c) => c !== c1 && c !== c2));
-  const article = /^[aeiou]/i.test(emblemColor) ? 'an' : 'a';
-  return `${layout.charAt(0).toUpperCase() + layout.slice(1)}, bearing ${article} ${emblemColor} ${rng.pick(FLAG_EMBLEMS[family])}`;
-}
-
 // ---------------------------------------------------------------------------
 
 /** Split the planet population across countries by area and habitability. Countries never exceed the planet. */
@@ -318,33 +294,6 @@ function allocatePopulation(bundle: PlanetBundle, rng: Rng): void {
   const allocated = countries.reduce((a, c) => a + c.population, 0);
   if (allocated > bundle.planet.population) {
     for (const c of countries) c.population = Math.floor((c.population * bundle.planet.population) / allocated);
-  }
-}
-
-/** Planet-level features each belong to one country; some countries have a local feature of their own. */
-function distributeFeatures(bundle: PlanetBundle, rng: Rng): void {
-  const countries = Object.values(bundle.countries);
-  bundle.planet.notable_features.forEach((f, i) => {
-    const r = rng.fork(`planet-feature:${i}`);
-    if (countries.length > 1 && !r.chance(0.75)) return;
-    const owner = r.weightedBy(countries, (c) => c.area_share);
-    owner.notable_features.push({ ...f });
-  });
-  for (const c of countries) {
-    const r = rng.fork(c.id);
-    if (!r.chance(0.35)) continue;
-    const pool = eligible(FEATURE_TYPES, FEATURE_TABLE, bundleContext(bundle, { biomes: c.biomes.map((b) => b.biome) }));
-    const type = r.weighted(pool);
-    const ph = bundle.languages[c.languages[0]].phonology;
-    const feature: NotableFeature = {
-      type,
-      name: fillPattern(pickPattern(r, FEATURE_NAME_PATTERNS), {
-        root: () => makeBareName(ph, r),
-        feature: () => r.pick(FEATURE_TABLE[type].nouns),
-        adjective: () => r.pick(ADJECTIVES),
-      }),
-    };
-    c.notable_features.push(feature);
   }
 }
 

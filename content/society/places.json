@@ -5,7 +5,6 @@
       "weight": 8,
       "minSize": 1,
       "significance": 0,
-      "districts": ["market", "docks", "residential", "entertainment", "slums"],
       "treasures": { "intel": 3, "wealth": 1, "map": 1 },
       "namePatterns": [
         { "pattern": "The {adjective} {noun}", "weight": 4 },
@@ -19,7 +18,6 @@
       "weight": 5,
       "minSize": 1,
       "significance": 1,
-      "districts": ["temple", "old_town"],
       "treasures": { "relic": 5, "knowledge": 3, "wealth": 1, "artifact": 1 },
       "wild": {
         "weight": 1,
@@ -39,7 +37,6 @@
       "weight": 4,
       "minSize": 2,
       "significance": 1,
-      "districts": ["artisan", "market", "industrial"],
       "treasures": { "wealth": 3, "knowledge": 2, "access": 2, "technology": 1 },
       "namePatterns": [
         { "pattern": "the {noun} Guildhall", "weight": 3 },
@@ -50,7 +47,6 @@
       "weight": 2,
       "minSize": 1,
       "significance": 1,
-      "districts": ["ruins", "old_town"],
       "treasures": { "artifact": 5, "relic": 2, "map": 2, "technology": 1, "weapon": 1 },
       "wild": { "weight": 5, "forgotten": 0.5 },
       "namePatterns": [
@@ -62,7 +58,6 @@
       "weight": 3,
       "minSize": 2,
       "significance": 2,
-      "districts": ["spaceport"],
       "constraints": { "minTech": 6 },
       "treasures": { "technology": 3, "map": 3, "resource": 2, "access": 2 },
       "namePatterns": [
@@ -74,7 +69,6 @@
       "weight": 2,
       "minSize": 2,
       "significance": 1,
-      "districts": ["slums", "undercity", "docks"],
       "treasures": { "weapon": 3, "technology": 2, "resource": 2, "intel": 2, "artifact": 1 },
       "namePatterns": [
         { "pattern": "the {adjective} Market", "weight": 2 },
@@ -86,7 +80,6 @@
       "weight": 5,
       "minSize": 1,
       "significance": 1,
-      "districts": ["market"],
       "treasures": { "resource": 4, "wealth": 2, "artifact": 1 },
       "namePatterns": [
         { "pattern": "the {adjective} Market", "weight": 3 },
@@ -97,7 +90,6 @@
       "weight": 1,
       "minSize": 3,
       "significance": 3,
-      "districts": ["noble_quarter", "administrative"],
       "treasures": { "wealth": 4, "artifact": 2, "leverage": 2, "access": 2, "armor": 1, "weapon": 1 },
       "namePatterns": [
         { "pattern": "the {adjective} Palace", "weight": 3 },
@@ -109,7 +101,6 @@
       "weight": 2,
       "minSize": 2,
       "significance": 1,
-      "districts": ["military"],
       "treasures": { "weapon": 4, "armor": 3, "map": 2, "access": 1 },
       "namePatterns": [
         { "pattern": "the {adjective} Barracks", "weight": 2 },
@@ -120,7 +111,6 @@
       "weight": 2,
       "minSize": 3,
       "significance": 1,
-      "districts": ["academic", "temple", "old_town"],
       "treasures": { "knowledge": 5, "map": 2, "relic": 1 },
       "namePatterns": [
         { "pattern": "the {adjective} Library", "weight": 2 },
@@ -131,7 +121,6 @@
       "weight": 1.5,
       "minSize": 2,
       "significance": 1,
-      "districts": ["laboratory", "academic"],
       "constraints": { "minTech": 5 },
       "treasures": { "technology": 5, "knowledge": 2, "resource": 1 },
       "namePatterns": [
@@ -143,7 +132,6 @@
       "weight": 2,
       "minSize": 3,
       "significance": 1,
-      "districts": ["residential", "temple", "academic"],
       "treasures": { "knowledge": 3, "technology": 2, "resource": 2 },
       "namePatterns": [
         { "pattern": "the {adjective} Infirmary", "weight": 2 },
@@ -155,7 +143,6 @@
       "weight": 1.5,
       "minSize": 3,
       "significance": 2,
-      "districts": ["entertainment"],
       "treasures": { "weapon": 4, "armor": 3, "wealth": 2 },
       "namePatterns": [
         { "pattern": "the {adjective} Arena", "weight": 2 },
@@ -166,7 +153,6 @@
       "weight": 1.5,
       "minSize": 2,
       "significance": 0,
-      "districts": ["entertainment", "residential", "noble_quarter"],
       "constraints": { "requiresLiquidWater": true },
       "treasures": { "intel": 3, "wealth": 1 },
       "namePatterns": [
@@ -178,7 +164,6 @@
       "weight": 4,
       "minSize": 1,
       "significance": 0,
-      "districts": ["artisan", "industrial"],
       "treasures": { "weapon": 3, "armor": 2, "technology": 3, "resource": 2 },
       "namePatterns": [
         { "pattern": "{root}'s Workshop", "weight": 3 },
@@ -189,7 +174,6 @@
       "weight": 3,
       "minSize": 1,
       "significance": 0,
-      "districts": ["temple", "gardens", "farmland"],
       "treasures": { "relic": 5, "knowledge": 1 },
       "wild": {
         "weight": 2,
@@ -208,7 +192,6 @@
       "weight": 1,
       "minSize": 2,
       "significance": 1,
-      "districts": ["military", "administrative"],
       "treasures": { "intel": 3, "access": 2, "leverage": 2 },
       "namePatterns": [{ "pattern": "the {adjective} Gaol", "weight": 2 }, { "pattern": "{root} Hold", "weight": 2 }]
     },
@@ -216,7 +199,6 @@
       "weight": 1,
       "minSize": 4,
       "significance": 2,
-      "districts": ["foreign_quarter", "administrative"],
       "treasures": { "intel": 4, "leverage": 2, "access": 2, "wealth": 1 },
       "namePatterns": [{ "pattern": "the {root} Embassy", "weight": 3 }]
     },
@@ -224,7 +206,6 @@
       "weight": 1,
       "minSize": 2,
       "significance": 1,
-      "districts": ["academic", "temple"],
       "constraints": { "minTech": 2 },
       "treasures": { "map": 4, "knowledge": 3, "technology": 1 },
       "wild": {
@@ -244,7 +225,6 @@
       "weight": 1,
       "minSize": 3,
       "significance": 1,
-      "districts": ["academic", "old_town", "administrative"],
       "constraints": { "minTech": 4 },
       "treasures": { "artifact": 4, "relic": 2, "weapon": 1, "armor": 1, "map": 1 },
       "namePatterns": [
@@ -256,7 +236,6 @@
       "weight": 2,
       "minSize": 2,
       "significance": 0,
-      "districts": ["entertainment", "slums", "docks"],
       "treasures": { "wealth": 4, "leverage": 2, "intel": 2 },
       "namePatterns": [
         { "pattern": "the {adjective} Wheel", "weight": 2 },
@@ -268,7 +247,6 @@
       "weight": 5,
       "minSize": 1,
       "significance": 0,
-      "districts": ["market", "residential", "foreign_quarter"],
       "treasures": { "intel": 2, "map": 2, "wealth": 1 },
       "namePatterns": [
         { "pattern": "The {adjective} {noun}", "weight": 4 },
@@ -282,7 +260,6 @@
       "weight": 2,
       "minSize": 2,
       "significance": 1,
-      "districts": ["docks"],
       "constraints": { "requiresLiquidWater": true },
       "treasures": { "resource": 3, "map": 3, "wealth": 1 },
       "namePatterns": [{ "pattern": "{root} Wharf", "weight": 2 }, { "pattern": "the {adjective} Quay", "weight": 2 }]
@@ -291,7 +268,6 @@
       "weight": 2,
       "minSize": 2,
       "significance": 2,
-      "districts": ["administrative", "old_town", "gardens"],
       "treasures": { "relic": 2, "artifact": 2, "knowledge": 1 },
       "namePatterns": [
         { "pattern": "the {adjective} Monument", "weight": 2 },
@@ -303,7 +279,6 @@
       "weight": 1.5,
       "minSize": 3,
       "significance": 1,
-      "districts": ["administrative", "academic"],
       "treasures": { "knowledge": 4, "intel": 3, "leverage": 2, "map": 1 },
       "namePatterns": [
         { "pattern": "the {adjective} Archive", "weight": 2 },
@@ -314,7 +289,6 @@
       "weight": 1.5,
       "minSize": 2,
       "significance": 1,
-      "districts": ["docks", "spaceport", "industrial"],
       "constraints": { "minTech": 2 },
       "treasures": { "technology": 4, "resource": 2, "map": 1 },
       "namePatterns": [
@@ -326,7 +300,6 @@
       "weight": 2,
       "minSize": 1,
       "significance": 0,
-      "districts": ["industrial", "slums", "ruins", "warehouse"],
       "treasures": { "technology": 3, "artifact": 2, "resource": 2 },
       "namePatterns": [
         { "pattern": "{root}'s Salvage", "weight": 2 },
@@ -337,7 +310,6 @@
       "weight": 1.5,
       "minSize": 3,
       "significance": 1,
-      "districts": ["entertainment", "noble_quarter"],
       "treasures": { "intel": 2, "wealth": 2, "artifact": 1 },
       "namePatterns": [
         { "pattern": "the {adjective} Stage", "weight": 2 },
@@ -348,7 +320,6 @@
       "weight": 2,
       "minSize": 2,
       "significance": 1,
-      "districts": ["gardens", "noble_quarter"],
       "constraints": { "biospheres": ["sparse", "complex", "lush", "exotic", "dying"] },
       "treasures": { "resource": 3, "relic": 1, "knowledge": 1 },
       "namePatterns": [
@@ -360,7 +331,6 @@
       "weight": 1.5,
       "minSize": 2,
       "significance": 1,
-      "districts": ["necropolis", "temple", "old_town"],
       "treasures": { "relic": 4, "artifact": 2, "knowledge": 2, "wealth": 1 },
       "wild": {
         "weight": 1.5,
@@ -379,7 +349,6 @@
       "weight": 3,
       "minSize": 2,
       "significance": 2,
-      "districts": ["administrative", "old_town"],
       "treasures": { "access": 3, "leverage": 3, "intel": 2, "wealth": 1 },
       "namePatterns": [
         { "pattern": "{root} Town Hall", "weight": 2 },
@@ -391,7 +360,6 @@
       "weight": 1.5,
       "minSize": 3,
       "significance": 1,
-      "districts": ["administrative"],
       "treasures": { "leverage": 3, "intel": 3, "access": 1 },
       "namePatterns": [
         { "pattern": "the {adjective} Court", "weight": 2 },
@@ -402,7 +370,6 @@
       "weight": 1.5,
       "minSize": 3,
       "significance": 1,
-      "districts": ["market", "noble_quarter", "administrative"],
       "treasures": { "wealth": 5, "leverage": 2, "intel": 1 },
       "namePatterns": [
         { "pattern": "{root}'s Counting House", "weight": 2 },
@@ -414,7 +381,6 @@
       "weight": 2,
       "minSize": 2,
       "significance": 1,
-      "districts": ["market", "docks", "warehouse"],
       "treasures": { "wealth": 3, "resource": 3, "map": 2 },
       "namePatterns": [
         { "pattern": "{root} and Sons", "weight": 1.5 },
@@ -426,7 +392,6 @@
       "weight": 2,
       "minSize": 2,
       "significance": 0,
-      "districts": ["warehouse", "docks", "industrial"],
       "treasures": { "resource": 4, "wealth": 2, "weapon": 1 },
       "namePatterns": [
         { "pattern": "the {adjective} Warehouse", "weight": 2 },
@@ -437,7 +402,6 @@
       "weight": 3,
       "minSize": 1,
       "significance": 0,
-      "districts": ["farmland"],
       "treasures": { "resource": 4, "map": 1, "relic": 1 },
       "namePatterns": [
         { "pattern": "{root}'s Farm", "weight": 3 },
@@ -448,7 +412,6 @@
       "weight": 2,
       "minSize": 1,
       "significance": 1,
-      "districts": ["industrial", "undercity"],
       "treasures": { "resource": 5, "artifact": 1, "map": 1 },
       "wild": {
         "weight": 2,
@@ -467,7 +430,6 @@
       "weight": 1.5,
       "minSize": 1,
       "significance": 0,
-      "districts": ["farmland", "gardens"],
       "treasures": { "weapon": 3, "resource": 2, "map": 2 },
       "wild": {
         "weight": 0.7,
@@ -486,7 +448,6 @@
       "weight": 2,
       "minSize": 1,
       "significance": 0,
-      "districts": ["market", "farmland"],
       "treasures": { "resource": 2, "map": 2, "access": 1 },
       "namePatterns": [
         { "pattern": "{root}'s Stables", "weight": 2 },
@@ -497,7 +458,6 @@
       "weight": 2,
       "minSize": 1,
       "significance": 1,
-      "districts": ["residential", "old_town", "market"],
       "treasures": { "intel": 2, "knowledge": 2, "wealth": 1 },
       "namePatterns": [
         { "pattern": "the {adjective} Meeting House", "weight": 2 },
@@ -508,7 +468,6 @@
       "weight": 1,
       "minSize": 1,
       "significance": 1,
-      "districts": ["temple", "gardens"],
       "treasures": { "relic": 4, "knowledge": 4, "artifact": 1 },
       "wild": {
         "weight": 1,
@@ -527,7 +486,6 @@
       "weight": 1,
       "minSize": 3,
       "significance": 2,
-      "districts": ["academic"],
       "treasures": { "knowledge": 5, "technology": 2, "map": 1 },
       "namePatterns": [
         { "pattern": "the {root} College", "weight": 2 },
@@ -538,7 +496,6 @@
       "weight": 1,
       "minSize": 2,
       "significance": 2,
-      "districts": ["military", "old_town"],
       "treasures": { "weapon": 4, "armor": 4, "map": 2, "access": 1 },
       "wild": {
         "weight": 1,
@@ -554,7 +511,6 @@
       "weight": 1,
       "minSize": 1,
       "significance": 0,
-      "districts": ["undercity", "slums", "warehouse", "ruins"],
       "treasures": { "wealth": 3, "weapon": 2, "intel": 3, "leverage": 2 },
       "namePatterns": [
         { "pattern": "the cellar under {street}", "weight": 2 },
@@ -567,7 +523,6 @@
       "minSize": 1,
       "significance": 1,
       "residence": true,
-      "districts": ["noble_quarter"],
       "treasures": { "wealth": 4, "artifact": 2, "leverage": 1, "weapon": 1, "relic": 1 },
       "namePatterns": [
         { "pattern": "the {family} Estate", "weight": 3 },
@@ -580,7 +535,6 @@
       "minSize": 1,
       "significance": 0,
       "residence": true,
-      "districts": ["noble_quarter", "residential"],
       "treasures": { "wealth": 4, "artifact": 1, "intel": 1 },
       "namePatterns": [
         { "pattern": "{family} Manor", "weight": 3 },
@@ -592,7 +546,6 @@
       "minSize": 2,
       "significance": 0,
       "residence": true,
-      "districts": ["residential", "noble_quarter"],
       "treasures": { "wealth": 3, "knowledge": 1, "intel": 1 },
       "namePatterns": [
         { "pattern": "the {family} townhouse", "weight": 3 },
@@ -604,7 +557,6 @@
       "minSize": 1,
       "significance": 0,
       "residence": true,
-      "districts": ["residential"],
       "treasures": { "wealth": 2, "knowledge": 1, "weapon": 1 },
       "namePatterns": [
         { "pattern": "{given}'s house on {street}", "weight": 3 },
@@ -616,7 +568,6 @@
       "minSize": 1,
       "significance": 0,
       "residence": true,
-      "districts": ["residential", "farmland"],
       "treasures": { "relic": 1, "map": 1, "wealth": 1, "knowledge": 1 },
       "namePatterns": [
         { "pattern": "{given}'s cottage on {street}", "weight": 3 },
@@ -628,7 +579,6 @@
       "minSize": 3,
       "significance": 0,
       "residence": true,
-      "districts": ["slums", "residential"],
       "treasures": { "intel": 1, "wealth": 1, "map": 1 },
       "namePatterns": [
         { "pattern": "{given}'s rooms in the {street} Tenements", "weight": 3 },
@@ -640,7 +590,6 @@
       "minSize": 1,
       "significance": 0,
       "residence": true,
-      "districts": ["slums", "undercity", "ruins"],
       "treasures": { "map": 1, "artifact": 1, "intel": 1 },
       "namePatterns": [
         { "pattern": "{given}'s shack off {street}", "weight": 3 },
@@ -651,7 +600,6 @@
       "weight": 1,
       "minSize": 0,
       "significance": 0,
-      "districts": [],
       "wildOnly": true,
       "wild": { "weight": 3, "forgotten": 0.5 },
       "treasures": { "resource": 3, "artifact": 2, "wealth": 2, "map": 1 },
@@ -665,7 +613,6 @@
       "weight": 1,
       "minSize": 0,
       "significance": 1,
-      "districts": [],
       "wildOnly": true,
       "wild": { "weight": 2.5, "forgotten": 0.6 },
       "treasures": { "relic": 4, "wealth": 3, "artifact": 2, "weapon": 1, "armor": 1 },
@@ -679,7 +626,6 @@
       "weight": 1,
       "minSize": 0,
       "significance": 1,
-      "districts": [],
       "wildOnly": true,
       "wild": { "weight": 2, "forgotten": 0.5 },
       "treasures": { "wealth": 3, "technology": 3, "resource": 2, "map": 2, "weapon": 1 },
@@ -692,7 +638,6 @@
       "weight": 1,
       "minSize": 0,
       "significance": 1,
-      "districts": [],
       "wildOnly": true,
       "wild": { "weight": 1.5, "forgotten": 0.2 },
       "treasures": { "weapon": 4, "armor": 4, "relic": 1, "map": 1 },
@@ -706,7 +651,6 @@
       "weight": 1,
       "minSize": 0,
       "significance": 0,
-      "districts": [],
       "wildOnly": true,
       "wild": { "weight": 1.5, "forgotten": 0.4 },
       "treasures": { "map": 3, "weapon": 2, "technology": 2, "knowledge": 1, "resource": 1 },
@@ -720,7 +664,6 @@
       "weight": 1,
       "minSize": 0,
       "significance": 2,
-      "districts": [],
       "wildOnly": true,
       "constraints": { "requiresPrecursors": true },
       "wild": { "weight": 3, "forgotten": 0.8 },

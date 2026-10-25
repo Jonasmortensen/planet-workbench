@@ -29,7 +29,6 @@ export interface TemplatesContent {
   country_description: TemplateGroups;
   settlement_taglines: Template[];
   settlement_description: TemplateGroups;
-  district_descriptions: Template[];
   poi_descriptions: Template[];
   /** Places out in the wilds: {status} is "abandoned" or "forgotten", {near} the nearest settlement. */
   wild_descriptions: Template[];
@@ -57,7 +56,6 @@ export const COUNTRY_TAGLINES = data.country_taglines;
 export const COUNTRY_DESCRIPTION = data.country_description;
 export const SETTLEMENT_TAGLINES = data.settlement_taglines;
 export const SETTLEMENT_DESCRIPTION = data.settlement_description;
-export const DISTRICT_DESCRIPTIONS = data.district_descriptions;
 export const POI_DESCRIPTIONS = data.poi_descriptions;
 export const WILD_DESCRIPTIONS = data.wild_descriptions;
 export const HOME_DESCRIPTIONS = data.home_descriptions;

@@ -35,13 +35,6 @@ export interface HistoricalEvent {
   parent_event_id: HistoricalEventId | null;
 }
 
-export interface Rumor {
-  subject_ref: EntityId;
-  claim_type: E.RumorClaim;
-  target_ref: EntityId | null;
-  is_true: boolean;
-}
-
 export interface Relation {
   target_ref: EntityId;
   attitude: E.Attitude;
@@ -55,12 +48,6 @@ export interface Motive<T extends string> {
   target_settlement_id: SettlementId | null;
   target_country_id: CountryId | null;
   reason: E.MotiveReason;
-}
-
-export interface QuestHook {
-  type: E.QuestType;
-  target_refs: EntityId[];
-  reward_type: E.RewardType;
 }
 
 export interface SpeciesShare {
@@ -146,36 +133,9 @@ export interface Moon {
   moon_type: E.MoonType;
 }
 
-export interface NotableFeature {
-  type: E.FeatureType;
-  name: string;
-}
-
-export interface ResourceDeposit {
-  resource: E.ResourceType;
-  abundance: E.Abundance;
-}
-
 export interface Hazard {
   type: E.HazardType;
   severity: E.Severity;
-}
-
-export interface Anomaly {
-  type: E.AnomalyType;
-  explanation_key: E.ExplanationKey;
-}
-
-export interface Megastructure {
-  type: E.MegastructureType;
-  name: string;
-  condition: E.MegastructureCondition;
-  builder: E.Builder;
-}
-
-export interface SpecialAbility {
-  type: E.SpecialAbilityType;
-  prevalence: E.Prevalence;
 }
 
 export interface WorldGovernment {
@@ -216,11 +176,8 @@ export interface Planet {
   /** Fraction of the surface covered by water (liquid or frozen). */
   water_coverage: number;
 
-  // Geography and resources
+  // Geography and hazards
   biomes: BiomeShare[];
-  continent_count: number;
-  notable_features: NotableFeature[];
-  resources: ResourceDeposit[];
   hazards: Hazard[];
 
   // Life
@@ -241,25 +198,15 @@ export interface Planet {
   dominant_religions_or_ideologies: ReligionShare[];
   history: HistoricalEvent[];
 
-  // Economy and galactic relations
+  // Economy
   wealth_level: E.WealthLevel;
-  primary_exports: E.TradeGood[];
-  primary_imports: E.TradeGood[];
-  galactic_connectivity: E.GalacticConnectivity;
-  faction_allegiance: E.GalacticFaction;
-  law_level: E.LawLevel;
-  danger_level: E.DangerLevel;
 
   // Notable oddities
-  anomalies: Anomaly[];
   precursor_presence: E.PrecursorPresence;
-  megastructures: Megastructure[];
-  special_abilities: SpecialAbility[];
 
   // Flavor (rendered, milestone 4)
   tagline: string;
   description: string;
-  rumors: Rumor[];
 }
 
 // ---------------------------------------------------------------------------
@@ -272,7 +219,6 @@ export interface Country {
   seed: string;
   name: string;
   demonym: string;
-  flag_description: string;
   motto: string;
 
   area_share: number;
@@ -281,7 +227,6 @@ export interface Country {
   biomes: BiomeShare[];
   capital_settlement_id: SettlementId | null;
   neighbor_ids: CountryId[];
-  notable_features: NotableFeature[];
 
   population: number;
   species: SpeciesShare[];
@@ -316,18 +261,11 @@ export interface Country {
 
   tagline: string;
   description: string;
-  rumors: Rumor[];
 }
 
 // ---------------------------------------------------------------------------
 // Settlement (milestone 2)
 // ---------------------------------------------------------------------------
-
-export interface District {
-  name: string;
-  type: E.DistrictType;
-  description: string;
-}
 
 /**
  * A place in a settlement where NPCs can be found. Points of interest exist
@@ -341,8 +279,6 @@ export interface PointOfInterest {
   settlement_id: SettlementId | null;
   /** Outside settlements: the nearest settlement, where the way there starts. Null inside settlements. */
   near_settlement_id: SettlementId | null;
-  /** Outside settlements: normalized planet-surface coordinates. Null inside settlements. */
-  position: { x: number; y: number } | null;
   status: E.PoiStatus;
   name: string;
   type: E.PoiType;
@@ -413,7 +349,6 @@ export interface Settlement {
   defenses: E.DefenseType[];
   garrison_strength: E.GarrisonStrength;
 
-  districts: District[];
   /** Filled by the places step. */
   poi_ids: PoiId[];
   /** Abandoned or forgotten places outside the settlement for which it is the nearest. Filled by the places step. */
@@ -431,7 +366,6 @@ export interface Settlement {
 
   tagline: string;
   description: string;
-  rumors: Rumor[];
 }
 
 // ---------------------------------------------------------------------------
@@ -488,7 +422,6 @@ export interface Organization {
 
   tagline: string;
   description: string;
-  rumors: Rumor[];
 }
 
 // ---------------------------------------------------------------------------
@@ -557,8 +490,6 @@ export interface Npc {
   secret: Motive<E.SecretType> | null;
 
   skills: E.Skill[];
-  special_abilities: E.SpecialAbilityType[];
-  possessions: E.Possession[];
   wealth_level: E.WealthLevel;
 
   organization_ids: OrgId[];
@@ -568,8 +499,6 @@ export interface Npc {
   relationships: NpcRelationship[];
 
   current_event_involvement: CurrentEventId | null;
-  quest_hooks: QuestHook[];
-  rumors_about: Rumor[];
 
   key_life_events: HistoricalEvent[];
 

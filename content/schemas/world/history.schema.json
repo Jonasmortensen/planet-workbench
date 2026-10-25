@@ -170,19 +170,10 @@
         "origins": { "type": "array", "items": { "$ref": "#/definitions/SettlementOrigin" } },
         "requiresPrecursors": { "type": "boolean" },
         "governments": { "type": "array", "items": { "$ref": "#/definitions/GovernmentType" } },
-        "requiresAbility": {
-          "type": "array",
-          "items": { "$ref": "#/definitions/SpecialAbilityType" },
-          "description": "The planet must have at least one of these special abilities."
-        },
         "bodyPlans": {
           "type": "array",
           "items": { "$ref": "#/definitions/BodyPlan" },
           "description": "At least one present species must have one of these body plans."
-        },
-        "minConnectivity": {
-          "$ref": "#/definitions/GalacticConnectivity",
-          "description": "Minimum galactic connectivity."
         }
       },
       "additionalProperties": false,
@@ -192,8 +183,8 @@
       "type": "string",
       "enum": [
         "terrestrial", "ocean", "archipelago", "desert", "arctic", "tundra", "jungle", "swamp", "savanna", "steppe",
-        "mountainous", "volcanic", "barren", "toxic", "storm", "tidally_locked", "garden", "fungal", "ash", "glass",
-        "moon_world", "ecumenopolis", "crystal", "hollow", "shattered", "living", "machine"
+        "mountainous", "volcanic", "barren", "toxic", "storm", "garden", "fungal", "ash", "glass", "moon_world",
+        "ecumenopolis", "crystal", "hollow", "shattered", "living", "machine"
       ]
     },
     "Biome": {
@@ -223,24 +214,12 @@
         "ai_administration", "psionic_conclave", "oracle_rule"
       ]
     },
-    "SpecialAbilityType": {
-      "type": "string",
-      "enum": [
-        "psionics", "precognition", "telepathy", "biokinesis", "technopathy", "empathic_bonding", "weather_sense",
-        "beast_speech", "longevity", "regeneration", "shapeshifting", "dream_walking", "gravity_shaping",
-        "light_weaving", "void_sight"
-      ]
-    },
     "BodyPlan": {
       "type": "string",
       "enum": [
         "colonial", "humanoid", "quadruped", "avian", "insectoid", "serpentine", "cephalopod", "amorphous",
         "crystalline", "mechanical", "plantlike", "floating"
       ]
-    },
-    "GalacticConnectivity": {
-      "type": "string",
-      "enum": ["uncontacted", "quarantined", "isolated", "peripheral", "connected", "hub"]
     },
     "HistoricalEventType": {
       "type": "string",

@@ -1,7 +1,7 @@
 import { CONFIG } from '../config';
 import {
-  ABILITY_TREASURE_NAMES, ACCESS_NAMES, ADJECTIVES, INDUSTRY_WORK, INTEL_NAMES, KNOWLEDGE_NAMES, LEVERAGE_NAMES, MAP_NAMES, NOUNS,
-  OCCUPATION_TABLE, PHYSICAL_NAME_PATTERNS, POI_TABLE, POSSESSION_TREASURE, RELIC_NAME_PATTERNS, RESOURCE_NAME_PATTERNS,
+  ACCESS_NAMES, ADJECTIVES, INDUSTRY_WORK, INTEL_NAMES, KNOWLEDGE_NAMES, LEVERAGE_NAMES, MAP_NAMES, NOUNS,
+  OCCUPATION_TABLE, PHYSICAL_NAME_PATTERNS, POI_TABLE, RELIC_NAME_PATTERNS, RESOURCE_NAME_PATTERNS,
   GOVERNMENT_SEATS, GUARDS, HIDDEN_DEPTHS, ORG_SEATS, OWNERS, REASON_PLACES, SETTLEMENT_TYPE_TABLE, SINGLE_POI_TYPES, TREASURES_BY_SIGNIFICANCE, SETTLEMENT_TYPE_WORK, STREET_PATTERNS, TREASURE_EPITHETS, TREASURE_NOUNS, TREASURE_TABLE, WEALTH_NAME_PATTERNS, eligible,
 } from '../content';
 import type { NamePattern } from '../content/naming/patterns';
@@ -262,11 +262,9 @@ function placeNpcs(b: PlanetBundle, r: Rng, s: Settlement, locals: Npc[], ids: {
   const usedNames = new Set<string>();
   const ph = b.languages[s.languages[0]].phonology;
 
-  // Places that suit the settlement: its type (a port's docks), its industries (a mining town's mine) and its districts.
+  // Places that suit the settlement: its type (a port's docks) and its industries (a mining town's mine).
   const flavor = [SETTLEMENT_TYPE_WORK[s.settlement_type], ...s.primary_industries.map((i) => INDUSTRY_WORK[i])];
-  const districts = new Set(s.districts.map((d) => d.type));
-  const suits = (t: PoiType) => (1 + flavor.reduce((a, f) => a + (f.pois[t] ?? 0), 0))
-    * (POI_TABLE[t].districts.some((d) => districts.has(d)) ? 2 : 1);
+  const suits = (t: PoiType) => 1 + flavor.reduce((a, f) => a + (f.pois[t] ?? 0), 0);
 
   const create = (pr: Rng, intent: Intent): PointOfInterest => {
     // The first listed type fits the person best; the settlement's character can still tip the choice.
@@ -290,7 +288,7 @@ function placeNpcs(b: PlanetBundle, r: Rng, s: Settlement, locals: Npc[], ids: {
     usedNames.add(name);
     const id = `poi_${ids.poi++}`;
     const poi: PointOfInterest = {
-      id, seed: pr.childSeed(id), settlement_id: s.id, near_settlement_id: null, position: null, status: 'in_use', name, type, significance: 'minor',
+      id, seed: pr.childSeed(id), settlement_id: s.id, near_settlement_id: null, status: 'in_use', name, type, significance: 'minor',
       owner_npc_id: intent.owner ?? null, organization_id: intent.org ?? null, description: '',
     };
     b.pois[id] = poi;
@@ -387,15 +385,13 @@ function householdsOf(b: PlanetBundle, locals: Npc[]): Map<string, Npc> {
 /** Abandoned and forgotten places in the wilds around a settlement. Nobody is there; maps lead to them. */
 function placeWilds(b: PlanetBundle, r: Rng, s: Settlement, ids: { poi: number }, names: Set<string>): void {
   const cfg = CONFIG.places.wild;
-  const ruinous = s.settlement_type === 'ruin_town' || s.primary_industries.includes('relic_hunting')
-    || s.districts.some((d) => d.type === 'ruins' || d.type === 'necropolis');
+  const ruinous = s.settlement_type === 'ruin_town' || s.primary_industries.includes('relic_hunting');
   const expected = cfg.base + (ruinous ? cfg.ruinBoost : 0) + (b.planet.precursor_presence !== 'none' ? cfg.precursorBoost : 0);
   const count = Math.floor(expected) + (r.chance(expected % 1) ? 1 : 0);
   if (count === 0) return;
   const options = eligible(POI_TYPES.filter((t) => POI_TABLE[t].wild), POI_TABLE, bundleContext(b, { biomes: [s.biome] }), (_t, d) => d.wild!.weight);
   if (options.length === 0) return;
   const ph = b.languages[s.languages[0]].phonology;
-  const clamp = (v: number) => Math.round(Math.min(1, Math.max(0, v)) * 1000) / 1000;
   for (let i = 0; i < count; i++) {
     const wr = r.fork(`wild:${i}`);
     const type = wr.weighted(options);
@@ -409,12 +405,9 @@ function placeWilds(b: PlanetBundle, r: Rng, s: Settlement, ids: { poi: number }
       });
     }
     names.add(name);
-    const angle = wr.next() * Math.PI * 2;
-    const distance = cfg.distance[0] + wr.next() * (cfg.distance[1] - cfg.distance[0]);
     const id = `poi_${ids.poi++}`;
     b.pois[id] = {
       id, seed: wr.childSeed(id), settlement_id: null, near_settlement_id: s.id,
-      position: { x: clamp(s.position.x + Math.cos(angle) * distance), y: clamp(s.position.y + Math.sin(angle) * distance) },
       status, name, type, significance: POI_SIGNIFICANCES[Math.min(3, def.significance + (wr.chance(cfg.greater) ? 1 : 0))],
       owner_npc_id: null, organization_id: null, description: '',
     };
@@ -450,7 +443,7 @@ interface Draft {
   name: string;
   subjects: string[];
   visibility?: Visibility;
-  /** Fact key, so a secret or rumor backs at most one treasure. */
+  /** Fact key, so a secret backs at most one treasure. */
   fact?: string;
   embodied?: boolean;
 }
@@ -522,22 +515,15 @@ class TreasureMaker {
     if (n.leads.some((l) => l.entity_type === 'world_government' || l.entity_type === 'country')) score += 4;
     else if (n.leads.length) score += 2;
     score += Math.max(0, WEALTH_LEVELS.indexOf(n.wealth_level) - 3) * 1.5;
-    score += n.special_abilities.length * 2.5;
     if (['scholar', 'archivist', 'spy', 'prophet', 'alchemist'].includes(n.occupation)) score += 1.5;
     if (n.secret?.type === 'relic_possession') score += 6;
-    if (n.possessions.some((x) => POSSESSION_TREASURE[x])) score += 0.5;
     return score;
   }
 
   private carried(r: Rng, n: Npc, poi: PointOfInterest): Draft | null {
-    const name = (pattern: string, slots: Record<string, string>) => fillPattern(pattern, Object.fromEntries(Object.entries(slots).map(([k, v]) => [k, () => v])));
     if (n.secret?.type === 'relic_possession') {
       const d = this.physical(r, 'relic', poi);
       return { ...d, visibility: 'secret', subjects: [...d.subjects, ...[motiveTarget(n)].filter((x): x is string => !!x)] };
-    }
-    const gift = n.special_abilities.find((a) => ABILITY_TREASURE_NAMES[a]);
-    if (gift && r.chance(0.7)) {
-      return { category: 'knowledge', name: name(ABILITY_TREASURE_NAMES[gift]!, { npc: n.name }), subjects: [n.id], embodied: true, visibility: r.pick<Visibility>(['discreet', 'secret']) };
     }
     if (n.leads.some((l) => l.public && (l.entity_type === 'country' || l.entity_type === 'world_government'))) {
       const lead = n.leads.find((l) => l.public && (l.entity_type === 'country' || l.entity_type === 'world_government'))!;
@@ -554,11 +540,6 @@ class TreasureMaker {
       }
       const k = this.draft(r, 'knowledge', poi);
       if (k) return { ...k, name: `What ${n.name} Knows of ${entityName(this.b, k.subjects[0])}`, embodied: true };
-    }
-    const owned = n.possessions.filter((x) => POSSESSION_TREASURE[x]);
-    if (owned.length) {
-      const c = POSSESSION_TREASURE[r.pick(owned)]!;
-      return this.draft(r, c, poi) ?? this.physical(r, 'wealth', poi);
     }
     return this.physical(r, r.pick<TreasureCategory>(['wealth', 'weapon', 'artifact']), poi);
   }
@@ -609,14 +590,12 @@ class TreasureMaker {
         return o ? o.draft : null;
       }
       case 'intel': {
-        const opts: { id: string; weight: number; fact: string; also?: string }[] = [];
+        const opts: { id: string; weight: number; fact: string }[] = [];
         for (const o of s.organizations_present.map((id) => b.organizations[id])) {
           if (!isPublic(o) || o.true_goal.type !== o.stated_goal.type) opts.push({ id: o.id, weight: o.id === poi.organization_id ? 4 : 1.5, fact: `intel:${o.id}` });
         }
-        const rumors = [...s.rumors, ...(this.bySettlement.get(s.id) ?? []).flatMap((n) => n.rumors_about)];
-        for (const rm of rumors.filter((x) => x.is_true)) opts.push({ id: rm.subject_ref, also: rm.target_ref ?? undefined, weight: 1, fact: `rumor:${rm.subject_ref}:${rm.claim_type}` });
         const o = pickFact(opts);
-        return o ? { category: c, name: subject(INTEL_NAMES, o.id), subjects: [o.id, ...(o.also ? [o.also] : [])], fact: o.fact } : null;
+        return o ? { category: c, name: subject(INTEL_NAMES, o.id), subjects: [o.id], fact: o.fact } : null;
       }
       case 'knowledge': {
         const opts: { id: string; kind: keyof typeof KNOWLEDGE_NAMES; weight: number; fact: string }[] = [];
@@ -691,7 +670,7 @@ class TreasureMaker {
       noun: () => r.pick((TREASURE_NOUNS[c] ?? TREASURE_NOUNS.artifact!)[band]),
     };
     if (c === 'resource') {
-      const goods = [...s.notable_goods, ...b.planet.resources.map((x) => x.resource)];
+      const goods = s.notable_goods;
       const resource = goods.length ? titleCase(words(r.pick(goods))) : 'Starmetal';
       return { category: c, name: fillPattern(pickPattern(r, RESOURCE_NAME_PATTERNS), { ...base, resource: () => resource }), subjects: [] };
     }

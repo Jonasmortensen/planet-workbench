@@ -190,6 +190,6 @@ export const checkOrgSymmetry: Check = (bundle) => {
 export function requiredNpcFields(n: Npc): [string, unknown][] {
   return [
     ['name', n.name], ['given_name', n.given_name], ['appearance', n.appearance], ['traits', n.traits], ['values', n.values],
-    ['skills', n.skills], ['possessions', n.possessions], ['key_life_events', n.key_life_events],
+    ['skills', n.skills], ['key_life_events', n.key_life_events],
   ];
 }

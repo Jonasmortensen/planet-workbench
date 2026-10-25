@@ -1,9 +1,8 @@
 import {
-  ADJECTIVES, FEATURE_NAME_PATTERNS, FEATURE_TABLE, GALACTIC_SPECIES, GOVERNMENT_NOUNS, MEGASTRUCTURE_NAME_PATTERNS,
-  MEGASTRUCTURE_TABLE, MOON_NAME_PATTERNS, PLANET_NAME_PATTERNS, ROMAN, STAR_SYSTEM_PATTERNS, WORLD_GOVERNMENT_PATTERNS,
-  WORLD_LEADER_TITLES,
+  ADJECTIVES, GALACTIC_SPECIES, GOVERNMENT_NOUNS, MOON_NAME_PATTERNS, PLANET_NAME_PATTERNS, ROMAN, STAR_SYSTEM_PATTERNS,
+  WORLD_GOVERNMENT_PATTERNS, WORLD_LEADER_TITLES,
 } from '../../content';
-import { buildPhonology, fillPattern, makeBareName, makePlaceName, makeRoot, pickPattern } from '../../naming';
+import { buildPhonology, fillPattern, makePlaceName, makeRoot, pickPattern } from '../../naming';
 import type { Rng } from '../../rng';
 import type { PlanetBundle } from '../../types/entities';
 import { LANGUAGE_STYLES } from '../../types/enums';
@@ -35,16 +34,11 @@ export function rollPlanetNames(bundle: PlanetBundle, rng: Rng): void {
   });
   p.native_name = makePlaceName(ph, nRng.fork('native'));
   const numeral = ROMAN[Math.min(ROMAN.length, p.orbital_position) - 1];
-  const contacted = p.galactic_connectivity !== 'uncontacted';
   if (p.settlement_origin !== 'native' && nRng.chance(0.5)) {
     // Colonists usually call the world what they named it.
     p.name = p.native_name;
   } else {
-    const patterns = PLANET_NAME_PATTERNS.map((pt) => ({
-      ...pt,
-      weight: !contacted && pt.pattern.includes('{system}') ? pt.weight * 4 : pt.weight,
-    }));
-    p.name = fillPattern(pickPattern(nRng, patterns), {
+    p.name = fillPattern(pickPattern(nRng, PLANET_NAME_PATTERNS), {
       root: () => makeRoot(surveyor, nRng, { minSyllables: 2, maxSyllables: 3 }),
       system: () => p.star_system,
       numeral: () => numeral,
@@ -56,24 +50,6 @@ export function rollPlanetNames(bundle: PlanetBundle, rng: Rng): void {
     const r = rng.fork(`moon:${i}`);
     m.name = fillPattern(pickPattern(r, MOON_NAME_PATTERNS), {
       root: () => makeRoot(ph, r, { minSyllables: 1, maxSyllables: 3 }),
-      adjective: () => r.pick(ADJECTIVES),
-    });
-  });
-
-  p.notable_features.forEach((f, i) => {
-    const r = rng.fork(`feature:${i}`);
-    f.name = fillPattern(pickPattern(r, FEATURE_NAME_PATTERNS), {
-      root: () => makeBareName(ph, r),
-      feature: () => r.pick(FEATURE_TABLE[f.type].nouns),
-      adjective: () => r.pick(ADJECTIVES),
-    });
-  });
-
-  p.megastructures.forEach((m, i) => {
-    const r = rng.fork(`megastructure:${i}`);
-    m.name = fillPattern(pickPattern(r, MEGASTRUCTURE_NAME_PATTERNS), {
-      root: () => makeBareName(m.builder === 'precursors' || m.builder === 'unknown' ? surveyor : ph, r),
-      mega: () => r.pick(MEGASTRUCTURE_TABLE[m.type].nouns),
       adjective: () => r.pick(ADJECTIVES),
     });
   });

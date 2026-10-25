@@ -115,7 +115,6 @@
       { "pattern": "the Bloodied Knife", "weight": 1 },
       { "pattern": "the Witness Statement Against {npc}", "weight": 2 }
     ],
-    "forbidden_power": [{ "pattern": "{npc}'s Testing Records", "weight": 2 }],
     "offworld_heritage": [{ "pattern": "{npc}'s Offworld Papers", "weight": 2 }],
     "cowardice": [{ "pattern": "the True Account of {npc}'s Flight", "weight": 2 }],
     "blackmailed": [{ "pattern": "the Blackmail File on {npc}", "weight": 2 }],
@@ -190,30 +189,5 @@
       { "pattern": "the Lost Plans of {subject}", "weight": 2 },
       { "pattern": "the Secret Ways under {subject}", "weight": 2 }
     ]
-  },
-  "ability_treasure_names": {
-    "precognition": "the Visions of {npc}",
-    "telepathy": "the Mind of {npc}",
-    "psionics": "the Gift of {npc}",
-    "void_sight": "What {npc} Sees in the Void",
-    "dream_walking": "the Dreams of {npc}",
-    "technopathy": "the Machine-Speech of {npc}",
-    "weather_sense": "the Storm-Sense of {npc}",
-    "beast_speech": "the Beast-Tongue of {npc}",
-    "longevity": "the Long Memory of {npc}"
-  },
-  "possession_treasure": {
-    "heirloom_blade": "weapon",
-    "relic_fragment": "relic",
-    "star_charts": "map",
-    "old_map": "map",
-    "encrypted_datacore": "intel",
-    "prototype_device": "technology",
-    "ledger_of_debts": "leverage",
-    "family_signet": "access",
-    "jeweled_ornament": "wealth",
-    "letter_of_marque": "access",
-    "sacred_text": "knowledge",
-    "hidden_cache": "wealth"
   }
 }

@@ -29,11 +29,11 @@ export const checkPlaces: Check = (bundle) => {
   for (const poi of Object.values(bundle.pois)) {
     if (poi.settlement_id) {
       if (!occupied.has(poi.id)) issues.push(error('poi.empty', poi.id, 'No NPC can be found here'));
-      if (poi.status !== 'in_use' || poi.near_settlement_id || poi.position) {
-        issues.push(error('poi.setting', poi.id, 'A place in a settlement must be in use, with no near_settlement_id or position'));
+      if (poi.status !== 'in_use' || poi.near_settlement_id) {
+        issues.push(error('poi.setting', poi.id, 'A place in a settlement must be in use, with no near_settlement_id'));
       }
-    } else if (poi.status === 'in_use' || !bundle.settlements[poi.near_settlement_id ?? ''] || !poi.position) {
-      issues.push(error('poi.setting', poi.id, 'A place outside settlements must be abandoned or forgotten, near a settlement, with a position'));
+    } else if (poi.status === 'in_use' || !bundle.settlements[poi.near_settlement_id ?? '']) {
+      issues.push(error('poi.setting', poi.id, 'A place outside settlements must be abandoned or forgotten, and near a settlement'));
     } else if (poi.owner_npc_id || poi.organization_id) {
       issues.push(error('poi.setting', poi.id, 'A place outside settlements has no owner or organization'));
     }

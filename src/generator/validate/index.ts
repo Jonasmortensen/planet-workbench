@@ -1,5 +1,4 @@
 import { CONFIG } from '../config';
-import { isSpacefaring, tradesOffworld } from '../rules/economy';
 import { PHYSICAL_RULES } from '../rules/physical';
 import { settlementTypeProblems } from '../rules/settlement';
 import { bundleContext } from '../steps/context';
@@ -8,7 +7,7 @@ import { kindOf, resolveEntity } from '../types/ids';
 import { checkLeadership, checkLeadershipFit, checkNpcLinks, checkOrgSymmetry, checkOrganizations, requiredNpcFields } from './people';
 import { collectRefs, eventIndex } from './refs';
 import { checkPlaces, checkTreasures } from './places';
-import { checkMotives, checkProse, checkRumors } from './story';
+import { checkMotives, checkProse } from './story';
 
 export { collectRefs, eventIndex } from './refs';
 export type { RefSite } from './refs';
@@ -118,12 +117,6 @@ const checkPlanetStructure: Check = (bundle) => {
   if (p.tech_level < 0 || p.tech_level > 10 || !Number.isInteger(p.tech_level)) {
     issues.push(error('planet.tech_level', p.id, `tech_level ${p.tech_level} must be an integer 0-10`));
   }
-  if (!tradesOffworld(p) && (p.primary_exports.length > 0 || p.primary_imports.length > 0)) {
-    issues.push(error('planet.trade', p.id, 'Planet has off-world exports or imports without a contacted, spacefaring people'));
-  }
-  if (!isSpacefaring(p) && (p.galactic_connectivity === 'connected' || p.galactic_connectivity === 'hub')) {
-    issues.push(error('planet.connectivity', p.id, `A world below spaceflight cannot be ${p.galactic_connectivity}`));
-  }
   if (p.native_sapients !== (p.native_species_id !== null)) {
     issues.push(error('planet.natives', p.id, 'native_sapients and native_species_id disagree'));
   }
@@ -195,10 +188,7 @@ const checkPopulations: Check = (bundle) => {
 
 const checkPhysical: Check = (bundle) => {
   const p = bundle.planet;
-  const recorded = new Set(p.anomalies.map((a) => a.type));
-  return PHYSICAL_RULES
-    .filter((r) => r.violated(p) && !recorded.has(r.anomaly))
-    .map((r) => warning('physical.unrecorded', p.id, `${r.describe}, but no "${r.anomaly}" anomaly is recorded`));
+  return PHYSICAL_RULES.filter((r) => r.violated(p)).map((r) => warning(`physical.${r.code}`, p.id, r.describe));
 };
 
 const checkSettlements: Check = (bundle) => {
@@ -269,15 +259,13 @@ const checkEmptyFields: Check = (bundle) => {
   const p = bundle.planet;
   require(p.id, [
     ['name', p.name], ['native_name', p.native_name], ['star_system', p.star_system], ['biomes', p.biomes],
-    ['species', p.species], ['dominant_languages', p.dominant_languages], ['resources', p.resources], ['history', p.history],
-    ...(tradesOffworld(p) ? [['primary_exports', p.primary_exports], ['primary_imports', p.primary_imports]] as [string, unknown][] : []),
+    ['species', p.species], ['dominant_languages', p.dominant_languages], ['history', p.history],
     ...(p.world_government ? [['world_government.name', p.world_government.name]] as [string, unknown][] : []),
   ]);
   p.moons.forEach((m, i) => require(p.id, [[`moons[${i}].name`, m.name]]));
-  p.notable_features.forEach((f, i) => require(p.id, [[`notable_features[${i}].name`, f.name]]));
   for (const c of Object.values(bundle.countries)) {
     require(c.id, [
-      ['name', c.name], ['demonym', c.demonym], ['motto', c.motto], ['flag_description', c.flag_description],
+      ['name', c.name], ['demonym', c.demonym], ['motto', c.motto],
       ['biomes', c.biomes], ['species', c.species], ['languages', c.languages], ['ruler_title', c.ruler_title],
       ['primary_industries', c.primary_industries], ['exports', c.exports], ['currency_name', c.currency_name],
       ['values', c.values], ['customs', c.customs], ['key_events', c.key_events],
@@ -286,10 +274,9 @@ const checkEmptyFields: Check = (bundle) => {
   for (const s of Object.values(bundle.settlements)) {
     require(s.id, [
       ['name', s.name], ['nickname', s.nickname], ['species', s.species], ['languages', s.languages],
-      ['leader_title', s.leader_title], ['primary_industries', s.primary_industries], ['districts', s.districts],
+      ['leader_title', s.leader_title], ['primary_industries', s.primary_industries],
       ['poi_ids', s.poi_ids], ['local_customs', s.local_customs], ['key_events', s.key_events],
     ]);
-    s.districts.forEach((d, i) => require(s.id, [[`districts[${i}].name`, d.name]]));
   }
   for (const poi of Object.values(bundle.pois)) require(poi.id, [['name', poi.name]]);
   for (const t of Object.values(bundle.treasures)) require(t.id, [['name', t.name]]);
@@ -309,7 +296,7 @@ const checkEmptyFields: Check = (bundle) => {
 /** All checks, in report order. Later milestones append to this list. */
 export const CHECKS: Check[] = [
   checkIds, checkRefs, checkShares, checkPlanetStructure, checkCapitals, checkSymmetry, checkOrgSymmetry, checkPopulations,
-  checkLeadership, checkOrganizations, checkNpcLinks, checkRumors, checkProse,
+  checkLeadership, checkOrganizations, checkNpcLinks, checkProse,
   checkPhysical, checkSettlements, checkHistory, checkLeadershipFit, checkMotives, checkEmptyFields, checkPlaces, checkTreasures,
 ];
 

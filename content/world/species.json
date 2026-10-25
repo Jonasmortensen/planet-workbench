@@ -235,7 +235,7 @@
       "comfort": [10, 50],
       "breathes": ["breathable", "tainted"],
       "styles": { "sibilant": 2, "flowing": 1, "harsh": 1 },
-      "favors": { "desert": 5, "savanna": 2, "tidally_locked": 2 },
+      "favors": { "desert": 5, "savanna": 2 },
       "blurb": "long-eared desert nomads with a debt for every kindness"
     },
     "aumbri": {
@@ -277,7 +277,7 @@
       "comfort": [-20, 20],
       "breathes": ["breathable", "tainted", "inert"],
       "styles": { "flowing": 2, "sibilant": 1, "harsh": 1 },
-      "favors": { "tidally_locked": 3, "hollow": 3, "arctic": 2 },
+      "favors": { "hollow": 3, "arctic": 2 },
       "blurb": "pale, long-lived and fond of keeping old grudges in good repair"
     }
   },

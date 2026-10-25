@@ -1,19 +1,19 @@
-import { CULTURE_VALUE_TABLE, CURRENT_EVENT_TABLE, FACTION_TABLE } from '../content';
+import { CULTURE_VALUE_TABLE, CURRENT_EVENT_TABLE } from '../content';
 import { DISPOSITION_TONE } from '../content/prose/lexicon';
 import {
-  AGE_ADJ, ANOMALY_PHRASE, APPEARANCE_PHRASE, ATMOSPHERE_ADJ, ATTITUDE_PHRASE, BIOME_PHRASE, BIOSPHERE_SENTENCES, CLOTHING_PHRASE,
-  CURRENT_EVENT_PHRASE, DISPOSITION_PHRASE, DISTRICT_FLAVOR, DOCTRINE_PHRASE, ORG_STRUCTURE_PHRASE, EVENT_NOUN, GOVERNMENT_NOUN, LEGALITY_PHRASE, LIFE_EVENT_CLAUSE,
-  MARK_PHRASE, MEGASTRUCTURE_CONDITION_PHRASE, ORG_NOUN, OUTCOME_PHRASE, PLANET_TYPE_NOUN, POLITICAL_PHRASE,
+  AGE_ADJ, APPEARANCE_PHRASE, ATMOSPHERE_ADJ, ATTITUDE_PHRASE, BIOME_PHRASE, BIOSPHERE_SENTENCES, CLOTHING_PHRASE,
+  CURRENT_EVENT_PHRASE, DISPOSITION_PHRASE, DOCTRINE_PHRASE, ORG_STRUCTURE_PHRASE, EVENT_NOUN, GOVERNMENT_NOUN, LEGALITY_PHRASE, LIFE_EVENT_CLAUSE,
+  MARK_PHRASE, ORG_NOUN, OUTCOME_PHRASE, PLANET_TYPE_NOUN, POLITICAL_PHRASE,
   REASON_PHRASE, RELATION_REASON_PHRASE, SCOPE_PHRASE, SETTLEMENT_NOUN, SIZE_ADJ, SPEECH_PHRASE, TERRAIN_PHRASE,
   VISIBILITY_PHRASE,
 } from '../content/prose/lexicon';
 import {
-  COUNTRY_DESCRIPTION, COUNTRY_TAGLINES, DISTRICT_DESCRIPTIONS, NPC_BACKSTORY_EVENTS, NPC_BACKSTORY_MOTIVES,
+  COUNTRY_DESCRIPTION, COUNTRY_TAGLINES, NPC_BACKSTORY_EVENTS, NPC_BACKSTORY_MOTIVES,
   NPC_BACKSTORY_OPENINGS, NPC_BACKSTORY_ROLES, NPC_DESCRIPTION, NPC_GREETINGS, NPC_TAGLINES, ORG_DESCRIPTION, ORG_TAGLINES,
   PLANET_DESCRIPTION, PLANET_TAGLINES, SETTLEMENT_DESCRIPTION, SETTLEMENT_TAGLINES,
 } from '../content/prose/templates';
 import type { Rng } from '../rng';
-import { isSpacefaring, tradesOffworld } from '../rules/economy';
+import { isSpacefaring } from '../rules/economy';
 import { LIQUID_SEA_BIOMES } from '../rules/physical';
 import type { Country, Npc, Organization, PlanetBundle, Relation, Settlement } from '../types/entities';
 import { entityName } from '../types/ids';
@@ -55,16 +55,10 @@ function renderPlanet(b: PlanetBundle, rng: Rng): void {
   const seat = wg?.leader_npc_id ? b.settlements[b.npcs[wg.leader_npc_id].settlement_id].name : '';
   const water = p.water_coverage > 0.6 ? 'seas covering most of its surface' : p.water_coverage > 0.15 ? 'scattered seas' : '';
   const [first, last] = [p.history[0], p.history.length > 1 ? p.history[p.history.length - 1] : undefined];
-  const flavorAnomaly = p.anomalies[0];
-  const feature = p.notable_features[0];
-  const mega = p.megastructures[0];
   const ctx: RenderContext = {
     facts: {
-      divided: yes(!wg), has_world_gov: yes(!!wg), has_feature: yes(!!feature), has_anomaly: yes(!!flavorAnomaly),
-      has_megastructure: yes(!!mega), contacted: yes(p.galactic_connectivity !== 'uncontacted'),
-      aligned: yes(!['none', 'independent'].includes(p.faction_allegiance)), has_exports: yes(p.primary_exports.length > 0),
-      two_biomes: yes(biomes.length > 1), renamed: yes(p.native_name !== p.name),
-      spacefaring: yes(isSpacefaring(p)), trades: yes(tradesOffworld(p)), origin: p.settlement_origin,
+      divided: yes(!wg), has_world_gov: yes(!!wg), two_biomes: yes(biomes.length > 1), renamed: yes(p.native_name !== p.name),
+      spacefaring: yes(isSpacefaring(p)), origin: p.settlement_origin,
     },
     slots: {
       name: p.name, native_name: p.native_name, system: p.star_system, type_noun: PLANET_TYPE_NOUN[p.planet_type],
@@ -77,10 +71,6 @@ function renderPlanet(b: PlanetBundle, rng: Rng): void {
       species_list: listOf(species), languages: listOf(p.dominant_languages.map((id) => b.languages[id].name)),
       world_gov: wg?.name ?? '', seat, politics: fill(POLITICAL_PHRASE[p.political_structure], { facts: {}, slots: { count: String(p.country_count) } }),
       stability: p.stability, wealth: p.wealth_level,
-      exports: listOf(p.primary_exports.slice(0, 3).map(words)), imports: listOf(p.primary_imports.slice(0, 2).map(words)),
-      faction: FACTION_TABLE[p.faction_allegiance].name,
-      feature: feature?.name ?? '', anomaly: flavorAnomaly ? ANOMALY_PHRASE[flavorAnomaly.type] : '',
-      megastructure: mega?.name ?? '', mega_condition: mega ? MEGASTRUCTURE_CONDITION_PHRASE[mega.condition] : '',
       first_event: first ? EVENT_NOUN[first.event_type] : 'its founding', first_ago: first ? yearsAgo(first.date) : '',
       first_outcome: first ? OUTCOME_PHRASE[first.outcome] : '', last_event: last ? EVENT_NOUN[last.event_type] : '',
       last_ago: last ? yearsAgo(last.date) : '', last_outcome: last ? OUTCOME_PHRASE[last.outcome] : '',
@@ -104,7 +94,7 @@ function renderCountry(b: PlanetBundle, rng: Rng, c: Country): void {
   const war = c.relations.find((r) => r.target_ref in b.countries && r.attitude === 'at_war');
   const last = c.key_events.length > 1 ? c.key_events[c.key_events.length - 1] : undefined;
   const ctx: RenderContext = {
-    facts: { at_war: yes(!!war), has_feature: yes(c.notable_features.length > 0), has_relation: yes(!!rel), has_events: yes(!!last) },
+    facts: { at_war: yes(!!war), has_relation: yes(!!rel), has_events: yes(!!last) },
     slots: {
       name: c.name, government: GOVERNMENT_NOUN[c.government_type], stability: c.stability, ruler_title: c.ruler_title,
       ruler_name: ruler?.name ?? '', capital: c.capital_settlement_id ? b.settlements[c.capital_settlement_id].name : '',
@@ -117,7 +107,7 @@ function renderCountry(b: PlanetBundle, rng: Rng, c: Country): void {
       relation: rel ? ATTITUDE_PHRASE[rel.attitude] : '', other_country: rel ? entityName(b, rel.target_ref) : '',
       relation_reason: rel ? RELATION_REASON_PHRASE[rel.reason] : '', enemy: war ? entityName(b, war.target_ref) : '',
       founded_ago: yearsAgo(c.founding_date), last_event: last ? EVENT_NOUN[last.event_type] : '',
-      last_outcome: last ? OUTCOME_PHRASE[last.outcome] : '', feature: c.notable_features[0]?.name ?? '',
+      last_outcome: last ? OUTCOME_PHRASE[last.outcome] : '',
       population: populationWords(c.population),
     },
   };
@@ -156,21 +146,13 @@ function renderSettlement(b: PlanetBundle, rng: Rng, s: Settlement): void {
       faith: s.religions_or_ideologies[0] ? b.religions[s.religions_or_ideologies[0].religion_id].name : '',
       leader_title: s.leader_title, leader_name: leader?.name ?? '', corruption: s.corruption_level === 'none' ? '' : s.corruption_level,
       law: s.law_level, governing_body: words(s.governing_body), industries: listOf(s.primary_industries.map(words)),
-      pois: listOf(showcase.slice(0, 3).map((x) => x.name)), districts: listOf(s.districts.slice(0, 3).map((d) => d.name)),
+      pois: listOf(showcase.slice(0, 3).map((x) => x.name)),
       orgs: listOf(orgs.slice(0, 3).map((o) => o.name)), founded_ago: yearsAgo(s.founding_date),
       last_event: last ? EVENT_NOUN[last.event_type] : '',
     },
   };
   s.tagline = prose(rng, 'tagline', (r) => render(r, SETTLEMENT_TAGLINES, ctx));
   s.description = prose(rng, 'description', (r) => renderGroups(r, SETTLEMENT_DESCRIPTION, ctx));
-
-  s.districts.forEach((d, i) => {
-    const r = rng.fork(`district:${i}`);
-    d.description = render(r, DISTRICT_DESCRIPTIONS, {
-      facts: {}, slots: { name: d.name, district: words(d.type), settlement: s.name, flavor: r.pick(DISTRICT_FLAVOR[d.type]) },
-    });
-  });
-
 }
 
 // ---------------------------------------------------------------------------

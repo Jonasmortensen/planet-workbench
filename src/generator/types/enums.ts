@@ -32,10 +32,6 @@ export const FREEDOM_LEVELS = e('subjugated', 'restricted', 'guarded', 'moderate
 export type FreedomLevel = Of<typeof FREEDOM_LEVELS>;
 
 /** ordered */
-export const DANGER_LEVELS = e('safe', 'low', 'moderate', 'high', 'deadly', 'extreme');
-export type DangerLevel = Of<typeof DANGER_LEVELS>;
-
-/** ordered */
 export const CORRUPTION_LEVELS = e('none', 'low', 'moderate', 'high', 'rampant');
 export type CorruptionLevel = Of<typeof CORRUPTION_LEVELS>;
 
@@ -60,20 +56,8 @@ export const ORG_SIZES = e('tiny', 'small', 'medium', 'large', 'massive');
 export type OrgSize = Of<typeof ORG_SIZES>;
 
 /** ordered */
-export const ABUNDANCE_LEVELS = e('scarce', 'modest', 'plentiful', 'abundant');
-export type Abundance = Of<typeof ABUNDANCE_LEVELS>;
-
-/** ordered */
 export const SEVERITY_LEVELS = e('minor', 'moderate', 'severe', 'catastrophic');
 export type Severity = Of<typeof SEVERITY_LEVELS>;
-
-/** ordered */
-export const PREVALENCE_LEVELS = e('rare', 'uncommon', 'common', 'universal');
-export type Prevalence = Of<typeof PREVALENCE_LEVELS>;
-
-/** ordered */
-export const CONNECTIVITY_LEVELS = e('uncontacted', 'quarantined', 'isolated', 'peripheral', 'connected', 'hub');
-export type GalacticConnectivity = Of<typeof CONNECTIVITY_LEVELS>;
 
 // ---------------------------------------------------------------------------
 // Planet: physical
@@ -81,8 +65,8 @@ export type GalacticConnectivity = Of<typeof CONNECTIVITY_LEVELS>;
 
 export const PLANET_TYPES = e(
   'terrestrial', 'ocean', 'archipelago', 'desert', 'arctic', 'tundra', 'jungle', 'swamp', 'savanna', 'steppe',
-  'mountainous', 'volcanic', 'barren', 'toxic', 'storm', 'tidally_locked', 'garden', 'fungal', 'ash', 'glass',
-  'moon_world', 'ecumenopolis', 'crystal', 'hollow', 'shattered', 'living', 'machine',
+  'mountainous', 'volcanic', 'barren', 'toxic', 'storm', 'garden', 'fungal', 'ash', 'glass', 'moon_world',
+  'ecumenopolis', 'crystal', 'hollow', 'shattered', 'living', 'machine',
 );
 export type PlanetType = Of<typeof PLANET_TYPES>;
 
@@ -122,23 +106,6 @@ export const TERRAINS = e(
   'crater', 'plateau', 'canyon', 'lakeside', 'delta', 'glacier', 'orbit', 'submerged',
 );
 export type Terrain = Of<typeof TERRAINS>;
-
-export const FEATURE_TYPES = e(
-  'great_canyon', 'world_mountain', 'endless_storm', 'ring_system', 'impact_crater', 'bioluminescent_sea',
-  'floating_mountains', 'singing_dunes', 'crystal_spires', 'magnetic_vortex', 'great_rift', 'inland_sea',
-  'mega_volcano', 'boiling_lake', 'eternal_glacier', 'petrified_forest', 'sinkhole_field', 'world_tree', 'aurora_belt',
-  'glass_desert', 'tidal_maze', 'hanging_waterfalls', 'colossal_fossil', 'mirror_lake', 'storm_spire',
-  'abyssal_trench', 'living_coral_continent', 'shattered_moon_debris', 'basalt_columns', 'geyser_basin',
-);
-export type FeatureType = Of<typeof FEATURE_TYPES>;
-
-export const RESOURCE_TYPES = e(
-  'iron', 'copper', 'rare_earths', 'uranium', 'precious_metals', 'gemstones', 'hydrocarbons', 'water_ice',
-  'fresh_water', 'timber', 'fertile_soil', 'fish', 'livestock', 'spices', 'medicinal_flora', 'fibers', 'salt',
-  'volcanic_glass', 'helium3', 'deuterium', 'resonant_crystals', 'exotic_matter', 'precursor_relics', 'bio_compounds',
-  'psychoactive_spores', 'living_alloy', 'geothermal_energy', 'stone', 'silicates', 'rare_gases',
-);
-export type ResourceType = Of<typeof RESOURCE_TYPES>;
 
 export const HAZARD_TYPES = e(
   'earthquakes', 'volcanism', 'superstorms', 'radiation', 'toxic_flora', 'apex_predators', 'endemic_disease', 'floods',
@@ -269,56 +236,11 @@ export const AESTHETICS = e(
 export type Aesthetic = Of<typeof AESTHETICS>;
 
 // ---------------------------------------------------------------------------
-// Galaxy
-// ---------------------------------------------------------------------------
-
-export const GALACTIC_FACTIONS = e(
-  'none', 'independent', 'concord_of_spheres', 'ascendant_hegemony', 'free_trade_compact', 'lattice_directorate',
-  'ember_throne', 'pilgrim_synod', 'quiet_covenant', 'drift_marches',
-);
-export type GalacticFaction = Of<typeof GALACTIC_FACTIONS>;
-
-// ---------------------------------------------------------------------------
 // Oddities
 // ---------------------------------------------------------------------------
 
-export const ANOMALY_TYPES = e(
-  'gravity_mismatch', 'atmosphere_retention', 'anomalous_liquid_water', 'life_against_odds', 'unexplained_oxygen',
-  'climate_mismatch', 'rotation_anomaly', 'time_dilation_zone', 'gravity_wells', 'psychic_resonance',
-  'phantom_signals', 'shifting_geography', 'null_zones', 'perpetual_aurora', 'mirrored_sky', 'temporal_echoes',
-  'silent_zones', 'reversed_rivers', 'memory_fog', 'wandering_lights', 'impossible_geometry', 'artificial_daylight',
-  'spontaneous_growth', 'dead_satellites',
-);
-export type AnomalyType = Of<typeof ANOMALY_TYPES>;
-
-export const EXPLANATION_KEYS = e(
-  'unknown', 'precursor_engineering', 'terraforming', 'natural_rarity', 'living_world', 'dimensional_breach',
-  'ancient_war', 'stellar_event', 'experimental_accident', 'divine_belief', 'misclassified_data', 'captured_world',
-);
-export type ExplanationKey = Of<typeof EXPLANATION_KEYS>;
-
 export const PRECURSOR_PRESENCE = e('none', 'ruins', 'active_tech');
 export type PrecursorPresence = Of<typeof PRECURSOR_PRESENCE>;
-
-export const MEGASTRUCTURE_TYPES = e(
-  'space_elevator', 'orbital_ring', 'planetary_shield', 'weather_engine', 'world_engine', 'great_wall',
-  'arcology_spire', 'colossal_statue', 'terraforming_spire', 'core_tap', 'mass_driver', 'sky_bridge', 'grounded_ark',
-  'portal_gate', 'signal_beacon', 'tidal_dam', 'sunshade', 'data_vault', 'orbital_mirror',
-);
-export type MegastructureType = Of<typeof MEGASTRUCTURE_TYPES>;
-
-export const MEGASTRUCTURE_CONDITIONS = e('pristine', 'active', 'dormant', 'damaged', 'ruined');
-export type MegastructureCondition = Of<typeof MEGASTRUCTURE_CONDITIONS>;
-
-export const BUILDERS = e('precursors', 'natives', 'colonists', 'offworld_power', 'unknown');
-export type Builder = Of<typeof BUILDERS>;
-
-export const SPECIAL_ABILITY_TYPES = e(
-  'psionics', 'precognition', 'telepathy', 'biokinesis', 'technopathy', 'empathic_bonding', 'weather_sense',
-  'beast_speech', 'longevity', 'regeneration', 'shapeshifting', 'dream_walking', 'gravity_shaping', 'light_weaving',
-  'void_sight',
-);
-export type SpecialAbilityType = Of<typeof SPECIAL_ABILITY_TYPES>;
 
 // ---------------------------------------------------------------------------
 // History, rumors, relations
@@ -338,13 +260,6 @@ export const EVENT_OUTCOMES = e(
   'subjugation', 'recovery', 'transformation', 'unresolved', 'exodus', 'reform', 'decline', 'survival',
 );
 export type EventOutcome = Of<typeof EVENT_OUTCOMES>;
-
-export const RUMOR_CLAIMS = e(
-  'corruption', 'affair', 'hidden_identity', 'treasure', 'monster', 'conspiracy', 'betrayal', 'curse', 'haunting',
-  'secret_weapon', 'smuggling', 'assassination_plot', 'impostor', 'lost_heir', 'cult_activity', 'alien_infiltration',
-  'forbidden_tech', 'hidden_wealth', 'illness', 'prophecy', 'double_agent', 'buried_ruins',
-);
-export type RumorClaim = Of<typeof RUMOR_CLAIMS>;
 
 /** ordered from best to worst */
 export const ATTITUDES = e('allied', 'friendly', 'neutral', 'rival', 'hostile', 'at_war');
@@ -377,9 +292,8 @@ export type FearType = Of<typeof FEAR_TYPES>;
 
 export const SECRET_TYPES = e(
   'secret_leadership', 'hidden_identity', 'affair', 'past_crime', 'crippling_debt', 'forbidden_faith', 'double_agent',
-  'illegitimate_child', 'stolen_wealth', 'false_credentials', 'addiction', 'murder', 'forbidden_power',
-  'offworld_heritage', 'cowardice', 'blackmailed', 'smuggling', 'true_loyalty', 'hidden_illness', 'prophecy_knowledge',
-  'relic_possession',
+  'illegitimate_child', 'stolen_wealth', 'false_credentials', 'addiction', 'murder', 'offworld_heritage', 'cowardice',
+  'blackmailed', 'smuggling', 'true_loyalty', 'hidden_illness', 'prophecy_knowledge', 'relic_possession',
 );
 export type SecretType = Of<typeof SECRET_TYPES>;
 
@@ -389,14 +303,6 @@ export const MOTIVE_REASONS = e(
   'injustice', 'boredom',
 );
 export type MotiveReason = Of<typeof MOTIVE_REASONS>;
-
-export const QUEST_TYPES = e(
-  'deliver', 'retrieve', 'investigate', 'eliminate', 'escort', 'persuade', 'protect', 'sabotage',
-);
-export type QuestType = Of<typeof QUEST_TYPES>;
-
-export const REWARD_TYPES = e('money', 'item', 'information', 'favor', 'membership');
-export type RewardType = Of<typeof REWARD_TYPES>;
 
 // ---------------------------------------------------------------------------
 // Settlements
@@ -432,13 +338,6 @@ export const DEFENSE_TYPES = e(
   'natural_barrier', 'fortified_gates', 'drone_patrols', 'psionic_wards', 'beast_guardians', 'hidden_location',
 );
 export type DefenseType = Of<typeof DEFENSE_TYPES>;
-
-export const DISTRICT_TYPES = e(
-  'market', 'residential', 'slums', 'noble_quarter', 'temple', 'industrial', 'docks', 'spaceport', 'military',
-  'academic', 'gardens', 'ruins', 'foreign_quarter', 'entertainment', 'administrative', 'artisan', 'undercity',
-  'farmland', 'warehouse', 'necropolis', 'laboratory', 'old_town',
-);
-export type DistrictType = Of<typeof DISTRICT_TYPES>;
 
 export const POI_TYPES = e(
   'tavern', 'temple', 'guild_hall', 'ruin', 'spaceport', 'black_market', 'market', 'palace', 'barracks', 'library',
@@ -633,14 +532,6 @@ export const SKILLS = e(
   'xenobiology', 'etiquette', 'psionics',
 );
 export type Skill = Of<typeof SKILLS>;
-
-export const POSSESSIONS = e(
-  'heirloom_blade', 'sidearm', 'rifle', 'family_signet', 'ledger_of_debts', 'star_charts', 'relic_fragment',
-  'sacred_text', 'personal_ship', 'trained_beast', 'forged_papers', 'medical_kit', 'hidden_cache', 'rare_instrument',
-  'encrypted_datacore', 'land_deed', 'jeweled_ornament', 'toolkit', 'old_map', 'poison_vial', 'prototype_device',
-  'letter_of_marque',
-);
-export type Possession = Of<typeof POSSESSIONS>;
 
 /**
  * Relationship types. Asymmetric pairs mirror to their inverse

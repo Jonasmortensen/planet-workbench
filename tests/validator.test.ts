@@ -70,19 +70,8 @@ describe('validator catches broken bundles', () => {
     }, '22')).toContain('warning:leadership.secret');
   });
 
-  it('flags a rumor whose truth label contradicts the data', () => {
-    expect(codesAfter((b) => {
-      const holder = Object.values(b.npcs).find((x) => x.rumors_about.length > 0)!;
-      holder.rumors_about[0].is_true = !holder.rumors_about[0].is_true;
-    })).toContain('error:rumor.truth');
-  });
-
-  it('flags an unrecorded physical inconsistency', () => {
-    expect(codesAfter((b) => { b.planet.gravity = 9; b.planet.anomalies = []; })).toContain('warning:physical.unrecorded');
-  });
-
-  it('flags off-world trade on a planet without spaceflight', () => {
-    expect(codesAfter((b) => { b.planet.tech_level = 2; b.planet.primary_exports = ['grain']; })).toContain('error:planet.trade');
+  it('flags a physical inconsistency', () => {
+    expect(codesAfter((b) => { b.planet.gravity = 9; })).toContain('warning:physical.gravity_mismatch');
   });
 
   it('flags template artifacts in prose', () => {

@@ -1,15 +1,15 @@
 import { PLANET_TYPE_TABLE } from '../content/planet';
 import type { Planet } from '../types/entities';
-import type { AnomalyType, Biome } from '../types/enums';
+import type { Biome } from '../types/enums';
 import { ATMOSPHERE_PRESSURES, SIZE_CLASSES } from '../types/enums';
 
 /**
- * Physical consistency rules, shared by the generator (which records an
- * anomaly whenever a rule is broken) and the validator (which warns when a
- * broken rule has no matching anomaly).
+ * Physical consistency rules. The generator is built to respect them; the
+ * validator warns when a planet breaks one.
  */
 export interface PhysicalRule {
-  anomaly: AnomalyType;
+  /** Stable id, used in the validation code ("physical.<code>"). */
+  code: string;
   describe: string;
   violated(p: Planet): boolean;
 }
@@ -40,7 +40,7 @@ export function expectedGravity(p: Pick<Planet, 'radius_km' | 'planet_type'>): n
 
 export const PHYSICAL_RULES: PhysicalRule[] = [
   {
-    anomaly: 'gravity_mismatch',
+    code: 'gravity_mismatch',
     describe: 'Surface gravity is far from what size and density predict',
     violated: (p) => {
       const ratio = p.gravity / expectedGravity(p);
@@ -48,7 +48,7 @@ export const PHYSICAL_RULES: PhysicalRule[] = [
     },
   },
   {
-    anomaly: 'atmosphere_retention',
+    code: 'atmosphere_retention',
     describe: 'Atmosphere is too thick for a body this small to hold',
     violated: (p) => {
       const size = SIZE_CLASSES.indexOf(p.size_class);
@@ -58,14 +58,14 @@ export const PHYSICAL_RULES: PhysicalRule[] = [
     },
   },
   {
-    anomaly: 'anomalous_liquid_water',
+    code: 'impossible_liquid_water',
     describe: 'Liquid oceans exist where water should be frozen, boiled away or lost to vacuum',
     violated: (p) => hasLiquidWater(p)
       && (p.temperature_range.mean < -25 || p.temperature_range.mean > 100
         || pressureIndex(p) <= ATMOSPHERE_PRESSURES.indexOf('trace')),
   },
   {
-    anomaly: 'life_against_odds',
+    code: 'life_against_odds',
     describe: 'A complex biosphere thrives without liquid water, air or survivable temperatures',
     violated: (p) => (p.biosphere === 'complex' || p.biosphere === 'lush')
       && (pressureIndex(p) <= ATMOSPHERE_PRESSURES.indexOf('trace')
@@ -74,12 +74,12 @@ export const PHYSICAL_RULES: PhysicalRule[] = [
         || !hasLiquidWater(p)),
   },
   {
-    anomaly: 'unexplained_oxygen',
+    code: 'unexplained_oxygen',
     describe: 'Breathable air with no biosphere to produce it',
     violated: (p) => p.atmosphere.composition === 'breathable' && p.biosphere === 'none',
   },
   {
-    anomaly: 'climate_mismatch',
+    code: 'climate_mismatch',
     describe: 'Mean temperature is far outside what this planet type implies',
     violated: (p) => {
       const [lo, hi] = PLANET_TYPE_TABLE[p.planet_type].meanTemp;
@@ -87,12 +87,8 @@ export const PHYSICAL_RULES: PhysicalRule[] = [
     },
   },
   {
-    anomaly: 'rotation_anomaly',
+    code: 'impossible_rotation',
     describe: 'The planet spins faster than it should be able to hold together',
     violated: (p) => !p.tidally_locked && p.day_length_hours < 4,
   },
 ];
-
-export function violatedRules(p: Planet): PhysicalRule[] {
-  return PHYSICAL_RULES.filter((r) => r.violated(p));
-}

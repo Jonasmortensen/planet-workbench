@@ -332,7 +332,6 @@ function buildOrg(bundle: PlanetBundle, rng: Rng, id: string, spec: OrgSpec): Or
     key_events: history.events,
     tagline: '',
     description: '',
-    rumors: [],
   };
 }
 

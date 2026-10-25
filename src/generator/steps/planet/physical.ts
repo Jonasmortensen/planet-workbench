@@ -1,4 +1,3 @@
-import { CONFIG } from '../../config';
 import {
   COMPOSITION_GREENHOUSE, MOON_COUNT_WEIGHTS, MOON_TYPE_TABLE, PLANET_TYPE_TABLE,
   PRESSURE_GREENHOUSE, SEASONALITY_BY_TILT, SIZE_CLASS_TABLE, SPREAD_BY_PRESSURE, SPREAD_BY_SEASON,
@@ -34,14 +33,9 @@ export function rollPhysical(p: Planet, rng: Rng): StarContext {
   const [rMin, rMax] = SIZE_CLASS_TABLE[p.size_class].radiusKm;
   p.radius_km = Math.round(sizeRng.float(rMin, rMax));
 
-  // Gravity: derived from radius and density, occasionally wildly off.
+  // Gravity: derived from radius and density.
   const gRng = rng.fork('gravity');
-  const expected = expectedGravity(p);
-  let gravity = expected * gRng.float(0.92, 1.08);
-  if (gRng.chance(CONFIG.deviation.gravity)) {
-    gravity = expected * (gRng.chance(0.5) ? gRng.float(0.3, 0.6) : gRng.float(1.6, 2.5));
-  }
-  p.gravity = round(gravity, 2);
+  p.gravity = round(expectedGravity(p) * gRng.float(0.92, 1.08), 2);
 
   // Atmosphere: small bodies cannot usually hold thick air.
   const aRng = rng.fork('atmosphere');
@@ -49,14 +43,20 @@ export function rollPhysical(p: Planet, rng: Rng): StarContext {
   let pressure: AtmospherePressure = 'none';
   if (composition !== 'none') {
     const sizeIdx = SIZE_CLASSES.indexOf(p.size_class);
-    const ignoreRetention = aRng.chance(CONFIG.deviation.atmosphereRetention);
     const weights = ATMOSPHERE_PRESSURES.map((pr, i) => {
       let w = pr === 'none' ? 0 : def.pressures[pr] ?? 0;
-      if (!ignoreRetention && sizeIdx === 0 && i >= ATMOSPHERE_PRESSURES.indexOf('standard')) w = 0;
-      if (!ignoreRetention && sizeIdx === 1 && pr === 'crushing') w = 0;
+      if (sizeIdx === 0 && i >= ATMOSPHERE_PRESSURES.indexOf('standard')) w = 0;
+      if (sizeIdx === 1 && pr === 'crushing') w = 0;
       return { value: pr, weight: w };
     });
     pressure = weights.some((w) => w.weight > 0) ? aRng.weighted(weights) : sizeIdx === 0 ? 'trace' : 'thin';
+  }
+  // Air so thick that even the faintest sunlight leaves the world too hot for its type is thinned.
+  const bias = def.tempBias ?? 0;
+  const coldest = (pr: AtmospherePressure) => BASE_EQUILIBRIUM_K * Math.pow(0.02, 0.25)
+    + PRESSURE_GREENHOUSE[pr] * COMPOSITION_GREENHOUSE[composition] + bias - 273.15;
+  while (pressure !== 'none' && coldest(pressure) > def.meanTemp[1]) {
+    pressure = ATMOSPHERE_PRESSURES[ATMOSPHERE_PRESSURES.indexOf(pressure) - 1];
   }
   p.atmosphere = { composition, pressure };
 
@@ -64,7 +64,6 @@ export function rollPhysical(p: Planet, rng: Rng): StarContext {
   const oRng = rng.fork('orbit');
   const target = oRng.float(def.meanTemp[0], def.meanTemp[1]);
   const greenhouse = PRESSURE_GREENHOUSE[pressure] * COMPOSITION_GREENHOUSE[composition];
-  const bias = def.tempBias ?? 0;
   const kelvinNeeded = target + 273.15 - greenhouse - bias;
   let insolation = kelvinNeeded > 0 ? Math.pow(kelvinNeeded / BASE_EQUILIBRIUM_K, 4) : 0.02;
   insolation = clamp(insolation, 0.02, 6);
@@ -79,11 +78,9 @@ export function rollPhysical(p: Planet, rng: Rng): StarContext {
 
   // Rotation
   const rotRng = rng.fork('rotation');
-  p.tidally_locked = def.tidallyLocked === true || (insolation > 2.5 && rotRng.chance(0.25)) || rotRng.chance(0.03);
+  p.tidally_locked = (insolation > 2.5 && rotRng.chance(0.25)) || rotRng.chance(0.03);
   if (p.tidally_locked) {
     p.day_length_hours = p.year_length_days * 24;
-  } else if (rotRng.chance(CONFIG.deviation.rotation)) {
-    p.day_length_hours = round(rotRng.float(1.5, 3.8), 1);
   } else {
     p.day_length_hours = round(clamp(Math.exp(rotRng.normal(Math.log(26), 0.5)), 6, 200), 1);
   }
@@ -97,7 +94,7 @@ export function rollPhysical(p: Planet, rng: Rng): StarContext {
   // Water (before spread: oceans moderate climate)
   const wRng = rng.fork('water');
   let water = wRng.float(def.water[0], def.water[1]);
-  if (mean > 100 && !wRng.chance(CONFIG.deviation.liquidWater)) water *= 0.05;
+  if (mean > 100) water *= 0.05;
   p.water_coverage = round(water, 3);
 
   // Temperature spread

@@ -225,20 +225,6 @@
               },
               "additionalProperties": false
             },
-            "tidally_locked": {
-              "type": "object",
-              "properties": {
-                "fungal": { "type": "number" },
-                "synthetic": { "type": "number" },
-                "crystalline": { "type": "number" },
-                "carbon": { "type": "number" },
-                "silicon": { "type": "number" },
-                "energy": { "type": "number" },
-                "gaseous": { "type": "number" },
-                "symbiotic": { "type": "number" }
-              },
-              "additionalProperties": false
-            },
             "garden": {
               "type": "object",
               "properties": {
@@ -594,7 +580,6 @@
             "barren": { "type": "number" },
             "toxic": { "type": "number" },
             "storm": { "type": "number" },
-            "tidally_locked": { "type": "number" },
             "garden": { "type": "number" },
             "fungal": { "type": "number" },
             "ash": { "type": "number" },

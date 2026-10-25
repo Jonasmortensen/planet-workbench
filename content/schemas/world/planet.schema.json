@@ -25,7 +25,6 @@
             "barren": { "$ref": "#/definitions/PlanetTypeDef" },
             "toxic": { "$ref": "#/definitions/PlanetTypeDef" },
             "storm": { "$ref": "#/definitions/PlanetTypeDef" },
-            "tidally_locked": { "$ref": "#/definitions/PlanetTypeDef" },
             "garden": { "$ref": "#/definitions/PlanetTypeDef" },
             "fungal": { "$ref": "#/definitions/PlanetTypeDef" },
             "ash": { "$ref": "#/definitions/PlanetTypeDef" },
@@ -40,8 +39,8 @@
           },
           "required": [
             "terrestrial", "ocean", "archipelago", "desert", "arctic", "tundra", "jungle", "swamp", "savanna", "steppe",
-            "mountainous", "volcanic", "barren", "toxic", "storm", "tidally_locked", "garden", "fungal", "ash", "glass",
-            "moon_world", "ecumenopolis", "crystal", "hollow", "shattered", "living", "machine"
+            "mountainous", "volcanic", "barren", "toxic", "storm", "garden", "fungal", "ash", "glass", "moon_world",
+            "ecumenopolis", "crystal", "hollow", "shattered", "living", "machine"
           ],
           "additionalProperties": false
         },
@@ -281,8 +280,6 @@
           "type": "number",
           "description": "Internal heat or other warming in °C, added after the greenhouse effect."
         },
-        "continents": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
-        "tidallyLocked": { "type": "boolean" },
         "minTech": {
           "type": "number",
           "description": "Lowest tech level a civilization on this world can have (e.g. city worlds)."
@@ -318,78 +315,6 @@
             "migratory_swarms": { "type": "number" },
             "crystal_growth": { "type": "number" },
             "tectonic_shear": { "type": "number" }
-          },
-          "additionalProperties": false
-        },
-        "resourceBias": {
-          "type": "object",
-          "properties": {
-            "iron": { "type": "number" },
-            "copper": { "type": "number" },
-            "rare_earths": { "type": "number" },
-            "uranium": { "type": "number" },
-            "precious_metals": { "type": "number" },
-            "gemstones": { "type": "number" },
-            "hydrocarbons": { "type": "number" },
-            "water_ice": { "type": "number" },
-            "fresh_water": { "type": "number" },
-            "timber": { "type": "number" },
-            "fertile_soil": { "type": "number" },
-            "fish": { "type": "number" },
-            "livestock": { "type": "number" },
-            "spices": { "type": "number" },
-            "medicinal_flora": { "type": "number" },
-            "fibers": { "type": "number" },
-            "salt": { "type": "number" },
-            "volcanic_glass": { "type": "number" },
-            "helium3": { "type": "number" },
-            "deuterium": { "type": "number" },
-            "resonant_crystals": { "type": "number" },
-            "exotic_matter": { "type": "number" },
-            "precursor_relics": { "type": "number" },
-            "bio_compounds": { "type": "number" },
-            "psychoactive_spores": { "type": "number" },
-            "living_alloy": { "type": "number" },
-            "geothermal_energy": { "type": "number" },
-            "stone": { "type": "number" },
-            "silicates": { "type": "number" },
-            "rare_gases": { "type": "number" }
-          },
-          "additionalProperties": false
-        },
-        "featureBias": {
-          "type": "object",
-          "properties": {
-            "great_canyon": { "type": "number" },
-            "world_mountain": { "type": "number" },
-            "endless_storm": { "type": "number" },
-            "ring_system": { "type": "number" },
-            "impact_crater": { "type": "number" },
-            "bioluminescent_sea": { "type": "number" },
-            "floating_mountains": { "type": "number" },
-            "singing_dunes": { "type": "number" },
-            "crystal_spires": { "type": "number" },
-            "magnetic_vortex": { "type": "number" },
-            "great_rift": { "type": "number" },
-            "inland_sea": { "type": "number" },
-            "mega_volcano": { "type": "number" },
-            "boiling_lake": { "type": "number" },
-            "eternal_glacier": { "type": "number" },
-            "petrified_forest": { "type": "number" },
-            "sinkhole_field": { "type": "number" },
-            "world_tree": { "type": "number" },
-            "aurora_belt": { "type": "number" },
-            "glass_desert": { "type": "number" },
-            "tidal_maze": { "type": "number" },
-            "hanging_waterfalls": { "type": "number" },
-            "colossal_fossil": { "type": "number" },
-            "mirror_lake": { "type": "number" },
-            "storm_spire": { "type": "number" },
-            "abyssal_trench": { "type": "number" },
-            "living_coral_continent": { "type": "number" },
-            "shattered_moon_debris": { "type": "number" },
-            "basalt_columns": { "type": "number" },
-            "geyser_basin": { "type": "number" }
           },
           "additionalProperties": false
         }
@@ -440,19 +365,10 @@
         "origins": { "type": "array", "items": { "$ref": "#/definitions/SettlementOrigin" } },
         "requiresPrecursors": { "type": "boolean" },
         "governments": { "type": "array", "items": { "$ref": "#/definitions/GovernmentType" } },
-        "requiresAbility": {
-          "type": "array",
-          "items": { "$ref": "#/definitions/SpecialAbilityType" },
-          "description": "The planet must have at least one of these special abilities."
-        },
         "bodyPlans": {
           "type": "array",
           "items": { "$ref": "#/definitions/BodyPlan" },
           "description": "At least one present species must have one of these body plans."
-        },
-        "minConnectivity": {
-          "$ref": "#/definitions/GalacticConnectivity",
-          "description": "Minimum galactic connectivity."
         }
       },
       "additionalProperties": false,
@@ -462,8 +378,8 @@
       "type": "string",
       "enum": [
         "terrestrial", "ocean", "archipelago", "desert", "arctic", "tundra", "jungle", "swamp", "savanna", "steppe",
-        "mountainous", "volcanic", "barren", "toxic", "storm", "tidally_locked", "garden", "fungal", "ash", "glass",
-        "moon_world", "ecumenopolis", "crystal", "hollow", "shattered", "living", "machine"
+        "mountainous", "volcanic", "barren", "toxic", "storm", "garden", "fungal", "ash", "glass", "moon_world",
+        "ecumenopolis", "crystal", "hollow", "shattered", "living", "machine"
       ]
     },
     "Biome": {
@@ -493,24 +409,12 @@
         "ai_administration", "psionic_conclave", "oracle_rule"
       ]
     },
-    "SpecialAbilityType": {
-      "type": "string",
-      "enum": [
-        "psionics", "precognition", "telepathy", "biokinesis", "technopathy", "empathic_bonding", "weather_sense",
-        "beast_speech", "longevity", "regeneration", "shapeshifting", "dream_walking", "gravity_shaping",
-        "light_weaving", "void_sight"
-      ]
-    },
     "BodyPlan": {
       "type": "string",
       "enum": [
         "colonial", "humanoid", "quadruped", "avian", "insectoid", "serpentine", "cephalopod", "amorphous",
         "crystalline", "mechanical", "plantlike", "floating"
       ]
-    },
-    "GalacticConnectivity": {
-      "type": "string",
-      "enum": ["uncontacted", "quarantined", "isolated", "peripheral", "connected", "hub"]
     },
     "SizeClassDef": {
       "type": "object",

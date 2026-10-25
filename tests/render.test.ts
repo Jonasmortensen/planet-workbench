@@ -3,7 +3,6 @@ import { generatePlanet } from '../src/generator';
 import { NPC_GREETINGS } from '../src/generator/content/prose/templates';
 import { TemplateError, fill, listOf, render } from '../src/generator/render/engine';
 import { Rng } from '../src/generator/rng';
-import { allRumors, rumorTruth } from '../src/generator/rules/rumors';
 import { DISPOSITIONS, SPEECH_STYLES } from '../src/generator/types';
 
 describe('template engine', () => {
@@ -65,28 +64,13 @@ describe('greeting coverage', () => {
 describe('story content across 200 seeds', () => {
   const bundles = Array.from({ length: 200 }, (_, i) => generatePlanet(String(i)));
 
-  it('gives every NPC a goal, a fear and 1 to 2 quest hooks that point at real entities', () => {
+  it('gives every NPC a goal and a fear', () => {
     for (const b of bundles) {
       for (const n of Object.values(b.npcs)) {
         expect(n.goal).not.toBeNull();
         expect(n.fear).not.toBeNull();
-        expect(n.quest_hooks.length).toBeGreaterThanOrEqual(1);
-        expect(n.quest_hooks.length).toBeLessThanOrEqual(2);
       }
     }
-  });
-
-  it('labels rumors true exactly when the data backs them, with a mix of both', () => {
-    let truths = 0;
-    let lies = 0;
-    for (const b of bundles) {
-      for (const { rumor } of allRumors(b)) {
-        expect(rumor.is_true).toBe(rumorTruth(b, rumor.subject_ref, rumor.claim_type) !== null);
-        if (rumor.is_true) truths++; else lies++;
-      }
-    }
-    expect(truths).toBeGreaterThan(500);
-    expect(lies).toBeGreaterThan(500);
   });
 
   it('renders every prose field', () => {

@@ -1,12 +1,10 @@
-import type { Aesthetic, CultureValue, Custom, Industry, ResourceType, TradeGood } from '../types/enums';
+import type { Aesthetic, CultureValue, Custom, Industry, TradeGood } from '../types/enums';
 import type { WeightedDef } from './constraints';
 import type { NamePattern } from './naming/patterns';
 import { contentFile } from './store';
 
 export interface IndustryDef extends WeightedDef {
   goods: TradeGood[];
-  /** Resources that make this industry much more likely (x3 each). */
-  resources?: ResourceType[];
 }
 
 /** Shape of content/society/culture.json. */
@@ -21,8 +19,6 @@ export interface CultureContent {
   demonym_suffixes: { vowel: string[]; consonant: string[] };
   motto_patterns: NamePattern[];
   flag_colors: string[];
-  flag_layouts: string[];
-  flag_emblems: Record<'default' | 'faith' | 'martial' | 'trade' | 'knowledge' | 'nature', string[]>;
   currency_nouns: string[];
   currency_patterns: NamePattern[];
 }
@@ -37,8 +33,6 @@ export const COUNTRY_NAME_PATTERNS = data.country_name_patterns;
 export const DEMONYM_SUFFIXES = data.demonym_suffixes;
 export const MOTTO_PATTERNS = data.motto_patterns;
 export const FLAG_COLORS = data.flag_colors;
-export const FLAG_LAYOUTS = data.flag_layouts;
-export const FLAG_EMBLEMS = data.flag_emblems;
 export const CURRENCY_NOUNS = data.currency_nouns;
 export const CURRENCY_PATTERNS = data.currency_patterns;
 

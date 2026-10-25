@@ -4,24 +4,17 @@
     "agriculture": {
       "weight": 8,
       "goods": ["grain", "preserved_food"],
-      "resources": ["fertile_soil"],
       "constraints": { "biospheres": ["sparse", "complex", "lush", "exotic", "dying"] }
     },
     "fishing": {
       "weight": 4,
       "goods": ["preserved_food", "luxury_food"],
-      "resources": ["fish"],
       "constraints": { "requiresLiquidWater": true, "biospheres": ["complex", "lush", "exotic"] }
     },
-    "mining": {
-      "weight": 6,
-      "goods": ["iron", "copper", "precious_metals", "rare_earths", "gemstones"],
-      "resources": ["iron", "copper", "precious_metals", "rare_earths", "gemstones", "uranium"]
-    },
+    "mining": { "weight": 6, "goods": ["iron", "copper", "precious_metals", "rare_earths", "gemstones"] },
     "forestry": {
       "weight": 3,
       "goods": ["timber"],
-      "resources": ["timber"],
       "constraints": { "anyBiome": ["temperate_forest", "rainforest", "boreal_forest", "fungal_forest"] }
     },
     "manufacturing": { "weight": 5, "goods": ["machinery", "electronics", "textiles"], "constraints": { "minTech": 4 } },
@@ -35,35 +28,23 @@
     "herding": {
       "weight": 4,
       "goods": ["livestock", "textiles"],
-      "resources": ["livestock"],
       "constraints": { "biospheres": ["complex", "lush"], "maxTech": 7 }
     },
-    "energy": {
-      "weight": 3,
-      "goods": ["fuel", "fusion_fuel"],
-      "resources": ["hydrocarbons", "helium3", "deuterium", "geothermal_energy", "uranium"],
-      "constraints": { "minTech": 4 }
-    },
-    "biotech": {
-      "weight": 2,
-      "goods": ["bio_compounds", "medicine"],
-      "resources": ["bio_compounds", "medicinal_flora", "living_alloy"],
-      "constraints": { "minTech": 6 }
-    },
-    "salvage": { "weight": 2, "goods": ["machinery", "relics"], "resources": ["precursor_relics"] },
+    "energy": { "weight": 3, "goods": ["fuel", "fusion_fuel"], "constraints": { "minTech": 4 } },
+    "biotech": { "weight": 2, "goods": ["bio_compounds", "medicine"], "constraints": { "minTech": 6 } },
+    "salvage": { "weight": 2, "goods": ["machinery", "relics"] },
     "entertainment": { "weight": 2, "goods": ["art", "tourism"], "constraints": { "minTech": 3 } },
     "pilgrimage": { "weight": 1.5, "goods": ["tourism", "crafts"] },
     "smuggling": { "weight": 1.5, "goods": ["narcotics", "weapons"] },
     "data_services": { "weight": 2, "goods": ["data", "electronics"], "constraints": { "minTech": 6 } },
     "arms": { "weight": 2, "goods": ["weapons"], "constraints": { "minTech": 2 } },
-    "textiles": { "weight": 3, "goods": ["textiles"], "resources": ["fibers", "livestock"] },
-    "construction": { "weight": 3, "goods": ["stone", "machinery"], "resources": ["stone"] },
+    "textiles": { "weight": 3, "goods": ["textiles"] },
+    "construction": { "weight": 3, "goods": ["stone", "machinery"] },
     "education": { "weight": 1.5, "goods": ["data"], "constraints": { "minTech": 3 } },
-    "medicine": { "weight": 2, "goods": ["medicine"], "resources": ["medicinal_flora", "bio_compounds"] },
+    "medicine": { "weight": 2, "goods": ["medicine"] },
     "relic_hunting": {
       "weight": 1,
       "goods": ["relics", "exotic_matter"],
-      "resources": ["precursor_relics", "exotic_matter"],
       "constraints": { "requiresPrecursors": true }
     }
   },
@@ -168,20 +149,6 @@
     "crimson", "gold", "white", "black", "azure", "emerald", "violet", "silver", "amber", "ochre", "teal", "scarlet",
     "ivory", "indigo", "rust", "sky blue", "forest green", "gray", "copper", "rose"
   ],
-  "flag_layouts": [
-    "a field of {c1}", "horizontal bands of {c1} and {c2}", "vertical bands of {c1} and {c2}",
-    "a {c1} field split diagonally with {c2}", "a {c1} field with a {c2} border", "quarters of {c1} and {c2}",
-    "a {c1} field with a {c2} chevron", "a {c1} disc on {c2}", "three stripes of {c1}, {c2} and {c1}",
-    "a {c1} cross on {c2}"
-  ],
-  "flag_emblems": {
-    "default": ["star", "crescent", "tower", "key", "wheel", "crown", "circle of stars", "open hand", "eye", "spiral"],
-    "faith": ["sacred flame", "radiant eye", "open book", "halo", "twin candles"],
-    "martial": ["crossed blades", "fist", "shield", "spear", "helm", "hound"],
-    "trade": ["scales", "coin", "ship", "ledger", "lantern"],
-    "knowledge": ["quill", "lens", "gear", "compass", "star chart"],
-    "nature": ["tree", "leaf", "wave", "mountain", "beast", "sun"]
-  },
   "currency_nouns": [
     "Mark", "Crown", "Shell", "Bit", "Scrip", "Ring", "Talent", "Bar", "Credit", "Chit", "Weight", "Stamp"
   ],

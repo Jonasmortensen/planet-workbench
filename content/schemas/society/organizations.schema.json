@@ -162,9 +162,9 @@
         "resources": {
           "type": "object",
           "properties": {
+            "wealth": { "type": "number" },
             "weapons": { "type": "number" },
             "relics": { "type": "number" },
-            "wealth": { "type": "number" },
             "land": { "type": "number" },
             "ships": { "type": "number" },
             "informants": { "type": "number" },
@@ -220,7 +220,6 @@
         "occupations": {
           "type": "object",
           "properties": {
-            "artisan": { "type": "number" },
             "administrator": { "type": "number" },
             "merchant": { "type": "number" },
             "innkeeper": { "type": "number" },
@@ -259,6 +258,7 @@
             "explorer": { "type": "number" },
             "prophet": { "type": "number" },
             "crime_lord": { "type": "number" },
+            "artisan": { "type": "number" },
             "beast_tamer": { "type": "number" }
           },
           "additionalProperties": false,
@@ -315,19 +315,10 @@
         "origins": { "type": "array", "items": { "$ref": "#/definitions/SettlementOrigin" } },
         "requiresPrecursors": { "type": "boolean" },
         "governments": { "type": "array", "items": { "$ref": "#/definitions/GovernmentType" } },
-        "requiresAbility": {
-          "type": "array",
-          "items": { "$ref": "#/definitions/SpecialAbilityType" },
-          "description": "The planet must have at least one of these special abilities."
-        },
         "bodyPlans": {
           "type": "array",
           "items": { "$ref": "#/definitions/BodyPlan" },
           "description": "At least one present species must have one of these body plans."
-        },
-        "minConnectivity": {
-          "$ref": "#/definitions/GalacticConnectivity",
-          "description": "Minimum galactic connectivity."
         }
       },
       "additionalProperties": false,
@@ -337,8 +328,8 @@
       "type": "string",
       "enum": [
         "terrestrial", "ocean", "archipelago", "desert", "arctic", "tundra", "jungle", "swamp", "savanna", "steppe",
-        "mountainous", "volcanic", "barren", "toxic", "storm", "tidally_locked", "garden", "fungal", "ash", "glass",
-        "moon_world", "ecumenopolis", "crystal", "hollow", "shattered", "living", "machine"
+        "mountainous", "volcanic", "barren", "toxic", "storm", "garden", "fungal", "ash", "glass", "moon_world",
+        "ecumenopolis", "crystal", "hollow", "shattered", "living", "machine"
       ]
     },
     "Biome": {
@@ -368,14 +359,6 @@
         "ai_administration", "psionic_conclave", "oracle_rule"
       ]
     },
-    "SpecialAbilityType": {
-      "type": "string",
-      "enum": [
-        "psionics", "precognition", "telepathy", "biokinesis", "technopathy", "empathic_bonding", "weather_sense",
-        "beast_speech", "longevity", "regeneration", "shapeshifting", "dream_walking", "gravity_shaping",
-        "light_weaving", "void_sight"
-      ]
-    },
     "BodyPlan": {
       "type": "string",
       "enum": [
@@ -383,16 +366,12 @@
         "crystalline", "mechanical", "plantlike", "floating"
       ]
     },
-    "GalacticConnectivity": {
-      "type": "string",
-      "enum": ["uncontacted", "quarantined", "isolated", "peripheral", "connected", "hub"]
-    },
     "NamePattern": {
       "type": "object",
       "properties": { "pattern": { "type": "string" }, "weight": { "type": "number" } },
       "required": ["pattern", "weight"],
       "additionalProperties": false,
-      "description": "Naming patterns. Slots:   {root}       a word generated from the relevant language   {Root2}      a second generated word   {adjective}  from ADJECTIVES   {noun}       from NOUNS   {landform}   from LANDFORMS   {feature}    a feature-specific noun (FEATURE_TABLE nouns)   {gov}        government noun   {epithet}    from EPITHETS   {name}       an already generated name   {numeral}    roman numeral Each pattern has a weight."
+      "description": "Naming patterns. Slots:   {root}       a word generated from the relevant language   {Root2}      a second generated word   {adjective}  from ADJECTIVES   {noun}       from NOUNS   {landform}   from LANDFORMS   {gov}        government noun   {epithet}    from EPITHETS   {name}       an already generated name   {numeral}    roman numeral Each pattern has a weight."
     },
     "OrgCounts": {
       "type": "object",

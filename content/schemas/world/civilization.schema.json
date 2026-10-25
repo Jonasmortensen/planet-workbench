@@ -33,89 +33,6 @@
           "required": ["unified", "federation", "rival_powers", "fragmented", "anarchic"],
           "additionalProperties": false
         },
-        "connectivity_by_origin": {
-          "type": "object",
-          "properties": {
-            "native": {
-              "type": "object",
-              "properties": {
-                "uncontacted": { "type": "number" },
-                "quarantined": { "type": "number" },
-                "isolated": { "type": "number" },
-                "peripheral": { "type": "number" },
-                "connected": { "type": "number" },
-                "hub": { "type": "number" }
-              },
-              "additionalProperties": false
-            },
-            "mixed": {
-              "type": "object",
-              "properties": {
-                "uncontacted": { "type": "number" },
-                "quarantined": { "type": "number" },
-                "isolated": { "type": "number" },
-                "peripheral": { "type": "number" },
-                "connected": { "type": "number" },
-                "hub": { "type": "number" }
-              },
-              "additionalProperties": false
-            },
-            "colonial": {
-              "type": "object",
-              "properties": {
-                "uncontacted": { "type": "number" },
-                "quarantined": { "type": "number" },
-                "isolated": { "type": "number" },
-                "peripheral": { "type": "number" },
-                "connected": { "type": "number" },
-                "hub": { "type": "number" }
-              },
-              "additionalProperties": false
-            },
-            "lost_colony": {
-              "type": "object",
-              "properties": {
-                "uncontacted": { "type": "number" },
-                "quarantined": { "type": "number" },
-                "isolated": { "type": "number" },
-                "peripheral": { "type": "number" },
-                "connected": { "type": "number" },
-                "hub": { "type": "number" }
-              },
-              "additionalProperties": false
-            }
-          },
-          "required": ["native", "mixed", "colonial", "lost_colony"],
-          "additionalProperties": false,
-          "description": "Connectivity weights by settlement origin. Tech level then shifts them (see steps/planet/civilization)."
-        },
-        "faction_table": {
-          "type": "object",
-          "properties": {
-            "none": { "$ref": "#/definitions/FactionDef" },
-            "independent": { "$ref": "#/definitions/FactionDef" },
-            "concord_of_spheres": { "$ref": "#/definitions/FactionDef" },
-            "ascendant_hegemony": { "$ref": "#/definitions/FactionDef" },
-            "free_trade_compact": { "$ref": "#/definitions/FactionDef" },
-            "lattice_directorate": { "$ref": "#/definitions/FactionDef" },
-            "ember_throne": { "$ref": "#/definitions/FactionDef" },
-            "pilgrim_synod": { "$ref": "#/definitions/FactionDef" },
-            "quiet_covenant": { "$ref": "#/definitions/FactionDef" },
-            "drift_marches": { "$ref": "#/definitions/FactionDef" }
-          },
-          "required": [
-            "none", "independent", "concord_of_spheres", "ascendant_hegemony", "free_trade_compact",
-            "lattice_directorate", "ember_throne", "pilgrim_synod", "quiet_covenant", "drift_marches"
-          ],
-          "additionalProperties": false
-        },
-        "tech_goods": {
-          "type": "array",
-          "items": { "type": "array", "items": { "$ref": "#/definitions/TradeGood" } },
-          "minItems": 3,
-          "maxItems": 3,
-          "description": "Goods produced at each tech band, for exports: [0-3, 4-6, 7-10]."
-        },
         "density_by_tech": {
           "type": "array",
           "items": { "type": "number" },
@@ -124,7 +41,7 @@
       },
       "required": [
         "tech_level_labels", "tech_weights_by_origin", "settlement_origin_weights", "political_structure_table",
-        "connectivity_by_origin", "faction_table", "tech_goods", "density_by_tech"
+        "density_by_tech"
       ],
       "additionalProperties": false,
       "description": "Shape of content/world/civilization.json."
@@ -184,29 +101,6 @@
       },
       "required": ["weightByTech", "stability", "hasWorldGovernment"],
       "additionalProperties": false
-    },
-    "FactionDef": {
-      "type": "object",
-      "properties": {
-        "name": { "type": "string" },
-        "weight": { "type": "number" },
-        "minConnectivity": {
-          "type": "number",
-          "description": "Minimum connectivity index (CONNECTIVITY_LEVELS) for a planet to be a member."
-        },
-        "description": { "type": "string" }
-      },
-      "required": ["name", "weight", "minConnectivity", "description"],
-      "additionalProperties": false
-    },
-    "TradeGood": {
-      "type": "string",
-      "enum": [
-        "iron", "copper", "rare_earths", "precious_metals", "gemstones", "fresh_water", "timber", "livestock", "spices",
-        "salt", "exotic_matter", "bio_compounds", "stone", "grain", "preserved_food", "luxury_food", "textiles", "fuel",
-        "fusion_fuel", "machinery", "weapons", "medicine", "narcotics", "luxury_goods", "art", "crafts", "data",
-        "starship_parts", "electronics", "crystals", "relics", "labor", "chemicals", "tourism"
-      ]
     }
   }
 }

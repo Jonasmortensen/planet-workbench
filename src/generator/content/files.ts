@@ -21,7 +21,6 @@ import societyOrganizations from '../../../content/society/organizations.json';
 import societyNpc from '../../../content/society/npc.json';
 import societyRelations from '../../../content/society/relations.json';
 import societyMotives from '../../../content/society/motives.json';
-import societyRumors from '../../../content/society/rumors.json';
 import namingStyles from '../../../content/naming/styles.json';
 import namingWords from '../../../content/naming/words.json';
 import namingPatterns from '../../../content/naming/patterns.json';
@@ -48,7 +47,6 @@ export const CONTENT_FILES = {
   'society/npc': societyNpc,
   'society/relations': societyRelations,
   'society/motives': societyMotives,
-  'society/rumors': societyRumors,
   'naming/styles': namingStyles,
   'naming/words': namingWords,
   'naming/patterns': namingPatterns,

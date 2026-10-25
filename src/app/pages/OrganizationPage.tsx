@@ -2,7 +2,7 @@ import { INFLUENCE_LEVELS, ORG_SIZES, WEALTH_LEVELS, type Organization } from '.
 import { Enum, EnumList, Field, RawJson, Scale, Section, Table } from '../components/Fields';
 import { Ref } from '../components/Ref';
 import { MotiveView, RelationTable } from '../components/Relations';
-import { HistoryTable, Prose, ReferencedBy, RumorTable } from '../components/Shared';
+import { HistoryTable, Prose, ReferencedBy } from '../components/Shared';
 import { useBundle } from '../context';
 import { formatYearsAgo } from '../format';
 
@@ -93,10 +93,6 @@ export function OrganizationPage({ org: o }: { org: Organization }) {
       <Section title="History" wide>
         <Field label="Founded">{formatYearsAgo(o.founding_date)}</Field>
         <HistoryTable events={o.key_events} />
-      </Section>
-
-      <Section title="Flavor">
-        <Field label="Rumors">{o.rumors.length > 0 && <RumorTable rumors={o.rumors} />}</Field>
       </Section>
 
       <ReferencedBy id={o.id} />

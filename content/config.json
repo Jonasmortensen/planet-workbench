@@ -8,23 +8,7 @@
     "fragmented": [6, 15],
     "anarchic": [4, 12]
   },
-  "planet": {
-    "historyEvents": [3, 5],
-    "notableFeatures": [1, 4],
-    "resources": [3, 6],
-    "hazards": [1, 4],
-    "exports": [2, 4],
-    "imports": [2, 4],
-    "maxLanguages": 5,
-    "religions": [1, 4]
-  },
-  "deviation": {
-    "gravity": 0.04,
-    "atmosphereRetention": 0.04,
-    "liquidWater": 0.03,
-    "biosphere": 0.03,
-    "rotation": 0.01
-  },
+  "planet": { "historyEvents": [3, 5], "hazards": [1, 4], "maxLanguages": 5, "religions": [1, 4] },
   "country": {
     "biomes": [1, 4],
     "values": [2, 3],
@@ -39,7 +23,6 @@
   },
   "settlement": {
     "perCountry": [3, 8],
-    "districts": { "1": [2, 2], "2": [2, 3], "3": [3, 4], "4": [3, 5], "5": [4, 6] },
     "pois": { "1": [1, 2], "2": [2, 3], "3": [2, 4], "4": [3, 5], "5": [4, 7] },
     "urbanFraction": [0.04, 0.06, 0.08, 0.12, 0.25, 0.4, 0.55, 0.65, 0.72, 0.78, 0.82],
     "keyEvents": [1, 3]
@@ -52,7 +35,7 @@
     "epithetChance": 0.3
   },
   "places": {
-    "wild": { "base": 0.6, "ruinBoost": 0.7, "precursorBoost": 0.3, "distance": [0.02, 0.06], "greater": 0.35 },
+    "wild": { "base": 0.6, "ruinBoost": 0.7, "precursorBoost": 0.3, "greater": 0.35 },
     "atWork": 0.7,
     "leaderAtWork": 0.9,
     "ownsBusiness": 0.5,
@@ -66,14 +49,6 @@
     "familyChance": 0.35,
     "leaderLinkChance": 0.5,
     "randomLinks": [0, 2]
-  },
-  "rumors": {
-    "planet": [2, 4],
-    "country": [1, 3],
-    "settlement": [1, 2],
-    "organization": [1, 2],
-    "leader": [1, 2],
-    "notable": [0, 2]
   },
   "nativeSapientsChance": { "rich": 0.45, "poor": 0.04 }
 }

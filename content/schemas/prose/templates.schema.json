@@ -13,7 +13,6 @@
         "country_description": { "$ref": "#/definitions/TemplateGroups" },
         "settlement_taglines": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
         "settlement_description": { "$ref": "#/definitions/TemplateGroups" },
-        "district_descriptions": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
         "poi_descriptions": { "type": "array", "items": { "$ref": "#/definitions/Template" } },
         "wild_descriptions": {
           "type": "array",
@@ -46,10 +45,9 @@
       },
       "required": [
         "planet_taglines", "planet_description", "country_taglines", "country_description", "settlement_taglines",
-        "settlement_description", "district_descriptions", "poi_descriptions", "wild_descriptions", "home_descriptions",
-        "treasure_descriptions", "org_taglines", "org_description", "npc_taglines", "npc_description",
-        "npc_backstory_openings", "npc_backstory_events", "npc_backstory_roles", "npc_backstory_motives",
-        "npc_greetings"
+        "settlement_description", "poi_descriptions", "wild_descriptions", "home_descriptions", "treasure_descriptions",
+        "org_taglines", "org_description", "npc_taglines", "npc_description", "npc_backstory_openings",
+        "npc_backstory_events", "npc_backstory_roles", "npc_backstory_motives", "npc_greetings"
       ],
       "additionalProperties": false,
       "description": "Shape of content/prose/templates.json."

@@ -24,9 +24,6 @@ export interface PlanetSummary {
   reused_slots: number;
   ordinary_slots: number;
   hidden_roles: number;
-  anomalies: number;
-  true_rumors: number;
-  rumors: number;
   poi_count: number;
   treasure_count: number;
   /** Counts per value, kept as records so large batches stay small. */
@@ -61,13 +58,6 @@ export function summarize(b: PlanetBundle, ms: number): PlanetSummary {
     ordinary += own.length;
     reused += Math.max(0, own.length - 1);
   }
-  const rumors = [
-    ...b.planet.rumors,
-    ...Object.values(b.countries).flatMap((c) => c.rumors),
-    ...Object.values(b.settlements).flatMap((s) => s.rumors),
-    ...Object.values(b.organizations).flatMap((o) => o.rumors),
-    ...npcs.flatMap((n) => n.rumors_about),
-  ];
   const treasures = Object.values(b.treasures);
   const own = new Map<string, number>(Object.keys(b.pois).map((id) => [id, 0]));
   for (const t of treasures) if ('poi_id' in t.holder) own.set(t.holder.poi_id, (own.get(t.holder.poi_id) ?? 0) + 1);
@@ -98,9 +88,6 @@ export function summarize(b: PlanetBundle, ms: number): PlanetSummary {
     reused_slots: reused,
     ordinary_slots: ordinary,
     hidden_roles: npcs.reduce((a, n) => a + n.leads.filter((l) => !l.public).length, 0),
-    anomalies: b.planet.anomalies.length,
-    true_rumors: rumors.filter((r) => r.is_true).length,
-    rumors: rumors.length,
     poi_count: own.size,
     treasure_count: treasures.length,
     treasure_categories: countBy(treasures.map((t) => t.category)),
@@ -161,7 +148,6 @@ export interface BatchStats {
   overlapRate: number;
   multiRoleShare: number;
   hiddenRoles: number;
-  trueRumorShare: number;
   errors: number;
   warnings: number;
   planetsWithErrors: PlanetSummary[];
@@ -204,7 +190,6 @@ export function aggregate(rows: PlanetSummary[]): BatchStats {
     overlapRate: sum((r) => r.reused_slots) / Math.max(1, sum((r) => r.ordinary_slots)),
     multiRoleShare: sum((r) => r.multi_role_leaders) / Math.max(1, sum((r) => r.leaders)),
     hiddenRoles: sum((r) => r.hidden_roles),
-    trueRumorShare: sum((r) => r.true_rumors) / Math.max(1, sum((r) => r.rumors)),
     errors: sum((r) => r.errors),
     warnings: sum((r) => r.warnings),
     planetsWithErrors: rows.filter((r) => r.errors > 0),

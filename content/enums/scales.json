@@ -26,12 +26,6 @@
       "extensible": false,
       "values": ["subjugated", "restricted", "guarded", "moderate", "free", "unbounded"]
     },
-    "danger_levels": {
-      "type": "DangerLevel",
-      "ordered": true,
-      "extensible": false,
-      "values": ["safe", "low", "moderate", "high", "deadly", "extreme"]
-    },
     "corruption_levels": {
       "type": "CorruptionLevel",
       "ordered": true,
@@ -68,29 +62,11 @@
       "extensible": false,
       "values": ["tiny", "small", "medium", "large", "massive"]
     },
-    "abundance_levels": {
-      "type": "Abundance",
-      "ordered": true,
-      "extensible": false,
-      "values": ["scarce", "modest", "plentiful", "abundant"]
-    },
     "severity_levels": {
       "type": "Severity",
       "ordered": true,
       "extensible": false,
       "values": ["minor", "moderate", "severe", "catastrophic"]
-    },
-    "prevalence_levels": {
-      "type": "Prevalence",
-      "ordered": true,
-      "extensible": false,
-      "values": ["rare", "uncommon", "common", "universal"]
-    },
-    "connectivity_levels": {
-      "type": "GalacticConnectivity",
-      "ordered": true,
-      "extensible": false,
-      "values": ["uncontacted", "quarantined", "isolated", "peripheral", "connected", "hub"]
     }
   }
 }

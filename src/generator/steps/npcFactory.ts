@@ -1,6 +1,6 @@
 import {
-  ABILITY_CHANCE, AGE_FRACTIONS, APPEARANCE_TABLE, GENDERS_BY_SYSTEM, PERSONAL_EVENTS, RANK_WEALTH, CLOTHING_BY_RANK, CLOTHING_CONSTRAINTS, CULTURE_VALUE_TABLE, DISTINGUISHING_MARK_TABLE, EPITHETS,
-  HISTORICAL_EVENT_TABLE, INDUSTRY_WORK, OCCUPATION_TABLE, POSSESSION_CONSTRAINTS, SETTLEMENT_TYPE_WORK, QUIRK_TABLE, SKILL_CONSTRAINTS, SPEECH_BASE,
+  AGE_FRACTIONS, APPEARANCE_TABLE, GENDERS_BY_SYSTEM, PERSONAL_EVENTS, RANK_WEALTH, CLOTHING_BY_RANK, CLOTHING_CONSTRAINTS, CULTURE_VALUE_TABLE, DISTINGUISHING_MARK_TABLE, EPITHETS,
+  HISTORICAL_EVENT_TABLE, INDUSTRY_WORK, OCCUPATION_TABLE, SETTLEMENT_TYPE_WORK, QUIRK_TABLE, SKILL_CONSTRAINTS, SPEECH_BASE,
   TRAIT_TABLE, eligible, meets, type ConstraintContext,
 } from '../content';
 import { makePersonName } from '../naming';
@@ -9,7 +9,7 @@ import type { Rng } from '../rng';
 import type { HistoricalEvent, Language, Npc, PlanetBundle, Settlement } from '../types/entities';
 import {
   APPEARANCE_DETAILS, CLOTHING_STYLES, CULTURE_VALUES, DISPOSITIONS, DISTINGUISHING_MARKS,
-  EVENT_OUTCOMES, OCCUPATIONS, POSSESSIONS, QUIRKS, ROLE_TYPES, SKILLS, SOCIAL_RANKS, SPEECH_STYLES, TRAITS,
+  EVENT_OUTCOMES, OCCUPATIONS, QUIRKS, ROLE_TYPES, SKILLS, SOCIAL_RANKS, SPEECH_STYLES, TRAITS,
   WEALTH_LEVELS,
   type AgeCategory, type Gender, type HistoricalEventType, type NpcCategory, type Occupation, type RoleType,
   type SocialRank, type Trait,
@@ -123,9 +123,7 @@ export function createNpc(bundle: PlanetBundle, rng: Rng, opts: NpcOptions): Npc
   });
   const moodShift = ['fearful', 'tense', 'grim', 'secretive', 'militant'].includes(settlement.mood) ? -0.6
     : ['festive', 'hopeful', 'bustling', 'serene'].includes(settlement.mood) ? 0.5 : 0;
-  const conn = bundle.planet.galactic_connectivity;
-  const connShift = conn === 'uncontacted' || conn === 'quarantined' ? -0.8 : conn === 'hub' ? 0.6 : 0;
-  const disposition = scaleAt(DISPOSITIONS, 3 + traits.reduce((a, t) => a + TRAIT_TABLE[t].disposition, 0) * 0.6 + moodShift + connShift + pRng.normal(0, 0.8));
+  const disposition = scaleAt(DISPOSITIONS, 3 + traits.reduce((a, t) => a + TRAIT_TABLE[t].disposition, 0) * 0.6 + moodShift + pRng.normal(0, 0.8));
 
   // Capabilities
   const cRng = r.fork('capabilities');
@@ -135,15 +133,6 @@ export function createNpc(bundle: PlanetBundle, rng: Rng, opts: NpcOptions): Npc
     return { value: s, weight: (occ.skills[s] ?? 0) * 3 + 0.3 };
   });
   const skills = cRng.weightedSample(skillPool, cRng.int(2, 4));
-  const abilities = bundle.planet.special_abilities
-    .filter((a) => cRng.chance(ABILITY_CHANCE[a.prevalence]))
-    .map((a) => a.type);
-  const possessionPool = POSSESSIONS.map((pz) => {
-    const cons = POSSESSION_CONSTRAINTS[pz];
-    if (cons && !meets(cons.constraints, ctx)) return { value: pz, weight: 0 };
-    return { value: pz, weight: (occ.possessions[pz] ?? 0) * 3 + 0.2 };
-  });
-  const possessions = cRng.weightedSample(possessionPool, cRng.int(1, 3));
   const wealth = scaleAt(WEALTH_LEVELS, clamp(RANK_WEALTH[rank] + (WEALTH_LEVELS.indexOf(settlement.wealth_level) - 2) * 0.4 + cRng.normal(0, 0.6), 0, 5));
 
   // Faith
@@ -193,16 +182,12 @@ export function createNpc(bundle: PlanetBundle, rng: Rng, opts: NpcOptions): Npc
     fear: null,
     secret: null,
     skills,
-    special_abilities: abilities,
-    possessions,
     wealth_level: wealth,
     organization_ids: [],
     religion_or_ideology: religion,
     allegiance_ref: country.id,
     relationships: [],
     current_event_involvement: null,
-    quest_hooks: [],
-    rumors_about: [],
     key_life_events: [],
     tagline: '',
     description: '',

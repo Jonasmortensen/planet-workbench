@@ -7,7 +7,7 @@ import type { PoliticalStructure } from './types/enums';
  * content files; this controls how much of it each planet gets.
  */
 export interface GeneratorConfig {
-  /** Tech level at which a people can travel and trade between worlds (6 = early spaceflight). */
+  /** Tech level at which a people can travel between worlds (6 = early spaceflight). */
   spaceflightTech: number;
 
   /** Country count range per political structure. */
@@ -15,23 +15,10 @@ export interface GeneratorConfig {
 
   planet: {
     historyEvents: [number, number];
-    notableFeatures: [number, number];
-    resources: [number, number];
     hazards: [number, number];
-    exports: [number, number];
-    imports: [number, number];
     /** Languages on the planet (before dominance filtering). */
     maxLanguages: number;
     religions: [number, number];
-  };
-
-  /** Chance that a physical roll ignores its usual constraints (produces an anomaly). */
-  deviation: {
-    gravity: number;
-    atmosphereRetention: number;
-    liquidWater: number;
-    biosphere: number;
-    rotation: number;
   };
 
   country: {
@@ -52,8 +39,6 @@ export interface GeneratorConfig {
 
   settlement: {
     perCountry: [number, number];
-    /** Districts by settlement size (1..5). */
-    districts: Record<number, [number, number]>;
     /** Points of interest by settlement size (1..5). */
     pois: Record<number, [number, number]>;
     /** Fraction of a country's population living in its notable settlements, by tech level. */
@@ -83,10 +68,10 @@ export interface GeneratorConfig {
   places: {
     /**
      * Abandoned and forgotten places outside settlements, per settlement: base expected count, plus more
-     * around ruinous settlements and on worlds the precursors left behind. They lie distance (planet units) away;
+     * around ruinous settlements and on worlds the precursors left behind;
      * greater is the chance one is a step more significant than its type.
      */
-    wild: { base: number; ruinBoost: number; precursorBoost: number; distance: [number, number]; greater: number };
+    wild: { base: number; ruinBoost: number; precursorBoost: number; greater: number };
     /** Chance an NPC is at work rather than home, before adjustments (elders and nobles stay home more). */
     atWork: number;
     /** The same for NPCs who publicly lead something. */
@@ -112,16 +97,6 @@ export interface GeneratorConfig {
     familyChance: number;
     leaderLinkChance: number;
     randomLinks: [number, number];
-  };
-
-  /** Rumors per entity. */
-  rumors: {
-    planet: [number, number];
-    country: [number, number];
-    settlement: [number, number];
-    organization: [number, number];
-    leader: [number, number];
-    notable: [number, number];
   };
 
   nativeSapientsChance: {

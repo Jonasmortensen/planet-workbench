@@ -23,7 +23,6 @@ export * from './npc';
 export * from './events';
 export * from './relations';
 export * from './motives';
-export * from './rumors';
 export * from './naming/styles';
 export * from './naming/words';
 export * from './naming/patterns';

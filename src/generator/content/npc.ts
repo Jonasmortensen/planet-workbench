@@ -1,6 +1,6 @@
 import type {
-  AgeCategory, AppearanceDetail, ClothingStyle, DistinguishingMark, Gender, GoverningBody, GovernmentType, Occupation, PoiType, Possession,
-  PresenceStrength, Prevalence, Quirk, RelationshipNote, RelationshipType, RoleType, Skill, SocialRank, SpeechStyle, Trait,
+  AgeCategory, AppearanceDetail, ClothingStyle, DistinguishingMark, Gender, GoverningBody, GovernmentType, Occupation, PoiType,
+  PresenceStrength, Quirk, RelationshipNote, RelationshipType, RoleType, Skill, SocialRank, SpeechStyle, Trait,
 } from '../types/enums';
 import type { WeightedDef } from './constraints';
 import { contentFile } from './store';
@@ -8,7 +8,6 @@ import { contentFile } from './store';
 export interface OccupationDef extends WeightedDef {
   rank: SocialRank;
   skills: Partial<Record<Skill, number>>;
-  possessions: Partial<Record<Possession, number>>;
   clothing: Partial<Record<ClothingStyle, number>>;
   /** Role types this occupation tends to play in stories. */
   roles: Partial<Record<RoleType, number>>;
@@ -25,7 +24,6 @@ export interface NpcContent {
   distinguishing_mark_table: Record<DistinguishingMark, WeightedDef>;
   clothing_constraints: Partial<Record<ClothingStyle, WeightedDef>>;
   skill_constraints: Partial<Record<Skill, WeightedDef>>;
-  possession_constraints: Partial<Record<Possession, WeightedDef>>;
   /** Typical clothing by social rank (blended with occupation clothing). */
   clothing_by_rank: Record<SocialRank, Partial<Record<ClothingStyle, number>>>;
   /** Base speech style weights, before traits and rank. */
@@ -44,7 +42,6 @@ export interface NpcContent {
   age_fractions: [AgeCategory, number | null][];
   genders_by_system: Record<string, Partial<Record<Gender, number>>>;
   rank_wealth: Record<SocialRank, number>;
-  ability_chance: Record<Prevalence, number>;
 }
 
 const data = contentFile<NpcContent>('society/npc');
@@ -56,7 +53,6 @@ export const APPEARANCE_TABLE = data.appearance_table;
 export const DISTINGUISHING_MARK_TABLE = data.distinguishing_mark_table;
 export const CLOTHING_CONSTRAINTS = data.clothing_constraints;
 export const SKILL_CONSTRAINTS = data.skill_constraints;
-export const POSSESSION_CONSTRAINTS = data.possession_constraints;
 export const CLOTHING_BY_RANK = data.clothing_by_rank;
 export const SPEECH_BASE = data.speech_base;
 export const RELATIONSHIP_NOTE_TABLE = data.relationship_note_table;
@@ -67,7 +63,6 @@ export const PRESENCE_WEIGHT = data.presence_weight;
 export const AGE_FRACTIONS = data.age_fractions;
 export const GENDERS_BY_SYSTEM = data.genders_by_system;
 export const RANK_WEALTH = data.rank_wealth;
-export const ABILITY_CHANCE = data.ability_chance;
 
 export interface TraitDef {
   weight: number;

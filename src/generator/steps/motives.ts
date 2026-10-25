@@ -1,30 +1,24 @@
-import { CONFIG } from '../config';
 import type { Rng } from '../rng';
-import { CLAIMS_BY_KIND, FEAR_REASONS } from '../content';
-import { rumorTruth } from '../rules/rumors';
-import type { Country, Motive, Npc, PlanetBundle, QuestHook, Rumor } from '../types/entities';
+import { FEAR_REASONS } from '../content';
+import { isSpacefaring } from '../rules/economy';
+import type { Country, Motive, Npc, PlanetBundle } from '../types/entities';
 import {
   MOTIVE_REASONS, WEALTH_LEVELS,
-  type FearType, type GoalType, type MotiveReason, type QuestType, type RewardType, type SecretType,
+  type FearType, type GoalType, type MotiveReason, type SecretType,
 } from '../types/enums';
-import { kindOf } from '../types/ids';
 import { makeMotive, type MotiveTargets } from './organizations';
 import { link } from './relationships';
 import { biased } from './util';
 
 /**
- * Pipeline step 10: motives and hooks. Secrets first (goals and fears can
- * depend on them), then goals, fears, quest hooks, and finally rumors, whose
- * truth is judged against everything else (rules/rumors.ts).
- * Every motive and hook points at real entities in the bundle.
+ * Pipeline step 10: motives. Secrets first (goals and fears can depend on
+ * them), then goals and fears. Every motive points at real entities in the bundle.
  */
 export function generateMotivesStep(bundle: PlanetBundle, rng: Rng): void {
   const ctx = new MotiveContext(bundle);
   for (const n of Object.values(bundle.npcs)) assignSecret(ctx, rng.fork(`secret:${n.id}`), n);
   for (const n of Object.values(bundle.npcs)) n.goal = chooseGoal(ctx, rng.fork(`goal:${n.id}`), n);
   for (const n of Object.values(bundle.npcs)) n.fear = chooseFear(ctx, rng.fork(`fear:${n.id}`), n);
-  for (const n of Object.values(bundle.npcs)) n.quest_hooks = questHooks(ctx, rng.fork(`hooks:${n.id}`), n);
-  generateRumors(bundle, rng.fork('rumors'));
 }
 
 type Target = MotiveTargets;
@@ -90,7 +84,7 @@ function assignSecret(ctx: MotiveContext, rng: Rng, n: Npc): void {
   const enemies = ctx.related(n, 'enemy', 'rival');
   const younger = locals.filter((x) => x.species_id === n.species_id && n.age - x.age >= b.species[n.species_id].lifespan_years * 0.18);
   const villains = locals.filter((x) => ['villain', 'fixer', 'enforcer'].includes(x.role_type));
-  const ruins = Object.values(b.settlements).filter((s) => s.settlement_type === 'ruin_town' || s.districts.some((d) => d.type === 'ruins'));
+  const ruins = Object.values(b.settlements).filter((s) => s.settlement_type === 'ruin_town');
   const species = b.species[n.species_id];
 
   const options: Option<SecretType>[] = [
@@ -105,7 +99,6 @@ function assignSecret(ctx: MotiveContext, rng: Rng, n: Npc): void {
     { type: 'false_credentials', weight: 1.2, target: n.organization_ids.length ? { target_org_id: rng.pick(n.organization_ids) } : {} },
     { type: 'addiction', weight: 1.5, target: syndicate ? { target_org_id: syndicate.id } : {} },
     { type: 'murder', weight: 0.6, target: enemies.length ? { target_npc_id: rng.pick(enemies).id } : {} },
-    { type: 'forbidden_power', weight: n.special_abilities.length ? 3 : 0 },
     { type: 'offworld_heritage', weight: species.origin === 'galactic' && b.planet.native_species_id ? 1 : 0 },
     { type: 'cowardice', weight: 1.2 },
     { type: 'blackmailed', weight: villains.length ? 1.5 : 0, target: villains.length ? { target_npc_id: rng.pick(villains).id } : {} },
@@ -237,7 +230,7 @@ function chooseFear(ctx: MotiveContext, rng: Rng, n: Npc): Motive<FearType> {
   add('poverty', WEALTH_LEVELS.indexOf(n.wealth_level) <= 1 ? 2.5 : 0.5);
   add('death', ['elder', 'ancient'].includes(n.age_category) ? 2 : 0.8);
   add('aging', ['middle_aged', 'elder'].includes(n.age_category) ? 1.5 : 0);
-  add('offworlders', ['uncontacted', 'quarantined', 'isolated'].includes(b.planet.galactic_connectivity) ? 2 : 0.3);
+  add('offworlders', isSpacefaring(b.planet) ? 0.3 : 2);
   add('machines', n.quirk === 'distrusts_machines' ? 4 : 0.2);
   add('divine_wrath', n.traits.includes('zealous') || n.occupation === 'priest' ? 2 : 0.3);
   add('loss_of_faith', n.occupation === 'priest' || n.occupation === 'prophet' ? 1.5 : 0);
@@ -251,125 +244,4 @@ function chooseFear(ctx: MotiveContext, rng: Rng, n: Npc): Motive<FearType> {
 
   const choice = pickOption(rng, options);
   return motive(rng.fork('reason'), choice.type, choice.target ?? {}, FEAR_REASONS[choice.type] ?? { fear: 3, survival: 1, guilt: 1, love: 1 });
-}
-
-// ---------------------------------------------------------------------------
-// Quest hooks
-
-function questHooks(ctx: MotiveContext, rng: Rng, n: Npc): QuestHook[] {
-  const b = ctx.b;
-  const hooks: QuestHook[] = [];
-  const goal = n.goal!;
-  const goalTarget = goal.target_npc_id ?? goal.target_org_id ?? goal.target_settlement_id ?? goal.target_country_id;
-  const s = b.settlements[n.settlement_id];
-  const nearby = s.connections.map((c) => c.settlement_id);
-  const elsewhere = nearby.length ? rng.pick(nearby) : s.id;
-
-  // Primary hook follows the goal.
-  let type: QuestType = 'deliver';
-  let targets: string[] = [goalTarget ?? elsewhere];
-  switch (goal.type) {
-    case 'revenge': case 'monopoly': case 'overthrow': case 'secession':
-      type = goalTarget && kindOf(goalTarget) === 'npc' ? 'eliminate' : 'sabotage'; break;
-    case 'justice': type = 'investigate'; break;
-    case 'protect_family': case 'survival': type = 'protect'; targets = [goalTarget ?? n.id]; break;
-    case 'rescue': case 'escape': type = 'escort'; targets = goalTarget ? [goalTarget] : [n.id, elsewhere]; break;
-    case 'knowledge': case 'discovery': type = 'investigate'; break;
-    case 'find_relic': case 'find_cure': type = 'retrieve'; break;
-    case 'love': case 'reunite': case 'peace': case 'reform': case 'spread_faith': case 'expand_influence': case 'recognition':
-      type = 'persuade'; break;
-    case 'redemption': type = goalTarget ? 'deliver' : 'protect'; targets = [goalTarget ?? n.id]; break;
-    default: type = 'deliver'; break;
-  }
-  hooks.push({ type, target_refs: targets, reward_type: reward(rng, n) });
-
-  // Secondary hook: their current event, or the kind of work they do.
-  if (rng.chance(0.55)) {
-    const event = n.current_event_involvement ? s.current_events.find((e) => e.id === n.current_event_involvement) : null;
-    const others = event?.involved_refs.filter((r) => r !== n.id) ?? [];
-    if (event && others.length) {
-      const evType: QuestType = ['murder_investigation', 'disappearances', 'scandal', 'cult_activity', 'crime_wave'].includes(event.type) ? 'investigate'
-        : ['siege', 'riot', 'monster_sighting'].includes(event.type) ? 'protect'
-          : ['foreign_delegation', 'election', 'succession_dispute', 'strike', 'protest'].includes(event.type) ? 'persuade' : 'deliver';
-      hooks.push({ type: evType, target_refs: [rng.pick(others)], reward_type: reward(rng, n) });
-    } else if (['merchant', 'courier', 'smuggler', 'innkeeper', 'artisan', 'smith'].includes(n.occupation)) {
-      hooks.push({ type: 'deliver', target_refs: [elsewhere], reward_type: 'money' });
-    } else if (['guard', 'soldier', 'mercenary', 'bounty_hunter'].includes(n.occupation)) {
-      const crooks = ctx.orgsHere(n).filter((o) => o.legality === 'outlawed');
-      hooks.push(crooks.length
-        ? { type: 'eliminate', target_refs: [rng.pick(crooks).id], reward_type: reward(rng, n) }
-        : { type: 'escort', target_refs: [elsewhere], reward_type: 'money' });
-    }
-  }
-  return hooks;
-}
-
-function reward(rng: Rng, n: Npc): RewardType {
-  const weights: Record<RewardType, number> = {
-    money: WEALTH_LEVELS.indexOf(n.wealth_level) >= 2 ? 4 : 1,
-    item: ['artisan', 'smith', 'alchemist', 'engineer', 'scavenger'].includes(n.occupation) ? 3 : 0.8,
-    information: ['informant', 'scholar'].includes(n.role_type) || ['spy', 'archivist', 'scholar'].includes(n.occupation) ? 3 : 1,
-    favor: n.leads.length > 0 || ['elite', 'noble', 'sovereign'].includes(n.social_rank) ? 3 : 1,
-    membership: n.organization_ids.length > 0 ? 1.5 : 0,
-  };
-  return rng.weightedKeys(['money', 'item', 'information', 'favor', 'membership'], weights);
-}
-
-// ---------------------------------------------------------------------------
-// Rumors
-
-function generateRumors(bundle: PlanetBundle, rng: Rng): void {
-  const make = (subjectId: string, count: number, r: Rng): Rumor[] => {
-    const claims = CLAIMS_BY_KIND[kindOf(subjectId)!] ?? [];
-    const pool = claims.map((claim) => {
-      const truth = rumorTruth(bundle, subjectId, claim);
-      // True rumors are more useful in play, so they are favored when the data supports them.
-      return { claim, truth, weight: truth ? 6 : 1 };
-    });
-    const chosen = r.weightedSample(pool.map((p) => ({ value: p, weight: p.weight })), count);
-    return chosen.map((p) => ({
-      subject_ref: subjectId,
-      claim_type: p.claim,
-      // True rumors point at what the data says; false ones at a plausible bystander.
-      target_ref: p.truth ? p.truth.target : plausibleTarget(bundle, r.fork(p.claim), subjectId),
-      is_true: p.truth !== null,
-    }));
-  };
-  const counts = CONFIG.rumors;
-  bundle.planet.rumors = make(bundle.planet.id, rng.int(...counts.planet), rng.fork('planet'));
-  for (const c of Object.values(bundle.countries)) c.rumors = make(c.id, rng.int(...counts.country), rng.fork(c.id));
-  for (const s of Object.values(bundle.settlements)) s.rumors = make(s.id, rng.int(...counts.settlement), rng.fork(s.id));
-  for (const o of Object.values(bundle.organizations)) o.rumors = make(o.id, rng.int(...counts.organization), rng.fork(o.id));
-  for (const n of Object.values(bundle.npcs)) {
-    const r = rng.fork(n.id);
-    n.rumors_about = make(n.id, n.npc_category === 'leader' ? r.int(...counts.leader) : r.int(...counts.notable), r);
-  }
-}
-
-/** A target for an untrue rumor: someone or something close to the subject, or nothing. */
-function plausibleTarget(b: PlanetBundle, rng: Rng, subjectId: string): string | null {
-  if (rng.chance(0.4)) return null;
-  const kind = kindOf(subjectId);
-  if (kind === 'npc') {
-    const n = b.npcs[subjectId];
-    const pool = [...n.relationships.map((r) => r.npc_id), ...n.organization_ids];
-    return pool.length ? rng.pick(pool) : null;
-  }
-  if (kind === 'settlement') {
-    const s = b.settlements[subjectId];
-    const pool = [...s.organizations_present, ...(s.leader_npc_id ? [s.leader_npc_id] : [])];
-    return pool.length ? rng.pick(pool) : null;
-  }
-  if (kind === 'organization') {
-    const o = b.organizations[subjectId];
-    const pool = o.relations.map((r) => r.target_ref);
-    return pool.length ? rng.pick(pool) : null;
-  }
-  if (kind === 'country') {
-    const c = b.countries[subjectId];
-    const pool = [...c.relations.map((r) => r.target_ref), ...(c.ruler_npc_id ? [c.ruler_npc_id] : [])];
-    return pool.length ? rng.pick(pool) : null;
-  }
-  const pool = Object.keys(b.organizations);
-  return pool.length ? rng.pick(pool) : null;
 }

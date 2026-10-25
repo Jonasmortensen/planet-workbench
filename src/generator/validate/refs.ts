@@ -1,4 +1,4 @@
-import type { HistoricalEvent, Motive, PlanetBundle, Rumor } from '../types/entities';
+import type { HistoricalEvent, Motive, PlanetBundle } from '../types/entities';
 import type { EntityKind } from '../types/ids';
 
 export interface RefSite {
@@ -25,12 +25,6 @@ export function collectRefs(bundle: PlanetBundle): RefSite[] {
   const events = (from: string, field: string, list: HistoricalEvent[]) => {
     list.forEach((e) => e.involved_refs.forEach((r) => add(from, `${field} (${e.event_type})`, r)));
   };
-  const rumors = (from: string, list: Rumor[]) => {
-    list.forEach((r, i) => {
-      add(from, `rumors[${i}].subject_ref`, r.subject_ref);
-      add(from, `rumors[${i}].target_ref`, r.target_ref);
-    });
-  };
 
   const p = bundle.planet;
   add(p.id, 'native_species_id', p.native_species_id, 'species');
@@ -39,7 +33,6 @@ export function collectRefs(bundle: PlanetBundle): RefSite[] {
   p.dominant_religions_or_ideologies.forEach((r) => add(p.id, 'dominant_religions_or_ideologies', r.religion_id, 'religion'));
   events(p.id, 'history', p.history);
   if (p.world_government) add(p.id, 'world_government.leader_npc_id', p.world_government.leader_npc_id, 'npc');
-  rumors(p.id, p.rumors);
 
   for (const c of Object.values(bundle.countries)) {
     add(c.id, 'planet_id', c.planet_id, 'planet');
@@ -51,7 +44,6 @@ export function collectRefs(bundle: PlanetBundle): RefSite[] {
     add(c.id, 'ruler_npc_id', c.ruler_npc_id, 'npc');
     c.relations.forEach((r) => add(c.id, `relations (${r.attitude})`, r.target_ref));
     events(c.id, 'key_events', c.key_events);
-    rumors(c.id, c.rumors);
   }
 
   for (const s of Object.values(bundle.settlements)) {
@@ -66,7 +58,6 @@ export function collectRefs(bundle: PlanetBundle): RefSite[] {
     s.current_events.forEach((e) => e.involved_refs.forEach((r) => add(s.id, `current_events (${e.type})`, r)));
     s.organizations_present.forEach((o) => add(s.id, 'organizations_present', o, 'organization'));
     events(s.id, 'key_events', s.key_events);
-    rumors(s.id, s.rumors);
   }
 
   const motive = (from: string, field: string, m: Motive<string> | null) => {
@@ -88,7 +79,6 @@ export function collectRefs(bundle: PlanetBundle): RefSite[] {
     o.relations.forEach((r) => add(o.id, `relations (${r.attitude})`, r.target_ref));
     o.member_npc_ids.forEach((m) => add(o.id, 'member_npc_ids', m, 'npc'));
     events(o.id, 'key_events', o.key_events);
-    rumors(o.id, o.rumors);
   }
 
   for (const n of Object.values(bundle.npcs)) {
@@ -103,8 +93,6 @@ export function collectRefs(bundle: PlanetBundle): RefSite[] {
     add(n.id, 'religion_or_ideology', n.religion_or_ideology, 'religion');
     add(n.id, 'allegiance_ref', n.allegiance_ref);
     n.relationships.forEach((r) => add(n.id, `relationships (${r.type})`, r.npc_id, 'npc'));
-    n.quest_hooks.forEach((h) => h.target_refs.forEach((t) => add(n.id, `quest_hooks (${h.type})`, t)));
-    rumors(n.id, n.rumors_about);
     events(n.id, 'key_life_events', n.key_life_events);
     add(n.id, 'workplace_poi_id', n.workplace_poi_id, 'poi');
     add(n.id, 'location_poi_id', n.location_poi_id || null, 'poi');

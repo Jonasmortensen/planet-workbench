@@ -23,16 +23,6 @@
         "subjugation", "recovery", "transformation", "unresolved", "exodus", "reform", "decline", "survival"
       ]
     },
-    "rumor_claims": {
-      "type": "RumorClaim",
-      "ordered": false,
-      "extensible": true,
-      "values": [
-        "corruption", "affair", "hidden_identity", "treasure", "monster", "conspiracy", "betrayal", "curse", "haunting",
-        "secret_weapon", "smuggling", "assassination_plot", "impostor", "lost_heir", "cult_activity",
-        "alien_infiltration", "forbidden_tech", "hidden_wealth", "illness", "prophecy", "double_agent", "buried_ruins"
-      ]
-    },
     "attitudes": {
       "type": "Attitude",
       "ordered": true,

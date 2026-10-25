@@ -25,27 +25,26 @@ function derivedBiosphereWeights(p: Planet): Partial<Record<Biosphere, number>> 
   else w = { sparse: 4, complex: 3, microbial: 2, exotic: 1, dying: 0.5, none: 0.3 };
 
   if (comp === 'exotic') w.exotic = (w.exotic ?? 0.5) * 3;
-  // Oxygen-rich air is almost always made by life.
-  if (comp === 'breathable' && w.none) w.none *= 0.05;
+  // Oxygen-rich air is made by life.
+  if (comp === 'breathable') w.none = 0;
   return w;
 }
 
 export function rollLife(p: Planet, rng: Rng): void {
   const def = PLANET_TYPE_TABLE[p.planet_type];
   const bRng = rng.fork('biosphere');
-  if (bRng.chance(CONFIG.deviation.biosphere)) {
-    p.biosphere = bRng.pick(BIOSPHERE_TYPES);
-  } else {
-    // A bias above 1 can introduce a biosphere the conditions alone would not
-    // produce (machine worlds grow synthetic ecologies whatever the air).
-    const derived = derivedBiosphereWeights(p);
-    const bias = def.biosphereBias ?? {};
-    const weights = BIOSPHERE_TYPES.map((b) => ({
-      value: b,
-      weight: ((derived[b] ?? 0) + ((bias[b] ?? 1) > 1 ? 1 : 0)) * (bias[b] ?? 1),
-    }));
-    p.biosphere = weights.some((w) => w.weight > 0) ? bRng.weighted(weights) : 'microbial';
-  }
+  // A bias above 1 can introduce a biosphere the conditions alone would not
+  // produce (machine worlds grow synthetic ecologies whatever the air).
+  const derived = derivedBiosphereWeights(p);
+  const bias = def.biosphereBias ?? {};
+  // Complex life needs air, liquid water and survivable temperatures, whatever the planet type.
+  const { mean } = p.temperature_range;
+  const harsh = !hasAtmosphere(p) || !hasLiquidWater(p) || mean < -40 || mean > 70;
+  const weights = BIOSPHERE_TYPES.map((b) => ({
+    value: b,
+    weight: harsh && (b === 'complex' || b === 'lush') ? 0 : ((derived[b] ?? 0) + ((bias[b] ?? 1) > 1 ? 1 : 0)) * (bias[b] ?? 1),
+  }));
+  p.biosphere = weights.some((w) => w.weight > 0) ? bRng.weighted(weights) : 'microbial';
 
   const nRng = rng.fork('sapients');
   const rich = ['complex', 'lush', 'exotic', 'synthetic'].includes(p.biosphere);

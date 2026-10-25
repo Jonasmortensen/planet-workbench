@@ -10,7 +10,6 @@
         "occupation_table": {
           "type": "object",
           "properties": {
-            "artisan": { "$ref": "#/definitions/OccupationDef" },
             "administrator": { "$ref": "#/definitions/OccupationDef" },
             "merchant": { "$ref": "#/definitions/OccupationDef" },
             "innkeeper": { "$ref": "#/definitions/OccupationDef" },
@@ -49,14 +48,15 @@
             "explorer": { "$ref": "#/definitions/OccupationDef" },
             "prophet": { "$ref": "#/definitions/OccupationDef" },
             "crime_lord": { "$ref": "#/definitions/OccupationDef" },
+            "artisan": { "$ref": "#/definitions/OccupationDef" },
             "beast_tamer": { "$ref": "#/definitions/OccupationDef" }
           },
           "required": [
-            "artisan", "administrator", "merchant", "innkeeper", "smith", "farmer", "fisher", "miner", "soldier",
-            "guard", "priest", "scholar", "physician", "engineer", "pilot", "smuggler", "thief", "assassin", "artist",
-            "musician", "diplomat", "spy", "courtier", "noble", "hunter", "herder", "sailor", "scavenger", "mechanic",
-            "archivist", "alchemist", "bounty_hunter", "mercenary", "courier", "banker", "judge", "explorer", "prophet",
-            "crime_lord", "beast_tamer"
+            "administrator", "merchant", "innkeeper", "smith", "farmer", "fisher", "miner", "soldier", "guard", "priest",
+            "scholar", "physician", "engineer", "pilot", "smuggler", "thief", "assassin", "artist", "musician",
+            "diplomat", "spy", "courtier", "noble", "hunter", "herder", "sailor", "scavenger", "mechanic", "archivist",
+            "alchemist", "bounty_hunter", "mercenary", "courier", "banker", "judge", "explorer", "prophet", "crime_lord",
+            "artisan", "beast_tamer"
           ],
           "additionalProperties": false
         },
@@ -232,10 +232,9 @@
         "skill_constraints": {
           "type": "object",
           "properties": {
-            "psionics": { "$ref": "#/definitions/WeightedDef" },
-            "medicine": { "$ref": "#/definitions/WeightedDef" },
             "survival": { "$ref": "#/definitions/WeightedDef" },
             "trade": { "$ref": "#/definitions/WeightedDef" },
+            "medicine": { "$ref": "#/definitions/WeightedDef" },
             "melee": { "$ref": "#/definitions/WeightedDef" },
             "marksmanship": { "$ref": "#/definitions/WeightedDef" },
             "piloting": { "$ref": "#/definitions/WeightedDef" },
@@ -260,35 +259,8 @@
             "lockpicking": { "$ref": "#/definitions/WeightedDef" },
             "linguistics": { "$ref": "#/definitions/WeightedDef" },
             "xenobiology": { "$ref": "#/definitions/WeightedDef" },
-            "etiquette": { "$ref": "#/definitions/WeightedDef" }
-          },
-          "additionalProperties": false
-        },
-        "possession_constraints": {
-          "type": "object",
-          "properties": {
-            "heirloom_blade": { "$ref": "#/definitions/WeightedDef" },
-            "sidearm": { "$ref": "#/definitions/WeightedDef" },
-            "rifle": { "$ref": "#/definitions/WeightedDef" },
-            "family_signet": { "$ref": "#/definitions/WeightedDef" },
-            "ledger_of_debts": { "$ref": "#/definitions/WeightedDef" },
-            "star_charts": { "$ref": "#/definitions/WeightedDef" },
-            "relic_fragment": { "$ref": "#/definitions/WeightedDef" },
-            "sacred_text": { "$ref": "#/definitions/WeightedDef" },
-            "personal_ship": { "$ref": "#/definitions/WeightedDef" },
-            "trained_beast": { "$ref": "#/definitions/WeightedDef" },
-            "forged_papers": { "$ref": "#/definitions/WeightedDef" },
-            "medical_kit": { "$ref": "#/definitions/WeightedDef" },
-            "hidden_cache": { "$ref": "#/definitions/WeightedDef" },
-            "rare_instrument": { "$ref": "#/definitions/WeightedDef" },
-            "encrypted_datacore": { "$ref": "#/definitions/WeightedDef" },
-            "land_deed": { "$ref": "#/definitions/WeightedDef" },
-            "jeweled_ornament": { "$ref": "#/definitions/WeightedDef" },
-            "toolkit": { "$ref": "#/definitions/WeightedDef" },
-            "old_map": { "$ref": "#/definitions/WeightedDef" },
-            "poison_vial": { "$ref": "#/definitions/WeightedDef" },
-            "prototype_device": { "$ref": "#/definitions/WeightedDef" },
-            "letter_of_marque": { "$ref": "#/definitions/WeightedDef" }
+            "etiquette": { "$ref": "#/definitions/WeightedDef" },
+            "psionics": { "$ref": "#/definitions/WeightedDef" }
           },
           "additionalProperties": false
         },
@@ -471,7 +443,6 @@
         "speech_base": {
           "type": "object",
           "properties": {
-            "academic": { "type": "number" },
             "formal": { "type": "number" },
             "blunt": { "type": "number" },
             "flowery": { "type": "number" },
@@ -480,12 +451,13 @@
             "sarcastic": { "type": "number" },
             "cryptic": { "type": "number" },
             "folksy": { "type": "number" },
+            "academic": { "type": "number" },
             "nervous": { "type": "number" },
             "menacing": { "type": "number" },
             "cheerful": { "type": "number" }
           },
           "required": [
-            "academic", "formal", "blunt", "flowery", "terse", "rambling", "sarcastic", "cryptic", "folksy", "nervous",
+            "formal", "blunt", "flowery", "terse", "rambling", "sarcastic", "cryptic", "folksy", "academic", "nervous",
             "menacing", "cheerful"
           ],
           "additionalProperties": false,
@@ -941,24 +913,13 @@
           },
           "required": ["noble", "notable", "outcast", "lowborn", "commoner", "skilled", "elite", "sovereign"],
           "additionalProperties": false
-        },
-        "ability_chance": {
-          "type": "object",
-          "properties": {
-            "rare": { "type": "number" },
-            "uncommon": { "type": "number" },
-            "common": { "type": "number" },
-            "universal": { "type": "number" }
-          },
-          "required": ["rare", "uncommon", "common", "universal"],
-          "additionalProperties": false
         }
       },
       "required": [
         "occupation_table", "trait_table", "quirk_table", "appearance_table", "distinguishing_mark_table",
-        "clothing_constraints", "skill_constraints", "possession_constraints", "clothing_by_rank", "speech_base",
-        "relationship_note_table", "relationship_inverse", "ruler_occupation", "body_occupation", "presence_weight",
-        "age_fractions", "genders_by_system", "rank_wealth", "ability_chance"
+        "clothing_constraints", "skill_constraints", "clothing_by_rank", "speech_base", "relationship_note_table",
+        "relationship_inverse", "ruler_occupation", "body_occupation", "presence_weight", "age_fractions",
+        "genders_by_system", "rank_wealth"
       ],
       "additionalProperties": false,
       "description": "Shape of content/society/npc.json."
@@ -972,10 +933,9 @@
         "skills": {
           "type": "object",
           "properties": {
-            "psionics": { "type": "number" },
-            "medicine": { "type": "number" },
             "survival": { "type": "number" },
             "trade": { "type": "number" },
+            "medicine": { "type": "number" },
             "melee": { "type": "number" },
             "marksmanship": { "type": "number" },
             "piloting": { "type": "number" },
@@ -1000,35 +960,8 @@
             "lockpicking": { "type": "number" },
             "linguistics": { "type": "number" },
             "xenobiology": { "type": "number" },
-            "etiquette": { "type": "number" }
-          },
-          "additionalProperties": false
-        },
-        "possessions": {
-          "type": "object",
-          "properties": {
-            "heirloom_blade": { "type": "number" },
-            "sidearm": { "type": "number" },
-            "rifle": { "type": "number" },
-            "family_signet": { "type": "number" },
-            "ledger_of_debts": { "type": "number" },
-            "star_charts": { "type": "number" },
-            "relic_fragment": { "type": "number" },
-            "sacred_text": { "type": "number" },
-            "personal_ship": { "type": "number" },
-            "trained_beast": { "type": "number" },
-            "forged_papers": { "type": "number" },
-            "medical_kit": { "type": "number" },
-            "hidden_cache": { "type": "number" },
-            "rare_instrument": { "type": "number" },
-            "encrypted_datacore": { "type": "number" },
-            "land_deed": { "type": "number" },
-            "jeweled_ornament": { "type": "number" },
-            "toolkit": { "type": "number" },
-            "old_map": { "type": "number" },
-            "poison_vial": { "type": "number" },
-            "prototype_device": { "type": "number" },
-            "letter_of_marque": { "type": "number" }
+            "etiquette": { "type": "number" },
+            "psionics": { "type": "number" }
           },
           "additionalProperties": false
         },
@@ -1056,12 +989,12 @@
         "roles": {
           "type": "object",
           "properties": {
-            "artisan": { "type": "number" },
             "merchant": { "type": "number" },
             "guard": { "type": "number" },
             "priest": { "type": "number" },
             "scholar": { "type": "number" },
             "smuggler": { "type": "number" },
+            "artisan": { "type": "number" },
             "ruler": { "type": "number" },
             "quest_giver": { "type": "number" },
             "rival": { "type": "number" },
@@ -1083,7 +1016,7 @@
           "description": "Points of interest this occupation works at or owns, most typical first."
         }
       },
-      "required": ["clothing", "pois", "possessions", "rank", "roles", "skills", "weight"],
+      "required": ["clothing", "pois", "rank", "roles", "skills", "weight"],
       "additionalProperties": false
     },
     "Constraints": {
@@ -1129,19 +1062,10 @@
         "origins": { "type": "array", "items": { "$ref": "#/definitions/SettlementOrigin" } },
         "requiresPrecursors": { "type": "boolean" },
         "governments": { "type": "array", "items": { "$ref": "#/definitions/GovernmentType" } },
-        "requiresAbility": {
-          "type": "array",
-          "items": { "$ref": "#/definitions/SpecialAbilityType" },
-          "description": "The planet must have at least one of these special abilities."
-        },
         "bodyPlans": {
           "type": "array",
           "items": { "$ref": "#/definitions/BodyPlan" },
           "description": "At least one present species must have one of these body plans."
-        },
-        "minConnectivity": {
-          "$ref": "#/definitions/GalacticConnectivity",
-          "description": "Minimum galactic connectivity."
         }
       },
       "additionalProperties": false,
@@ -1151,8 +1075,8 @@
       "type": "string",
       "enum": [
         "terrestrial", "ocean", "archipelago", "desert", "arctic", "tundra", "jungle", "swamp", "savanna", "steppe",
-        "mountainous", "volcanic", "barren", "toxic", "storm", "tidally_locked", "garden", "fungal", "ash", "glass",
-        "moon_world", "ecumenopolis", "crystal", "hollow", "shattered", "living", "machine"
+        "mountainous", "volcanic", "barren", "toxic", "storm", "garden", "fungal", "ash", "glass", "moon_world",
+        "ecumenopolis", "crystal", "hollow", "shattered", "living", "machine"
       ]
     },
     "Biome": {
@@ -1182,24 +1106,12 @@
         "ai_administration", "psionic_conclave", "oracle_rule"
       ]
     },
-    "SpecialAbilityType": {
-      "type": "string",
-      "enum": [
-        "psionics", "precognition", "telepathy", "biokinesis", "technopathy", "empathic_bonding", "weather_sense",
-        "beast_speech", "longevity", "regeneration", "shapeshifting", "dream_walking", "gravity_shaping",
-        "light_weaving", "void_sight"
-      ]
-    },
     "BodyPlan": {
       "type": "string",
       "enum": [
         "colonial", "humanoid", "quadruped", "avian", "insectoid", "serpentine", "cephalopod", "amorphous",
         "crystalline", "mechanical", "plantlike", "floating"
       ]
-    },
-    "GalacticConnectivity": {
-      "type": "string",
-      "enum": ["uncontacted", "quarantined", "isolated", "peripheral", "connected", "hub"]
     },
     "SocialRank": {
       "type": "string",
@@ -1208,10 +1120,10 @@
     "PoiType": {
       "type": "string",
       "enum": [
-        "garden", "outpost", "monastery", "market", "temple", "docks", "spaceport", "warehouse", "laboratory", "tavern",
-        "guild_hall", "ruin", "black_market", "palace", "barracks", "library", "hospital", "arena", "bathhouse",
-        "workshop", "shrine", "prison", "embassy", "observatory", "museum", "gambling_den", "inn", "monument", "archive",
-        "shipyard", "salvage_yard", "theater", "crypt", "city_hall", "courthouse", "counting_house", "trading_house",
+        "garden", "outpost", "monastery", "tavern", "temple", "guild_hall", "ruin", "spaceport", "black_market",
+        "market", "palace", "barracks", "library", "laboratory", "hospital", "arena", "bathhouse", "workshop", "shrine",
+        "prison", "embassy", "observatory", "museum", "gambling_den", "inn", "docks", "monument", "archive", "shipyard",
+        "salvage_yard", "theater", "crypt", "city_hall", "courthouse", "counting_house", "trading_house", "warehouse",
         "farmstead", "mine", "hunting_lodge", "stables", "meeting_hall", "college", "citadel", "hideout", "estate",
         "manor", "townhouse", "house", "cottage", "tenement", "hovel", "cave", "tomb", "wreck", "battlefield",
         "precursor_site"
@@ -1229,7 +1141,6 @@
         "speech": {
           "type": "object",
           "properties": {
-            "academic": { "type": "number" },
             "formal": { "type": "number" },
             "blunt": { "type": "number" },
             "flowery": { "type": "number" },
@@ -1238,6 +1149,7 @@
             "sarcastic": { "type": "number" },
             "cryptic": { "type": "number" },
             "folksy": { "type": "number" },
+            "academic": { "type": "number" },
             "nervous": { "type": "number" },
             "menacing": { "type": "number" },
             "cheerful": { "type": "number" }
@@ -1275,10 +1187,10 @@
     "Occupation": {
       "type": "string",
       "enum": [
-        "artisan", "administrator", "merchant", "innkeeper", "smith", "farmer", "fisher", "miner", "soldier", "guard",
-        "priest", "scholar", "physician", "engineer", "pilot", "smuggler", "thief", "assassin", "artist", "musician",
-        "diplomat", "spy", "courtier", "noble", "hunter", "herder", "sailor", "scavenger", "mechanic", "archivist",
-        "alchemist", "bounty_hunter", "mercenary", "courier", "banker", "judge", "explorer", "prophet", "crime_lord",
+        "administrator", "merchant", "innkeeper", "smith", "farmer", "fisher", "miner", "soldier", "guard", "priest",
+        "scholar", "physician", "engineer", "pilot", "smuggler", "thief", "assassin", "artist", "musician", "diplomat",
+        "spy", "courtier", "noble", "hunter", "herder", "sailor", "scavenger", "mechanic", "archivist", "alchemist",
+        "bounty_hunter", "mercenary", "courier", "banker", "judge", "explorer", "prophet", "crime_lord", "artisan",
         "beast_tamer"
       ]
     },

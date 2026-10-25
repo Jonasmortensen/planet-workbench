@@ -105,9 +105,7 @@ planet traits).
 | `origins` | settlement origin is in the list |
 | `requiresPrecursors` | precursor ruins or tech are present |
 | `governments` | government type is in the list |
-| `requiresAbility` | the planet has at least one of these special abilities |
 | `bodyPlans` | at least one present species has one of these body plans |
-| `minConnectivity` | galactic connectivity is at least this (`connectivity_levels` order) |
 
 ## Prose templates
 

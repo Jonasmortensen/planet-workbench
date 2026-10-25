@@ -44,7 +44,6 @@ export function PoiPage({ poi }: { poi: PointOfInterest }) {
           <>
             <Field label="Status"><Enum value={poi.status} /></Field>
             <Field label="Near"><Ref id={near!.id} /></Field>
-            <Field label="Position">{poi.position && `${poi.position.x.toFixed(3)}, ${poi.position.y.toFixed(3)}`}</Field>
           </>
         )}
         {/* A secret organization's seat stays hidden until the organization is known. */}

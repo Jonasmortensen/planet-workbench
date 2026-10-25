@@ -129,7 +129,6 @@
             "false_credentials": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
             "addiction": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
             "murder": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
-            "forbidden_power": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
             "offworld_heritage": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
             "cowardice": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
             "blackmailed": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
@@ -141,8 +140,8 @@
           "required": [
             "smuggling", "secret_leadership", "hidden_identity", "affair", "past_crime", "crippling_debt",
             "forbidden_faith", "double_agent", "illegitimate_child", "stolen_wealth", "false_credentials", "addiction",
-            "murder", "forbidden_power", "offworld_heritage", "cowardice", "blackmailed", "true_loyalty",
-            "hidden_illness", "prophecy_knowledge", "relic_possession"
+            "murder", "offworld_heritage", "cowardice", "blackmailed", "true_loyalty", "hidden_illness",
+            "prophecy_knowledge", "relic_possession"
           ],
           "additionalProperties": false,
           "description": "Leverage: evidence of an NPC's secret. {npc} is the NPC, {target} the secret's target if any."
@@ -185,63 +184,12 @@
           "required": ["wild", "hidden"],
           "additionalProperties": false,
           "description": "Maps always lead to a real point of interest: out in the wilds, or hidden ways into one in a settlement."
-        },
-        "ability_treasure_names": {
-          "type": "object",
-          "properties": {
-            "psionics": { "type": "string" },
-            "precognition": { "type": "string" },
-            "telepathy": { "type": "string" },
-            "biokinesis": { "type": "string" },
-            "technopathy": { "type": "string" },
-            "empathic_bonding": { "type": "string" },
-            "weather_sense": { "type": "string" },
-            "beast_speech": { "type": "string" },
-            "longevity": { "type": "string" },
-            "regeneration": { "type": "string" },
-            "shapeshifting": { "type": "string" },
-            "dream_walking": { "type": "string" },
-            "gravity_shaping": { "type": "string" },
-            "light_weaving": { "type": "string" },
-            "void_sight": { "type": "string" }
-          },
-          "additionalProperties": false,
-          "description": "NPCs who are a treasure because of what they can do or know."
-        },
-        "possession_treasure": {
-          "type": "object",
-          "properties": {
-            "heirloom_blade": { "$ref": "#/definitions/TreasureCategory" },
-            "sidearm": { "$ref": "#/definitions/TreasureCategory" },
-            "rifle": { "$ref": "#/definitions/TreasureCategory" },
-            "family_signet": { "$ref": "#/definitions/TreasureCategory" },
-            "ledger_of_debts": { "$ref": "#/definitions/TreasureCategory" },
-            "star_charts": { "$ref": "#/definitions/TreasureCategory" },
-            "relic_fragment": { "$ref": "#/definitions/TreasureCategory" },
-            "sacred_text": { "$ref": "#/definitions/TreasureCategory" },
-            "personal_ship": { "$ref": "#/definitions/TreasureCategory" },
-            "trained_beast": { "$ref": "#/definitions/TreasureCategory" },
-            "forged_papers": { "$ref": "#/definitions/TreasureCategory" },
-            "medical_kit": { "$ref": "#/definitions/TreasureCategory" },
-            "hidden_cache": { "$ref": "#/definitions/TreasureCategory" },
-            "rare_instrument": { "$ref": "#/definitions/TreasureCategory" },
-            "encrypted_datacore": { "$ref": "#/definitions/TreasureCategory" },
-            "land_deed": { "$ref": "#/definitions/TreasureCategory" },
-            "jeweled_ornament": { "$ref": "#/definitions/TreasureCategory" },
-            "toolkit": { "$ref": "#/definitions/TreasureCategory" },
-            "old_map": { "$ref": "#/definitions/TreasureCategory" },
-            "poison_vial": { "$ref": "#/definitions/TreasureCategory" },
-            "prototype_device": { "$ref": "#/definitions/TreasureCategory" },
-            "letter_of_marque": { "$ref": "#/definitions/TreasureCategory" }
-          },
-          "additionalProperties": false,
-          "description": "Possessions that make an NPC's treasure, and what kind of treasure it is."
         }
       },
       "required": [
         "treasure_table", "treasure_epithets", "treasure_nouns", "physical_name_patterns", "wealth_name_patterns",
         "relic_name_patterns", "resource_name_patterns", "leverage_names", "intel_names", "knowledge_names",
-        "access_names", "map_names", "ability_treasure_names", "possession_treasure"
+        "access_names", "map_names"
       ],
       "additionalProperties": false,
       "description": "Shape of content/society/treasures.json."
@@ -270,14 +218,7 @@
       "properties": { "pattern": { "type": "string" }, "weight": { "type": "number" } },
       "required": ["pattern", "weight"],
       "additionalProperties": false,
-      "description": "Naming patterns. Slots:   {root}       a word generated from the relevant language   {Root2}      a second generated word   {adjective}  from ADJECTIVES   {noun}       from NOUNS   {landform}   from LANDFORMS   {feature}    a feature-specific noun (FEATURE_TABLE nouns)   {gov}        government noun   {epithet}    from EPITHETS   {name}       an already generated name   {numeral}    roman numeral Each pattern has a weight."
-    },
-    "TreasureCategory": {
-      "type": "string",
-      "enum": [
-        "wealth", "knowledge", "weapon", "armor", "artifact", "technology", "resource", "relic", "intel", "leverage",
-        "access", "map"
-      ]
+      "description": "Naming patterns. Slots:   {root}       a word generated from the relevant language   {Root2}      a second generated word   {adjective}  from ADJECTIVES   {noun}       from NOUNS   {landform}   from LANDFORMS   {gov}        government noun   {epithet}    from EPITHETS   {name}       an already generated name   {numeral}    roman numeral Each pattern has a weight."
     }
   }
 }

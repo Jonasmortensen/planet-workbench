@@ -9,7 +9,7 @@
         "$schema": { "type": "string" },
         "spaceflightTech": {
           "type": "number",
-          "description": "Tech level at which a people can travel and trade between worlds (6 = early spaceflight)."
+          "description": "Tech level at which a people can travel between worlds (6 = early spaceflight)."
         },
         "countryCount": {
           "type": "object",
@@ -28,32 +28,12 @@
           "type": "object",
           "properties": {
             "historyEvents": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
-            "notableFeatures": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
-            "resources": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
             "hazards": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
-            "exports": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
-            "imports": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
             "maxLanguages": { "type": "number", "description": "Languages on the planet (before dominance filtering)." },
             "religions": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
           },
-          "required": [
-            "historyEvents", "notableFeatures", "resources", "hazards", "exports", "imports", "maxLanguages",
-            "religions"
-          ],
+          "required": ["historyEvents", "hazards", "maxLanguages", "religions"],
           "additionalProperties": false
-        },
-        "deviation": {
-          "type": "object",
-          "properties": {
-            "gravity": { "type": "number" },
-            "atmosphereRetention": { "type": "number" },
-            "liquidWater": { "type": "number" },
-            "biosphere": { "type": "number" },
-            "rotation": { "type": "number" }
-          },
-          "required": ["gravity", "atmosphereRetention", "liquidWater", "biosphere", "rotation"],
-          "additionalProperties": false,
-          "description": "Chance that a physical roll ignores its usual constraints (produces an anomaly)."
         },
         "country": {
           "type": "object",
@@ -85,11 +65,6 @@
           "type": "object",
           "properties": {
             "perCountry": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
-            "districts": {
-              "type": "object",
-              "additionalProperties": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
-              "description": "Districts by settlement size (1..5)."
-            },
             "pois": {
               "type": "object",
               "additionalProperties": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
@@ -102,7 +77,7 @@
             },
             "keyEvents": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
           },
-          "required": ["perCountry", "districts", "pois", "urbanFraction", "keyEvents"],
+          "required": ["perCountry", "pois", "urbanFraction", "keyEvents"],
           "additionalProperties": false
         },
         "leaders": {
@@ -146,12 +121,11 @@
                 "base": { "type": "number" },
                 "ruinBoost": { "type": "number" },
                 "precursorBoost": { "type": "number" },
-                "distance": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
                 "greater": { "type": "number" }
               },
-              "required": ["base", "ruinBoost", "precursorBoost", "distance", "greater"],
+              "required": ["base", "ruinBoost", "precursorBoost", "greater"],
               "additionalProperties": false,
-              "description": "Abandoned and forgotten places outside settlements, per settlement: base expected count, plus more around ruinous settlements and on worlds the precursors left behind. They lie distance (planet units) away; greater is the chance one is a step more significant than its type."
+              "description": "Abandoned and forgotten places outside settlements, per settlement: base expected count, plus more around ruinous settlements and on worlds the precursors left behind; greater is the chance one is a step more significant than its type."
             },
             "atWork": {
               "type": "number",
@@ -207,20 +181,6 @@
           "required": ["distantCountryRelation", "maxPerNpc", "familyChance", "leaderLinkChance", "randomLinks"],
           "additionalProperties": false
         },
-        "rumors": {
-          "type": "object",
-          "properties": {
-            "planet": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
-            "country": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
-            "settlement": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
-            "organization": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
-            "leader": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
-            "notable": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
-          },
-          "required": ["planet", "country", "settlement", "organization", "leader", "notable"],
-          "additionalProperties": false,
-          "description": "Rumors per entity."
-        },
         "nativeSapientsChance": {
           "type": "object",
           "properties": {
@@ -232,8 +192,8 @@
         }
       },
       "required": [
-        "spaceflightTech", "countryCount", "planet", "deviation", "country", "settlement", "leaders", "notables",
-        "places", "relationships", "rumors", "nativeSapientsChance"
+        "spaceflightTech", "countryCount", "planet", "country", "settlement", "leaders", "notables", "places",
+        "relationships", "nativeSapientsChance"
       ],
       "additionalProperties": false,
       "description": "Generator tuning: counts and probabilities, loaded from content/config.json. Content (what values exist and how common they are) lives in the other content files; this controls how much of it each planet gets."

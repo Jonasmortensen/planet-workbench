@@ -58,7 +58,6 @@ export function BatchPage() {
             <StatTile label="NPCs per planet" value={stats.avgNpcs.toFixed(0)} detail={`${stats.avgOrgs.toFixed(0)} orgs · ${stats.avgSettlements.toFixed(0)} settlements`} />
             <StatTile label="Leadership overlap" value={pct(stats.overlapRate)} detail={`of ordinary slots reused · ${pct(stats.multiRoleShare)} of leaders hold 2+ roles`} />
             <StatTile label="Hidden roles" value={stats.hiddenRoles.toLocaleString()} detail={`${(stats.hiddenRoles / stats.planets).toFixed(1)} per planet`} />
-            <StatTile label="True rumors" value={pct(stats.trueRumorShare)} detail="share of all rumors" />
             <StatTile label="Treasures per place" value={stats.treasuresPerPoi.toFixed(2)} detail={`${stats.avgPois.toFixed(0)} places · ${stats.avgTreasures.toFixed(0)} treasures per planet`} />
             <StatTile label="Surprising locations" value={pct(stats.surprisingShare)} detail="NPCs not at work or home (target 20–30%)" />
             <StatTile label="NPCs with treasure" value={pct(stats.carryingShare)} detail="carry or are a treasure (target 10–20%)" />

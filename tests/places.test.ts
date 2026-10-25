@@ -57,7 +57,6 @@ describe('places in the wilds', () => {
     for (const { b, p } of wild) {
       expect(['abandoned', 'forgotten']).toContain(p.status);
       expect(b.settlements[p.near_settlement_id!].nearby_poi_ids).toContain(p.id);
-      expect(p.position).not.toBeNull();
       expect(p.owner_npc_id).toBeNull();
     }
   });

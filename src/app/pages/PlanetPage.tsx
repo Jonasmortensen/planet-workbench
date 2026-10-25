@@ -1,13 +1,12 @@
-import { FACTION_TABLE, TECH_LEVEL_LABELS } from '../../generator/content';
+import { TECH_LEVEL_LABELS } from '../../generator/content';
 import {
-  ATMOSPHERE_PRESSURES, CONNECTIVITY_LEVELS, DANGER_LEVELS, LAW_LEVELS, SEASONALITY_LEVELS, SIZE_CLASSES,
-  STABILITY_LEVELS, WEALTH_LEVELS,
+  ATMOSPHERE_PRESSURES, SEASONALITY_LEVELS, SIZE_CLASSES, STABILITY_LEVELS, WEALTH_LEVELS,
 } from '../../generator';
-import { Enum, EnumList, Field, RawJson, Scale, Section, ShareBar, Table } from '../components/Fields';
+import { Enum, Field, RawJson, Scale, Section, ShareBar, Table } from '../components/Fields';
 import { Ref, RefList } from '../components/Ref';
-import { HistoryTable, Prose, ReligionTable, RumorTable, SpeciesTable } from '../components/Shared';
+import { HistoryTable, Prose, ReligionTable, SpeciesTable } from '../components/Shared';
 import { useBundle } from '../context';
-import { capitalize, formatHours, formatPopulation, formatTemp } from '../format';
+import { formatHours, formatPopulation, formatTemp } from '../format';
 
 export function PlanetPage() {
   const { bundle } = useBundle();
@@ -60,20 +59,9 @@ export function PlanetPage() {
         </Field>
       </Section>
 
-      <Section title="Geography and resources">
+      <Section title="Geography and hazards">
         <Field label="Biomes">
           <Table head={['Biome', 'Share']} rows={p.biomes.map((b) => [<Enum value={b.biome} />, <ShareBar share={b.share} />])} />
-        </Field>
-        <Field label="Continents">{p.continent_count}</Field>
-        <Field label="Notable features">
-          {p.notable_features.length > 0 && (
-            <Table head={['Name', 'Type']} rows={p.notable_features.map((f) => [capitalize(f.name), <Enum value={f.type} />])} />
-          )}
-        </Field>
-        <Field label="Resources">
-          {p.resources.length > 0 && (
-            <Table head={['Resource', 'Abundance']} rows={p.resources.map((r) => [<Enum value={r.resource} />, <Enum value={r.abundance} />])} />
-          )}
         </Field>
         <Field label="Hazards">
           {p.hazards.length > 0 && (
@@ -123,43 +111,14 @@ export function PlanetPage() {
         <HistoryTable events={p.history} />
       </Section>
 
-      <Section title="Economy and galactic relations">
+      <Section title="Economy">
         <Field label="Wealth"><Scale value={p.wealth_level} scale={WEALTH_LEVELS} /></Field>
-        <Field label="Exports"><EnumList values={p.primary_exports} /></Field>
-        <Field label="Imports"><EnumList values={p.primary_imports} /></Field>
-        <Field label="Galactic connectivity"><Scale value={p.galactic_connectivity} scale={CONNECTIVITY_LEVELS} /></Field>
-        <Field label="Faction allegiance">
-          <span title={FACTION_TABLE[p.faction_allegiance].description}>{FACTION_TABLE[p.faction_allegiance].name}</span>
-        </Field>
-        <Field label="Law level"><Scale value={p.law_level} scale={LAW_LEVELS} /></Field>
-        <Field label="Danger level"><Scale value={p.danger_level} scale={DANGER_LEVELS} /></Field>
       </Section>
 
       <Section title="Notable oddities">
-        <Field label="Anomalies">
-          {p.anomalies.length > 0 && (
-            <Table head={['Anomaly', 'Explanation']} rows={p.anomalies.map((a) => [<Enum value={a.type} />, <Enum value={a.explanation_key} />])} />
-          )}
-        </Field>
         <Field label="Precursor presence"><Enum value={p.precursor_presence} /></Field>
-        <Field label="Megastructures">
-          {p.megastructures.length > 0 && (
-            <Table
-              head={['Name', 'Type', 'Condition', 'Builder']}
-              rows={p.megastructures.map((m) => [capitalize(m.name), <Enum value={m.type} />, <Enum value={m.condition} />, <Enum value={m.builder} />])}
-            />
-          )}
-        </Field>
-        <Field label="Special abilities">
-          {p.special_abilities.length > 0 && (
-            <Table head={['Ability', 'Prevalence']} rows={p.special_abilities.map((s) => [<Enum value={s.type} />, <Enum value={s.prevalence} />])} />
-          )}
-        </Field>
       </Section>
 
-      <Section title="Flavor">
-        <Field label="Rumors">{p.rumors.length > 0 && <RumorTable rumors={p.rumors} />}</Field>
-      </Section>
     </div>
 
     <RawJson data={p} />
