@@ -115,6 +115,18 @@ export const HAZARD_TYPES = e(
 );
 export type HazardType = Of<typeof HAZARD_TYPES>;
 
+/** Colour ramps in world/biomes.json satmap_table; biomes pick one for flat and one for sloped ground. */
+export const SATMAPS = e(
+  'deep_ocean', 'shallow_water', 'reef_lagoon', 'beach_sand', 'temperate_meadow', 'green_plain', 'rainforest_canopy',
+  'boreal_floor', 'savanna_gold', 'steppe_sage', 'desert_sand', 'dune_sea', 'salt_crust', 'tundra_moss',
+  'highland_heath', 'alpine_scree', 'wetland_marsh', 'snow_ice', 'granite_cliff', 'sandstone_cliff', 'limestone_cliff',
+  'mossy_rock', 'red_badlands', 'glacier_ice', 'dark_basalt', 'volcanic_lava', 'ash_grey', 'cavern_dark',
+  'storm_slate', 'crystal_glow', 'crystal_rock', 'fungal_spore', 'spore_rock', 'toxic_bloom', 'toxic_rock',
+  'glass_shimmer', 'obsidian_glass', 'sky_isle', 'flesh_tone', 'sinew', 'machine_rust', 'steel_plate',
+  'urban_concrete', 'shard_iridescent',
+);
+export type Satmap = Of<typeof SATMAPS>;
+
 // ---------------------------------------------------------------------------
 // Planet: life
 // ---------------------------------------------------------------------------

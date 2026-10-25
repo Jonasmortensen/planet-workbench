@@ -51,9 +51,68 @@
             "urban_sprawl", "shard_fields"
           ],
           "additionalProperties": false
+        },
+        "satmap_table": {
+          "type": "object",
+          "properties": {
+            "deep_ocean": { "$ref": "#/definitions/SatmapDef" },
+            "shallow_water": { "$ref": "#/definitions/SatmapDef" },
+            "reef_lagoon": { "$ref": "#/definitions/SatmapDef" },
+            "beach_sand": { "$ref": "#/definitions/SatmapDef" },
+            "temperate_meadow": { "$ref": "#/definitions/SatmapDef" },
+            "green_plain": { "$ref": "#/definitions/SatmapDef" },
+            "rainforest_canopy": { "$ref": "#/definitions/SatmapDef" },
+            "boreal_floor": { "$ref": "#/definitions/SatmapDef" },
+            "savanna_gold": { "$ref": "#/definitions/SatmapDef" },
+            "steppe_sage": { "$ref": "#/definitions/SatmapDef" },
+            "desert_sand": { "$ref": "#/definitions/SatmapDef" },
+            "dune_sea": { "$ref": "#/definitions/SatmapDef" },
+            "salt_crust": { "$ref": "#/definitions/SatmapDef" },
+            "tundra_moss": { "$ref": "#/definitions/SatmapDef" },
+            "highland_heath": { "$ref": "#/definitions/SatmapDef" },
+            "alpine_scree": { "$ref": "#/definitions/SatmapDef" },
+            "wetland_marsh": { "$ref": "#/definitions/SatmapDef" },
+            "snow_ice": { "$ref": "#/definitions/SatmapDef" },
+            "granite_cliff": { "$ref": "#/definitions/SatmapDef" },
+            "sandstone_cliff": { "$ref": "#/definitions/SatmapDef" },
+            "limestone_cliff": { "$ref": "#/definitions/SatmapDef" },
+            "mossy_rock": { "$ref": "#/definitions/SatmapDef" },
+            "red_badlands": { "$ref": "#/definitions/SatmapDef" },
+            "glacier_ice": { "$ref": "#/definitions/SatmapDef" },
+            "dark_basalt": { "$ref": "#/definitions/SatmapDef" },
+            "volcanic_lava": { "$ref": "#/definitions/SatmapDef" },
+            "ash_grey": { "$ref": "#/definitions/SatmapDef" },
+            "cavern_dark": { "$ref": "#/definitions/SatmapDef" },
+            "storm_slate": { "$ref": "#/definitions/SatmapDef" },
+            "crystal_glow": { "$ref": "#/definitions/SatmapDef" },
+            "crystal_rock": { "$ref": "#/definitions/SatmapDef" },
+            "fungal_spore": { "$ref": "#/definitions/SatmapDef" },
+            "spore_rock": { "$ref": "#/definitions/SatmapDef" },
+            "toxic_bloom": { "$ref": "#/definitions/SatmapDef" },
+            "toxic_rock": { "$ref": "#/definitions/SatmapDef" },
+            "glass_shimmer": { "$ref": "#/definitions/SatmapDef" },
+            "obsidian_glass": { "$ref": "#/definitions/SatmapDef" },
+            "sky_isle": { "$ref": "#/definitions/SatmapDef" },
+            "flesh_tone": { "$ref": "#/definitions/SatmapDef" },
+            "sinew": { "$ref": "#/definitions/SatmapDef" },
+            "machine_rust": { "$ref": "#/definitions/SatmapDef" },
+            "steel_plate": { "$ref": "#/definitions/SatmapDef" },
+            "urban_concrete": { "$ref": "#/definitions/SatmapDef" },
+            "shard_iridescent": { "$ref": "#/definitions/SatmapDef" }
+          },
+          "required": [
+            "deep_ocean", "shallow_water", "reef_lagoon", "beach_sand", "temperate_meadow", "green_plain",
+            "rainforest_canopy", "boreal_floor", "savanna_gold", "steppe_sage", "desert_sand", "dune_sea", "salt_crust",
+            "tundra_moss", "highland_heath", "alpine_scree", "wetland_marsh", "snow_ice", "granite_cliff",
+            "sandstone_cliff", "limestone_cliff", "mossy_rock", "red_badlands", "glacier_ice", "dark_basalt",
+            "volcanic_lava", "ash_grey", "cavern_dark", "storm_slate", "crystal_glow", "crystal_rock", "fungal_spore",
+            "spore_rock", "toxic_bloom", "toxic_rock", "glass_shimmer", "obsidian_glass", "sky_isle", "flesh_tone",
+            "sinew", "machine_rust", "steel_plate", "urban_concrete", "shard_iridescent"
+          ],
+          "additionalProperties": false
         }
       },
-      "required": ["biome_table"],
+      "required": ["biome_table", "satmap_table"],
       "additionalProperties": false,
       "description": "Shape of content/world/biomes.json."
     },
@@ -77,10 +136,18 @@
         "terrains": {
           "type": "array",
           "items": { "$ref": "#/definitions/Terrain" },
-          "description": "Typical terrains for settlements in this biome (used from milestone 2)."
+          "description": "Typical terrains for settlements in this biome, a hint for the placement system."
+        },
+        "gradientFlat": {
+          "$ref": "#/definitions/Satmap",
+          "description": "Colour ramp for flat ground (satmap_table key). Used by the placement system, not the generator."
+        },
+        "gradientSlope": {
+          "$ref": "#/definitions/Satmap",
+          "description": "Colour ramp for sloped ground and cliffs (satmap_table key)."
         }
       },
-      "required": ["temp", "water", "habitability", "terrains"],
+      "required": ["temp", "water", "habitability", "terrains", "gradientFlat", "gradientSlope"],
       "additionalProperties": false
     },
     "BiomeWater": { "type": "string", "enum": ["sea", "wet", "dry", "any"] },
@@ -90,6 +157,38 @@
         "floating", "flat", "hills", "mountain", "valley", "coastal", "riverside", "island", "cliffside", "underground",
         "crater", "plateau", "canyon", "lakeside", "delta", "glacier", "orbit", "submerged"
       ]
+    },
+    "Satmap": {
+      "type": "string",
+      "enum": [
+        "deep_ocean", "shallow_water", "reef_lagoon", "beach_sand", "temperate_meadow", "green_plain",
+        "rainforest_canopy", "boreal_floor", "savanna_gold", "steppe_sage", "desert_sand", "dune_sea", "salt_crust",
+        "tundra_moss", "highland_heath", "alpine_scree", "wetland_marsh", "snow_ice", "granite_cliff", "sandstone_cliff",
+        "limestone_cliff", "mossy_rock", "red_badlands", "glacier_ice", "dark_basalt", "volcanic_lava", "ash_grey",
+        "cavern_dark", "storm_slate", "crystal_glow", "crystal_rock", "fungal_spore", "spore_rock", "toxic_bloom",
+        "toxic_rock", "glass_shimmer", "obsidian_glass", "sky_isle", "flesh_tone", "sinew", "machine_rust",
+        "steel_plate", "urban_concrete", "shard_iridescent"
+      ]
+    },
+    "SatmapDef": {
+      "type": "object",
+      "properties": { "stops": { "type": "array", "items": { "$ref": "#/definitions/SatmapStop" } } },
+      "required": ["stops"],
+      "additionalProperties": false,
+      "description": "A satmap: a colour ramp that terrain shading samples by height or a mask, in the spirit of Gaea's satmaps. Original colours."
+    },
+    "SatmapStop": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "number",
+          "description": "Position along the ramp, 0 (low, dark) to 1 (high, bright). Stops are in increasing order."
+        },
+        "color": { "type": "string", "description": "sRGB colour, \"#rrggbb\"." }
+      },
+      "required": ["at", "color"],
+      "additionalProperties": false,
+      "description": "One stop of a colour ramp."
     }
   }
 }

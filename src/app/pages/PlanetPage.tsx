@@ -1,7 +1,8 @@
 import {
   ATMOSPHERE_PRESSURES, SEASONALITY_LEVELS, SIZE_CLASSES, STABILITY_LEVELS, TECH_LEVELS, WEALTH_LEVELS,
 } from '../../generator';
-import { Enum, Field, RawJson, Scale, Section, ShareBar, Table } from '../components/Fields';
+import { BIOME_TABLE } from '../../generator/content';
+import { Enum, Field, RawJson, Satmap, Scale, Section, ShareBar, Table } from '../components/Fields';
 import { Ref, RefList } from '../components/Ref';
 import { HistoryTable, Prose, ReligionTable, SpeciesTable } from '../components/Shared';
 import { useBundle } from '../context';
@@ -60,7 +61,13 @@ export function PlanetPage() {
 
       <Section title="Geography and hazards">
         <Field label="Biomes">
-          <Table head={['Biome', 'Share']} rows={p.biomes.map((b) => [<Enum value={b.biome} />, <ShareBar share={b.share} />])} />
+          <Table
+            head={['Biome', 'Share', 'Flat', 'Slope']}
+            rows={p.biomes.map((b) => [
+              <Enum value={b.biome} />, <ShareBar share={b.share} />,
+              <Satmap name={BIOME_TABLE[b.biome].gradientFlat} />, <Satmap name={BIOME_TABLE[b.biome].gradientSlope} />,
+            ])}
+          />
         </Field>
         <Field label="Hazards">
           {p.hazards.length > 0 && (

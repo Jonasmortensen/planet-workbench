@@ -1,4 +1,6 @@
 import { useState, type ReactNode } from 'react';
+import { SATMAP_TABLE } from '../../generator/content';
+import type { Satmap as SatmapName } from '../../generator';
 import { humanize } from '../format';
 
 /** A titled card. A foldable section starts collapsed and opens from its title. */
@@ -77,6 +79,12 @@ export function ShareBar({ share }: { share: number }) {
       <span className="share-label">{(share * 100).toFixed(share < 0.01 ? 1 : 0)}%</span>
     </span>
   );
+}
+
+/** A satmap colour ramp, low to high, with its name on hover. */
+export function Satmap({ name }: { name: SatmapName }) {
+  const css = SATMAP_TABLE[name].stops.map((s) => `${s.color} ${(s.at * 100).toFixed(0)}%`).join(', ');
+  return <span className="satmap" title={humanize(name)} style={{ background: `linear-gradient(90deg, ${css})` }} />;
 }
 
 export function RawJson({ data }: { data: unknown }) {

@@ -1,170 +1,639 @@
 {
   "$schema": "../schemas/world/biomes.schema.json",
   "biome_table": {
-    "ocean": { "temp": [-2, 95], "water": "sea", "habitability": 0.05, "terrains": ["submerged", "island"] },
+    "ocean": {
+      "temp": [-2, 95],
+      "water": "sea",
+      "habitability": 0.05,
+      "terrains": ["submerged", "island"],
+      "gradientFlat": "deep_ocean",
+      "gradientSlope": "deep_ocean"
+    },
     "shallow_sea": {
       "temp": [0, 95],
       "water": "sea",
       "habitability": 0.15,
-      "terrains": ["submerged", "island", "coastal"]
+      "terrains": ["submerged", "island", "coastal"],
+      "gradientFlat": "shallow_water",
+      "gradientSlope": "shallow_water"
     },
-    "reef": { "temp": [18, 40], "water": "sea", "habitability": 0.2, "terrains": ["island", "submerged", "coastal"] },
+    "reef": {
+      "temp": [18, 40],
+      "water": "sea",
+      "habitability": 0.2,
+      "terrains": ["island", "submerged", "coastal"],
+      "gradientFlat": "reef_lagoon",
+      "gradientSlope": "reef_lagoon"
+    },
     "coast": {
       "temp": [-10, 50],
       "water": "wet",
       "habitability": 0.95,
-      "terrains": ["coastal", "cliffside", "delta", "island"]
+      "terrains": ["coastal", "cliffside", "delta", "island"],
+      "gradientFlat": "beach_sand",
+      "gradientSlope": "granite_cliff"
     },
     "temperate_forest": {
       "temp": [-5, 25],
       "water": "wet",
       "habitability": 0.8,
-      "terrains": ["valley", "hills", "riverside", "lakeside"]
+      "terrains": ["valley", "hills", "riverside", "lakeside"],
+      "gradientFlat": "temperate_meadow",
+      "gradientSlope": "mossy_rock"
     },
     "rainforest": {
       "temp": [18, 40],
       "water": "wet",
       "habitability": 0.55,
-      "terrains": ["riverside", "valley", "hills", "delta"]
+      "terrains": ["riverside", "valley", "hills", "delta"],
+      "gradientFlat": "rainforest_canopy",
+      "gradientSlope": "mossy_rock"
     },
     "boreal_forest": {
       "temp": [-25, 12],
       "water": "wet",
       "habitability": 0.5,
-      "terrains": ["valley", "lakeside", "hills", "riverside"]
+      "terrains": ["valley", "lakeside", "hills", "riverside"],
+      "gradientFlat": "boreal_floor",
+      "gradientSlope": "granite_cliff"
     },
     "grassland": {
       "temp": [-5, 32],
       "water": "any",
       "habitability": 0.9,
-      "terrains": ["flat", "riverside", "hills", "lakeside"]
+      "terrains": ["flat", "riverside", "hills", "lakeside"],
+      "gradientFlat": "green_plain",
+      "gradientSlope": "limestone_cliff"
     },
-    "savanna": { "temp": [15, 40], "water": "dry", "habitability": 0.7, "terrains": ["flat", "riverside", "hills"] },
+    "savanna": {
+      "temp": [15, 40],
+      "water": "dry",
+      "habitability": 0.7,
+      "terrains": ["flat", "riverside", "hills"],
+      "gradientFlat": "savanna_gold",
+      "gradientSlope": "red_badlands"
+    },
     "steppe": {
       "temp": [-15, 25],
       "water": "dry",
       "habitability": 0.6,
-      "terrains": ["flat", "hills", "plateau", "riverside"]
+      "terrains": ["flat", "hills", "plateau", "riverside"],
+      "gradientFlat": "steppe_sage",
+      "gradientSlope": "limestone_cliff"
     },
     "desert": {
       "temp": [5, 65],
       "water": "dry",
       "habitability": 0.2,
-      "terrains": ["flat", "canyon", "crater", "underground"]
+      "terrains": ["flat", "canyon", "crater", "underground"],
+      "gradientFlat": "desert_sand",
+      "gradientSlope": "sandstone_cliff"
     },
-    "dunes": { "temp": [5, 65], "water": "dry", "habitability": 0.1, "terrains": ["flat", "underground"] },
+    "dunes": {
+      "temp": [5, 65],
+      "water": "dry",
+      "habitability": 0.1,
+      "terrains": ["flat", "underground"],
+      "gradientFlat": "dune_sea",
+      "gradientSlope": "sandstone_cliff"
+    },
     "badlands": {
       "temp": [-40, 80],
       "water": "dry",
       "habitability": 0.2,
-      "terrains": ["canyon", "plateau", "crater", "cliffside"]
+      "terrains": ["canyon", "plateau", "crater", "cliffside"],
+      "gradientFlat": "red_badlands",
+      "gradientSlope": "red_badlands"
     },
     "salt_flats": {
       "temp": [-10, 70],
       "water": "dry",
       "habitability": 0.15,
-      "terrains": ["flat", "lakeside", "crater"]
+      "terrains": ["flat", "lakeside", "crater"],
+      "gradientFlat": "salt_crust",
+      "gradientSlope": "limestone_cliff"
     },
     "tundra": {
       "temp": [-40, 5],
       "water": "any",
       "habitability": 0.3,
-      "terrains": ["flat", "hills", "coastal", "riverside"]
+      "terrains": ["flat", "hills", "coastal", "riverside"],
+      "gradientFlat": "tundra_moss",
+      "gradientSlope": "granite_cliff"
     },
     "ice_sheet": {
       "temp": [-120, 0],
       "water": "sea",
       "habitability": 0.05,
       "frozen": true,
-      "terrains": ["glacier", "underground", "flat"]
+      "terrains": ["glacier", "underground", "flat"],
+      "gradientFlat": "snow_ice",
+      "gradientSlope": "glacier_ice"
     },
     "mountains": {
       "temp": [-50, 40],
       "water": "any",
       "habitability": 0.35,
-      "terrains": ["mountain", "cliffside", "valley", "underground"]
+      "terrains": ["mountain", "cliffside", "valley", "underground"],
+      "gradientFlat": "alpine_scree",
+      "gradientSlope": "granite_cliff"
     },
-    "highlands": { "temp": [-20, 30], "water": "any", "habitability": 0.6, "terrains": ["plateau", "hills", "valley"] },
+    "highlands": {
+      "temp": [-20, 30],
+      "water": "any",
+      "habitability": 0.6,
+      "terrains": ["plateau", "hills", "valley"],
+      "gradientFlat": "highland_heath",
+      "gradientSlope": "granite_cliff"
+    },
     "wetland": {
       "temp": [0, 40],
       "water": "wet",
       "habitability": 0.45,
-      "terrains": ["delta", "riverside", "lakeside", "flat"]
+      "terrains": ["delta", "riverside", "lakeside", "flat"],
+      "gradientFlat": "wetland_marsh",
+      "gradientSlope": "mossy_rock"
     },
     "volcanic_fields": {
       "temp": [0, 200],
       "water": "dry",
       "habitability": 0.15,
-      "terrains": ["crater", "mountain", "plateau", "underground"]
+      "terrains": ["crater", "mountain", "plateau", "underground"],
+      "gradientFlat": "volcanic_lava",
+      "gradientSlope": "dark_basalt"
     },
     "ash_wastes": {
       "temp": [-40, 90],
       "water": "dry",
       "habitability": 0.1,
-      "terrains": ["flat", "crater", "underground"]
+      "terrains": ["flat", "crater", "underground"],
+      "gradientFlat": "ash_grey",
+      "gradientSlope": "dark_basalt"
     },
-    "caverns": { "temp": [-60, 100], "water": "any", "habitability": 0.4, "terrains": ["underground", "canyon"] },
+    "caverns": {
+      "temp": [-60, 100],
+      "water": "any",
+      "habitability": 0.4,
+      "terrains": ["underground", "canyon"],
+      "gradientFlat": "cavern_dark",
+      "gradientSlope": "cavern_dark"
+    },
     "crystal_fields": {
       "temp": [-100, 150],
       "water": "any",
       "habitability": 0.25,
       "exotic": true,
-      "terrains": ["flat", "canyon", "crater", "plateau"]
+      "terrains": ["flat", "canyon", "crater", "plateau"],
+      "gradientFlat": "crystal_glow",
+      "gradientSlope": "crystal_rock"
     },
     "fungal_forest": {
       "temp": [0, 40],
       "water": "wet",
       "habitability": 0.45,
       "exotic": true,
-      "terrains": ["valley", "underground", "riverside"]
+      "terrains": ["valley", "underground", "riverside"],
+      "gradientFlat": "fungal_spore",
+      "gradientSlope": "spore_rock"
     },
-    "toxic_marsh": { "temp": [5, 90], "water": "wet", "habitability": 0.1, "terrains": ["delta", "flat", "lakeside"] },
+    "toxic_marsh": {
+      "temp": [5, 90],
+      "water": "wet",
+      "habitability": 0.1,
+      "terrains": ["delta", "flat", "lakeside"],
+      "gradientFlat": "toxic_bloom",
+      "gradientSlope": "toxic_rock"
+    },
     "glass_plains": {
       "temp": [-60, 150],
       "water": "dry",
       "habitability": 0.15,
       "exotic": true,
-      "terrains": ["flat", "crater", "underground"]
+      "terrains": ["flat", "crater", "underground"],
+      "gradientFlat": "glass_shimmer",
+      "gradientSlope": "obsidian_glass"
     },
     "storm_plains": {
       "temp": [-30, 60],
       "water": "any",
       "habitability": 0.2,
-      "terrains": ["flat", "underground", "canyon"]
+      "terrains": ["flat", "underground", "canyon"],
+      "gradientFlat": "storm_slate",
+      "gradientSlope": "dark_basalt"
     },
     "floating_isles": {
       "temp": [-30, 50],
       "water": "any",
       "habitability": 0.35,
       "exotic": true,
-      "terrains": ["floating", "cliffside"]
+      "terrains": ["floating", "cliffside"],
+      "gradientFlat": "sky_isle",
+      "gradientSlope": "granite_cliff"
     },
     "flesh_plains": {
       "temp": [0, 50],
       "water": "wet",
       "habitability": 0.4,
       "exotic": true,
-      "terrains": ["flat", "valley", "hills"]
+      "terrains": ["flat", "valley", "hills"],
+      "gradientFlat": "flesh_tone",
+      "gradientSlope": "sinew"
     },
     "machine_wastes": {
       "temp": [-80, 120],
       "water": "dry",
       "habitability": 0.3,
       "exotic": true,
-      "terrains": ["flat", "underground", "canyon", "plateau"]
+      "terrains": ["flat", "underground", "canyon", "plateau"],
+      "gradientFlat": "machine_rust",
+      "gradientSlope": "steel_plate"
     },
     "urban_sprawl": {
       "temp": [-30, 60],
       "water": "any",
       "habitability": 1,
-      "terrains": ["flat", "underground", "coastal", "plateau"]
+      "terrains": ["flat", "underground", "coastal", "plateau"],
+      "gradientFlat": "urban_concrete",
+      "gradientSlope": "steel_plate"
     },
     "shard_fields": {
       "temp": [-120, 100],
       "water": "dry",
       "habitability": 0.15,
       "exotic": true,
-      "terrains": ["floating", "cliffside", "crater"]
+      "terrains": ["floating", "cliffside", "crater"],
+      "gradientFlat": "shard_iridescent",
+      "gradientSlope": "obsidian_glass"
+    }
+  },
+  "satmap_table": {
+    "deep_ocean": {
+      "stops": [
+        { "at": 0, "color": "#04122b" },
+        { "at": 0.333, "color": "#0a2a55" },
+        { "at": 0.667, "color": "#12457a" },
+        { "at": 1, "color": "#1f6aa0" }
+      ]
+    },
+    "shallow_water": {
+      "stops": [
+        { "at": 0, "color": "#0e4c6e" },
+        { "at": 0.333, "color": "#1a7f96" },
+        { "at": 0.667, "color": "#3fb0b0" },
+        { "at": 1, "color": "#8fd6c4" }
+      ]
+    },
+    "reef_lagoon": {
+      "stops": [
+        { "at": 0, "color": "#0b5b74" },
+        { "at": 0.333, "color": "#19a3a8" },
+        { "at": 0.667, "color": "#58d0c0" },
+        { "at": 1, "color": "#c9ecd9" }
+      ]
+    },
+    "beach_sand": {
+      "stops": [
+        { "at": 0, "color": "#a88a5c" },
+        { "at": 0.333, "color": "#c9ac78" },
+        { "at": 0.667, "color": "#e2cc98" },
+        { "at": 1, "color": "#f2e6c4" }
+      ]
+    },
+    "temperate_meadow": {
+      "stops": [
+        { "at": 0, "color": "#2f4a1e" },
+        { "at": 0.333, "color": "#4f6e2a" },
+        { "at": 0.667, "color": "#7a9440" },
+        { "at": 1, "color": "#a9b86a" }
+      ]
+    },
+    "green_plain": {
+      "stops": [
+        { "at": 0, "color": "#3e5a22" },
+        { "at": 0.333, "color": "#5f7f30" },
+        { "at": 0.667, "color": "#89a347" },
+        { "at": 1, "color": "#b7c779" }
+      ]
+    },
+    "rainforest_canopy": {
+      "stops": [
+        { "at": 0, "color": "#0f2c14" },
+        { "at": 0.333, "color": "#1d4a1f" },
+        { "at": 0.667, "color": "#2f6b2a" },
+        { "at": 1, "color": "#4f8a35" }
+      ]
+    },
+    "boreal_floor": {
+      "stops": [
+        { "at": 0, "color": "#1e2d1f" },
+        { "at": 0.333, "color": "#34452c" },
+        { "at": 0.667, "color": "#52603d" },
+        { "at": 1, "color": "#7c7f5a" }
+      ]
+    },
+    "savanna_gold": {
+      "stops": [
+        { "at": 0, "color": "#7a5a2a" },
+        { "at": 0.333, "color": "#a77f38" },
+        { "at": 0.667, "color": "#c9a24e" },
+        { "at": 1, "color": "#e3c983" }
+      ]
+    },
+    "steppe_sage": {
+      "stops": [
+        { "at": 0, "color": "#5e5a3c" },
+        { "at": 0.333, "color": "#807a52" },
+        { "at": 0.667, "color": "#a39d70" },
+        { "at": 1, "color": "#c3bf96" }
+      ]
+    },
+    "desert_sand": {
+      "stops": [
+        { "at": 0, "color": "#9a6b3a" },
+        { "at": 0.333, "color": "#c18e52" },
+        { "at": 0.667, "color": "#dcb070" },
+        { "at": 1, "color": "#efd29c" }
+      ]
+    },
+    "dune_sea": {
+      "stops": [
+        { "at": 0, "color": "#b0703a" },
+        { "at": 0.333, "color": "#d18d4a" },
+        { "at": 0.667, "color": "#e8ab62" },
+        { "at": 1, "color": "#f6cf8e" }
+      ]
+    },
+    "salt_crust": {
+      "stops": [
+        { "at": 0, "color": "#9a958a" },
+        { "at": 0.333, "color": "#c4bfb3" },
+        { "at": 0.667, "color": "#e2ded4" },
+        { "at": 1, "color": "#f8f6f0" }
+      ]
+    },
+    "tundra_moss": {
+      "stops": [
+        { "at": 0, "color": "#4a4d3e" },
+        { "at": 0.333, "color": "#66695a" },
+        { "at": 0.667, "color": "#8a8b77" },
+        { "at": 1, "color": "#b4b3a0" }
+      ]
+    },
+    "highland_heath": {
+      "stops": [
+        { "at": 0, "color": "#3a3528" },
+        { "at": 0.333, "color": "#5c5038" },
+        { "at": 0.667, "color": "#7e6e4a" },
+        { "at": 1, "color": "#a59570" }
+      ]
+    },
+    "alpine_scree": {
+      "stops": [
+        { "at": 0, "color": "#4a4844" },
+        { "at": 0.25, "color": "#6e6a64" },
+        { "at": 0.5, "color": "#98928a" },
+        { "at": 0.75, "color": "#d8dde2" },
+        { "at": 1, "color": "#ffffff" }
+      ]
+    },
+    "wetland_marsh": {
+      "stops": [
+        { "at": 0, "color": "#263322" },
+        { "at": 0.333, "color": "#3c4a2c" },
+        { "at": 0.667, "color": "#5a6738" },
+        { "at": 1, "color": "#7d8550" }
+      ]
+    },
+    "snow_ice": {
+      "stops": [
+        { "at": 0, "color": "#9fb3c8" },
+        { "at": 0.333, "color": "#c3d3e2" },
+        { "at": 0.667, "color": "#e2ebf3" },
+        { "at": 1, "color": "#ffffff" }
+      ]
+    },
+    "granite_cliff": {
+      "stops": [
+        { "at": 0, "color": "#3a3634" },
+        { "at": 0.25, "color": "#5a5450" },
+        { "at": 0.5, "color": "#7e7670" },
+        { "at": 0.75, "color": "#a69d95" },
+        { "at": 1, "color": "#cfc7bf" }
+      ]
+    },
+    "sandstone_cliff": {
+      "stops": [
+        { "at": 0, "color": "#5a3420" },
+        { "at": 0.25, "color": "#8a5432" },
+        { "at": 0.5, "color": "#b2774a" },
+        { "at": 0.75, "color": "#d39e6e" },
+        { "at": 1, "color": "#ecc89c" }
+      ]
+    },
+    "limestone_cliff": {
+      "stops": [
+        { "at": 0, "color": "#6e6a60" },
+        { "at": 0.333, "color": "#948e80" },
+        { "at": 0.667, "color": "#b8b2a2" },
+        { "at": 1, "color": "#dcd6c6" }
+      ]
+    },
+    "mossy_rock": {
+      "stops": [
+        { "at": 0, "color": "#2a3324" },
+        { "at": 0.333, "color": "#44503a" },
+        { "at": 0.667, "color": "#66705a" },
+        { "at": 1, "color": "#8c917e" }
+      ]
+    },
+    "red_badlands": {
+      "stops": [
+        { "at": 0, "color": "#5a2216" },
+        { "at": 0.25, "color": "#8a3a22" },
+        { "at": 0.5, "color": "#b05a34" },
+        { "at": 0.75, "color": "#cf8452" },
+        { "at": 1, "color": "#e8b484" }
+      ]
+    },
+    "glacier_ice": {
+      "stops": [
+        { "at": 0, "color": "#3f6a8a" },
+        { "at": 0.25, "color": "#6f9cbc" },
+        { "at": 0.5, "color": "#a6c8e0" },
+        { "at": 0.75, "color": "#dbeaf5" },
+        { "at": 1, "color": "#ffffff" }
+      ]
+    },
+    "dark_basalt": {
+      "stops": [
+        { "at": 0, "color": "#121212" },
+        { "at": 0.333, "color": "#24211f" },
+        { "at": 0.667, "color": "#3a3532" },
+        { "at": 1, "color": "#57504a" }
+      ]
+    },
+    "volcanic_lava": {
+      "stops": [
+        { "at": 0, "color": "#141212" },
+        { "at": 0.25, "color": "#2a2321" },
+        { "at": 0.5, "color": "#4a3b33" },
+        { "at": 0.75, "color": "#7a2e1a" },
+        { "at": 1, "color": "#d0461a" }
+      ]
+    },
+    "ash_grey": {
+      "stops": [
+        { "at": 0, "color": "#3c3a38" },
+        { "at": 0.333, "color": "#5e5a56" },
+        { "at": 0.667, "color": "#868079" },
+        { "at": 1, "color": "#b0aaa2" }
+      ]
+    },
+    "cavern_dark": {
+      "stops": [
+        { "at": 0, "color": "#0e0d0c" },
+        { "at": 0.333, "color": "#1f1c19" },
+        { "at": 0.667, "color": "#352f29" },
+        { "at": 1, "color": "#574d42" }
+      ]
+    },
+    "storm_slate": {
+      "stops": [
+        { "at": 0, "color": "#20262e" },
+        { "at": 0.333, "color": "#36404c" },
+        { "at": 0.667, "color": "#55606e" },
+        { "at": 1, "color": "#7d8794" }
+      ]
+    },
+    "crystal_glow": {
+      "stops": [
+        { "at": 0, "color": "#2a1f4a" },
+        { "at": 0.25, "color": "#4a3b8a" },
+        { "at": 0.5, "color": "#7e6fd0" },
+        { "at": 0.75, "color": "#c5b8ff" },
+        { "at": 1, "color": "#f2eeff" }
+      ]
+    },
+    "crystal_rock": {
+      "stops": [
+        { "at": 0, "color": "#1c1830" },
+        { "at": 0.333, "color": "#3a3060" },
+        { "at": 0.667, "color": "#6a5aa0" },
+        { "at": 1, "color": "#a898e0" }
+      ]
+    },
+    "fungal_spore": {
+      "stops": [
+        { "at": 0, "color": "#2b1730" },
+        { "at": 0.25, "color": "#4f2a4a" },
+        { "at": 0.5, "color": "#7a4466" },
+        { "at": 0.75, "color": "#b36d8c" },
+        { "at": 1, "color": "#e3b0b8" }
+      ]
+    },
+    "spore_rock": {
+      "stops": [
+        { "at": 0, "color": "#2a2026" },
+        { "at": 0.333, "color": "#4a3640" },
+        { "at": 0.667, "color": "#6e5560" },
+        { "at": 1, "color": "#94787e" }
+      ]
+    },
+    "toxic_bloom": {
+      "stops": [
+        { "at": 0, "color": "#1f2a10" },
+        { "at": 0.25, "color": "#3d5218" },
+        { "at": 0.5, "color": "#6b8a1c" },
+        { "at": 0.75, "color": "#a6c42a" },
+        { "at": 1, "color": "#e0f05a" }
+      ]
+    },
+    "toxic_rock": {
+      "stops": [
+        { "at": 0, "color": "#2a2a1a" },
+        { "at": 0.333, "color": "#4a4a22" },
+        { "at": 0.667, "color": "#6e6e2c" },
+        { "at": 1, "color": "#9a9a3c" }
+      ]
+    },
+    "glass_shimmer": {
+      "stops": [
+        { "at": 0, "color": "#2e3a3c" },
+        { "at": 0.25, "color": "#57706f" },
+        { "at": 0.5, "color": "#8fb0aa" },
+        { "at": 0.75, "color": "#c8e2dc" },
+        { "at": 1, "color": "#f4fffb" }
+      ]
+    },
+    "obsidian_glass": {
+      "stops": [
+        { "at": 0, "color": "#0a0a10" },
+        { "at": 0.25, "color": "#1c1c2a" },
+        { "at": 0.5, "color": "#343448" },
+        { "at": 0.75, "color": "#5a5a78" },
+        { "at": 1, "color": "#9a9ac0" }
+      ]
+    },
+    "sky_isle": {
+      "stops": [
+        { "at": 0, "color": "#3b5a3a" },
+        { "at": 0.333, "color": "#6a8c5a" },
+        { "at": 0.667, "color": "#a8c48a" },
+        { "at": 1, "color": "#e6f0d0" }
+      ]
+    },
+    "flesh_tone": {
+      "stops": [
+        { "at": 0, "color": "#3a1418" },
+        { "at": 0.25, "color": "#6a2a2c" },
+        { "at": 0.5, "color": "#9a4a44" },
+        { "at": 0.75, "color": "#c97a6a" },
+        { "at": 1, "color": "#ecb4a0" }
+      ]
+    },
+    "sinew": {
+      "stops": [
+        { "at": 0, "color": "#2a0e12" },
+        { "at": 0.333, "color": "#4a1a1e" },
+        { "at": 0.667, "color": "#702c2c" },
+        { "at": 1, "color": "#9a4a44" }
+      ]
+    },
+    "machine_rust": {
+      "stops": [
+        { "at": 0, "color": "#1c1e22" },
+        { "at": 0.25, "color": "#3a3c40" },
+        { "at": 0.5, "color": "#5e5650" },
+        { "at": 0.75, "color": "#8a5a36" },
+        { "at": 1, "color": "#c2873e" }
+      ]
+    },
+    "steel_plate": {
+      "stops": [
+        { "at": 0, "color": "#1a1c20" },
+        { "at": 0.25, "color": "#34383e" },
+        { "at": 0.5, "color": "#555a62" },
+        { "at": 0.75, "color": "#7c828a" },
+        { "at": 1, "color": "#a8aeb6" }
+      ]
+    },
+    "urban_concrete": {
+      "stops": [
+        { "at": 0, "color": "#2a2b2e" },
+        { "at": 0.25, "color": "#4a4c50" },
+        { "at": 0.5, "color": "#707276" },
+        { "at": 0.75, "color": "#9c9ea2" },
+        { "at": 1, "color": "#c8cacd" }
+      ]
+    },
+    "shard_iridescent": {
+      "stops": [
+        { "at": 0, "color": "#1e2440" },
+        { "at": 0.25, "color": "#3a3f78" },
+        { "at": 0.5, "color": "#5e6fb0" },
+        { "at": 0.75, "color": "#9ab4d8" },
+        { "at": 1, "color": "#e8d8f4" }
+      ]
     }
   }
 }

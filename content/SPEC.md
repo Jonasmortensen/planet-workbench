@@ -153,7 +153,10 @@ the settlements after the settlements stage. The hand-off types are in
 
 - `world/biomes.json` `biome_table`: `habitability` (where people crowd),
   `water` (sea biomes lie on the water share), `terrains` (typical terrain for
-  a settlement in that biome).
+  a settlement in that biome), and `gradientFlat` / `gradientSlope`, the
+  colour ramps for flat and sloped ground. Both name an entry of
+  `satmap_table`, a library of ramps (`stops`: `at` from 0 to 1 in increasing
+  order, `color` as `#rrggbb`) sampled the way Gaea samples its satmaps.
 - `society/settlement.json` `settlement_type_table`: `biomes` (the only biomes
   a type may stand in) and `terrains` (the terrain a type implies: an orbital
   station is in orbit, a port on the coast). Every settlement must be placed

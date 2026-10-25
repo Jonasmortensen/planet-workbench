@@ -1,4 +1,4 @@
-import type { Biome, Terrain } from '../types/enums';
+import type { Biome, Satmap, Terrain } from '../types/enums';
 import { contentFile } from './store';
 
 export type BiomeWater = 'sea' | 'wet' | 'dry' | 'any';
@@ -13,16 +13,38 @@ export interface BiomeDef {
   /** Frozen water counts as surface water but is not liquid. */
   frozen?: boolean;
   exotic?: boolean;
-  /** Typical terrains for settlements in this biome (used from milestone 2). */
+  /** Typical terrains for settlements in this biome, a hint for the placement system. */
   terrains: Terrain[];
+  /** Colour ramp for flat ground (satmap_table key). Used by the placement system, not the generator. */
+  gradientFlat: Satmap;
+  /** Colour ramp for sloped ground and cliffs (satmap_table key). */
+  gradientSlope: Satmap;
+}
+
+/** One stop of a colour ramp. */
+export interface SatmapStop {
+  /** Position along the ramp, 0 (low, dark) to 1 (high, bright). Stops are in increasing order. */
+  at: number;
+  /** sRGB colour, "#rrggbb". */
+  color: string;
+}
+
+/**
+ * A satmap: a colour ramp that terrain shading samples by height or a mask,
+ * in the spirit of Gaea's satmaps. Original colours.
+ */
+export interface SatmapDef {
+  stops: SatmapStop[];
 }
 
 /** Shape of content/world/biomes.json. */
 export interface BiomesContent {
   biome_table: Record<Biome, BiomeDef>;
+  satmap_table: Record<Satmap, SatmapDef>;
 }
 
 const data = contentFile<BiomesContent>('world/biomes');
 
 export const BIOME_TABLE = data.biome_table;
+export const SATMAP_TABLE = data.satmap_table;
 

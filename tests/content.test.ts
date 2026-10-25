@@ -8,7 +8,7 @@ import { CONTENT_FILES } from '../src/generator/content/files';
 import { formatContent } from '../src/generator/content/format';
 import { generatePlanet } from '../src/mock';
 import { contentFile, replaceContent } from '../src/generator/content/store';
-import { STAR_SYSTEM_PATTERNS } from '../src/generator/content';
+import { BIOME_TABLE, SATMAP_TABLE, STAR_SYSTEM_PATTERNS } from '../src/generator/content';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const read = (path: string) => readFileSync(resolve(ROOT, path), 'utf8');
@@ -59,6 +59,25 @@ describe('content files', () => {
         names.add(k);
         expect(new Set(e.values).size, k).toBe(e.values.length);
       }
+    }
+  });
+});
+
+describe('satmaps', () => {
+  it('are ramps of at least two #rrggbb stops, in order from 0 to 1', () => {
+    for (const [key, { stops }] of Object.entries(SATMAP_TABLE)) {
+      expect(stops.length, key).toBeGreaterThanOrEqual(2);
+      expect(stops[0].at, key).toBe(0);
+      expect(stops[stops.length - 1].at, key).toBe(1);
+      for (let i = 1; i < stops.length; i++) expect(stops[i].at, key).toBeGreaterThan(stops[i - 1].at);
+      for (const stop of stops) expect(stop.color, key).toMatch(/^#[0-9a-f]{6}$/);
+    }
+  });
+
+  it('cover both gradients of every biome', () => {
+    for (const [biome, def] of Object.entries(BIOME_TABLE)) {
+      expect(SATMAP_TABLE[def.gradientFlat], `${biome} flat`).toBeDefined();
+      expect(SATMAP_TABLE[def.gradientSlope], `${biome} slope`).toBeDefined();
     }
   });
 });
