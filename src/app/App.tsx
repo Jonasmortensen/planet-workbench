@@ -54,7 +54,14 @@ export function App() {
         <header className="topbar">
           <button className="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded={navOpen}
             onClick={() => setNavOpen((o) => !o)}>☰</button>
-          <div className="brand">Planet Workbench</div>
+          <div className="brand">
+            <svg className="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+              <path d="M9 13.5c4 1.6 10 1.6 14 0M8.2 18c4.6 1.8 11 1.8 15.6 0" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.6" />
+              <ellipse cx="16" cy="16" rx="15" ry="5" fill="none" stroke="var(--signal)" strokeWidth="1.3" transform="rotate(-20 16 16)" />
+            </svg>
+            Planet <span className="brand-sub">Workbench</span>
+          </div>
           <form className="seed-form" onSubmit={submit}>
             <label htmlFor="seed" className="seed-label">Seed</label>
             <input id="seed" className="seed-input" value={draft} onChange={(e) => setDraft(e.target.value)} spellCheck={false} />

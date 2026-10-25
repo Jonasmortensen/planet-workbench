@@ -28,6 +28,20 @@ export function Section({ title, children, wide, foldable }: { title: string; ch
   );
 }
 
+/** Key figures shown under a page header. */
+export function Facts({ items }: { items: [string, ReactNode][] }) {
+  return (
+    <dl className="facts">
+      {items.map(([label, value]) => (
+        <div className="fact" key={label}>
+          <dt className="fact-label">{label}</dt>
+          <dd className="fact-value" style={{ margin: 0 }}>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 /** A label/value row. Empty values render as a muted dash so gaps are visible. */
 export function Field({ label, children, hint }: { label: string; children: ReactNode; hint?: string }) {
   const empty = children === null || children === undefined || children === false || children === '' || (Array.isArray(children) && children.length === 0);

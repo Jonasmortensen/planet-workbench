@@ -2,11 +2,12 @@ import {
   ATMOSPHERE_PRESSURES, SEASONALITY_LEVELS, SIZE_CLASSES, STABILITY_LEVELS, TECH_LEVELS, WEALTH_LEVELS,
 } from '../../generator';
 import { BIOME_TABLE } from '../../generator/content';
-import { Enum, Field, RawJson, Satmap, Scale, Section, ShareBar, Table } from '../components/Fields';
+import { Enum, Facts, Field, RawJson, Satmap, Scale, Section, ShareBar, Table } from '../components/Fields';
+import { Globe } from '../components/Globe';
 import { Ref, RefList } from '../components/Ref';
 import { HistoryTable, Prose, ReligionTable, SpeciesTable } from '../components/Shared';
 import { useBundle } from '../context';
-import { formatHours, formatPopulation, formatTemp } from '../format';
+import { formatHours, formatPopulation, formatTemp, humanize } from '../format';
 
 export function PlanetPage() {
   const { bundle } = useBundle();
@@ -16,13 +17,30 @@ export function PlanetPage() {
   return (
     <article className="entity-page">
     <header className="entity-header">
-      <div className="entity-kind">Planet</div>
-      <h1>{p.name}</h1>
-      <div className="entity-sub">
-        {p.native_name !== p.name && <>Native name <strong>{p.native_name}</strong> · </>}
-        {p.star_system} system, orbit {p.orbital_position}
+      <div className="entity-header-grid">
+        <div>
+          <div className="entity-kind">Planet</div>
+          <h1>{p.name}</h1>
+          <div className="entity-sub">
+            {p.native_name !== p.name && <>Native name <strong>{p.native_name}</strong> · </>}
+            {p.star_system} system, orbit {p.orbital_position}
+          </div>
+          <Prose tagline={p.tagline} description={p.description} />
+        </div>
+        <div>
+          <Globe planet={p} />
+          <div className="globe-caption">{humanize(p.planet_type)} · {p.radius_km.toLocaleString()} km</div>
+        </div>
       </div>
-      <Prose tagline={p.tagline} description={p.description} />
+      <Facts items={[
+        ['Population', formatPopulation(p.population)],
+        ['Tech', humanize(p.tech_level)],
+        ['Politics', humanize(p.political_structure)],
+        ['Countries', countries.length],
+        ['Settlements', Object.keys(bundle.settlements).length],
+        ['Mean temp', formatTemp(p.temperature_range.mean)],
+        ['Gravity', `${p.gravity} g`],
+      ]} />
     </header>
 
     <div className="sections">
