@@ -3,7 +3,7 @@ import {
   ADJECTIVES, AESTHETIC_TABLE, BIOME_TABLE, CUSTOM_TABLE, DEFENSE_TABLE,
   GOVERNING_BODY_TABLE, GOVERNMENT_TABLE, HISTORICAL_EVENT_TABLE, INDUSTRY_TABLE, LINK_TYPE_TABLE,
   MOOD_BY_STABILITY, NICKNAME_NOUNS, NICKNAME_PATTERNS, NOUNS, SETTLEMENT_TYPE_TABLE, TERRAIN_LANDFORMS, eligible,
-  type ConstraintContext,
+  techWithin, type ConstraintContext,
 } from '../content';
 import { attachSuffix, fillPattern, makeBareName, makePlaceName, pickPattern } from '../naming';
 import { normalizeShares, type Rng } from '../rng';
@@ -15,13 +15,14 @@ import type {
 import {
   AESTHETICS, CORRUPTION_LEVELS, CUSTOMS, DEFENSE_TYPES, EVENT_OUTCOMES, GARRISON_STRENGTHS,
   HISTORICAL_EVENT_TYPES, INDUSTRIES, LAW_LEVELS, LINK_TYPES, MARKET_SIZES, MILITARY_STRENGTHS, MOODS,
-  SETTLEMENT_TYPES, SOCIAL_STRUCTURES, STABILITY_LEVELS, WEALTH_LEVELS,
+  SETTLEMENT_TYPES, SOCIAL_STRUCTURES, STABILITY_LEVELS, TECH_LEVELS, WEALTH_LEVELS,
   type Biome, type LinkType, type SettlementType, type Terrain,
 } from '../types/enums';
 import { makeId } from '../types/ids';
 import { bundleContext } from './context';
 import { dist, spanningTree, spreadPoints, type Point } from './geometry';
 import { biased, clamp, floorSig, scaleAt, shiftScale } from './util';
+import { techIndex } from '../rules/tech';
 
 interface Counters {
   settlement: number;
@@ -104,8 +105,8 @@ function typeWeight(t: SettlementType, country: Country, bundle: PlanetBundle): 
   if (t === 'fortress' && STABILITY_LEVELS.indexOf(country.stability) <= 2) w *= 2.5;
   if (t === 'monastery' && country.government_type === 'theocracy') w *= 3;
   if (t === 'underground' && (p.atmosphere.pressure === 'none' || p.atmosphere.pressure === 'trace' || Math.abs(p.temperature_range.mean - 15) > 35)) w *= 4;
-  if (t === 'village' && country.tech_level >= 7) w *= 0.3;
-  if (t === 'city' && country.tech_level <= 2) w *= 0.4;
+  if (t === 'village' && country.tech_level === 'space_faring') w *= 0.3;
+  if (t === 'city' && country.tech_level === 'primitive') w *= 0.4;
   if (t === 'ruin_town' && p.precursor_presence === 'ruins') w *= 2;
   if ((t === 'hive_city') && ['hive_council'].includes(country.government_type)) w *= 3;
   return w;
@@ -378,13 +379,13 @@ function connect(bundle: PlanetBundle, rng: Rng): void {
 
 function linkType(a: Settlement, b: Settlement, bundle: PlanetBundle, rng: Rng): LinkType {
   const p = bundle.planet;
-  const tech = Math.min(bundle.countries[a.country_id].tech_level, bundle.countries[b.country_id].tech_level);
+  const tech = TECH_LEVELS[Math.min(techIndex(bundle.countries[a.country_id].tech_level), techIndex(bundle.countries[b.country_id].tech_level))];
   const terrains = [a.terrain, b.terrain];
-  if (terrains.includes('orbit')) return tech >= 7 ? 'orbital_shuttle' : 'air_route';
+  if (terrains.includes('orbit')) return tech === 'space_faring' ? 'orbital_shuttle' : 'air_route';
   const water = hasLiquidWater(p);
   return rng.weightedBy(LINK_TYPES, (t) => {
     const d = LINK_TYPE_TABLE[t];
-    if (tech < d.minTech || tech > d.maxTech) return 0;
+    if (!techWithin(tech, d.minTech, d.maxTech)) return 0;
     let w = d.weight;
     if (t === 'orbital_shuttle') return 0;
     if (t === 'portal' && p.precursor_presence !== 'active_tech') return 0;

@@ -1,6 +1,6 @@
 import type { Rng } from '../rng';
 import { FEAR_REASONS } from '../content';
-import { isSpacefaring } from '../rules/economy';
+import { isSpacefaring } from '../rules/tech';
 import type { Country, Motive, Npc, PlanetBundle } from '../types/entities';
 import {
   MOTIVE_REASONS, WEALTH_LEVELS,

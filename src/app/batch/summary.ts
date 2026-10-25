@@ -8,7 +8,7 @@ export interface PlanetSummary {
   planet_type: string;
   political_structure: string;
   settlement_origin: string;
-  tech_level: number;
+  tech_level: string;
   population: number;
   country_count: number;
   settlement_count: number;
@@ -196,7 +196,7 @@ export function aggregate(rows: PlanetSummary[]): BatchStats {
     planetTypes: tally(rows.map((r) => r.planet_type)),
     politicalStructures: tally(rows.map((r) => r.political_structure), ['unified', 'federation', 'rival_powers', 'fragmented', 'anarchic']),
     origins: tally(rows.map((r) => r.settlement_origin), ['native', 'mixed', 'colonial', 'lost_colony']),
-    techLevels: histogram(rows.map((r) => r.tech_level), 1),
+    techLevels: tally(rows.map((r) => r.tech_level), ['primitive', 'civilized', 'space_faring']),
     countryCounts: histogram(rows.map((r) => r.country_count), 1),
     npcCounts: histogram(rows.map((r) => r.npc_count), npcWidth),
     governmentTypes: tally(rows.flatMap((r) => r.government_types)),

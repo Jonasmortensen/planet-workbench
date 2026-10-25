@@ -103,7 +103,7 @@ export function BatchPage() {
                 head={['Seed', 'Planet', 'Type', 'Structure', 'Countries', 'NPCs', 'Tech', 'Errors', 'Warnings']}
                 rows={state.rows.slice(0, 1000).map((r) => [
                   <a href="#" onClick={(e) => { e.preventDefault(); goSeed(r.seed); }}><code>{r.seed}</code></a>,
-                  r.name, humanize(r.planet_type), humanize(r.political_structure), r.country_count, r.npc_count, r.tech_level,
+                  r.name, humanize(r.planet_type), humanize(r.political_structure), r.country_count, r.npc_count, humanize(r.tech_level),
                   r.errors ? <span className="chip att-war">{r.errors}</span> : 0, r.warnings,
                 ])}
               />

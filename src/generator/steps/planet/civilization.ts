@@ -4,18 +4,16 @@ import {
 } from '../../content';
 import type { Rng } from '../../rng';
 import type { PlanetBundle } from '../../types/entities';
-import { POLITICAL_STRUCTURES, STABILITY_LEVELS, WEALTH_LEVELS } from '../../types/enums';
+import { POLITICAL_STRUCTURES, STABILITY_LEVELS, TECH_LEVELS, WEALTH_LEVELS } from '../../types/enums';
 import { biased, clamp, roundSig, scaleAt } from '../util';
+import { techIndex } from '../../rules/tech';
 
 export function rollTech(bundle: PlanetBundle, rng: Rng): void {
   const p = bundle.planet;
-  const minTech = PLANET_TYPE_TABLE[p.planet_type].minTech ?? 0;
-  const weights = TECH_WEIGHTS_BY_ORIGIN[p.settlement_origin].map((w, i) => ({ value: i, weight: i >= minTech ? w : 0 }));
+  const minTech = PLANET_TYPE_TABLE[p.planet_type].minTech ?? 'primitive';
+  const byOrigin = TECH_WEIGHTS_BY_ORIGIN[p.settlement_origin];
+  const weights = TECH_LEVELS.map((t) => ({ value: t, weight: techIndex(t) >= techIndex(minTech) ? byOrigin[t] : 0 }));
   p.tech_level = weights.some((w) => w.weight > 0) ? rng.weighted(weights) : minTech;
-}
-
-function techBand(tech: number): 0 | 1 | 2 {
-  return tech <= 3 ? 0 : tech <= 6 ? 1 : 2;
 }
 
 /** Population, political structure and stability. */
@@ -32,7 +30,7 @@ export function rollSociety(bundle: PlanetBundle, rng: Rng): void {
     ? landBiomes.reduce((a, b) => a + b.share * BIOME_TABLE[b.biome].habitability, 0) / landShare
     : 0.05;
   const interior = p.planet_type === 'hollow' ? 2 : 1;
-  const seaLiving = p.tech_level >= 6 ? (1 - landShare) * 0.05 : 0;
+  const seaLiving = p.tech_level === 'space_faring' ? (1 - landShare) * 0.05 : 0;
   const originFactor = p.settlement_origin === 'colonial'
     ? popRng.float(0.01, 0.35)
     : p.settlement_origin === 'lost_colony' ? popRng.float(0.01, 0.2) : 1;
@@ -49,9 +47,8 @@ export function rollSociety(bundle: PlanetBundle, rng: Rng): void {
 
   // Political structure: tech sets the baseline; small populations rarely fragment.
   const polRng = rng.fork('politics');
-  const band = techBand(p.tech_level);
   const structure = polRng.weightedBy(POLITICAL_STRUCTURES, (s) => {
-    let w = POLITICAL_STRUCTURE_TABLE[s].weightByTech[band];
+    let w = POLITICAL_STRUCTURE_TABLE[s].weightByTech[p.tech_level];
     if (p.population < 200_000 && s === 'fragmented') w = 0;
     if (p.population < 200_000 && s === 'federation') w *= 0.3;
     if (p.population < 2_000_000 && s === 'unified') w *= 2;
@@ -72,6 +69,6 @@ export function rollSociety(bundle: PlanetBundle, rng: Rng): void {
 export function rollEconomy(bundle: PlanetBundle, rng: Rng): void {
   const p = bundle.planet;
   const wRng = rng.fork('wealth');
-  const wealthScore = p.tech_level * 0.35 + STABILITY_LEVELS.indexOf(p.stability) * 0.25 - 1.6 + wRng.normal(0, 0.7);
+  const wealthScore = 0.7 + techIndex(p.tech_level) * 1.05 + STABILITY_LEVELS.indexOf(p.stability) * 0.25 - 1.6 + wRng.normal(0, 0.7);
   p.wealth_level = scaleAt(WEALTH_LEVELS, clamp(wealthScore, 0, WEALTH_LEVELS.length - 1));
 }

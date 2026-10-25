@@ -7,10 +7,6 @@
       "type": "object",
       "properties": {
         "$schema": { "type": "string" },
-        "spaceflightTech": {
-          "type": "number",
-          "description": "Tech level at which a people can travel between worlds (6 = early spaceflight)."
-        },
         "countryCount": {
           "type": "object",
           "properties": {
@@ -71,8 +67,14 @@
               "description": "Points of interest by settlement size (1..5)."
             },
             "urbanFraction": {
-              "type": "array",
-              "items": { "type": "number" },
+              "type": "object",
+              "properties": {
+                "primitive": { "type": "number" },
+                "civilized": { "type": "number" },
+                "space_faring": { "type": "number" }
+              },
+              "required": ["primitive", "civilized", "space_faring"],
+              "additionalProperties": false,
               "description": "Fraction of a country's population living in its notable settlements, by tech level."
             },
             "keyEvents": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
@@ -192,8 +194,8 @@
         }
       },
       "required": [
-        "spaceflightTech", "countryCount", "planet", "country", "settlement", "leaders", "notables", "places",
-        "relationships", "nativeSapientsChance"
+        "countryCount", "planet", "country", "settlement", "leaders", "notables", "places", "relationships",
+        "nativeSapientsChance"
       ],
       "additionalProperties": false,
       "description": "Generator tuning: counts and probabilities, loaded from content/config.json. Content (what values exist and how common they are) lives in the other content files; this controls how much of it each planet gets."

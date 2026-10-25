@@ -284,8 +284,8 @@
     "Constraints": {
       "type": "object",
       "properties": {
-        "minTech": { "type": "number" },
-        "maxTech": { "type": "number" },
+        "minTech": { "$ref": "#/definitions/TechLevel" },
+        "maxTech": { "$ref": "#/definitions/TechLevel" },
         "planetTypes": {
           "type": "array",
           "items": { "$ref": "#/definitions/PlanetType" },
@@ -333,6 +333,7 @@
       "additionalProperties": false,
       "description": "Tags that restrict where a content entry may be used. Every field is optional, and a field only applies when the generator supplies the matching context value. Generators filter pools with `meets()`."
     },
+    "TechLevel": { "type": "string", "enum": ["primitive", "civilized", "space_faring"] },
     "PlanetType": {
       "type": "string",
       "enum": [
@@ -397,8 +398,12 @@
     },
     "LinkTypeDef": {
       "type": "object",
-      "properties": { "weight": { "type": "number" }, "minTech": { "type": "number" }, "maxTech": { "type": "number" } },
-      "required": ["weight", "minTech", "maxTech"],
+      "properties": {
+        "weight": { "type": "number" },
+        "minTech": { "$ref": "#/definitions/TechLevel" },
+        "maxTech": { "$ref": "#/definitions/TechLevel" }
+      },
+      "required": ["weight"],
       "additionalProperties": false
     },
     "WeightedDef": {

@@ -42,7 +42,7 @@
     },
     "corporation": {
       "weight": 1,
-      "constraints": { "minTech": 4 },
+      "constraints": { "minTech": "civilized" },
       "scopes": { "settlement": 1, "country": 3, "planet": 4 },
       "visibility": { "public": 9, "discreet": 1 },
       "legality": { "official": 8, "tolerated": 2 },
@@ -166,7 +166,7 @@
     },
     "political_party": {
       "weight": 1,
-      "constraints": { "minTech": 3 },
+      "constraints": {},
       "scopes": { "settlement": 0.5, "country": 3, "planet": 1 },
       "visibility": { "public": 10 },
       "legality": { "official": 6, "tolerated": 3, "outlawed": 0.5 },
@@ -298,7 +298,7 @@
     },
     "hacker_collective": {
       "weight": 1,
-      "constraints": { "minTech": 6 },
+      "constraints": { "minTech": "civilized" },
       "scopes": { "settlement": 0.5, "country": 1, "planet": 1 },
       "visibility": { "secret": 6, "discreet": 3 },
       "legality": { "outlawed": 5, "tolerated": 4 },

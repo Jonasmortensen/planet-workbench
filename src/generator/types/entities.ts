@@ -189,7 +189,7 @@ export interface Planet {
 
   // Civilization
   population: number;
-  tech_level: number;
+  tech_level: E.TechLevel;
   political_structure: E.PoliticalStructure;
   world_government: WorldGovernment | null;
   country_count: number;
@@ -241,7 +241,7 @@ export interface Country {
   freedom_level: E.FreedomLevel;
 
   wealth_level: E.WealthLevel;
-  tech_level: number;
+  tech_level: E.TechLevel;
   primary_industries: E.Industry[];
   exports: E.TradeGood[];
   imports: E.TradeGood[];

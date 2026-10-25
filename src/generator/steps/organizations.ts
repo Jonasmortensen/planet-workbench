@@ -9,7 +9,7 @@ import {
   EVENT_OUTCOMES, GOAL_TYPES, HISTORICAL_EVENT_TYPES, INFLUENCE_LEVELS, LAW_LEVELS, LEGALITY_LEVELS, MOTIVE_REASONS,
   ORG_ACTIVITIES, ORG_RESOURCES, ORG_SIZES, ORG_STRUCTURES, ORG_TYPES, RECRUITMENT_METHODS, VISIBILITY_LEVELS,
   WEALTH_LEVELS,
-  type GoalType, type Legality, type MotiveReason, type OrgType, type ScopeLevel, type StateRole, type Visibility,
+  type GoalType, type Legality, type TechLevel, type MotiveReason, type OrgType, type ScopeLevel, type StateRole, type Visibility,
 } from '../types/enums';
 import { PLANET_ID, makeId } from '../types/ids';
 import { bundleContext } from './context';
@@ -73,7 +73,7 @@ export function generateOrganizationsStep(bundle: PlanetBundle, rng: Rng): void 
     return r.weighted(pool);
   };
 
-  const typeFor = (r: Rng, scope: ScopeLevel, techLevel: number, extra: (t: OrgType) => number = () => 1): OrgType =>
+  const typeFor = (r: Rng, scope: ScopeLevel, techLevel: TechLevel, extra: (t: OrgType) => number = () => 1): OrgType =>
     r.weightedBy(ORG_TYPES, (t) => {
       const def = ORG_TYPE_TABLE[t];
       if (!meets(def.constraints, { ...ctx, techLevel })) return 0;

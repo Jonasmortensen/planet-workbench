@@ -8,6 +8,7 @@ import { checkLeadership, checkLeadershipFit, checkNpcLinks, checkOrgSymmetry, c
 import { collectRefs, eventIndex } from './refs';
 import { checkPlaces, checkTreasures } from './places';
 import { checkMotives, checkProse } from './story';
+import { TECH_LEVELS } from '../types/enums';
 
 export { collectRefs, eventIndex } from './refs';
 export type { RefSite } from './refs';
@@ -114,8 +115,8 @@ const checkPlanetStructure: Check = (bundle) => {
   if (needsGov !== (p.world_government !== null)) {
     issues.push(error('planet.world_government', p.id, 'world_government must exist only for unified or federation worlds'));
   }
-  if (p.tech_level < 0 || p.tech_level > 10 || !Number.isInteger(p.tech_level)) {
-    issues.push(error('planet.tech_level', p.id, `tech_level ${p.tech_level} must be an integer 0-10`));
+  if (!TECH_LEVELS.includes(p.tech_level)) {
+    issues.push(error('planet.tech_level', p.id, `tech_level ${p.tech_level} must be one of ${TECH_LEVELS.join(', ')}`));
   }
   if (p.native_sapients !== (p.native_species_id !== null)) {
     issues.push(error('planet.natives', p.id, 'native_sapients and native_species_id disagree'));

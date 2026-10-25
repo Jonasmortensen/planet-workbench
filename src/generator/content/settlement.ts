@@ -1,5 +1,5 @@
 import type {
-  Biome, DefenseType, GoverningBody, Industry, LinkType, Mood, SettlementType, Terrain,
+  Biome, DefenseType, GoverningBody, Industry, LinkType, Mood, SettlementType, TechLevel, Terrain,
 } from '../types/enums';
 import type { WeightedDef } from './constraints';
 import type { NamePattern } from './naming/patterns';
@@ -64,8 +64,8 @@ export interface GoverningBodyDef {
 
 export interface LinkTypeDef {
   weight: number;
-  minTech: number;
-  maxTech: number;
+  minTech?: TechLevel;
+  maxTech?: TechLevel;
 }
 
 

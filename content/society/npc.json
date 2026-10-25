@@ -105,7 +105,7 @@
       "clothing": { "practical_workwear": 3, "lab_coat": 1, "environment_suit": 1 },
       "roles": { "artisan": 3, "ally": 2, "quest_giver": 1 },
       "pois": ["workshop", "shipyard", "laboratory", "mine"],
-      "constraints": { "minTech": 3 }
+      "constraints": {}
     },
     "pilot": {
       "weight": 2,
@@ -114,7 +114,7 @@
       "clothing": { "travel_leathers": 3, "sleek_synthetics": 2 },
       "roles": { "ally": 3, "smuggler": 2, "wanderer": 2 },
       "pois": ["spaceport", "docks"],
-      "constraints": { "minTech": 5 }
+      "constraints": { "minTech": "civilized" }
     },
     "smuggler": {
       "weight": 2,
@@ -230,7 +230,7 @@
       "clothing": { "practical_workwear": 5 },
       "roles": { "artisan": 3, "ally": 3 },
       "pois": ["workshop", "shipyard", "spaceport", "salvage_yard"],
-      "constraints": { "minTech": 4 }
+      "constraints": { "minTech": "civilized" }
     },
     "archivist": {
       "weight": 1,
@@ -459,7 +459,7 @@
     "always_eating": { "weight": 2 },
     "tells_tall_tales": { "weight": 2.5 },
     "mispronounces_names": { "weight": 1.5 },
-    "distrusts_machines": { "weight": 1.5, "constraints": { "minTech": 3 } },
+    "distrusts_machines": { "weight": 1.5, "constraints": {} },
     "overdressed": { "weight": 1.5 },
     "whispers": { "weight": 1.5 },
     "quotes_scripture": { "weight": 2 },
@@ -480,7 +480,7 @@
     "graceful": { "weight": 2.5 },
     "hunched": { "weight": 1.5 },
     "ornate_markings": { "weight": 2 },
-    "cybernetic_limb": { "weight": 1.5, "constraints": { "minTech": 6 } },
+    "cybernetic_limb": { "weight": 1.5, "constraints": { "minTech": "civilized" } },
     "missing_eye": { "weight": 1 },
     "luminous_patterns": { "weight": 1 },
     "braided_crest": { "weight": 1.5 },
@@ -505,7 +505,7 @@
     "missing_finger": { "weight": 1.5 },
     "heterochromia": { "weight": 1.5 },
     "burn_marks": { "weight": 1.5 },
-    "prosthetic": { "weight": 1.5, "constraints": { "minTech": 3 } },
+    "prosthetic": { "weight": 1.5, "constraints": {} },
     "birthmark": { "weight": 2 },
     "ritual_piercings": { "weight": 2 },
     "gold_tooth": { "weight": 1.5 },
@@ -513,22 +513,22 @@
     "unusual_voice": { "weight": 2 },
     "silvered_hair": { "weight": 1.5 },
     "old_wound": { "weight": 2 },
-    "glowing_implant": { "weight": 1, "constraints": { "minTech": 7 } }
+    "glowing_implant": { "weight": 1, "constraints": { "minTech": "space_faring" } }
   },
   "clothing_constraints": {
-    "lab_coat": { "weight": 1, "constraints": { "minTech": 5 } },
-    "sleek_synthetics": { "weight": 1, "constraints": { "minTech": 6 } },
-    "environment_suit": { "weight": 1, "constraints": { "minTech": 5 } },
-    "armor_plating": { "weight": 1, "constraints": { "minTech": 2 } }
+    "lab_coat": { "weight": 1, "constraints": { "minTech": "civilized" } },
+    "sleek_synthetics": { "weight": 1, "constraints": { "minTech": "civilized" } },
+    "environment_suit": { "weight": 1, "constraints": { "minTech": "civilized" } },
+    "armor_plating": { "weight": 1, "constraints": {} }
   },
   "skill_constraints": {
-    "hacking": { "weight": 1, "constraints": { "minTech": 6 } },
-    "piloting": { "weight": 1, "constraints": { "minTech": 4 } },
-    "marksmanship": { "weight": 1, "constraints": { "minTech": 2 } },
-    "engineering": { "weight": 1, "constraints": { "minTech": 3 } },
+    "hacking": { "weight": 1, "constraints": { "minTech": "civilized" } },
+    "piloting": { "weight": 1, "constraints": { "minTech": "civilized" } },
+    "marksmanship": { "weight": 1, "constraints": {} },
+    "engineering": { "weight": 1, "constraints": {} },
     "psionics": { "weight": 1 },
-    "xenobiology": { "weight": 1, "constraints": { "minTech": 5 } },
-    "chemistry": { "weight": 1, "constraints": { "minTech": 2 } }
+    "xenobiology": { "weight": 1, "constraints": { "minTech": "civilized" } },
+    "chemistry": { "weight": 1, "constraints": {} }
   },
   "clothing_by_rank": {
     "outcast": { "patched_rags": 5, "hooded_cloak": 2 },

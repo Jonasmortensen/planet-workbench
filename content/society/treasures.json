@@ -20,36 +20,38 @@
     "Oathbound", "Moonlit", "Sorrowing", "Bright", "Forgotten", "Twin", "Hungering", "Veiled", "First"
   ],
   "treasure_nouns": {
-    "weapon": [
-      ["Blade", "Spear", "Bow", "Axe", "Warhammer", "Glaive", "Sling"],
-      ["Saber", "Musket", "Rapier", "Carbine", "Repeater", "Cutlass"],
-      ["Coilgun", "Monoblade", "Arc Lance", "Rail Rifle", "Plasma Pistol", "Singing Blade"]
-    ],
-    "armor": [
-      ["Hauberk", "Aegis", "Helm", "Shield", "Scale Coat"],
-      ["Cuirass", "Breastplate", "Plate Harness", "Gas Mask"],
-      ["Exoshell", "Aegis Suit", "Field Harness", "Ghost Weave", "Hardsuit"]
-    ],
-    "artifact": [
-      ["Orb", "Lens", "Idol", "Prism", "Cipher Stone", "Mask", "Sigil Stone"],
-      ["Orb", "Engine", "Lens", "Idol", "Prism", "Lattice"],
-      ["Engine", "Lattice", "Seed", "Prism", "Heartstone", "Gate Shard"]
-    ],
-    "technology": [
-      ["Astrolabe", "Water Clock", "Loom", "Lodestone Compass", "Fire Recipe"],
-      ["Difference Engine", "Prototype Engine", "Wireless Set", "Calculating Machine", "Armored Vehicle"],
-      ["Prototype Drive", "Neural Lattice", "Quantum Lock", "Fabricator Core", "AI Kernel", "Stealth Skiff"]
-    ],
-    "wealth": [
-      ["Hoard", "Strongbox", "Treasury", "Coffer", "Crown Jewels"],
-      ["Strongbox", "Bearer Bonds", "Vault", "Gold Reserve", "Jewel Case"],
-      ["Credit Vault", "Bearer Shares", "Data-Locked Fortune", "Reserve", "Jewel Case"]
-    ],
-    "relic": [
-      ["Reliquary", "Bones", "Chalice", "Crown", "Shroud", "Icon", "Censer"],
-      ["Reliquary", "Bones", "Chalice", "Shroud", "Icon", "Codex"],
-      ["Reliquary", "Bones", "Icon", "Shroud", "Memory Crystal", "Codex"]
-    ]
+    "weapon": {
+      "primitive": ["Blade", "Spear", "Bow", "Axe", "Warhammer", "Glaive", "Sling"],
+      "civilized": ["Saber", "Musket", "Rapier", "Carbine", "Repeater", "Cutlass"],
+      "space_faring": ["Coilgun", "Monoblade", "Arc Lance", "Rail Rifle", "Plasma Pistol", "Singing Blade"]
+    },
+    "armor": {
+      "primitive": ["Hauberk", "Aegis", "Helm", "Shield", "Scale Coat"],
+      "civilized": ["Cuirass", "Breastplate", "Plate Harness", "Gas Mask"],
+      "space_faring": ["Exoshell", "Aegis Suit", "Field Harness", "Ghost Weave", "Hardsuit"]
+    },
+    "artifact": {
+      "primitive": ["Orb", "Lens", "Idol", "Prism", "Cipher Stone", "Mask", "Sigil Stone"],
+      "civilized": ["Orb", "Engine", "Lens", "Idol", "Prism", "Lattice"],
+      "space_faring": ["Engine", "Lattice", "Seed", "Prism", "Heartstone", "Gate Shard"]
+    },
+    "technology": {
+      "primitive": ["Astrolabe", "Water Clock", "Loom", "Lodestone Compass", "Fire Recipe"],
+      "civilized": ["Difference Engine", "Prototype Engine", "Wireless Set", "Calculating Machine", "Armored Vehicle"],
+      "space_faring": [
+        "Prototype Drive", "Neural Lattice", "Quantum Lock", "Fabricator Core", "AI Kernel", "Stealth Skiff"
+      ]
+    },
+    "wealth": {
+      "primitive": ["Hoard", "Strongbox", "Treasury", "Coffer", "Crown Jewels"],
+      "civilized": ["Strongbox", "Bearer Bonds", "Vault", "Gold Reserve", "Jewel Case"],
+      "space_faring": ["Credit Vault", "Bearer Shares", "Data-Locked Fortune", "Reserve", "Jewel Case"]
+    },
+    "relic": {
+      "primitive": ["Reliquary", "Bones", "Chalice", "Crown", "Shroud", "Icon", "Censer"],
+      "civilized": ["Reliquary", "Bones", "Chalice", "Shroud", "Icon", "Codex"],
+      "space_faring": ["Reliquary", "Bones", "Icon", "Shroud", "Memory Crystal", "Codex"]
+    }
   },
   "physical_name_patterns": [
     { "pattern": "the {epithet} {noun}", "weight": 4 },

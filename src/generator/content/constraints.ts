@@ -1,6 +1,7 @@
 import type {
-  AtmospherePressure, Biome, Biosphere, BodyPlan, GovernmentType, PlanetType, SettlementOrigin, SizeClass,
+  AtmospherePressure, Biome, Biosphere, BodyPlan, GovernmentType, PlanetType, SettlementOrigin, SizeClass, TechLevel,
 } from '../types/enums';
+import { TECH_LEVELS } from '../types/enums';
 
 /**
  * Tags that restrict where a content entry may be used. Every field is
@@ -8,8 +9,8 @@ import type {
  * context value. Generators filter pools with `meets()`.
  */
 export interface Constraints {
-  minTech?: number;
-  maxTech?: number;
+  minTech?: TechLevel;
+  maxTech?: TechLevel;
   /** Entry is allowed only on these planet types. */
   planetTypes?: PlanetType[];
   /** Entry is never used on these planet types. */
@@ -37,7 +38,7 @@ export interface Constraints {
 }
 
 export interface ConstraintContext {
-  techLevel?: number;
+  techLevel?: TechLevel;
   planetType?: PlanetType;
   biomes?: readonly Biome[];
   hasAtmosphere?: boolean;
@@ -56,12 +57,15 @@ export interface ConstraintContext {
 
 const SIZE_ORDER: SizeClass[] = ['tiny', 'small', 'medium', 'large', 'huge'];
 
+/** Whether a tech level lies within optional inclusive bounds. */
+export function techWithin(tech: TechLevel, min?: TechLevel, max?: TechLevel): boolean {
+  const i = TECH_LEVELS.indexOf(tech);
+  return (min === undefined || i >= TECH_LEVELS.indexOf(min)) && (max === undefined || i <= TECH_LEVELS.indexOf(max));
+}
+
 export function meets(c: Constraints | undefined, ctx: ConstraintContext): boolean {
   if (!c) return true;
-  if (ctx.techLevel !== undefined) {
-    if (c.minTech !== undefined && ctx.techLevel < c.minTech) return false;
-    if (c.maxTech !== undefined && ctx.techLevel > c.maxTech) return false;
-  }
+  if (ctx.techLevel !== undefined && !techWithin(ctx.techLevel, c.minTech, c.maxTech)) return false;
   if (ctx.planetType !== undefined) {
     if (c.planetTypes && !c.planetTypes.includes(ctx.planetType)) return false;
     if (c.excludePlanetTypes && c.excludePlanetTypes.includes(ctx.planetType)) return false;

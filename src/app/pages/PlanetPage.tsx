@@ -1,6 +1,5 @@
-import { TECH_LEVEL_LABELS } from '../../generator/content';
 import {
-  ATMOSPHERE_PRESSURES, SEASONALITY_LEVELS, SIZE_CLASSES, STABILITY_LEVELS, WEALTH_LEVELS,
+  ATMOSPHERE_PRESSURES, SEASONALITY_LEVELS, SIZE_CLASSES, STABILITY_LEVELS, TECH_LEVELS, WEALTH_LEVELS,
 } from '../../generator';
 import { Enum, Field, RawJson, Scale, Section, ShareBar, Table } from '../components/Fields';
 import { Ref, RefList } from '../components/Ref';
@@ -79,7 +78,7 @@ export function PlanetPage() {
 
       <Section title="Civilization">
         <Field label="Population">{formatPopulation(p.population)} <span className="muted">({p.population.toLocaleString()})</span></Field>
-        <Field label="Tech level">{p.tech_level} <span className="muted">· {TECH_LEVEL_LABELS[p.tech_level]}</span></Field>
+        <Field label="Tech level"><Scale value={p.tech_level} scale={TECH_LEVELS} /></Field>
         <Field label="Political structure"><Enum value={p.political_structure} /></Field>
         <Field label="Country count">{p.country_count}</Field>
         <Field label="World government">
@@ -102,7 +101,7 @@ export function PlanetPage() {
             c.capital_settlement_id ? <Ref id={c.capital_settlement_id} /> : '-',
             formatPopulation(c.population),
             <ShareBar share={c.area_share} />,
-            <Enum value={c.stability} />, c.tech_level,
+            <Enum value={c.stability} />, <Enum value={c.tech_level} />,
           ])}
         />
       </Section>

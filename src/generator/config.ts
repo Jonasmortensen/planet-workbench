@@ -1,5 +1,5 @@
 import { contentFile } from './content/store';
-import type { PoliticalStructure } from './types/enums';
+import type { PoliticalStructure, TechLevel } from './types/enums';
 
 /**
  * Generator tuning: counts and probabilities, loaded from content/config.json.
@@ -7,9 +7,6 @@ import type { PoliticalStructure } from './types/enums';
  * content files; this controls how much of it each planet gets.
  */
 export interface GeneratorConfig {
-  /** Tech level at which a people can travel between worlds (6 = early spaceflight). */
-  spaceflightTech: number;
-
   /** Country count range per political structure. */
   countryCount: Record<PoliticalStructure, [number, number]>;
 
@@ -42,7 +39,7 @@ export interface GeneratorConfig {
     /** Points of interest by settlement size (1..5). */
     pois: Record<number, [number, number]>;
     /** Fraction of a country's population living in its notable settlements, by tech level. */
-    urbanFraction: number[];
+    urbanFraction: Record<TechLevel, number>;
     keyEvents: [number, number];
   };
 

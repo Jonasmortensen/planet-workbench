@@ -58,7 +58,7 @@
       "weight": 3,
       "minSize": 2,
       "significance": 2,
-      "constraints": { "minTech": 6 },
+      "constraints": { "minTech": "civilized" },
       "treasures": { "technology": 3, "map": 3, "resource": 2, "access": 2 },
       "namePatterns": [
         { "pattern": "{root} Starport", "weight": 3 },
@@ -121,7 +121,7 @@
       "weight": 1.5,
       "minSize": 2,
       "significance": 1,
-      "constraints": { "minTech": 5 },
+      "constraints": { "minTech": "civilized" },
       "treasures": { "technology": 5, "knowledge": 2, "resource": 1 },
       "namePatterns": [
         { "pattern": "the {root} Laboratory", "weight": 2 },
@@ -206,7 +206,7 @@
       "weight": 1,
       "minSize": 2,
       "significance": 1,
-      "constraints": { "minTech": 2 },
+      "constraints": {},
       "treasures": { "map": 4, "knowledge": 3, "technology": 1 },
       "wild": {
         "weight": 0.7,
@@ -225,7 +225,7 @@
       "weight": 1,
       "minSize": 3,
       "significance": 1,
-      "constraints": { "minTech": 4 },
+      "constraints": { "minTech": "civilized" },
       "treasures": { "artifact": 4, "relic": 2, "weapon": 1, "armor": 1, "map": 1 },
       "namePatterns": [
         { "pattern": "the {root} Collection", "weight": 2 },
@@ -289,7 +289,7 @@
       "weight": 1.5,
       "minSize": 2,
       "significance": 1,
-      "constraints": { "minTech": 2 },
+      "constraints": {},
       "treasures": { "technology": 4, "resource": 2, "map": 1 },
       "namePatterns": [
         { "pattern": "{root} Yards", "weight": 2 },

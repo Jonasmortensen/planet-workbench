@@ -34,80 +34,128 @@
           "type": "object",
           "properties": {
             "wealth": {
-              "type": "array",
-              "items": { "type": "array", "items": { "type": "string" } },
-              "minItems": 3,
-              "maxItems": 3
+              "type": "object",
+              "properties": {
+                "primitive": { "type": "array", "items": { "type": "string" } },
+                "civilized": { "type": "array", "items": { "type": "string" } },
+                "space_faring": { "type": "array", "items": { "type": "string" } }
+              },
+              "required": ["primitive", "civilized", "space_faring"],
+              "additionalProperties": false
             },
             "knowledge": {
-              "type": "array",
-              "items": { "type": "array", "items": { "type": "string" } },
-              "minItems": 3,
-              "maxItems": 3
+              "type": "object",
+              "properties": {
+                "primitive": { "type": "array", "items": { "type": "string" } },
+                "civilized": { "type": "array", "items": { "type": "string" } },
+                "space_faring": { "type": "array", "items": { "type": "string" } }
+              },
+              "required": ["primitive", "civilized", "space_faring"],
+              "additionalProperties": false
             },
             "weapon": {
-              "type": "array",
-              "items": { "type": "array", "items": { "type": "string" } },
-              "minItems": 3,
-              "maxItems": 3
+              "type": "object",
+              "properties": {
+                "primitive": { "type": "array", "items": { "type": "string" } },
+                "civilized": { "type": "array", "items": { "type": "string" } },
+                "space_faring": { "type": "array", "items": { "type": "string" } }
+              },
+              "required": ["primitive", "civilized", "space_faring"],
+              "additionalProperties": false
             },
             "armor": {
-              "type": "array",
-              "items": { "type": "array", "items": { "type": "string" } },
-              "minItems": 3,
-              "maxItems": 3
+              "type": "object",
+              "properties": {
+                "primitive": { "type": "array", "items": { "type": "string" } },
+                "civilized": { "type": "array", "items": { "type": "string" } },
+                "space_faring": { "type": "array", "items": { "type": "string" } }
+              },
+              "required": ["primitive", "civilized", "space_faring"],
+              "additionalProperties": false
             },
             "artifact": {
-              "type": "array",
-              "items": { "type": "array", "items": { "type": "string" } },
-              "minItems": 3,
-              "maxItems": 3
+              "type": "object",
+              "properties": {
+                "primitive": { "type": "array", "items": { "type": "string" } },
+                "civilized": { "type": "array", "items": { "type": "string" } },
+                "space_faring": { "type": "array", "items": { "type": "string" } }
+              },
+              "required": ["primitive", "civilized", "space_faring"],
+              "additionalProperties": false
             },
             "technology": {
-              "type": "array",
-              "items": { "type": "array", "items": { "type": "string" } },
-              "minItems": 3,
-              "maxItems": 3
+              "type": "object",
+              "properties": {
+                "primitive": { "type": "array", "items": { "type": "string" } },
+                "civilized": { "type": "array", "items": { "type": "string" } },
+                "space_faring": { "type": "array", "items": { "type": "string" } }
+              },
+              "required": ["primitive", "civilized", "space_faring"],
+              "additionalProperties": false
             },
             "resource": {
-              "type": "array",
-              "items": { "type": "array", "items": { "type": "string" } },
-              "minItems": 3,
-              "maxItems": 3
+              "type": "object",
+              "properties": {
+                "primitive": { "type": "array", "items": { "type": "string" } },
+                "civilized": { "type": "array", "items": { "type": "string" } },
+                "space_faring": { "type": "array", "items": { "type": "string" } }
+              },
+              "required": ["primitive", "civilized", "space_faring"],
+              "additionalProperties": false
             },
             "relic": {
-              "type": "array",
-              "items": { "type": "array", "items": { "type": "string" } },
-              "minItems": 3,
-              "maxItems": 3
+              "type": "object",
+              "properties": {
+                "primitive": { "type": "array", "items": { "type": "string" } },
+                "civilized": { "type": "array", "items": { "type": "string" } },
+                "space_faring": { "type": "array", "items": { "type": "string" } }
+              },
+              "required": ["primitive", "civilized", "space_faring"],
+              "additionalProperties": false
             },
             "intel": {
-              "type": "array",
-              "items": { "type": "array", "items": { "type": "string" } },
-              "minItems": 3,
-              "maxItems": 3
+              "type": "object",
+              "properties": {
+                "primitive": { "type": "array", "items": { "type": "string" } },
+                "civilized": { "type": "array", "items": { "type": "string" } },
+                "space_faring": { "type": "array", "items": { "type": "string" } }
+              },
+              "required": ["primitive", "civilized", "space_faring"],
+              "additionalProperties": false
             },
             "leverage": {
-              "type": "array",
-              "items": { "type": "array", "items": { "type": "string" } },
-              "minItems": 3,
-              "maxItems": 3
+              "type": "object",
+              "properties": {
+                "primitive": { "type": "array", "items": { "type": "string" } },
+                "civilized": { "type": "array", "items": { "type": "string" } },
+                "space_faring": { "type": "array", "items": { "type": "string" } }
+              },
+              "required": ["primitive", "civilized", "space_faring"],
+              "additionalProperties": false
             },
             "access": {
-              "type": "array",
-              "items": { "type": "array", "items": { "type": "string" } },
-              "minItems": 3,
-              "maxItems": 3
+              "type": "object",
+              "properties": {
+                "primitive": { "type": "array", "items": { "type": "string" } },
+                "civilized": { "type": "array", "items": { "type": "string" } },
+                "space_faring": { "type": "array", "items": { "type": "string" } }
+              },
+              "required": ["primitive", "civilized", "space_faring"],
+              "additionalProperties": false
             },
             "map": {
-              "type": "array",
-              "items": { "type": "array", "items": { "type": "string" } },
-              "minItems": 3,
-              "maxItems": 3
+              "type": "object",
+              "properties": {
+                "primitive": { "type": "array", "items": { "type": "string" } },
+                "civilized": { "type": "array", "items": { "type": "string" } },
+                "space_faring": { "type": "array", "items": { "type": "string" } }
+              },
+              "required": ["primitive", "civilized", "space_faring"],
+              "additionalProperties": false
             }
           },
           "additionalProperties": false,
-          "description": "Physical nouns per category, by tech band: [low (0-3), mid (4-6), high (7+)]."
+          "description": "Physical nouns per category, by tech level."
         },
         "physical_name_patterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
         "wealth_name_patterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },

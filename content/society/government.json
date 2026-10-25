@@ -3,7 +3,7 @@
   "government_table": {
     "absolute_monarchy": {
       "weight": 5,
-      "constraints": { "maxTech": 8 },
+      "constraints": {},
       "structures": { "unified": 1.5, "rival_powers": 1.5, "anarchic": 0.2, "federation": 0.4 },
       "rulerTitles": ["Sovereign", "Monarch", "High Throne", "Crowned One"],
       "stateNouns": ["Kingdom", "Realm", "Crown"],
@@ -16,7 +16,7 @@
     },
     "constitutional_monarchy": {
       "weight": 4,
-      "constraints": { "minTech": 3 },
+      "constraints": {},
       "structures": { "federation": 1.5, "unified": 1.2, "anarchic": 0 },
       "rulerTitles": ["Monarch", "Sovereign", "Crowned Regent"],
       "stateNouns": ["Kingdom", "Commonwealth", "Crown"],
@@ -53,7 +53,7 @@
     },
     "republic": {
       "weight": 6,
-      "constraints": { "minTech": 2 },
+      "constraints": {},
       "structures": { "federation": 2, "unified": 1.2, "anarchic": 0.2 },
       "rulerTitles": ["First Consul", "President", "Chancellor"],
       "stateNouns": ["Republic"],
@@ -66,7 +66,7 @@
     },
     "democracy": {
       "weight": 5,
-      "constraints": { "minTech": 4 },
+      "constraints": { "minTech": "civilized" },
       "structures": { "federation": 2, "unified": 1.3, "anarchic": 0.1 },
       "rulerTitles": ["Prime Minister", "President", "First Speaker"],
       "stateNouns": ["Commonwealth", "Democratic Union", "Republic"],
@@ -79,7 +79,7 @@
     },
     "direct_democracy": {
       "weight": 1.5,
-      "constraints": { "minTech": 2 },
+      "constraints": {},
       "structures": { "federation": 1.5, "fragmented": 1.2 },
       "rulerTitles": ["Speaker of the Assembly", "Convenor"],
       "stateNouns": ["Commune", "Assembly"],
@@ -104,7 +104,7 @@
     },
     "plutocracy": {
       "weight": 3,
-      "constraints": { "minTech": 3 },
+      "constraints": {},
       "structures": { "rival_powers": 1.3, "unified": 1.2 },
       "rulerTitles": ["Treasurer-General", "First Banker", "Keeper of the Vault"],
       "stateNouns": ["Exchange", "Trade-State", "Commonwealth"],
@@ -117,7 +117,7 @@
     },
     "corporate_state": {
       "weight": 3,
-      "constraints": { "minTech": 6 },
+      "constraints": { "minTech": "civilized" },
       "structures": { "unified": 1.5, "rival_powers": 1.5 },
       "origins": { "colonial": 2, "lost_colony": 0.3 },
       "rulerTitles": ["Chief Executive", "Chairperson", "Prime Director"],
@@ -155,7 +155,7 @@
     },
     "technocracy": {
       "weight": 2.5,
-      "constraints": { "minTech": 5 },
+      "constraints": { "minTech": "civilized" },
       "structures": { "unified": 1.5, "federation": 1.2 },
       "rulerTitles": ["Chief Engineer", "Prime Architect", "Director of Science"],
       "stateNouns": ["Technate", "Directorate"],
@@ -168,7 +168,7 @@
     },
     "meritocracy": {
       "weight": 2,
-      "constraints": { "minTech": 3 },
+      "constraints": {},
       "structures": {},
       "rulerTitles": ["First Examiner", "Paragon", "High Scholar"],
       "stateNouns": ["Merit-State", "Academy-State", "Commonwealth"],
@@ -181,7 +181,7 @@
     },
     "tribal_confederacy": {
       "weight": 4,
-      "constraints": { "maxTech": 4 },
+      "constraints": { "maxTech": "civilized" },
       "structures": { "fragmented": 1.5, "federation": 1.5, "rival_powers": 1.2 },
       "origins": { "native": 3, "lost_colony": 1.5, "colonial": 0.2 },
       "rulerTitles": ["High Chief", "Elder Speaker", "Warleader"],
@@ -195,7 +195,7 @@
     },
     "clan_council": {
       "weight": 3,
-      "constraints": { "maxTech": 6 },
+      "constraints": { "maxTech": "civilized" },
       "structures": { "fragmented": 1.5, "federation": 1.3, "anarchic": 2 },
       "rulerTitles": ["Clan-Speaker", "First of Clans", "Eldest"],
       "stateNouns": ["Clanholds", "Council of Clans"],
@@ -208,7 +208,7 @@
     },
     "feudal_realm": {
       "weight": 4,
-      "constraints": { "maxTech": 5 },
+      "constraints": { "maxTech": "civilized" },
       "structures": { "fragmented": 2, "rival_powers": 1.5, "unified": 0.5 },
       "rulerTitles": ["Liege Sovereign", "Overlord", "Grand Liege"],
       "stateNouns": ["Realm", "Marches", "Holdings"],
@@ -221,7 +221,7 @@
     },
     "merchant_republic": {
       "weight": 3,
-      "constraints": { "minTech": 2 },
+      "constraints": {},
       "structures": { "federation": 1.5, "rival_powers": 1.2 },
       "rulerTitles": ["First Merchant", "Grand Factor", "Master of Ledgers"],
       "stateNouns": ["Merchant Republic", "Free Port", "League"],
@@ -246,7 +246,7 @@
     },
     "colonial_administration": {
       "weight": 2,
-      "constraints": { "minTech": 5, "origins": ["colonial", "mixed"] },
+      "constraints": { "minTech": "civilized", "origins": ["colonial", "mixed"] },
       "structures": { "federation": 1.2, "rival_powers": 1.2 },
       "rulerTitles": ["Governor-General", "Administrator", "Viceroy"],
       "stateNouns": ["Colony", "Territory", "Mandate"],
@@ -271,7 +271,7 @@
     },
     "anarcho_commune": {
       "weight": 1,
-      "constraints": { "minTech": 2 },
+      "constraints": {},
       "structures": { "anarchic": 4, "fragmented": 1.2, "unified": 0.1 },
       "rulerTitles": ["Facilitator", "Rotating Delegate", "Coordinator"],
       "stateNouns": ["Free Communes", "Commonality"],
@@ -297,7 +297,7 @@
     },
     "ai_administration": {
       "weight": 0.6,
-      "constraints": { "minTech": 8 },
+      "constraints": { "minTech": "space_faring" },
       "structures": { "unified": 2 },
       "rulerTitles": ["Prime Intelligence", "Steward Core", "Administrator Unit"],
       "stateNouns": ["Administrate", "Directorate", "Lattice"],
@@ -335,25 +335,25 @@
   },
   "military_doctrine_table": {
     "fortification": { "weight": 4, "strength": 1 },
-    "standing_army": { "weight": 6, "strength": 1.2, "constraints": { "minTech": 2 } },
+    "standing_army": { "weight": 6, "strength": 1.2, "constraints": {} },
     "citizen_militia": { "weight": 4, "strength": 0.8 },
     "mercenary_reliance": { "weight": 2, "strength": 0.9 },
-    "naval_power": { "weight": 3, "strength": 1.1, "constraints": { "requiresLiquidWater": true, "minTech": 2 } },
-    "air_power": { "weight": 2, "strength": 1.2, "constraints": { "minTech": 5, "requiresAtmosphere": true } },
+    "naval_power": { "weight": 3, "strength": 1.1, "constraints": { "requiresLiquidWater": true } },
+    "air_power": { "weight": 2, "strength": 1.2, "constraints": { "minTech": "civilized", "requiresAtmosphere": true } },
     "guerrilla": { "weight": 3, "strength": 0.7 },
-    "orbital_supremacy": { "weight": 2, "strength": 1.5, "constraints": { "minTech": 7 } },
-    "mechanized": { "weight": 3, "strength": 1.3, "constraints": { "minTech": 4 } },
-    "feudal_levy": { "weight": 3, "strength": 0.8, "constraints": { "maxTech": 4 } },
+    "orbital_supremacy": { "weight": 2, "strength": 1.5, "constraints": { "minTech": "space_faring" } },
+    "mechanized": { "weight": 3, "strength": 1.3, "constraints": { "minTech": "civilized" } },
+    "feudal_levy": { "weight": 3, "strength": 0.8, "constraints": { "maxTech": "civilized" } },
     "elite_warriors": { "weight": 3, "strength": 1 },
-    "drone_swarms": { "weight": 2, "strength": 1.4, "constraints": { "minTech": 7 } },
+    "drone_swarms": { "weight": 2, "strength": 1.4, "constraints": { "minTech": "space_faring" } },
     "psionic_corps": { "weight": 1, "strength": 1.3 },
-    "deterrence": { "weight": 2, "strength": 1.2, "constraints": { "minTech": 6 } },
+    "deterrence": { "weight": 2, "strength": 1.2, "constraints": { "minTech": "civilized" } },
     "expansionist": { "weight": 2, "strength": 1.2 },
     "pacifist": { "weight": 0.8, "strength": 0.4 },
     "beast_cavalry": {
       "weight": 2,
       "strength": 1,
-      "constraints": { "biospheres": ["complex", "lush", "exotic"], "maxTech": 6 }
+      "constraints": { "biospheres": ["complex", "lush", "exotic"], "maxTech": "civilized" }
     }
   }
 }

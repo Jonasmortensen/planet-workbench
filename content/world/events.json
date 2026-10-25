@@ -41,7 +41,7 @@
       "orgCount": [1, 2],
       "orgTypes": ["guild", "corporation", "political_party", "mutual_aid_society"],
       "moods": { "defiant": 3, "tense": 2 },
-      "constraints": { "minTech": 3 },
+      "constraints": {},
       "minSize": 2
     },
     "riot": {
@@ -57,7 +57,7 @@
       "orgCount": [1, 3],
       "orgTypes": ["political_party", "guild", "corporation"],
       "moods": { "bustling": 2, "tense": 1, "hopeful": 2 },
-      "constraints": { "minTech": 2 }
+      "constraints": {}
     },
     "trade_boom": {
       "weight": 2.5,
@@ -165,7 +165,7 @@
       "orgTypes": ["political_party", "rebel_movement", "mutual_aid_society", "guild"],
       "moods": { "defiant": 4, "tense": 2 },
       "instability": 1,
-      "constraints": { "minTech": 2 }
+      "constraints": {}
     }
   },
   "current_event_counts": { "1": [1, 1], "2": [1, 2], "3": [1, 2], "4": [1, 3], "5": [2, 3] }

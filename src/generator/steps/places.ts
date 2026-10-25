@@ -659,15 +659,14 @@ class TreasureMaker {
   private physical(r: Rng, c: TreasureCategory, poi: PointOfInterest): Draft {
     const b = this.b;
     const s = this.home(poi);
-    const tech = b.countries[s.country_id].tech_level;
     // Whatever the precursors left behind is beyond anyone living.
-    const band = poi.type === 'precursor_site' || tech > 6 ? 2 : tech > 3 ? 1 : 0;
+    const tech = poi.type === 'precursor_site' ? 'space_faring' : b.countries[s.country_id].tech_level;
     const ph = b.languages[s.languages[0]].phonology;
     const owner = poi.owner_npc_id ? b.npcs[poi.owner_npc_id] : null;
     const religion = s.religions_or_ideologies[0]?.religion_id ?? null;
     const base = {
       epithet: () => r.pick(TREASURE_EPITHETS), root: () => makeBareName(ph, r, 2),
-      noun: () => r.pick((TREASURE_NOUNS[c] ?? TREASURE_NOUNS.artifact!)[band]),
+      noun: () => r.pick((TREASURE_NOUNS[c] ?? TREASURE_NOUNS.artifact!)[tech]),
     };
     if (c === 'resource') {
       const goods = s.notable_goods;

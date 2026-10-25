@@ -13,7 +13,7 @@ import type {
 import {
   AESTHETICS, CULTURE_VALUES, CUSTOMS, EVENT_OUTCOMES, FREEDOM_LEVELS, GOVERNMENT_TYPES,
   HISTORICAL_EVENT_TYPES, INDUSTRIES, LAW_LEVELS, MILITARY_DOCTRINES, MILITARY_STRENGTHS, RELIGION_KINDS,
-  STABILITY_LEVELS, TRADE_GOODS, WEALTH_LEVELS,
+  STABILITY_LEVELS, TECH_LEVELS, TRADE_GOODS, WEALTH_LEVELS,
   type CultureValue, type HistoricalEventType, type TradeGood,
 } from '../types/enums';
 import { PLANET_ID, makeId } from '../types/ids';
@@ -21,6 +21,7 @@ import { bundleContext } from './context';
 import { gabrielEdges, spreadPoints } from './geometry';
 import { addLanguage, addReligion } from './planet/peoples';
 import { biased, clamp, floorSig, scaleAt, shiftScale } from './util';
+import { techIndex } from '../rules/tech';
 
 /**
  * Pipeline step 2: countries. Territory layout first (centers, shares,
@@ -87,7 +88,9 @@ function buildCountry(bundle: PlanetBundle, rng: Rng, id: string, areaShare: num
   // Tech
   const tRng = rng.fork('tech');
   let tech = p.tech_level;
-  if (!unified && tRng.chance(CONFIG.country.techDeviationChance)) tech = clamp(tech + tRng.pick([-2, -1, -1, 1]), 0, 10);
+  if (!unified && tRng.chance(CONFIG.country.techDeviationChance)) {
+    tech = TECH_LEVELS[clamp(techIndex(tech) + tRng.pick([-1, -1, 1]), 0, TECH_LEVELS.length - 1)];
+  }
 
   const ctx = bundleContext(bundle, { techLevel: tech, biomes: biomes.map((b) => b.biome) });
 
@@ -133,7 +136,7 @@ function buildCountry(bundle: PlanetBundle, rng: Rng, id: string, areaShare: num
     return w;
   }));
   // Strength depends on population, which is allocated later; store a provisional score here.
-  const militaryScore = WEALTH_LEVELS.indexOf(wealth) * 0.3 + tech * 0.15 + mRng.normal(0, 0.6);
+  const militaryScore = WEALTH_LEVELS.indexOf(wealth) * 0.3 + 0.3 + techIndex(tech) * 0.45 + mRng.normal(0, 0.6);
 
   // Culture
   const cRng = rng.fork('culture');
@@ -287,7 +290,7 @@ function allocatePopulation(bundle: PlanetBundle, rng: Rng): void {
   countries.forEach((c, i) => {
     c.population = Math.max(100, floorSig((total * weights[i]) / sum, 3));
     const score = (Math.log10(c.population) - 4) * 0.45
-      + WEALTH_LEVELS.indexOf(c.wealth_level) * 0.3 + c.tech_level * 0.12 + rng.normal(0, 0.5);
+      + WEALTH_LEVELS.indexOf(c.wealth_level) * 0.3 + 0.25 + techIndex(c.tech_level) * 0.35 + rng.normal(0, 0.5);
     c.military_strength = scaleAt(MILITARY_STRENGTHS, clamp(score * MILITARY_DOCTRINE_TABLE[c.military_doctrine].strength, 0, 5));
   });
   // Guard against tiny planets where the 100-person floor overshoots.

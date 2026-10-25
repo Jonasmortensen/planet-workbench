@@ -20,7 +20,7 @@ export function emptyPlanet(seed: string): Planet {
     water_coverage: 0,
     biomes: [], hazards: [],
     biosphere: 'none', native_sapients: false, native_species_id: null, settlement_origin: 'colonial', species: [],
-    population: 0, tech_level: 0, political_structure: 'unified', world_government: null, country_count: 1,
+    population: 0, tech_level: 'primitive', political_structure: 'unified', world_government: null, country_count: 1,
     stability: 'stable', dominant_languages: [], dominant_religions_or_ideologies: [], history: [],
     wealth_level: 'modest', precursor_presence: 'none',
     tagline: '', description: '',

@@ -1,4 +1,4 @@
-import type { SecretType, TreasureCategory, Visibility } from '../types/enums';
+import type { SecretType, TechLevel, TreasureCategory, Visibility } from '../types/enums';
 import type { NamePattern } from './naming/patterns';
 import { contentFile } from './store';
 
@@ -21,8 +21,8 @@ export interface TreasureCategoryDef {
 export interface TreasuresContent {
   treasure_table: Record<TreasureCategory, TreasureCategoryDef>;
   treasure_epithets: string[];
-  /** Physical nouns per category, by tech band: [low (0-3), mid (4-6), high (7+)]. */
-  treasure_nouns: Partial<Record<TreasureCategory, [string[], string[], string[]]>>;
+  /** Physical nouns per category, by tech level. */
+  treasure_nouns: Partial<Record<TreasureCategory, Record<TechLevel, string[]>>>;
   physical_name_patterns: NamePattern[];
   wealth_name_patterns: NamePattern[];
   relic_name_patterns: NamePattern[];

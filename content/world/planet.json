@@ -343,7 +343,7 @@
       "meanTemp": [5, 35],
       "water": [0.05, 0.4],
       "tempBias": 8,
-      "minTech": 6,
+      "minTech": "civilized",
       "atmospheres": { "tainted": 5, "breathable": 3 },
       "pressures": { "thin": 2, "standard": 8, "dense": 1 },
       "density": 1,

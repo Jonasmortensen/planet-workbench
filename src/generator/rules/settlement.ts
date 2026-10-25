@@ -1,4 +1,4 @@
-import { BIOME_TABLE, SETTLEMENT_TYPE_TABLE, meets, type ConstraintContext } from '../content';
+import { BIOME_TABLE, SETTLEMENT_TYPE_TABLE, meets, techWithin, type ConstraintContext } from '../content';
 import type { Planet } from '../types/entities';
 import type { Biome, SettlementType } from '../types/enums';
 
@@ -35,8 +35,8 @@ export function settlementTypeProblems(
   if (!meets(def.constraints, { ...ctx, biomes: undefined })) {
     const c = def.constraints ?? {};
     const parts: string[] = [];
-    if (c.minTech !== undefined && ctx.techLevel !== undefined && ctx.techLevel < c.minTech) parts.push(`needs tech ${c.minTech}+`);
-    if (c.maxTech !== undefined && ctx.techLevel !== undefined && ctx.techLevel > c.maxTech) parts.push(`needs tech ${c.maxTech} or lower`);
+    if (c.minTech !== undefined && ctx.techLevel !== undefined && !techWithin(ctx.techLevel, c.minTech)) parts.push(`needs ${c.minTech} tech or higher`);
+    if (c.maxTech !== undefined && ctx.techLevel !== undefined && !techWithin(ctx.techLevel, undefined, c.maxTech)) parts.push(`needs ${c.maxTech} tech or lower`);
     problems.push(`${type} is incompatible with its context${parts.length ? ` (${parts.join(', ')})` : ''}`);
   }
   return problems;

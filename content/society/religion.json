@@ -12,7 +12,7 @@
       "family": "theistic",
       "hasFocus": true,
       "tenets": { "sacrifice": 3, "pilgrimage": 2, "prophecy": 2, "martial_duty": 1, "stewardship": 1 },
-      "constraints": { "maxTech": 8 }
+      "constraints": {}
     },
     "ancestor_veneration": {
       "weight": 5,
@@ -25,7 +25,7 @@
       "family": "folk",
       "hasFocus": false,
       "tenets": { "stewardship": 5, "sacrifice": 1, "tech_rejection": 2, "contemplation": 1 },
-      "constraints": { "maxTech": 6, "biospheres": ["sparse", "complex", "lush", "exotic", "dying"] }
+      "constraints": { "maxTech": "civilized", "biospheres": ["sparse", "complex", "lush", "exotic", "dying"] }
     },
     "philosophy": {
       "weight": 4,
@@ -38,7 +38,7 @@
       "family": "theistic",
       "hasFocus": true,
       "tenets": { "tech_reverence": 6, "hierarchy": 2, "secrecy": 2, "purity": 1 },
-      "constraints": { "minTech": 5 }
+      "constraints": { "minTech": "civilized" }
     },
     "star_worship": {
       "weight": 3,
@@ -51,7 +51,7 @@
       "family": "mystic",
       "hasFocus": false,
       "tenets": { "contemplation": 4, "secrecy": 3, "asceticism": 2, "prophecy": 2 },
-      "constraints": { "minTech": 6 }
+      "constraints": { "minTech": "civilized" }
     },
     "dualism": {
       "weight": 2,
@@ -71,7 +71,7 @@
       "family": "secular",
       "hasFocus": false,
       "tenets": { "equality": 3, "tech_reverence": 2, "charity": 1, "hierarchy": 1 },
-      "constraints": { "minTech": 4 }
+      "constraints": { "minTech": "civilized" }
     },
     "prophet_cult": {
       "weight": 2,
@@ -97,14 +97,14 @@
       "family": "secular",
       "hasFocus": true,
       "tenets": { "equality": 5, "martial_duty": 2, "conversion": 2 },
-      "constraints": { "minTech": 4 }
+      "constraints": { "minTech": "civilized" }
     },
     "mercantile_creed": {
       "weight": 1.5,
       "family": "secular",
       "hasFocus": false,
       "tenets": { "charity": 1, "hierarchy": 2, "pilgrimage": 1, "equality": 1 },
-      "constraints": { "minTech": 3 }
+      "constraints": {}
     },
     "world_soul": {
       "weight": 1,

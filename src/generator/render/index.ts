@@ -13,7 +13,7 @@ import {
   PLANET_DESCRIPTION, PLANET_TAGLINES, SETTLEMENT_DESCRIPTION, SETTLEMENT_TAGLINES,
 } from '../content/prose/templates';
 import type { Rng } from '../rng';
-import { isSpacefaring } from '../rules/economy';
+import { isSpacefaring } from '../rules/tech';
 import { LIQUID_SEA_BIOMES } from '../rules/physical';
 import type { Country, Npc, Organization, PlanetBundle, Relation, Settlement } from '../types/entities';
 import { entityName } from '../types/ids';

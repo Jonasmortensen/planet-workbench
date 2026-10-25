@@ -1,14 +1,10 @@
 {
   "$schema": "../schemas/world/civilization.schema.json",
-  "tech_level_labels": [
-    "Stone age", "Bronze age", "Iron age", "Age of sail", "Industrial", "Information age", "Early spaceflight",
-    "Interplanetary", "Interstellar", "Advanced interstellar", "Post-scarcity"
-  ],
   "tech_weights_by_origin": {
-    "native": [3, 4, 5, 5, 4, 3, 2, 1.5, 1, 0.4, 0.1],
-    "mixed": [0.2, 0.5, 1, 2, 3, 4, 5, 5, 4, 2, 0.5],
-    "colonial": [0, 0, 0, 0.2, 1, 3, 5, 6, 5, 3, 0.8],
-    "lost_colony": [0.5, 2, 4, 4, 3, 1.5, 0.5, 0, 0, 0, 0]
+    "native": { "primitive": 17, "civilized": 9, "space_faring": 3 },
+    "mixed": { "primitive": 3.7, "civilized": 12, "space_faring": 11.5 },
+    "colonial": { "primitive": 0.2, "civilized": 9, "space_faring": 14.8 },
+    "lost_colony": { "primitive": 10.5, "civilized": 5, "space_faring": 0 }
   },
   "settlement_origin_weights": {
     "withNatives": { "native": 45, "mixed": 55 },
@@ -16,30 +12,30 @@
   },
   "political_structure_table": {
     "unified": {
-      "weightByTech": [1, 3, 6],
+      "weightByTech": { "primitive": 1, "civilized": 3, "space_faring": 6 },
       "hasWorldGovernment": true,
       "stability": { "unstable": 1, "tense": 2, "stable": 5, "secure": 3 }
     },
     "federation": {
-      "weightByTech": [1, 4, 5],
+      "weightByTech": { "primitive": 1, "civilized": 4, "space_faring": 5 },
       "hasWorldGovernment": true,
       "stability": { "volatile": 0.5, "unstable": 1, "tense": 3, "stable": 5, "secure": 1.5 }
     },
     "rival_powers": {
-      "weightByTech": [3, 5, 3],
+      "weightByTech": { "primitive": 3, "civilized": 5, "space_faring": 3 },
       "hasWorldGovernment": false,
       "stability": { "volatile": 1, "unstable": 2, "tense": 5, "stable": 2 }
     },
     "fragmented": {
-      "weightByTech": [7, 4, 1.5],
+      "weightByTech": { "primitive": 7, "civilized": 4, "space_faring": 1.5 },
       "hasWorldGovernment": false,
       "stability": { "volatile": 2, "unstable": 4, "tense": 3, "stable": 1 }
     },
     "anarchic": {
-      "weightByTech": [1.5, 1, 0.6],
+      "weightByTech": { "primitive": 1.5, "civilized": 1, "space_faring": 0.6 },
       "hasWorldGovernment": false,
       "stability": { "collapsing": 4, "volatile": 4, "unstable": 1 }
     }
   },
-  "density_by_tech": [0.05, 0.3, 1.5, 5, 15, 40, 70, 100, 120, 140, 150]
+  "density_by_tech": { "primitive": 1.5, "civilized": 40, "space_faring": 130 }
 }

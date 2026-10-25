@@ -2,6 +2,13 @@
   "$schema": "../schemas/enums.schema.json",
   "title": "Civilization",
   "enums": {
+    "tech_levels": {
+      "type": "TechLevel",
+      "ordered": true,
+      "extensible": false,
+      "values": ["primitive", "civilized", "space_faring"],
+      "comment": "primitive: stone age to age of sail; civilized: industrial to early spaceflight; space_faring: travels between worlds."
+    },
     "political_structures": {
       "type": "PoliticalStructure",
       "ordered": false,

@@ -179,6 +179,12 @@ export type ReligionTenet = Of<typeof RELIGION_TENETS>;
 // Civilization
 // ---------------------------------------------------------------------------
 
+/**
+ * primitive: stone age to age of sail; civilized: industrial to early spaceflight; space_faring: travels between worlds.
+ */
+export const TECH_LEVELS = e('primitive', 'civilized', 'space_faring');
+export type TechLevel = Of<typeof TECH_LEVELS>;
+
 export const POLITICAL_STRUCTURES = e('unified', 'federation', 'rival_powers', 'fragmented', 'anarchic');
 export type PoliticalStructure = Of<typeof POLITICAL_STRUCTURES>;
 

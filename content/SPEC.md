@@ -91,7 +91,7 @@ planet traits).
 
 | Field | Satisfied when |
 | --- | --- |
-| `minTech` / `maxTech` | tech level is within the bound (inclusive) |
+| `minTech` / `maxTech` | tech level is within the bound (inclusive, `tech_levels` order) |
 | `planetTypes` | planet type is in the list |
 | `excludePlanetTypes` | planet type is not in the list |
 | `anyBiome` | the planet (or place) has at least one of these biomes |

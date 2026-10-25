@@ -6,7 +6,7 @@ import { Ref, RefList } from '../components/Ref';
 import { RelationTable } from '../components/Relations';
 import { HistoryTable, Prose, ReferencedBy, ReligionTable, SpeciesTable } from '../components/Shared';
 import { useBundle } from '../context';
-import { formatPopulation, formatYearsAgo } from '../format';
+import { formatPopulation, formatYearsAgo, humanize } from '../format';
 
 export function CountryPage({ country: c }: { country: Country }) {
   const { bundle } = useBundle();
@@ -64,7 +64,7 @@ export function CountryPage({ country: c }: { country: Country }) {
 
       <Section title="Economy">
         <Field label="Wealth"><Scale value={c.wealth_level} scale={WEALTH_LEVELS} /></Field>
-        <Field label="Tech level">{c.tech_level}{c.tech_level !== bundle.planet.tech_level && <span className="muted"> (planet: {bundle.planet.tech_level})</span>}</Field>
+        <Field label="Tech level"><Enum value={c.tech_level} />{c.tech_level !== bundle.planet.tech_level && <span className="muted"> (planet: {humanize(bundle.planet.tech_level)})</span>}</Field>
         <Field label="Industries"><EnumList values={c.primary_industries} /></Field>
         <Field label="Exports"><EnumList values={c.exports} /></Field>
         <Field label="Imports"><EnumList values={c.imports} /></Field>

@@ -1,6 +1,6 @@
 import type {
   AtmosphereComposition, AtmospherePressure, Biome, Biosphere, HazardType, MoonType,
-  PlanetType, Seasonality, SizeClass,
+  PlanetType, Seasonality, SizeClass, TechLevel,
 } from '../types/enums';
 import type { WeightedDef } from './constraints';
 import { contentFile } from './store';
@@ -23,7 +23,7 @@ export interface PlanetTypeDef extends WeightedDef {
   /** Internal heat or other warming in °C, added after the greenhouse effect. */
   tempBias?: number;
   /** Lowest tech level a civilization on this world can have (e.g. city worlds). */
-  minTech?: number;
+  minTech?: TechLevel;
   populationFactor?: number;
   hazardBias?: Partial<Record<HazardType, number>>;
 }

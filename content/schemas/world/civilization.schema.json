@@ -7,18 +7,53 @@
       "type": "object",
       "properties": {
         "$schema": { "type": "string" },
-        "tech_level_labels": { "type": "array", "items": { "type": "string" } },
         "tech_weights_by_origin": {
           "type": "object",
           "properties": {
-            "native": { "type": "array", "items": { "type": "number" } },
-            "mixed": { "type": "array", "items": { "type": "number" } },
-            "colonial": { "type": "array", "items": { "type": "number" } },
-            "lost_colony": { "type": "array", "items": { "type": "number" } }
+            "native": {
+              "type": "object",
+              "properties": {
+                "primitive": { "type": "number" },
+                "civilized": { "type": "number" },
+                "space_faring": { "type": "number" }
+              },
+              "required": ["primitive", "civilized", "space_faring"],
+              "additionalProperties": false
+            },
+            "mixed": {
+              "type": "object",
+              "properties": {
+                "primitive": { "type": "number" },
+                "civilized": { "type": "number" },
+                "space_faring": { "type": "number" }
+              },
+              "required": ["primitive", "civilized", "space_faring"],
+              "additionalProperties": false
+            },
+            "colonial": {
+              "type": "object",
+              "properties": {
+                "primitive": { "type": "number" },
+                "civilized": { "type": "number" },
+                "space_faring": { "type": "number" }
+              },
+              "required": ["primitive", "civilized", "space_faring"],
+              "additionalProperties": false
+            },
+            "lost_colony": {
+              "type": "object",
+              "properties": {
+                "primitive": { "type": "number" },
+                "civilized": { "type": "number" },
+                "space_faring": { "type": "number" }
+              },
+              "required": ["primitive", "civilized", "space_faring"],
+              "additionalProperties": false
+            }
           },
           "required": ["native", "mixed", "colonial", "lost_colony"],
           "additionalProperties": false,
-          "description": "Tech level weights (index = tech level) by settlement origin."
+          "description": "Tech level weights by settlement origin."
         },
         "settlement_origin_weights": { "$ref": "#/definitions/SettlementOriginWeights" },
         "political_structure_table": {
@@ -34,14 +69,19 @@
           "additionalProperties": false
         },
         "density_by_tech": {
-          "type": "array",
-          "items": { "type": "number" },
+          "type": "object",
+          "properties": {
+            "primitive": { "type": "number" },
+            "civilized": { "type": "number" },
+            "space_faring": { "type": "number" }
+          },
+          "required": ["primitive", "civilized", "space_faring"],
+          "additionalProperties": false,
           "description": "Population density per km² of habitable land, by tech level."
         }
       },
       "required": [
-        "tech_level_labels", "tech_weights_by_origin", "settlement_origin_weights", "political_structure_table",
-        "density_by_tech"
+        "tech_weights_by_origin", "settlement_origin_weights", "political_structure_table", "density_by_tech"
       ],
       "additionalProperties": false,
       "description": "Shape of content/world/civilization.json."
@@ -79,11 +119,15 @@
       "type": "object",
       "properties": {
         "weightByTech": {
-          "type": "array",
-          "items": { "type": "number" },
-          "minItems": 3,
-          "maxItems": 3,
-          "description": "Weights by tech band: [0-3, 4-6, 7-10]."
+          "type": "object",
+          "properties": {
+            "primitive": { "type": "number" },
+            "civilized": { "type": "number" },
+            "space_faring": { "type": "number" }
+          },
+          "required": ["primitive", "civilized", "space_faring"],
+          "additionalProperties": false,
+          "description": "Weights by tech level."
         },
         "stability": {
           "type": "object",
