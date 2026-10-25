@@ -157,6 +157,8 @@ the settlements after the settlements stage. The hand-off types are in
   colour ramps for flat and sloped ground. Both name an entry of
   `satmap_table`, a library of ramps (`stops`: `at` from 0 to 1 in increasing
   order, `color` as `#rrggbb`) sampled the way Gaea samples its satmaps.
+  The ramps are generated from short palettes by `npm run content:satmaps`
+  (`scripts/satmaps.ts`); edit the palettes there, not the stops.
 - `society/settlement.json` `settlement_type_table`: `biomes` (the only biomes
   a type may stand in) and `terrains` (the terrain a type implies: an orbital
   station is in orbit, a port on the coast). Every settlement must be placed

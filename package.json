@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "golden:update": "tsx scripts/update-golden.ts",
-    "content:build": "tsx scripts/content-build.ts"
+    "content:build": "tsx scripts/content-build.ts",
+    "content:satmaps": "tsx scripts/satmaps.ts"
   },
   "dependencies": {
     "react": "^19.3.0",
