@@ -59,7 +59,7 @@ export function PlanetPage() {
         </Field>
       </Section>
 
-      <Section title="Geography and hazards">
+      <Section title="Geography and hazards" wide>
         <Field label="Biomes">
           <Table
             head={['Biome', 'Share', 'Flat', 'Slope']}
