@@ -2,79 +2,82 @@
  * Authoring tool for the satmap library in content/world/biomes.json.
  *
  * A satmap is a colour lookup ramp in the spirit of Gaea's SatMaps, which are
- * sampled from satellite imagery: many narrow bands, small shifts in hue and
- * brightness, and the odd band of something else (a rock outcrop in a dune
- * sea, a wet hollow in the steppe). Each entry below gives the palette a
- * landscape shows from low to high, plus optional inclusions; this script
- * expands it into a noisy, seeded ramp of stops and writes it into the
- * content. The output is plain data, so readers of the content need nothing
- * from here. Run with `npx tsx scripts/satmaps.ts` after editing a palette.
+ * built from satellite imagery. They are not light-to-dark ramps: a ramp
+ * runs through a sequence of materials (blue-grey rock, rust, bone-white
+ * dust) in any order of brightness, some blending into the next, some cut off
+ * hard, sometimes with a thin seam. Inside each material the colour is
+ * streaked: many thin bands of slightly different tone, wider ones now and
+ * then, and the odd thin dark or bright line.
+ *
+ * Each entry below lists its materials in order. A colour starting with "|"
+ * begins with a hard cut instead of a blend. The script lays them out with
+ * seeded widths and streaks and writes the stops into the content; the output
+ * is plain data, so readers of the content need nothing from here.
+ * Run `npm run content:satmaps` after editing.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { formatContent } from '../src/generator/content/format';
 import { Rng } from '../src/generator/rng';
 
-interface Palette {
-  /** Main colours, from low (dark, wet, deep) to high (bright, dry, high). */
-  colors: string[];
-  /** Rare narrow bands of a different material. */
-  inclusions?: string[];
-  /** Brightness jitter, 0..1 (default 0.06). */
-  noise?: number;
-  /** Number of stops (default 24). */
+interface Satmap {
+  /** Materials in order; "|#rrggbb" starts that material with a hard cut. */
+  segments: string[];
+  /** Lightness variation between streaks (default 0.07). */
+  streak?: number;
+  /** Approximate number of stops (default 140). */
   stops?: number;
 }
 
-const PALETTES: Record<string, Palette> = {
-  // Water: deep trenches to shelf
-  deep_ocean: { colors: ['#020a1c', '#061631', '#0a2347', '#0e3159', '#14406c', '#1c4f7c'], noise: 0.04 },
-  shallow_water: { colors: ['#0b3a55', '#0f5672', '#167485', '#24928f', '#4cae9e', '#86c8b3'], inclusions: ['#c9b98a', '#3d6a5c'], noise: 0.05 },
-  reef_lagoon: { colors: ['#0a4a63', '#0e6f86', '#1898a0', '#3bb8ad', '#7fd3c0', '#c4ead6', '#efe6c8'], inclusions: ['#5b7f5a', '#e8dcb0'], noise: 0.06 },
-  // Sand, soil, vegetation
-  beach_sand: { colors: ['#5c4a33', '#8b7350', '#b29a6c', '#cdb688', '#e0cfa4', '#efe4c6', '#f8f3e3'], inclusions: ['#6f6a5a', '#8a7a54'] },
-  temperate_meadow: { colors: ['#1d2b13', '#2f441c', '#435c24', '#5a7330', '#748a3e', '#8f9f52', '#a9b46c', '#c2c48c'], inclusions: ['#6b5a3a', '#3a4a2a', '#9a8a5a'] },
-  green_plain: { colors: ['#273d17', '#3a5520', '#4f6d2a', '#668436', '#7f9a45', '#98ad59', '#b3c174', '#cdd497'], inclusions: ['#7a6a44', '#56603a'] },
-  rainforest_canopy: { colors: ['#071a0b', '#0d2a12', '#143a18', '#1d4b1e', '#285c25', '#356d2d', '#467e37'], inclusions: ['#5a4a2a', '#2a3a3a', '#6a8a3a'], noise: 0.08 },
-  boreal_floor: { colors: ['#121b13', '#1d2a1d', '#2a3826', '#3a4731', '#4d573e', '#646a50', '#7e7f66', '#9a9a86'], inclusions: ['#5a5040', '#2a3a3a', '#b8b8aa'] },
-  savanna_gold: { colors: ['#4a3518', '#6b4d22', '#8d672e', '#ad823c', '#c49b4e', '#d6b268', '#e4c98a', '#efdcae'], inclusions: ['#5a6a2a', '#7a3a22', '#3a3a22'] },
-  steppe_sage: { colors: ['#3a3826', '#525036', '#6b6847', '#83815a', '#9b986f', '#b2ae87', '#c8c4a2', '#dcd9c0'], inclusions: ['#6a5a3a', '#4a5a3a', '#a89a7a'] },
-  desert_sand: { colors: ['#5a3a1e', '#7d5229', '#a06c36', '#bd8746', '#d2a25c', '#e1bb7a', '#ecd09c', '#f5e3c0'], inclusions: ['#4a2e22', '#8a4a2a', '#6a5a4a'] },
-  dune_sea: { colors: ['#6a3a1a', '#8f4f22', '#b0662c', '#c97f3a', '#dc994e', '#e9b266', '#f2c985', '#f8dfae'], inclusions: ['#5a2e1a', '#a0582a'], noise: 0.05 },
-  salt_crust: { colors: ['#5a564c', '#7c776b', '#9d988b', '#bab5a8', '#d2cec3', '#e5e2da', '#f2f0ea', '#fbfaf6'], inclusions: ['#8a7a5a', '#6a8a9a', '#c8b48a'] },
-  tundra_moss: { colors: ['#2a2c22', '#3c3f31', '#505342', '#656756', '#7b7c6b', '#929280', '#aaa998', '#c4c4b6'], inclusions: ['#6a4a3a', '#3a4a4a', '#d8dde2'] },
-  highland_heath: { colors: ['#241f17', '#352d20', '#4a3d2a', '#5f4f36', '#756244', '#8b7656', '#a28c6c', '#bba585'], inclusions: ['#4a3a4a', '#5a6a3a', '#8a8a82'] },
-  alpine_scree: { colors: ['#2a2826', '#3e3b37', '#55514c', '#6d6862', '#86807a', '#a19c96', '#c1c0bf', '#e0e4e8', '#f8fafc'], inclusions: ['#4a5a3a', '#6a5a4a'] },
-  wetland_marsh: { colors: ['#121a12', '#1c2a1a', '#283a22', '#364a2c', '#465a36', '#5a6c42', '#717e52', '#8b9266'], inclusions: ['#1a2a32', '#3a4a52', '#7a6a42'], noise: 0.08 },
-  snow_ice: { colors: ['#6f8aa6', '#8ea6bf', '#acc0d4', '#c6d5e3', '#dae4ee', '#e9f0f6', '#f5f8fb', '#ffffff'], inclusions: ['#9aa6b0', '#b8c8d8'], noise: 0.03 },
+const SATMAPS: Record<string, Satmap> = {
+  // Water
+  deep_ocean: { segments: ['#020a1c', '#071733', '#0b2547', '#06142c', '#0e3157', '#12406c', '#0a2747', '#1a4f7d', '#123b63', '#20598a'], streak: 0.05 },
+  shallow_water: { segments: ['#0b3a55', '#11607a', '#1a8591', '#0f5672', '#2a9c98', '#5fb9a6', '|#c9b98a', '#8fcdb8', '#3aa59c', '#a9d9c2'], streak: 0.05 },
+  reef_lagoon: { segments: ['#0a4a63', '#1898a0', '#0d6f86', '#3bb8ad', '|#e8dcb0', '#7fd3c0', '#c4ead6', '#4a8a6a', '#2aa8a8', '#efe6c8'] },
+  // Sand, soil and vegetation
+  beach_sand: { segments: ['#6f6a5a', '#8b7350', '#cdb688', '#b29a6c', '|#5c4a33', '#e0cfa4', '#efe4c6', '#a89272', '#f8f3e3', '#d4c09a'] },
+  temperate_meadow: { segments: ['#1d2b13', '#435c24', '#2f441c', '#748a3e', '|#6b5a3a', '#5a7330', '#a9b46c', '#3a4a2a', '#8f9f52', '#c2c48c', '#55663a'] },
+  green_plain: { segments: ['#3a5520', '#668436', '#4f6d2a', '#98ad59', '#7a6a44', '#7f9a45', '#cdd497', '#56603a', '#b3c174', '#8aa04c'] },
+  rainforest_canopy: { segments: ['#071a0b', '#1d4b1e', '#0d2a12', '#356d2d', '#143a18', '|#5a4a2a', '#285c25', '#467e37', '#0f2414', '#2f6b2a'], streak: 0.09 },
+  boreal_floor: { segments: ['#121b13', '#2a3826', '#4d573e', '#1d2a1d', '#646a50', '|#b8b8aa', '#9a9a86', '#3a4731', '#7e7f66', '#2a3a3a', '#5a6048'] },
+  savanna_gold: { segments: ['#6b4d22', '#c49b4e', '#ad823c', '#5a6a2a', '#d6b268', '|#7a3a22', '#8d672e', '#efdcae', '#e4c98a', '#4a3518', '#c9a24e'] },
+  steppe_sage: { segments: ['#525036', '#9b986f', '#6b6847', '#c8c4a2', '|#4a5a3a', '#83815a', '#dcd9c0', '#a89a7a', '#b2ae87', '#6a5a3a'] },
+  desert_sand: { segments: ['#7d5229', '#bd8746', '#a06c36', '#e1bb7a', '|#4a2e22', '#d2a25c', '#f5e3c0', '#ecd09c', '#8a4a2a', '#c18e52', '#e8c48c'] },
+  dune_sea: { segments: ['#8f4f22', '#c97f3a', '#b0662c', '#e9b266', '#dc994e', '|#5a2e1a', '#f2c985', '#a0582a', '#f8dfae', '#d18d4a'], streak: 0.06 },
+  salt_crust: { segments: ['#5a564c', '#9d988b', '#d2cec3', '|#fbfaf6', '#e5e2da', '#6a8a9a', '#bab5a8', '#f2f0ea', '#c8b48a', '#7c776b', '#eceae2'] },
+  tundra_moss: { segments: ['#2a2c22', '#505342', '#3c3f31', '#7b7c6b', '|#6a4a3a', '#656756', '#aaa998', '#3a4a4a', '#929280', '|#d8dde2', '#c4c4b6'] },
+  highland_heath: { segments: ['#241f17', '#4a3d2a', '#352d20', '#756244', '#4a3a4a', '#5f4f36', '#a28c6c', '|#8a8a82', '#8b7656', '#5a6a3a', '#bba585'] },
+  alpine_scree: { segments: ['#3e3b37', '#6d6862', '#55514c', '#a19c96', '#4a5a3a', '#86807a', '|#2a2826', '#c1c0bf', '#e0e4e8', '#9a948e', '#f8fafc'] },
+  wetland_marsh: { segments: ['#121a12', '#283a22', '#1a2a32', '#465a36', '#364a2c', '|#3a4a52', '#5a6c42', '#8b9266', '#1c2a1a', '#717e52', '#7a6a42'], streak: 0.09 },
+  snow_ice: { segments: ['#6f8aa6', '#acc0d4', '#8ea6bf', '#dae4ee', '|#9aa6b0', '#c6d5e3', '#f5f8fb', '#b8c8d8', '#ffffff', '#e9f0f6'], streak: 0.03 },
   // Rock and cliffs
-  granite_cliff: { colors: ['#1e1c1b', '#2f2c2a', '#433f3c', '#58534f', '#6e6863', '#857e78', '#9d958e', '#b6aea7', '#d0c9c3'], inclusions: ['#5a4a42', '#3a3a3e', '#7a6a5a'], noise: 0.08 },
-  sandstone_cliff: { colors: ['#3a1e12', '#552c1a', '#723e24', '#8e5230', '#a8683e', '#be8050', '#d09968', '#e0b386', '#ecccaa'], inclusions: ['#6a3a2a', '#c8a888', '#4a3a32'], noise: 0.07 },
-  limestone_cliff: { colors: ['#3e3a33', '#56514a', '#6f6a61', '#89837a', '#a29c92', '#b9b4aa', '#cfcac1', '#e2ded6'], inclusions: ['#6a6a5a', '#8a7a6a'] },
-  mossy_rock: { colors: ['#161c14', '#232c1f', '#33392c', '#44493a', '#565a4a', '#6a6c5c', '#7f8070', '#959686'], inclusions: ['#3a5a2a', '#5a6a3a', '#6a5a4a'], noise: 0.08 },
-  red_badlands: { colors: ['#3a140c', '#561e12', '#72291a', '#8d3822', '#a74a2e', '#bd603e', '#cf7a54', '#dd986e', '#e9b68e'], inclusions: ['#d8c8a8', '#5a3a2a', '#8a6a4a'], noise: 0.08 },
-  glacier_ice: { colors: ['#1f3e58', '#2e5675', '#426f8f', '#5a89a8', '#76a2bf', '#95bbd3', '#b6d2e4', '#d6e7f2', '#f2f8fc'], inclusions: ['#4a5258', '#8a9aa8'], noise: 0.04 },
-  dark_basalt: { colors: ['#0b0b0b', '#141312', '#1e1c1a', '#2a2724', '#37332f', '#45403b', '#55504a'], inclusions: ['#3a2a22', '#4a4a52'], noise: 0.07 },
-  volcanic_lava: { colors: ['#0a0908', '#161312', '#221d1a', '#2f2723', '#3e322b', '#552e1e', '#7a2c14', '#b23c12', '#e5641a', '#ffb347'], inclusions: ['#4a4038', '#6a1a0a'], noise: 0.07 },
-  ash_grey: { colors: ['#211f1e', '#33302e', '#46433f', '#5a5652', '#6f6a65', '#86807a', '#9d9790', '#b5afa7'], inclusions: ['#3a2a22', '#5a5a52'] },
-  cavern_dark: { colors: ['#060505', '#0e0c0b', '#171412', '#211d1a', '#2c2723', '#38322c', '#463e37'], inclusions: ['#2a3a3a', '#4a3a2a'], noise: 0.05 },
-  storm_slate: { colors: ['#12161b', '#1c2229', '#272f38', '#333d48', '#414c59', '#505d6b', '#62707e', '#768592'], inclusions: ['#3a4a5a', '#5a5a4a'] },
+  granite_cliff: { segments: ['#2f2c2a', '#58534f', '#433f3c', '#857e78', '|#1e1c1b', '#6e6863', '#b6aea7', '#5a4a42', '#9d958e', '#3a3a3e', '#d0c9c3', '#7a6a5a'], streak: 0.09 },
+  sandstone_cliff: { segments: ['#552c1a', '#8e5230', '#723e24', '#be8050', '|#3a1e12', '#a8683e', '#e0b386', '#c8a888', '#d09968', '#4a3a32', '#ecccaa', '#b0703f'], streak: 0.08 },
+  limestone_cliff: { segments: ['#3e3a33', '#89837a', '#6f6a61', '#b9b4aa', '|#56514a', '#cfcac1', '#e2ded6', '#8a7a6a', '#a29c92', '#6a6a5a', '#d8d2c6'] },
+  mossy_rock: { segments: ['#161c14', '#44493a', '#232c1f', '#6a6c5c', '#3a5a2a', '#565a4a', '|#959686', '#33392c', '#7f8070', '#5a6a3a', '#2a3324'], streak: 0.09 },
+  red_badlands: { segments: ['#561e12', '#a74a2e', '#72291a', '#cf7a54', '|#d8c8a8', '#8d3822', '#e9b68e', '#bd603e', '#5a3a2a', '#dd986e', '#3a140c', '#8a6a4a'], streak: 0.08 },
+  glacier_ice: { segments: ['#1f3e58', '#5a89a8', '#2e5675', '#95bbd3', '|#4a5258', '#76a2bf', '#d6e7f2', '#426f8f', '#f2f8fc', '#b6d2e4', '#8a9aa8'], streak: 0.05 },
+  dark_basalt: { segments: ['#0b0b0b', '#2a2724', '#141312', '#45403b', '|#4a4a52', '#1e1c1a', '#37332f', '#3a2a22', '#55504a', '#0e0d0d'], streak: 0.08 },
+  volcanic_lava: { segments: ['#0a0908', '#2f2723', '#161312', '#4a4038', '|#7a2c14', '#221d1a', '#3e322b', '#b23c12', '|#0e0c0b', '#e5641a', '#552e1e', '#ffb347', '#2a1a14'], streak: 0.08 },
+  ash_grey: { segments: ['#211f1e', '#46433f', '#33302e', '#6f6a65', '|#3a2a22', '#5a5652', '#9d9790', '#86807a', '#b5afa7', '#5a5a52', '#2e2b29'] },
+  cavern_dark: { segments: ['#060505', '#171412', '#0e0c0b', '#2c2723', '|#2a3a3a', '#211d1a', '#463e37', '#38322c', '#4a3a2a', '#0f0d0c'], streak: 0.05 },
+  storm_slate: { segments: ['#12161b', '#333d48', '#1c2229', '#505d6b', '|#3a4a5a', '#272f38', '#768592', '#414c59', '#5a5a4a', '#62707e', '#1a1f25'] },
   // Strange worlds
-  crystal_glow: { colors: ['#140f2a', '#211843', '#30235f', '#40307d', '#53409b', '#6a55b6', '#8670cc', '#a690df', '#c8b6ef', '#ebe2fb'], inclusions: ['#3a6a8a', '#8a4aa0', '#e0f0ff'], noise: 0.07 },
-  crystal_rock: { colors: ['#0f0d1a', '#1a1630', '#262046', '#332c5c', '#423a72', '#534a88', '#665e9e', '#7d76b4'], inclusions: ['#2a4a5a', '#5a3a6a'], noise: 0.07 },
-  fungal_spore: { colors: ['#1a0e1c', '#2a142c', '#3c1c3c', '#50264c', '#64325c', '#7a406c', '#91527e', '#a96a92', '#c288a8', '#dcaabe'], inclusions: ['#5a6a3a', '#e8d8a8', '#3a2a4a'], noise: 0.08 },
-  spore_rock: { colors: ['#171215', '#241c21', '#32282e', '#41353c', '#51444b', '#62545b', '#75666d', '#897a80'], inclusions: ['#4a2a3a', '#5a5a4a'] },
-  toxic_bloom: { colors: ['#10160a', '#1b250e', '#283612', '#374a16', '#495f1a', '#5d771e', '#748f22', '#8ea82a', '#acc23a', '#cfdd58'], inclusions: ['#6a4a1a', '#2a3a3a', '#e8e85a'], noise: 0.08 },
-  toxic_rock: { colors: ['#15150c', '#222212', '#303018', '#3f3f1f', '#4f4f26', '#61602f', '#74733a', '#898746'], inclusions: ['#4a3a1a', '#5a6a2a'] },
-  glass_shimmer: { colors: ['#162021', '#22302f', '#33463f', '#4a5f58', '#647a72', '#82988f', '#a2b6ad', '#c4d6ce', '#e2f0ea', '#fbfffd'], inclusions: ['#5a4a3a', '#2a3a5a', '#d8c8a8'], noise: 0.07 },
-  obsidian_glass: { colors: ['#050508', '#0c0c13', '#15151f', '#1f1f2d', '#2a2a3c', '#37374c', '#46465e', '#575772', '#6b6b88'], inclusions: ['#3a2a3a', '#5a5a6a'], noise: 0.07 },
-  sky_isle: { colors: ['#1f3020', '#2e4529', '#3f5a33', '#53703f', '#6a874d', '#839d5f', '#9fb476', '#bccb94', '#d9e2b8'], inclusions: ['#6a5a42', '#8a8a82', '#e8eef2'] },
-  flesh_tone: { colors: ['#240a0d', '#3a1115', '#52191c', '#6b2425', '#843330', '#9c463d', '#b35d4f', '#c87866', '#da9680', '#e9b49e'], inclusions: ['#5a3a4a', '#d8b8a0', '#3a1a2a'], noise: 0.07 },
-  sinew: { colors: ['#17070a', '#250c10', '#351216', '#46191c', '#582224', '#6b2d2d', '#7f3a38', '#934a44'], inclusions: ['#4a2a32', '#a86a5a'] },
-  machine_rust: { colors: ['#121315', '#1e2023', '#2b2d31', '#3b3b3d', '#4c4743', '#5f5346', '#755a3e', '#8d6236', '#a87038', '#c4884a'], inclusions: ['#4a5a62', '#2a3a3a', '#9a9aa2'], noise: 0.08 },
-  steel_plate: { colors: ['#0f1012', '#1a1c1f', '#26292d', '#33373c', '#41464c', '#50565d', '#61676f', '#747a82', '#898f97', '#a0a6ae'], inclusions: ['#5a4a3a', '#3a4a5a'], noise: 0.06 },
-  urban_concrete: { colors: ['#18191b', '#25272a', '#33363a', '#43464a', '#54575b', '#66696d', '#7a7d81', '#8f9296', '#a6a9ad', '#bfc1c4'], inclusions: ['#3a4a32', '#6a5a4a', '#2a2c34'], noise: 0.08 },
-  shard_iridescent: { colors: ['#10132a', '#1a1f40', '#262d58', '#333d70', '#434f88', '#55649f', '#6b7cb4', '#8596c6', '#a4b1d6', '#c7c8e6', '#e6d8f2'], inclusions: ['#6a3a7a', '#3a7a8a', '#e8f0d8'], noise: 0.07 },
+  crystal_glow: { segments: ['#140f2a', '#40307d', '#211843', '#6a55b6', '|#3a6a8a', '#53409b', '#c8b6ef', '#8a4aa0', '#a690df', '|#e0f0ff', '#8670cc', '#ebe2fb'], streak: 0.08 },
+  crystal_rock: { segments: ['#0f0d1a', '#332c5c', '#1a1630', '#534a88', '|#2a4a5a', '#262046', '#7d76b4', '#423a72', '#5a3a6a', '#665e9e', '#14111f'], streak: 0.08 },
+  fungal_spore: { segments: ['#1a0e1c', '#50264c', '#2a142c', '#7a406c', '|#e8d8a8', '#64325c', '#c288a8', '#5a6a3a', '#a96a92', '#3a2a4a', '#dcaabe', '#91527e'], streak: 0.08 },
+  spore_rock: { segments: ['#171215', '#41353c', '#241c21', '#62545b', '|#4a2a3a', '#32282e', '#897a80', '#51444b', '#5a5a4a', '#75666d', '#1e181b'] },
+  toxic_bloom: { segments: ['#10160a', '#374a16', '#1b250e', '#5d771e', '|#6a4a1a', '#495f1a', '#acc23a', '#2a3a3a', '#8ea82a', '|#e8e85a', '#748f22', '#cfdd58'], streak: 0.08 },
+  toxic_rock: { segments: ['#15150c', '#3f3f1f', '#222212', '#61602f', '|#4a3a1a', '#303018', '#898746', '#4f4f26', '#5a6a2a', '#74733a', '#1b1b10'] },
+  glass_shimmer: { segments: ['#162021', '#4a5f58', '#22302f', '#82988f', '|#d8c8a8', '#647a72', '#e2f0ea', '#2a3a5a', '#c4d6ce', '|#fbfffd', '#a2b6ad', '#5a4a3a'], streak: 0.08 },
+  obsidian_glass: { segments: ['#050508', '#1f1f2d', '#0c0c13', '#37374c', '|#3a2a3a', '#15151f', '#575772', '#2a2a3c', '#6b6b88', '#46465e', '#08080c'], streak: 0.08 },
+  sky_isle: { segments: ['#1f3020', '#53703f', '#2e4529', '#839d5f', '|#6a5a42', '#6a874d', '#d9e2b8', '#8a8a82', '#bccb94', '|#e8eef2', '#9fb476', '#3f5a33'] },
+  flesh_tone: { segments: ['#240a0d', '#6b2425', '#3a1115', '#9c463d', '|#d8b8a0', '#843330', '#da9680', '#3a1a2a', '#c87866', '#5a3a4a', '#e9b49e', '#b35d4f'], streak: 0.08 },
+  sinew: { segments: ['#17070a', '#46191c', '#250c10', '#6b2d2d', '|#a86a5a', '#351216', '#934a44', '#582224', '#4a2a32', '#7f3a38', '#1e090c'] },
+  machine_rust: { segments: ['#121315', '#3b3b3d', '#1e2023', '#5f5346', '|#9a9aa2', '#2b2d31', '#8d6236', '#4a5a62', '#c4884a', '|#121315', '#755a3e', '#a87038', '#2a3a3a'], streak: 0.09 },
+  steel_plate: { segments: ['#0f1012', '#33373c', '#1a1c1f', '#50565d', '|#5a4a3a', '#26292d', '#747a82', '#41464c', '#a0a6ae', '|#3a4a5a', '#898f97', '#61676f'], streak: 0.06 },
+  urban_concrete: { segments: ['#18191b', '#43464a', '#25272a', '#66696d', '|#3a4a32', '#33363a', '#8f9296', '#54575b', '#bfc1c4', '|#2a2c34', '#a6a9ad', '#7a7d81', '#6a5a4a'], streak: 0.08 },
+  shard_iridescent: { segments: ['#10132a', '#333d70', '#1a1f40', '#55649f', '|#e8f0d8', '#434f88', '#a4b1d6', '#6a3a7a', '#8596c6', '|#3a7a8a', '#c7c8e6', '#e6d8f2', '#262d58'], streak: 0.08 },
 };
 
 // --- colour maths (OKLab) ---------------------------------------------------
@@ -96,40 +99,69 @@ function labToHex([L, A, B]: Lab): string {
   return '#' + rgb.map((c) => Math.round(Math.min(1, Math.max(0, toSrgb(c))) * 255).toString(16).padStart(2, '0')).join('');
 }
 const mix = (a: Lab, b: Lab, t: number): Lab => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const smooth = (t: number) => t * t * (3 - 2 * t);
 
-function expand(name: string, p: Palette): { at: number; color: string }[] {
+type Stop = { at: number; color: string };
+
+function build(name: string, map: Satmap): Stop[] {
   const rng = new Rng(`satmap:${name}`);
-  const anchors = p.colors.map(hexToLab);
-  const inclusions = (p.inclusions ?? []).map(hexToLab);
-  const n = p.stops ?? 24;
-  const noise = p.noise ?? 0.06;
-  // Uneven spacing: some bands wide, some narrow, like real ground cover.
-  const gaps = Array.from({ length: n - 1 }, () => 0.35 + rng.next() ** 2 * 1.8);
-  const total = gaps.reduce((a, b) => a + b, 0);
-  const positions = [0];
-  for (const g of gaps) positions.push(positions[positions.length - 1] + g / total);
-  positions[n - 1] = 1;
+  const segs = map.segments.map((s) => ({ hard: s.startsWith('|'), color: hexToLab(s.replace('|', '')) }));
+  const streak = (map.streak ?? 0.07) * 0.8;
+  const target = map.stops ?? 140;
 
-  let drift = 0;
-  return positions.map((at, i) => {
-    // Position along the palette, nudged so neighbouring bands sometimes swap order slightly.
-    const u = Math.min(1, Math.max(0, at + rng.normal(0, 0.035))) * (anchors.length - 1);
-    const k = Math.min(anchors.length - 2, Math.floor(u));
-    let c = mix(anchors[k], anchors[k + 1], u - k);
-    // Slow brightness drift plus per-band jitter; ends stay close to the palette.
-    drift = drift * 0.6 + rng.normal(0, noise * 0.5);
-    const edge = i === 0 || i === n - 1 ? 0.3 : 1;
-    c = [c[0] * (1 + (drift + rng.normal(0, noise)) * edge), c[1] * (1 + rng.normal(0, 0.12) * edge), c[2] * (1 + rng.normal(0, 0.12) * edge)];
-    // A narrow band of another material now and then.
-    if (inclusions.length && i > 0 && i < n - 1 && rng.chance(0.14)) c = mix(c, rng.pick(inclusions), rng.float(0.45, 0.8));
-    return { at: Math.round(at * 1000) / 1000, color: labToHex(c) };
+  // Segment boundaries: a few broad materials dominate, the rest are narrow bands.
+  const widths = segs.map(() => 0.12 + rng.next() ** 2.5 * 2.2);
+  const sum = widths.reduce((a, b) => a + b, 0);
+  const starts = [0];
+  for (const w of widths) starts.push(starts[starts.length - 1] + w / sum);
+
+  const raw: { x: number; c: Lab }[] = [];
+  segs.forEach((seg, i) => {
+    const [a, b] = [starts[i], starts[i + 1]];
+    const next = segs[i + 1];
+    const r = rng.fork(`seg:${i}`);
+    // Thin seam at some hard cuts.
+    if (seg.hard && i > 0 && r.chance(0.4)) {
+      const seam: Lab = [seg.color[0] * r.float(0.35, 0.6), seg.color[1] * 0.5, seg.color[2] * 0.5];
+      raw.push({ x: a, c: seam }, { x: a + 0.003, c: seam });
+    }
+    let drift = 0;
+    let x = a + (seg.hard && i > 0 ? 0.004 : 0);
+    while (x < b) {
+      const t = (x - a) / (b - a);
+      // Blend into the next material over the last stretch, unless it starts with a hard cut.
+      let c = next && !next.hard && t > 0.55 ? mix(seg.color, next.color, smooth((t - 0.55) / 0.45)) : seg.color;
+      drift = drift * 0.7 + r.normal(0, streak * 0.6);
+      let light = 1 + drift + r.normal(0, streak);
+      // The odd thin line of something much darker or brighter.
+      if (r.chance(0.035)) light *= r.pick([0.6, 0.75, 1.15, 1.25]);
+      c = [c[0] * light, c[1] * (1 + r.normal(0, 0.12)) + r.normal(0, 0.004), c[2] * (1 + r.normal(0, 0.12)) + r.normal(0, 0.004)];
+      raw.push({ x, c });
+      // Mostly thin streaks, some wide ones.
+      x += Math.max(0.0015, (-Math.log(1 - r.next()) / target) * (r.chance(0.12) ? 3 : 1));
+    }
+    // Hold the colour right up to a hard cut.
+    if (next?.hard) raw.push({ x: b - 0.001, c: raw[raw.length - 1].c });
   });
+
+  // Stops at 3-decimal positions, strictly increasing, from exactly 0 to 1.
+  const out: Stop[] = [];
+  for (const { x, c } of raw) {
+    const at = Math.round(Math.min(1, x) * 1000) / 1000;
+    if (out.length && at <= out[out.length - 1].at) continue;
+    if (at > 0.999) break;
+    out.push({ at, color: labToHex(c) });
+  }
+  out[0].at = 0;
+  out.push({ at: 1, color: labToHex(raw[raw.length - 1].c) });
+  return out;
 }
 
 const path = resolve(import.meta.dirname, '../content/world/biomes.json');
 const json = JSON.parse(readFileSync(path, 'utf8'));
-const missing = Object.keys(json.satmap_table).filter((k) => !PALETTES[k]);
-if (missing.length) throw new Error(`No palette for ${missing.join(', ')}`);
-json.satmap_table = Object.fromEntries(Object.entries(PALETTES).map(([k, p]) => [k, { stops: expand(k, p) }]));
+const missing = Object.keys(json.satmap_table).filter((k) => !SATMAPS[k]);
+if (missing.length) throw new Error(`No satmap for ${missing.join(', ')}`);
+json.satmap_table = Object.fromEntries(Object.entries(SATMAPS).map(([k, m]) => [k, { stops: build(k, m) }]));
 writeFileSync(path, formatContent(json));
-console.log(`Wrote ${Object.keys(PALETTES).length} satmaps to ${path}`);
+const counts = Object.values(json.satmap_table).map((m: any) => m.stops.length);
+console.log(`Wrote ${counts.length} satmaps (${Math.min(...counts)}-${Math.max(...counts)} stops) to ${path}`);
