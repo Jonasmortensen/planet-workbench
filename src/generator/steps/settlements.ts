@@ -93,12 +93,11 @@ function typeWeight(t: SettlementType, country: Country, bundle: PlanetBundle): 
   let w = def.weight;
   const p = bundle.planet;
   if (t === 'fortress' && STABILITY_LEVELS.indexOf(country.stability) <= 2) w *= 2.5;
-  if (t === 'monastery' && country.government_type === 'theocracy') w *= 3;
   if (t === 'underground' && (p.atmosphere.pressure === 'none' || p.atmosphere.pressure === 'trace' || Math.abs(p.temperature_range.mean - 15) > 35)) w *= 4;
   if (t === 'village' && country.tech_level === 'space_faring') w *= 0.3;
   if (t === 'city' && country.tech_level === 'primitive') w *= 0.4;
   if (t === 'ruin_town' && p.precursor_presence === 'ruins') w *= 2;
-  if ((t === 'hive_city') && ['hive_council'].includes(country.government_type)) w *= 3;
+  w *= GOVERNMENT_TABLE[country.government_type].settlementTypes?.[t] ?? 1;
   return w;
 }
 
@@ -189,7 +188,8 @@ function buildSettlement(
     let w = MOOD_BY_STABILITY[m]?.[stabilityIdx] ?? 1;
     if (m === 'decadent') w *= wealthIdx >= 4 ? 2.5 : 0.3;
     if (m === 'grim') w *= wealthIdx <= 1 ? 2 : 1;
-    if (m === 'pious') w *= country.government_type === 'theocracy' || type === 'monastery' ? 4 : 1;
+    const govMood = gov.moods?.[m] ?? 1;
+    w *= m === 'pious' && type === 'monastery' ? Math.max(4, govMood) : govMood;
     if (m === 'militant') w *= type === 'fortress' ? 4 : 1;
     if (m === 'bustling') w *= size >= 3 ? 1.5 : 0.4;
     if (m === 'sleepy') w *= size <= 2 ? 2 : 0.5;

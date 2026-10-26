@@ -13,7 +13,11 @@
       "stability": 0,
       "values": { "honor": 3, "tradition": 3, "loyalty": 3, "order": 2, "glory": 1 },
       "socialStructures": { "feudal": 2, "class": 3, "caste": 1 },
-      "governingBodies": { "noble_lord": 3, "mayor": 2, "appointed_administrator": 1 }
+      "governingBodies": { "noble_lord": 3, "mayor": 2, "appointed_administrator": 1 },
+      "stateOrgs": { "royal_house": 0.8 },
+      "orgTypes": { "noble_house": 7 },
+      "outlawed": { "political_party": 3, "rebel_movement": 3 },
+      "orgRelations": { "political_party": -1 }
     },
     "constitutional_monarchy": {
       "weight": 4,
@@ -27,7 +31,10 @@
       "stability": 1,
       "values": { "tradition": 3, "justice": 2, "community": 2, "honor": 1 },
       "socialStructures": { "class": 4, "meritocratic": 1 },
-      "governingBodies": { "mayor": 3, "council": 3 }
+      "governingBodies": { "mayor": 3, "council": 3 },
+      "stateOrgs": { "royal_house": 0.8 },
+      "orgTypes": { "political_party": 5, "noble_house": 7 },
+      "leaderGoals": { "reform": 5 }
     },
     "elective_monarchy": {
       "weight": 2,
@@ -40,7 +47,9 @@
       "stability": -0.5,
       "values": { "honor": 2, "ambition": 3, "tradition": 2 },
       "socialStructures": { "class": 2, "feudal": 2 },
-      "governingBodies": { "noble_lord": 3, "council": 2 }
+      "governingBodies": { "noble_lord": 3, "council": 2 },
+      "stateOrgs": { "royal_house": 0.8 },
+      "orgTypes": { "noble_house": 7 }
     },
     "theocracy": {
       "weight": 4,
@@ -52,7 +61,12 @@
       "stability": 0.5,
       "values": { "faith": 5, "tradition": 2, "order": 2, "discipline": 1 },
       "socialStructures": { "religious_hierarchy": 6, "caste": 1 },
-      "governingBodies": { "high_priest": 4, "council": 1 }
+      "governingBodies": { "high_priest": 4, "council": 1 },
+      "devout": 1.6,
+      "stateOrgs": { "state_church": 1 },
+      "outlawed": { "cult": 4 },
+      "settlementTypes": { "monastery": 3 },
+      "moods": { "pious": 4 }
     },
     "republic": {
       "weight": 6,
@@ -65,7 +79,9 @@
       "stability": 0.5,
       "values": { "justice": 3, "freedom": 2, "progress": 2, "community": 1 },
       "socialStructures": { "class": 4, "meritocratic": 2 },
-      "governingBodies": { "mayor": 3, "council": 3, "assembly": 1 }
+      "governingBodies": { "mayor": 3, "council": 3, "assembly": 1 },
+      "orgTypes": { "political_party": 5 },
+      "leaderGoals": { "reform": 5 }
     },
     "democracy": {
       "weight": 5,
@@ -78,7 +94,9 @@
       "stability": 0.5,
       "values": { "freedom": 3, "justice": 3, "community": 2, "progress": 1 },
       "socialStructures": { "egalitarian": 2, "class": 3 },
-      "governingBodies": { "mayor": 3, "council": 3, "assembly": 2 }
+      "governingBodies": { "mayor": 3, "council": 3, "assembly": 2 },
+      "orgTypes": { "political_party": 5 },
+      "leaderGoals": { "reform": 5 }
     },
     "direct_democracy": {
       "weight": 1.5,
@@ -91,7 +109,8 @@
       "stability": -0.5,
       "values": { "community": 4, "freedom": 3, "harmony": 1 },
       "socialStructures": { "egalitarian": 4, "communal": 2 },
-      "governingBodies": { "assembly": 4, "council": 2, "collective": 1 }
+      "governingBodies": { "assembly": 4, "council": 2, "collective": 1 },
+      "orgTypes": { "political_party": 5 }
     },
     "oligarchy": {
       "weight": 4,
@@ -103,7 +122,8 @@
       "stability": 0,
       "values": { "wealth": 3, "ambition": 3, "order": 2 },
       "socialStructures": { "wealth_tiers": 3, "class": 3 },
-      "governingBodies": { "council": 3, "guild_council": 2, "noble_lord": 1 }
+      "governingBodies": { "council": 3, "guild_council": 2, "noble_lord": 1 },
+      "orgTypes": { "noble_house": 7 }
     },
     "plutocracy": {
       "weight": 3,
@@ -130,7 +150,8 @@
       "stability": 0.5,
       "values": { "wealth": 4, "progress": 2, "discipline": 2, "ambition": 2 },
       "socialStructures": { "wealth_tiers": 4, "meritocratic": 2 },
-      "governingBodies": { "corporate_board": 5, "appointed_administrator": 2 }
+      "governingBodies": { "corporate_board": 5, "appointed_administrator": 2 },
+      "stateOrgs": { "state_corporation": 1 }
     },
     "military_junta": {
       "weight": 3,
@@ -142,7 +163,9 @@
       "stability": -1,
       "values": { "order": 3, "strength": 3, "discipline": 3, "loyalty": 1 },
       "socialStructures": { "class": 2, "caste": 2, "meritocratic": 1 },
-      "governingBodies": { "military_governor": 5, "appointed_administrator": 1 }
+      "governingBodies": { "military_governor": 5, "appointed_administrator": 1 },
+      "outlawed": { "political_party": 3, "rebel_movement": 3 },
+      "orgRelations": { "political_party": -1 }
     },
     "dictatorship": {
       "weight": 3,
@@ -154,7 +177,9 @@
       "stability": -1,
       "values": { "order": 3, "loyalty": 3, "strength": 2 },
       "socialStructures": { "class": 3, "caste": 1 },
-      "governingBodies": { "appointed_administrator": 4, "military_governor": 2 }
+      "governingBodies": { "appointed_administrator": 4, "military_governor": 2 },
+      "outlawed": { "political_party": 3, "rebel_movement": 3 },
+      "orgRelations": { "political_party": -1 }
     },
     "technocracy": {
       "weight": 2.5,
@@ -167,7 +192,8 @@
       "stability": 0.5,
       "values": { "knowledge": 4, "progress": 3, "discipline": 2 },
       "socialStructures": { "meritocratic": 6 },
-      "governingBodies": { "council": 3, "appointed_administrator": 3 }
+      "governingBodies": { "council": 3, "appointed_administrator": 3 },
+      "leaderGoals": { "reform": 5 }
     },
     "meritocracy": {
       "weight": 2,
@@ -221,7 +247,10 @@
       "stability": -0.5,
       "values": { "honor": 4, "loyalty": 3, "glory": 2, "tradition": 1 },
       "socialStructures": { "feudal": 7 },
-      "governingBodies": { "noble_lord": 6, "military_governor": 1 }
+      "governingBodies": { "noble_lord": 6, "military_governor": 1 },
+      "doctrines": { "feudal_levy": 4 },
+      "stateOrgs": { "royal_house": 0.8 },
+      "orgTypes": { "noble_house": 7 }
     },
     "merchant_republic": {
       "weight": 3,
@@ -234,7 +263,8 @@
       "stability": 0.5,
       "values": { "wealth": 4, "freedom": 2, "ambition": 2, "hospitality": 1 },
       "socialStructures": { "guild_based": 4, "wealth_tiers": 3 },
-      "governingBodies": { "guild_council": 5, "council": 2 }
+      "governingBodies": { "guild_council": 5, "council": 2 },
+      "orgTypes": { "political_party": 5 }
     },
     "gerontocracy": {
       "weight": 1.5,
@@ -287,7 +317,7 @@
       "governingBodies": { "collective": 5, "assembly": 2 }
     },
     "hive_council": {
-      "weight": 0.6,
+      "weight": 1.2,
       "constraints": { "bodyPlans": ["insectoid", "colonial"] },
       "structures": { "unified": 2 },
       "rulerTitles": ["Overmind", "Hive Voice", "First Brood"],
@@ -297,10 +327,11 @@
       "stability": 1.5,
       "values": { "community": 4, "order": 3, "loyalty": 3 },
       "socialStructures": { "hive": 8 },
-      "governingBodies": { "collective": 5, "council": 1 }
+      "governingBodies": { "collective": 5, "council": 1 },
+      "settlementTypes": { "hive_city": 3 }
     },
     "ai_administration": {
-      "weight": 0.6,
+      "weight": 1.2,
       "constraints": { "minTech": "space_faring" },
       "structures": { "unified": 2 },
       "rulerTitles": ["Prime Intelligence", "Steward Core", "Administrator Unit"],
@@ -322,7 +353,8 @@
       "stability": 0.5,
       "values": { "knowledge": 3, "secrecy": 3, "discipline": 3 },
       "socialStructures": { "caste": 6 },
-      "governingBodies": { "council": 3, "high_priest": 2 }
+      "governingBodies": { "council": 3, "high_priest": 2 },
+      "doctrines": { "psionic_corps": 4 }
     },
     "oracle_rule": {
       "weight": 0.5,

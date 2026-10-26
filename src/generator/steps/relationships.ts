@@ -172,7 +172,8 @@ function orgRelations(bundle: PlanetBundle, rng: Rng): void {
       if (o.state_role !== 'none' && cid === home) factors.push({ score: 2.5, reason: 'alliance_treaty' });
       factors.push(o.legality === 'official' ? { score: 0.6, reason: 'trade' } : o.legality === 'outlawed' ? { score: -1.6, reason: 'ideology' } : { score: -0.2, reason: 'competition' });
       if (o.org_type === 'rebel_movement') factors.push({ score: -1.5, reason: 'ideology' });
-      if (o.org_type === 'political_party' && ['dictatorship', 'military_junta', 'absolute_monarchy'].includes(c.government_type)) factors.push({ score: -1, reason: 'ideology' });
+      const stance = GOVERNMENT_TABLE[c.government_type].orgRelations?.[o.org_type];
+      if (stance) factors.push({ score: stance, reason: 'ideology' });
       if (o.religion_id && c.religions_or_ideologies[0]?.religion_id === o.religion_id) factors.push({ score: 0.8, reason: 'religion' });
       if (o.true_goal.target_country_id === cid && ['overthrow', 'secession'].includes(o.true_goal.type)) factors.push({ score: -1.5, reason: 'ideology' });
       const score = factors.reduce((s, f) => s + f.score, 0) + r.normal(0, 0.5);

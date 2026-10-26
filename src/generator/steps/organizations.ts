@@ -8,15 +8,18 @@ import type { Rng } from '../rng';
 import type { Country, HistoricalEvent, Motive, Organization, OrgPresence, PlanetBundle, Settlement } from '../types/entities';
 import {
   EVENT_OUTCOMES, GOAL_TYPES, HISTORICAL_EVENT_TYPES, INFLUENCE_LEVELS, LAW_LEVELS, LEGALITY_LEVELS, MOTIVE_REASONS,
-  ORG_ACTIVITIES, ORG_RESOURCES, ORG_SIZES, ORG_STRUCTURES, ORG_TYPES, RECRUITMENT_METHODS, VISIBILITY_LEVELS,
+  ORG_ACTIVITIES, ORG_RESOURCES, ORG_SIZES, ORG_STRUCTURES, ORG_TYPES, RECRUITMENT_METHODS, STATE_ROLES, VISIBILITY_LEVELS,
   WEALTH_LEVELS,
-  type GoalType, type GovernmentType, type Legality, type TechLevel, type MotiveReason, type OrgType, type ScopeLevel, type StateRole, type Visibility,
+  type GoalType, type Legality, type TechLevel, type MotiveReason, type OrgType, type ScopeLevel, type StateRole, type Visibility,
 } from '../types/enums';
 import { PLANET_ID, makeId } from '../types/ids';
 import { bundleContext } from './context';
 import { biased, scaleAt } from './util';
 
-const isMonarchy = (g: GovernmentType) => !!GOVERNMENT_TABLE[g].monarchy;
+/** The organization type that fills each state role. */
+const STATE_ORG_TYPES: Record<Exclude<StateRole, 'none'>, OrgType> = {
+  state_church: 'church', royal_house: 'noble_house', state_corporation: 'corporation',
+};
 
 interface OrgSpec {
   type: OrgType;
@@ -94,17 +97,14 @@ export function generateOrganizationsStep(bundle: PlanetBundle, rng: Rng): void 
   // Country scope, state organizations first.
   for (const c of Object.values(bundle.countries)) {
     const r = rng.fork(c.id);
+    const gov = GOVERNMENT_TABLE[c.government_type];
     const guaranteed: OrgSpec[] = [];
-    if (c.government_type === 'theocracy') {
-      const religionId = c.religions_or_ideologies[0]?.religion_id ?? null;
+    for (const role of STATE_ROLES) {
+      const chance = role === 'none' ? 0 : gov.stateOrgs?.[role] ?? 0;
+      if (role === 'none' || chance <= 0 || (chance < 1 && !r.chance(chance))) continue;
+      const religionId = role === 'state_church' ? c.religions_or_ideologies[0]?.religion_id ?? null : null;
       if (religionId) churchedReligions.add(religionId);
-      guaranteed.push({ type: 'church', scope: 'country', homeRef: c.id, stateRole: 'state_church', religionId });
-    }
-    if (c.government_type === 'corporate_state') {
-      guaranteed.push({ type: 'corporation', scope: 'country', homeRef: c.id, stateRole: 'state_corporation', religionId: null });
-    }
-    if (isMonarchy(c.government_type) && r.chance(0.8)) {
-      guaranteed.push({ type: 'noble_house', scope: 'country', homeRef: c.id, stateRole: 'royal_house', religionId: null });
+      guaranteed.push({ type: STATE_ORG_TYPES[role], scope: 'country', homeRef: c.id, stateRole: role, religionId });
     }
     specs.push(...guaranteed);
     const total = Math.max(guaranteed.length, r.int(...ORG_COUNTS.country));
@@ -112,9 +112,7 @@ export function generateOrganizationsStep(bundle: PlanetBundle, rng: Rng): void 
       const rr = r.fork(`org:${i}`);
       const type = typeFor(rr, 'country', c.tech_level, (t) => {
         if (t === 'rebel_movement') return LAW_LEVELS.indexOf(c.law_level) >= 3 ? 2.5 : 0.6;
-        if (t === 'political_party') return ['democracy', 'republic', 'direct_democracy', 'constitutional_monarchy', 'merchant_republic'].includes(c.government_type) ? 2 : 0.4;
-        if (t === 'noble_house') return isMonarchy(c.government_type) || c.government_type === 'oligarchy' ? 2 : 0.3;
-        return 1;
+        return gov.orgTypes?.[t] ?? 1;
       });
       const religionId = pickReligion(rr, c.religions_or_ideologies, type);
       if (type === 'church' && religionId) churchedReligions.add(religionId);
@@ -212,8 +210,7 @@ function buildOrg(bundle: PlanetBundle, rng: Rng, id: string, spec: OrgSpec): Or
     const strict = country ? LAW_LEVELS.indexOf(country.law_level) >= 3 : false;
     if (l === 'outlawed' && strict) w *= 2;
     if (l === 'tolerated' && country && LAW_LEVELS.indexOf(country.law_level) <= 1) w *= 2;
-    if (l === 'outlawed' && country?.government_type === 'theocracy' && spec.type === 'cult') w *= 4;
-    if (l === 'outlawed' && ['dictatorship', 'military_junta', 'absolute_monarchy'].includes(country?.government_type ?? '') && ['political_party', 'rebel_movement'].includes(spec.type)) w *= 3;
+    if (l === 'outlawed' && country) w *= GOVERNMENT_TABLE[country.government_type].outlawed?.[spec.type] ?? 1;
     return { value: l, weight: w };
   }));
   if (spec.stateRole !== 'none') {

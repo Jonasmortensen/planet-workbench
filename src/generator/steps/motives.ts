@@ -1,5 +1,5 @@
 import type { Rng } from '../rng';
-import { FEAR_REASONS } from '../content';
+import { FEAR_REASONS, GOVERNMENT_TABLE } from '../content';
 import { isSpacefaring } from '../rules/tech';
 import type { Country, Motive, Npc, PlanetBundle } from '../types/entities';
 import {
@@ -140,18 +140,21 @@ function chooseGoal(ctx: MotiveContext, rng: Rng, n: Npc): Motive<GoalType> {
   const add = (type: GoalType, weight: number, target: Target = {}) => options.push({ type, weight, target });
 
   if (lead && (lead.entity_type === 'country' || lead.entity_type === 'world_government')) {
-    add('power', 2);
-    add('legacy', 2, { target_country_id: country.id });
+    // The government shifts what its ruler wants.
+    const bias = GOVERNMENT_TABLE[country.government_type].leaderGoals ?? {};
+    const rule = (type: GoalType, weight: number, target: Target = {}) => add(type, weight * (bias[type] ?? 1), target);
+    rule('power', 2);
+    rule('legacy', 2, { target_country_id: country.id });
     if (foes.length) {
       const foe = rng.pick(foes);
-      add('expand_influence', 2, { target_country_id: foe.id });
-      add(country.relations.some((r) => r.target_ref === foe.id && r.attitude === 'at_war') ? 'revenge' : 'peace', 1.5, { target_country_id: foe.id });
+      rule('expand_influence', 2, { target_country_id: foe.id });
+      rule(country.relations.some((r) => r.target_ref === foe.id && r.attitude === 'at_war') ? 'revenge' : 'peace', 1.5, { target_country_id: foe.id });
     }
-    add('reform', ['democracy', 'republic', 'constitutional_monarchy', 'technocracy'].includes(country.government_type) ? 1.5 : 0.3, { target_country_id: country.id });
-    add('survival', ['collapsing', 'volatile', 'unstable'].includes(country.stability) ? 3 : 0.2);
+    rule('reform', 0.3, { target_country_id: country.id });
+    rule('survival', ['collapsing', 'volatile', 'unstable'].includes(country.stability) ? 3 : 0.2);
     const threat = Object.values(b.organizations).find((o) => o.true_goal.target_country_id === country.id && ['overthrow', 'secession'].includes(o.true_goal.type)
       && !n.organization_ids.includes(o.id));
-    if (threat) add('justice', 2, { target_org_id: threat.id });
+    if (threat) rule('justice', 2, { target_org_id: threat.id });
   } else if (lead?.entity_type === 'settlement') {
     const s = b.settlements[lead.entity_id];
     // Never against an organization the leader belongs to (or secretly runs).

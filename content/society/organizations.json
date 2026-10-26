@@ -168,7 +168,7 @@
     "political_party": {
       "weight": 1,
       "constraints": {},
-      "scopes": { "settlement": 0.5, "country": 3, "planet": 1 },
+      "scopes": { "settlement": 0.5, "country": 1.2, "planet": 1 },
       "visibility": { "public": 10 },
       "legality": { "official": 6, "tolerated": 3, "outlawed": 0.5 },
       "structures": { "democratic": 4, "hierarchy": 3, "council": 2 },
@@ -184,7 +184,7 @@
     },
     "noble_house": {
       "weight": 1,
-      "scopes": { "settlement": 1, "country": 2, "planet": 0.5 },
+      "scopes": { "settlement": 1, "country": 0.6, "planet": 0.5 },
       "visibility": { "public": 9, "discreet": 1 },
       "legality": { "official": 9, "tolerated": 1 },
       "structures": { "dynasty": 8, "council": 1 },

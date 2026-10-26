@@ -69,10 +69,9 @@ function buildCountry(bundle: PlanetBundle, rng: Rng, id: string): Country {
   const gRng = rng.fork('government');
   const topReligion = religions[0] ? bundle.religions[religions[0].religion_id] : null;
   const devout = topReligion !== null && religions[0].share > 0.55 && RELIGION_KIND_TABLE[topReligion.kind].family !== 'secular';
-  const govPool = eligible(GOVERNMENT_TYPES, GOVERNMENT_TABLE, ctx, (g, d) => {
+  const govPool = eligible(GOVERNMENT_TYPES, GOVERNMENT_TABLE, ctx, (_g, d) => {
     let w = d.weight * (d.structures[p.political_structure] ?? 1) * (d.origins?.[p.settlement_origin] ?? 1);
-    if (g === 'theocracy' && devout) w *= 1.6;
-    if (g === 'hive_council' || g === 'ai_administration') w *= 2;
+    if (devout) w *= d.devout ?? 1;
     return w;
   });
   const government = gRng.weighted(govPool);
@@ -102,8 +101,7 @@ function buildCountry(bundle: PlanetBundle, rng: Rng, id: string): Country {
   const doctrine = mRng.weighted(eligible(MILITARY_DOCTRINES, MILITARY_DOCTRINE_TABLE, ctx, (k, d) => {
     let w = d.weight;
     if (k === 'pacifist' && topReligion?.tenets.includes('pacifism')) w *= 6;
-    if (k === 'feudal_levy' && government === 'feudal_realm') w *= 4;
-    if (k === 'psionic_corps' && government === 'psionic_conclave') w *= 4;
+    w *= gov.doctrines?.[k] ?? 1;
     return w;
   }));
   // Strength depends on population, which is allocated later; store a provisional score here.
