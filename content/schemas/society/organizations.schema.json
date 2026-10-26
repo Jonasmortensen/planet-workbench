@@ -37,6 +37,24 @@
         },
         "org_name_patterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
         "org_motto_patterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+        "special_org_names": {
+          "type": "object",
+          "properties": { "noble_house": { "type": "string" }, "faith": { "type": "string" } },
+          "required": ["noble_house", "faith"],
+          "additionalProperties": false,
+          "description": "Names that replace org_name_patterns: noble houses always use noble_house ({family} is a family name); faith organizations of a religion with a focus name use faith half the time ({adjective}, {orgNoun}, {focus})."
+        },
+        "state_role_leader_titles": {
+          "type": "object",
+          "properties": {
+            "none": { "type": "string" },
+            "state_church": { "type": "string" },
+            "royal_house": { "type": "string" },
+            "state_corporation": { "type": "string" }
+          },
+          "additionalProperties": false,
+          "description": "Leader titles for state roles that fix them; other organizations pick from their type's leaderTitles."
+        },
         "motto_virtues": {
           "type": "array",
           "items": { "type": "string" },
@@ -47,7 +65,10 @@
           "description": "Org counts. Settlement-scope counts depend on settlement size (1..5)."
         }
       },
-      "required": ["org_type_table", "org_name_patterns", "org_motto_patterns", "motto_virtues", "org_counts"],
+      "required": [
+        "org_type_table", "org_name_patterns", "org_motto_patterns", "special_org_names", "state_role_leader_titles",
+        "motto_virtues", "org_counts"
+      ],
       "additionalProperties": false,
       "description": "Shape of content/society/organizations.json."
     },
@@ -56,6 +77,10 @@
       "properties": {
         "weight": { "type": "number" },
         "constraints": { "$ref": "#/definitions/Constraints" },
+        "faith": {
+          "type": "boolean",
+          "description": "A faith organization: it serves one of the religions where it stands, and needs one to exist."
+        },
         "scopes": {
           "type": "object",
           "properties": {

@@ -1,7 +1,7 @@
 import { POI_TABLE } from '../content';
 import {
-  POI_FLAVOR, RARITY_PHRASE, SIGNIFICANCE_PHRASE, TREASURE_CATEGORY_NOUN, TREASURE_VISIBILITY_LINE, WILD_FLAVOR,
-  WILD_SIGNIFICANCE_PHRASE, WILD_TREASURE_VISIBILITY_LINE,
+  POI_FLAVOR, RARITY_PHRASE, SIGNIFICANCE_PHRASE, TREASURE_CATEGORY_NOUN, TREASURE_DETAIL, TREASURE_VISIBILITY_LINE, TREASURE_WHERE,
+  WILD_FLAVOR, WILD_SIGNIFICANCE_PHRASE, WILD_TREASURE_VISIBILITY_LINE,
 } from '../content/prose/lexicon';
 import { HOME_DESCRIPTIONS, POI_DESCRIPTIONS, TREASURE_DESCRIPTIONS, WILD_DESCRIPTIONS } from '../content/prose/templates';
 import type { Rng } from '../rng';
@@ -56,9 +56,9 @@ export function renderTreasure(b: PlanetBundle, rng: Rng, t: Treasure): void {
   const carrier = 'npc_id' in t.holder ? b.npcs[t.holder.npc_id] : null;
   const poi = 'poi_id' in t.holder ? b.pois[t.holder.poi_id] : null;
   const near = poi && !poi.settlement_id ? b.settlements[poi.near_settlement_id!] : null;
-  const where = carrier ? `carried by ${carrier.name}`
-    : near ? `${poi!.status === 'forgotten' ? 'lost' : 'left behind'} at ${poi!.name}, out in the wilds near ${near.name}`
-      : `kept at ${poi!.name} in ${b.settlements[poi!.settlement_id!].name}`;
+  const where = carrier ? sentence(TREASURE_WHERE.carried, { holder: carrier.name })
+    : near ? sentence(poi!.status === 'forgotten' ? TREASURE_WHERE.wild_forgotten : TREASURE_WHERE.wild, { place: poi!.name, near: near.name })
+      : sentence(TREASURE_WHERE.kept, { place: poi!.name, settlement: b.settlements[poi!.settlement_id!].name });
   t.description = render(rng.fork('description'), TREASURE_DESCRIPTIONS, {
     facts: { embodied: yes(t.embodied) },
     slots: {
@@ -70,35 +70,43 @@ export function renderTreasure(b: PlanetBundle, rng: Rng, t: Treasure): void {
   });
 }
 
+function sentence(text: string, slots: Record<string, string>): string {
+  return fill(text, { facts: {}, slots });
+}
+
 /** What a fact-based treasure is about, in one sentence. */
 function detailOf(b: PlanetBundle, t: Treasure): string {
   const [first] = t.subject_refs;
   if (!first) return '';
   const names = listOf(t.subject_refs.map((id) => entityName(b, id)));
   const kind = kindOf(first);
+  const D = TREASURE_DETAIL;
   switch (t.category) {
     case 'leverage': {
       const n = b.npcs[first];
-      return n?.secret ? `It proves that ${n.name} ${secretPhrase(b, n.secret, pronounsFor(n))}.` : `It could ruin ${names}.`;
+      return n?.secret ? sentence(D.leverage_secret, { name: n.name, secret: secretPhrase(b, n.secret, pronounsFor(n)) }) : sentence(D.leverage, { names });
     }
     case 'intel': {
       const o = b.organizations[first];
-      if (o && o.true_goal.type !== o.stated_goal.type) return `It lays bare the true aims of ${o.name}.`;
-      return `It holds hard evidence about ${names}.`;
+      if (o && o.true_goal.type !== o.stated_goal.type) return sentence(D.intel_true_aims, { org: o.name });
+      return sentence(D.intel, { names });
     }
     case 'knowledge':
       // A gift needs no explaining; it is about the holder.
-      return 'npc_id' in t.holder && first === t.holder.npc_id ? '' : `It concerns ${names}.`;
+      return 'npc_id' in t.holder && first === t.holder.npc_id ? '' : sentence(D.knowledge, { names });
     case 'access':
-      return kind === 'poi' ? `It opens the way into ${names}.` : kind === 'organization' ? `It opens doors within ${names}.` : `It commands favor and passage in ${names}.`;
+      return sentence(kind === 'poi' ? D.access_poi : kind === 'organization' ? D.access_organization : D.access_other, { names });
     case 'map': {
       const target = b.pois[first];
-      if (!target) return `It shows hidden ways to ${names}.`;
-      if (target.settlement_id) return `It shows hidden ways into ${names} in ${b.settlements[target.settlement_id].name}.`;
-      return `It shows the way to ${names}, ${target.status === 'forgotten' ? 'a forgotten' : 'an abandoned'} ${words(target.type)} near ${b.settlements[target.near_settlement_id!].name}.`;
+      if (!target) return sentence(D.map, { names });
+      if (target.settlement_id) return sentence(D.map_hidden, { names, settlement: b.settlements[target.settlement_id].name });
+      return sentence(D.map_wild, {
+        names, status: target.status === 'forgotten' ? 'forgotten' : 'abandoned', poi: words(target.type),
+        settlement: b.settlements[target.near_settlement_id!].name,
+      });
     }
     case 'relic':
-      return kind === 'religion' ? `It is sacred to the followers of ${names}.` : `It was taken from ${names}.`;
+      return sentence(kind === 'religion' ? D.relic_religion : D.relic, { names });
     default:
       return '';
   }

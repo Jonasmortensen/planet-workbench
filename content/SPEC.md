@@ -132,8 +132,101 @@ After filling, whitespace is collapsed, spaces before punctuation and doubled
 commas or periods left by dropped segments are removed, and a name starting
 with "The " mid-sentence becomes "the ".
 
-Which slots and facts exist for each template pool is defined by the
-renderer (`src/generator/render/`).
+### Slots and facts per pool
+
+Every slot below is always supplied, so a template may use any of them. A
+slot whose subject is absent is the empty string, which is what `[ ... ]`
+segments test for. Scale and enum values (`stability`, `wealth`, `mood`,
+`law`, ...) are passed as the raw enum value; every other slot is finished
+text. Facts are `"yes"` / `"no"` unless a value set is given.
+
+**Planet** (`planet_taglines`, `planet_description`). Singular.
+- Facts: `divided`, `has_world_gov`, `two_biomes`, `renamed`, `spacefaring`;
+  `origin` (a `settlement_origins` value).
+- Slots: `name`, `native_name`, `system`, `type_noun`, `size`, `atmosphere`,
+  `biome1`, `biome2`, `biomes` (up to three land biomes), `water`, `temp_min`,
+  `temp_max`, `day`, `moons`, `biosphere_sentence`, `population`,
+  `species_main`, `species_minor`, `species_list`, `languages`, `world_gov`,
+  `seat`, `politics`, `stability`, `wealth`, `first_event`, `first_ago`,
+  `first_outcome`, `last_event`, `last_ago`, `last_outcome`.
+
+**Country** (`country_taglines`, `country_description`). Singular.
+- Facts: `at_war`, `has_relation`, `has_events`.
+- Slots: `name`, `government`, `stability`, `ruler_title`, `ruler_name`,
+  `capital`, `demonym`, `motto`, `biome1`, `industry`, `species_main`,
+  `species_minor`, `language`, `faith`, `values`, `custom`, `wealth`,
+  `industries`, `exports`, `currency`, `military`, `doctrine`, `relation`,
+  `other_country`, `relation_reason`, `enemy`, `founded_ago`, `last_event`,
+  `last_outcome`, `population`.
+
+**Settlement** (`settlement_taglines`, `settlement_description`). Plural when
+more than one public organization is present.
+- Facts: `has_poi`, `has_event`, `capital`, `has_org`, `has_events`,
+  `event_fits` (the current event suits the mood).
+- Slots: `name`, `nickname`, `type_noun`, `country`, `mood`, `wealth`,
+  `goods`, `poi`, `event`, `species_main`, `species_minor`, `industry`,
+  `org`, `population`, `language`, `faith`, `leader_title`, `leader_name`,
+  `corruption` (empty for none), `law`, `governing_body`, `industries`,
+  `pois`, `orgs`, `founded_ago`, `last_event`.
+
+**Organization** (`org_taglines`, `org_description`). Singular.
+- Facts: `visibility` (a `visibility_levels` value), `state`, `has_rival`,
+  `leader_known`.
+- Slots: `name`, `org_noun`, `home`, `stated_goal`, `hq`, `motto`, `symbol`,
+  `influence`, `wealth`, `relation`, `relation_short`, `rival`,
+  `relation_reason`, `scope`, `visibility`, `legality`, `state_role`,
+  `country`, `leader_title`, `leader_name`, `leader_home`, `structure`,
+  `activities`, `founded_ago`, `founded_ago_short`, `first_event`.
+
+**NPC** (`npc_taglines`, `npc_description`, `npc_greetings`,
+`npc_backstory_openings`, `npc_backstory_roles`, `npc_backstory_motives`).
+Plural when the NPC's pronouns are (`lexicon.pronouns`).
+- Facts: `category` (`leader` or `notable`), `has_org`, `has_faith`, `tone`
+  (`cold`, `neutral` or `warm`, from `disposition_tone`), `speech` (a
+  `speech_styles` value).
+- Slots: `name`, `given`, `occupation`, `settlement`, `country`, `epithet`,
+  `title`, `led`, `trait1`, `trait2`, `traits`, `species`, `species_word`,
+  `species_plural`, `species_age`, `goal`, `goal_reason`, `fear`, `speech`,
+  `disposition`, `disposition_word`, `appearance`, `appearance1`,
+  `appearance_bare` (without its article), `mark`, `clothing`, `workplace`,
+  `orgs`, `faith`, `They`, `they`, `them`, `their`, `born_ago`, `birthplace`,
+  `age`.
+- `npc_backstory_events` gets all of the above plus `clause`, `when`,
+  `age_then` and `parent_event`, once per life event (up to three, birth
+  excluded, only event types with a `life_event_clause`). The backstory is the
+  opening, the events, the role and the motive, each with its first letter
+  capitalized, joined by spaces.
+
+**Places and treasures.** No facts unless listed; singular.
+- `poi_descriptions`: `name`, `poi`, `settlement`, `owner`, `flavor`,
+  `significance`.
+- `home_descriptions`: the same plus `household` and `residents`.
+- `wild_descriptions`: `name`, `poi`, `status` (`abandoned` or `forgotten`),
+  `near`, `flavor`, `significance`.
+- `treasure_descriptions`: fact `embodied`; slots `name`, `rarity`, `noun`,
+  `where`, `holder`, `gift` (`gift` or `knowledge`), `detail`, `guards`,
+  `visibility`.
+
+### Lexicon phrases
+
+Most `prose/lexicon.json` entries are plain text dropped into a slot. Some
+are themselves filled with the template syntax before use: goal, fear and
+secret phrases (`{target}`, `{they}`, `{them}`, `{their}`, and `<a/b>` by the
+subject's number), `speech_phrase` (`<a/b>`), `political_phrase`
+(`{count}`), `scope_phrase` (`{planet}`, `{country}`, `{settlement}`),
+`significance_phrase` and `wild_significance_phrase` (`{settlement}`,
+`{country}`), `wild_treasure_visibility_line` (`{settlement}`),
+`life_event_clause` (the NPC slots), and the number, treasure and one-off
+phrases, whose slots are listed in their schema descriptions.
+
+Shared text rules:
+
+- Lists read "a", "a and b", "a, b and c"; empty items are skipped.
+- An enum value used as a word has its underscores replaced by spaces.
+- Counts of years and small numbers use en-US digit grouping ("12,400").
+- A number given in `population_phrase` units is shown with no decimals from
+  100 up, one decimal (trailing ".0" dropped) from 10, otherwise two decimals
+  with trailing zeros dropped. Numbers below every `min` are written in full.
 
 ## Name patterns
 
@@ -147,9 +240,17 @@ TypeScript type docs (for example `{root}` is a word in the relevant language,
 
 The generator does not decide where anything lies. An external placement
 system builds the landscape between generation stages: it places the
-countries (area share, center, biomes, neighbors) after the world stage, and
-the settlements after the settlements stage. The hand-off types are in
-`src/generator/types/placement.ts`. Content it should respect:
+countries after the world stage, and the settlements after the settlements
+stage. Positions are normalized planet-surface coordinates, `{ x, y }` in
+[0, 1]. The two hand-offs:
+
+- After the world stage, for every country: `area_share` (all countries sum
+  to 1), `center`, `biomes` (biome shares within its borders, summing to 1,
+  only biomes the planet has) and `neighbor_ids` (countries sharing a border;
+  must be symmetric).
+- After the settlements stage, a position for every settlement.
+
+Content it should respect:
 
 - `world/biomes.json` `biome_table`: `habitability` (where people crowd),
   `water` (sea biomes lie on the water share), `terrains` (typical terrain for
@@ -157,9 +258,9 @@ the settlements after the settlements stage. The hand-off types are in
   colour ramps for flat and sloped ground. Both name an entry of
   `satmap_table`, a library of ramps (`stops`: `at` from 0 to 1 in increasing
   order, `color` as `#rrggbb`) sampled the way Gaea samples its satmaps.
-  The ramps are generated from a list of materials per satmap by
-  `npm run content:satmaps` (`scripts/satmaps.ts`); edit the materials there,
-  not the stops.
+  Readers only need `stops`. They are built from each entry's `materials`
+  (plus optional `streak` and `stopCount`) by the web tool's
+  `npm run content:satmaps`; edit the materials, not the stops.
 - `society/settlement.json` `settlement_type_table`: `biomes` (the only biomes
   a type may stand in) and `terrains` (the terrain a type implies: an orbital
   station is in orbit, a port on the coast). Every settlement must be placed
@@ -176,6 +277,7 @@ the settlements after the settlements stage. The hand-off types are in
 - After adding an enum value or changing a content type, run
   `npm run content:build` to regenerate `src/generator/types/enums.ts` and the
   schemas.
+- After editing satmap `materials`, run `npm run content:satmaps`.
 - At runtime, the web tool can swap content without a reload:
   `replaceContent(file, data)` (in `src/generator/content/store.ts`) replaces a
   file's tables in place, and the next generation uses them.

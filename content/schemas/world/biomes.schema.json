@@ -172,10 +172,19 @@
     },
     "SatmapDef": {
       "type": "object",
-      "properties": { "stops": { "type": "array", "items": { "$ref": "#/definitions/SatmapStop" } } },
-      "required": ["stops"],
+      "properties": {
+        "materials": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Materials in order, \"#rrggbb\"; a leading \"|\" starts that material with a hard cut instead of a blend."
+        },
+        "streak": { "type": "number", "description": "Lightness variation between streaks (default 0.07)." },
+        "stopCount": { "type": "number", "description": "Approximate number of stops to build (default 140)." },
+        "stops": { "type": "array", "items": { "$ref": "#/definitions/SatmapStop" } }
+      },
+      "required": ["materials", "stops"],
       "additionalProperties": false,
-      "description": "A satmap: a colour ramp that terrain shading samples by height or a mask, in the spirit of Gaea's satmaps. Original colours."
+      "description": "A satmap: a colour ramp that terrain shading samples by height or a mask, in the spirit of Gaea's satmaps. Original colours.\n\n`materials`, `streak` and `stopCount` are the authoring source; `npm run content:satmaps` builds `stops` from them. Readers only need `stops`."
     },
     "SatmapStop": {
       "type": "object",

@@ -180,6 +180,7 @@
       { "pattern": "the Seal of {subject}", "weight": 2 }
     ]
   },
+  "embodied_names": { "intel": "What {holder} Knows About {subject}", "knowledge": "What {holder} Knows of {subject}" },
   "map_names": {
     "wild": [
       { "pattern": "the Way to {subject}", "weight": 2 },

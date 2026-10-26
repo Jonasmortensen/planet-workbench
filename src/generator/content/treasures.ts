@@ -33,6 +33,8 @@ export interface TreasuresContent {
   intel_names: NamePattern[];
   knowledge_names: Record<'religion' | 'species' | 'planet' | 'settlement' | 'organization' | 'country', NamePattern[]>;
   access_names: Record<'organization' | 'poi' | 'country' | 'settlement', NamePattern[]>;
+  /** What an NPC knows, carried in their head: {holder} is the NPC, {subject} what it is about. */
+  embodied_names: { intel: string; knowledge: string };
   /** Maps always lead to a real point of interest: out in the wilds, or hidden ways into one in a settlement. */
   map_names: Record<'wild' | 'hidden', NamePattern[]>;
 }
@@ -51,4 +53,5 @@ export const INTEL_NAMES = data.intel_names;
 export const KNOWLEDGE_NAMES = data.knowledge_names;
 export const ACCESS_NAMES = data.access_names;
 export const MAP_NAMES = data.map_names;
+export const EMBODIED_NAMES = data.embodied_names;
 

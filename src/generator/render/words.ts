@@ -1,4 +1,7 @@
-import { FEAR_PHRASE, GOAL_PHRASE, SECRET_PHRASE } from '../content/prose/lexicon';
+import {
+  FEAR_PHRASE, GOAL_PHRASE, POPULATION_PHRASE, PRONOUNS, SECRET_PHRASE, TEMPERATURE_PHRASE, YEARS_AGO_PHRASE, YEARS_PHRASE,
+  type PronounSet, type RangePhrases,
+} from '../content/prose/lexicon';
 import type { Motive, Npc, PlanetBundle } from '../types/entities';
 import type { FearType, GoalType, SecretType } from '../types/enums';
 import { entityName } from '../types/ids';
@@ -10,45 +13,49 @@ export function words(value: string): string {
   return value.replace(/_/g, ' ');
 }
 
+/** Fill a lexicon phrase whose only slot is {n}. */
+export function numberPhrase(text: string, n: string): string {
+  return fill(text, { facts: {}, slots: { n } });
+}
+
+/** The first range the value falls in, else the fallback. */
+export function rangePhrase(table: RangePhrases, value: number): string {
+  const hit = table.ranges.find((r) => (r.above === undefined || value > r.above) && (r.below === undefined || value < r.below));
+  return hit ? hit.text : table.otherwise;
+}
+
 export function populationWords(n: number): string {
   const fmt = (x: number) => (x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1).replace(/\.0$/, '') : x.toFixed(2).replace(/\.?0+$/, ''));
-  if (n >= 1e12) return `${fmt(n / 1e12)} trillion`;
-  if (n >= 1e9) return `${fmt(n / 1e9)} billion`;
-  if (n >= 1e6) return `${fmt(n / 1e6)} million`;
-  if (n >= 1e4) return `${fmt(n / 1e3)} thousand`;
-  return n.toLocaleString('en-US');
+  const scale = POPULATION_PHRASE.find((x) => n >= x.min);
+  return scale ? numberPhrase(scale.text, fmt(n / scale.unit)) : n.toLocaleString('en-US');
+}
+
+function yearsPhrase(table: { one: string; many: string }, years: number): string {
+  return years <= 1 ? table.one : numberPhrase(table.many, years.toLocaleString('en-US'));
 }
 
 export function yearsAgo(date: number): string {
-  const y = -date;
-  if (y <= 1) return 'last year';
-  return `${y.toLocaleString('en-US')} years ago`;
+  return yearsPhrase(YEARS_AGO_PHRASE, -date);
 }
 
 export function yearsShort(date: number): string {
-  const y = -date;
-  return y <= 1 ? 'a year' : `${y.toLocaleString('en-US')} years`;
+  return yearsPhrase(YEARS_PHRASE, -date);
 }
 
 export function tempWords(c: number): string {
-  return `${c < 0 ? 'minus ' : ''}${Math.abs(c)} degrees`;
+  return numberPhrase(c < 0 ? TEMPERATURE_PHRASE.below_zero : TEMPERATURE_PHRASE.other, String(Math.abs(c)));
 }
 
-export interface Pronouns {
-  they: string;
-  them: string;
-  their: string;
-  plural: boolean;
-}
+export type Pronouns = PronounSet;
 
 export function pronounsFor(n: Pick<Npc, 'gender'>): Pronouns {
-  if (n.gender === 'female') return { they: 'she', them: 'her', their: 'her', plural: false };
-  if (n.gender === 'male') return { they: 'he', them: 'him', their: 'his', plural: false };
-  return { they: 'they', them: 'them', their: 'their', plural: true };
+  return PRONOUNS.npc[n.gender];
 }
 
 /** Organizations read as "it". */
-export const IT: Pronouns = { they: 'it', them: 'it', their: 'its', plural: false };
+export function orgPronouns(): Pronouns {
+  return PRONOUNS.organization;
+}
 
 function targetName(b: PlanetBundle, m: Motive<string>): string | null {
   const id = m.target_npc_id ?? m.target_org_id ?? m.target_settlement_id ?? m.target_country_id;

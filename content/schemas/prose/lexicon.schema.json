@@ -1309,6 +1309,135 @@
         "disposition_tone": {
           "type": "object",
           "additionalProperties": { "type": "string", "enum": ["cold", "neutral", "warm"] }
+        },
+        "water_phrase": {
+          "$ref": "#/definitions/RangePhrases",
+          "description": "How much of the planet is sea, by water coverage (0..1)."
+        },
+        "day_length_phrase": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "locked": { "type": "string" },
+            "ranges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "above": { "type": "number" },
+                  "below": { "type": "number" },
+                  "text": { "type": "string" }
+                },
+                "required": ["text"],
+                "additionalProperties": false
+              }
+            },
+            "otherwise": { "type": "string" }
+          },
+          "required": ["locked", "otherwise", "ranges"],
+          "description": "Day length, by hours; `locked` for a tidally locked planet."
+        },
+        "moon_phrase": {
+          "type": "object",
+          "properties": { "none": { "type": "string" }, "one": { "type": "string" }, "many": { "type": "string" } },
+          "required": ["none", "one", "many"],
+          "additionalProperties": false,
+          "description": "{name} is the only moon's name, {count} the number of moons."
+        },
+        "population_phrase": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": { "min": { "type": "number" }, "unit": { "type": "number" }, "text": { "type": "string" } },
+            "required": ["min", "unit", "text"],
+            "additionalProperties": false
+          },
+          "description": "Large numbers, biggest first: the first entry whose `min` the number reaches renders it, {n} being number / `unit`."
+        },
+        "years_ago_phrase": {
+          "type": "object",
+          "properties": { "one": { "type": "string" }, "many": { "type": "string" } },
+          "required": ["one", "many"],
+          "additionalProperties": false,
+          "description": "{n} is the number of years."
+        },
+        "years_phrase": {
+          "type": "object",
+          "properties": { "one": { "type": "string" }, "many": { "type": "string" } },
+          "required": ["one", "many"],
+          "additionalProperties": false,
+          "description": "A span of years (\"founded {n} years ago\" reads \"for {n} years\"). {n} is the number of years."
+        },
+        "temperature_phrase": {
+          "type": "object",
+          "properties": { "below_zero": { "type": "string" }, "other": { "type": "string" } },
+          "required": ["below_zero", "other"],
+          "additionalProperties": false,
+          "description": "{n} is the temperature in °C without its sign."
+        },
+        "pronouns": {
+          "type": "object",
+          "properties": {
+            "npc": {
+              "type": "object",
+              "properties": {
+                "none": { "$ref": "#/definitions/PronounSet" },
+                "female": { "$ref": "#/definitions/PronounSet" },
+                "male": { "$ref": "#/definitions/PronounSet" },
+                "nonbinary": { "$ref": "#/definitions/PronounSet" },
+                "other": { "$ref": "#/definitions/PronounSet" }
+              },
+              "required": ["none", "female", "male", "nonbinary", "other"],
+              "additionalProperties": false
+            },
+            "organization": { "$ref": "#/definitions/PronounSet" }
+          },
+          "required": ["npc", "organization"],
+          "additionalProperties": false,
+          "description": "Pronouns for NPCs by gender, and for organizations. `plural` picks the plural verb form in templates."
+        },
+        "treasure_where": {
+          "type": "object",
+          "properties": {
+            "carried": { "type": "string" },
+            "kept": { "type": "string" },
+            "wild": { "type": "string" },
+            "wild_forgotten": { "type": "string" }
+          },
+          "required": ["carried", "kept", "wild", "wild_forgotten"],
+          "additionalProperties": false,
+          "description": "Where a treasure is. {holder} carries it; {place} keeps it, in {settlement} or out in the wilds near {near}."
+        },
+        "treasure_detail": {
+          "type": "object",
+          "properties": {
+            "leverage_secret": { "type": "string" },
+            "leverage": { "type": "string" },
+            "intel_true_aims": { "type": "string" },
+            "intel": { "type": "string" },
+            "knowledge": { "type": "string" },
+            "access_poi": { "type": "string" },
+            "access_organization": { "type": "string" },
+            "access_other": { "type": "string" },
+            "map": { "type": "string" },
+            "map_hidden": { "type": "string" },
+            "map_wild": { "type": "string" },
+            "relic_religion": { "type": "string" },
+            "relic": { "type": "string" }
+          },
+          "required": [
+            "leverage_secret", "leverage", "intel_true_aims", "intel", "knowledge", "access_poi", "access_organization",
+            "access_other", "map", "map_hidden", "map_wild", "relic_religion", "relic"
+          ],
+          "additionalProperties": false,
+          "description": "The {detail} sentence of a treasure built from facts, by category and case. {names} lists its subjects; {name} and {secret} are the NPC whose secret it proves; {org} the organization whose true aims it shows; {settlement}, {status} and {poi} describe a mapped place."
+        },
+        "phrases": {
+          "type": "object",
+          "properties": { "first_event_fallback": { "type": "string" }, "age_then": { "type": "string" } },
+          "required": ["first_event_fallback", "age_then"],
+          "additionalProperties": false,
+          "description": "One-off phrases. `first_event_fallback` stands in for a planet's first event when it has none; `age_then` has {n}."
         }
       },
       "required": [
@@ -1319,10 +1448,40 @@
         "life_event_clause", "attitude_phrase", "relation_reason_phrase", "current_event_phrase", "poi_flavor",
         "wild_flavor", "wild_significance_phrase", "wild_treasure_visibility_line", "significance_phrase",
         "treasure_category_noun", "rarity_phrase", "treasure_visibility_line", "doctrine_phrase", "org_structure_phrase",
-        "disposition_tone"
+        "disposition_tone", "water_phrase", "day_length_phrase", "moon_phrase", "population_phrase", "years_ago_phrase",
+        "years_phrase", "temperature_phrase", "pronouns", "treasure_where", "treasure_detail", "phrases"
       ],
       "additionalProperties": false,
       "description": "Shape of content/prose/lexicon.json: how each enum value reads in prose. Records are keyed by the full enum, so the schema requires a phrase for every value. Phrases with {target}, {their}, {them} or {they} are filled by the renderer."
+    },
+    "RangePhrases": {
+      "type": "object",
+      "properties": {
+        "ranges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": { "above": { "type": "number" }, "below": { "type": "number" }, "text": { "type": "string" } },
+            "required": ["text"],
+            "additionalProperties": false
+          }
+        },
+        "otherwise": { "type": "string" }
+      },
+      "required": ["ranges", "otherwise"],
+      "additionalProperties": false,
+      "description": "A phrase picked by a number: the first range the value is in (strictly above `above` and strictly below `below`, where given), else `otherwise`."
+    },
+    "PronounSet": {
+      "type": "object",
+      "properties": {
+        "they": { "type": "string" },
+        "them": { "type": "string" },
+        "their": { "type": "string" },
+        "plural": { "type": "boolean" }
+      },
+      "required": ["they", "them", "their", "plural"],
+      "additionalProperties": false
     }
   }
 }

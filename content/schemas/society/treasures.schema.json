@@ -223,6 +223,13 @@
           "required": ["organization", "poi", "country", "settlement"],
           "additionalProperties": false
         },
+        "embodied_names": {
+          "type": "object",
+          "properties": { "intel": { "type": "string" }, "knowledge": { "type": "string" } },
+          "required": ["intel", "knowledge"],
+          "additionalProperties": false,
+          "description": "What an NPC knows, carried in their head: {holder} is the NPC, {subject} what it is about."
+        },
         "map_names": {
           "type": "object",
           "properties": {
@@ -237,7 +244,7 @@
       "required": [
         "treasure_table", "treasure_epithets", "treasure_nouns", "physical_name_patterns", "wealth_name_patterns",
         "relic_name_patterns", "resource_name_patterns", "leverage_names", "intel_names", "knowledge_names",
-        "access_names", "map_names"
+        "access_names", "embodied_names", "map_names"
       ],
       "additionalProperties": false,
       "description": "Shape of content/society/treasures.json."

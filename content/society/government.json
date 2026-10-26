@@ -3,6 +3,7 @@
   "government_table": {
     "absolute_monarchy": {
       "weight": 5,
+      "monarchy": true,
       "constraints": {},
       "structures": { "unified": 1.5, "rival_powers": 1.5, "anarchic": 0.2, "federation": 0.4 },
       "rulerTitles": ["Sovereign", "Monarch", "High Throne", "Crowned One"],
@@ -16,6 +17,7 @@
     },
     "constitutional_monarchy": {
       "weight": 4,
+      "monarchy": true,
       "constraints": {},
       "structures": { "federation": 1.5, "unified": 1.2, "anarchic": 0 },
       "rulerTitles": ["Monarch", "Sovereign", "Crowned Regent"],
@@ -29,6 +31,7 @@
     },
     "elective_monarchy": {
       "weight": 2,
+      "monarchy": true,
       "structures": { "rival_powers": 1.5, "fragmented": 1.2, "anarchic": 0.2 },
       "rulerTitles": ["Elected Sovereign", "High Elector", "Throne-Elect"],
       "stateNouns": ["Realm", "Electorate"],
@@ -208,6 +211,7 @@
     },
     "feudal_realm": {
       "weight": 4,
+      "monarchy": true,
       "constraints": { "maxTech": "civilized" },
       "structures": { "fragmented": 2, "rival_powers": 1.5, "unified": 0.5 },
       "rulerTitles": ["Liege Sovereign", "Overlord", "Grand Liege"],

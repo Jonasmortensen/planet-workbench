@@ -645,5 +645,59 @@
     "curious": "neutral",
     "friendly": "warm",
     "welcoming": "warm"
-  }
+  },
+  "water_phrase": {
+    "ranges": [
+      { "above": 0.6, "text": "seas covering most of its surface" },
+      { "above": 0.15, "text": "scattered seas" }
+    ],
+    "otherwise": ""
+  },
+  "day_length_phrase": {
+    "locked": "unending",
+    "ranges": [{ "below": 16, "text": "short" }, { "above": 40, "text": "long" }],
+    "otherwise": "ordinary"
+  },
+  "moon_phrase": { "none": "", "one": "a single moon, {name}", "many": "{count} moons" },
+  "population_phrase": [
+    { "min": 1000000000000, "unit": 1000000000000, "text": "{n} trillion" },
+    { "min": 1000000000, "unit": 1000000000, "text": "{n} billion" },
+    { "min": 1000000, "unit": 1000000, "text": "{n} million" },
+    { "min": 10000, "unit": 1000, "text": "{n} thousand" }
+  ],
+  "years_ago_phrase": { "one": "last year", "many": "{n} years ago" },
+  "years_phrase": { "one": "a year", "many": "{n} years" },
+  "temperature_phrase": { "below_zero": "minus {n} degrees", "other": "{n} degrees" },
+  "pronouns": {
+    "npc": {
+      "female": { "they": "she", "them": "her", "their": "her", "plural": false },
+      "male": { "they": "he", "them": "him", "their": "his", "plural": false },
+      "nonbinary": { "they": "they", "them": "them", "their": "their", "plural": true },
+      "none": { "they": "they", "them": "them", "their": "their", "plural": true },
+      "other": { "they": "they", "them": "them", "their": "their", "plural": true }
+    },
+    "organization": { "they": "it", "them": "it", "their": "its", "plural": false }
+  },
+  "treasure_where": {
+    "carried": "carried by {holder}",
+    "kept": "kept at {place} in {settlement}",
+    "wild": "left behind at {place}, out in the wilds near {near}",
+    "wild_forgotten": "lost at {place}, out in the wilds near {near}"
+  },
+  "treasure_detail": {
+    "leverage_secret": "It proves that {name} {secret}.",
+    "leverage": "It could ruin {names}.",
+    "intel_true_aims": "It lays bare the true aims of {org}.",
+    "intel": "It holds hard evidence about {names}.",
+    "knowledge": "It concerns {names}.",
+    "access_poi": "It opens the way into {names}.",
+    "access_organization": "It opens doors within {names}.",
+    "access_other": "It commands favor and passage in {names}.",
+    "map": "It shows hidden ways to {names}.",
+    "map_hidden": "It shows hidden ways into {names} in {settlement}.",
+    "map_wild": "It shows the way to {names}, {status|a} {poi} near {settlement}.",
+    "relic_religion": "It is sacred to the followers of {names}.",
+    "relic": "It was taken from {names}."
+  },
+  "phrases": { "first_event_fallback": "its founding", "age_then": "age {n}" }
 }

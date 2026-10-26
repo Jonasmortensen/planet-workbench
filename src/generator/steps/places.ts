@@ -1,6 +1,6 @@
 import { CONFIG } from '../config';
 import {
-  ACCESS_NAMES, ADJECTIVES, INDUSTRY_WORK, INTEL_NAMES, KNOWLEDGE_NAMES, LEVERAGE_NAMES, MAP_NAMES, NOUNS,
+  ACCESS_NAMES, ADJECTIVES, EMBODIED_NAMES, INDUSTRY_WORK, INTEL_NAMES, KNOWLEDGE_NAMES, LEVERAGE_NAMES, MAP_NAMES, NOUNS,
   OCCUPATION_TABLE, PHYSICAL_NAME_PATTERNS, POI_TABLE, RELIC_NAME_PATTERNS, RESOURCE_NAME_PATTERNS,
   GOVERNMENT_SEATS, GUARDS, HIDDEN_DEPTHS, ORG_SEATS, OWNERS, REASON_PLACES, SETTLEMENT_TYPE_TABLE, SINGLE_POI_TYPES, TREASURES_BY_SIGNIFICANCE, SETTLEMENT_TYPE_WORK, STREET_PATTERNS, TREASURE_EPITHETS, TREASURE_NOUNS, TREASURE_TABLE, WEALTH_NAME_PATTERNS, eligible,
 } from '../content';
@@ -535,10 +535,10 @@ class TreasureMaker {
       if (pool.length) {
         const o = r.weightedBy(pool, (x) => x.weight);
         this.used.add(o.draft.fact!);
-        return { ...o.draft, category: 'intel', name: `What ${n.name} Knows About ${entityName(this.b, o.draft.subjects[0])}`, embodied: true };
+        return { ...o.draft, category: 'intel', name: fillPattern(EMBODIED_NAMES.intel, { holder: () => n.name, subject: () => entityName(this.b, o.draft.subjects[0]) }), embodied: true };
       }
       const k = this.draft(r, 'knowledge', poi);
-      if (k) return { ...k, name: `What ${n.name} Knows of ${entityName(this.b, k.subjects[0])}`, embodied: true };
+      if (k) return { ...k, name: fillPattern(EMBODIED_NAMES.knowledge, { holder: () => n.name, subject: () => entityName(this.b, k.subjects[0]) }), embodied: true };
     }
     return this.physical(r, r.pick<TreasureCategory>(['wealth', 'weapon', 'artifact']), poi);
   }

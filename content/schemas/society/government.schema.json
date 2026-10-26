@@ -84,6 +84,10 @@
       "properties": {
         "weight": { "type": "number" },
         "constraints": { "$ref": "#/definitions/Constraints" },
+        "monarchy": {
+          "type": "boolean",
+          "description": "A monarchy: countries of this type usually get a royal house, and noble houses are common."
+        },
         "structures": {
           "type": "object",
           "properties": {

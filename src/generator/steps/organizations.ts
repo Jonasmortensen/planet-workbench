@@ -1,6 +1,7 @@
 import {
-  ADJECTIVES, CULTURE_VALUE_TABLE, GOAL_REASONS, FLAG_COLORS, HISTORICAL_EVENT_TABLE, MOTTO_VIRTUES, NOUNS, ORG_COUNTS, ORG_MOTTO_PATTERNS,
-  ORG_NAME_PATTERNS, ORG_TYPE_TABLE, RELIGION_KIND_TABLE, SETTLEMENT_TYPE_TABLE, meets,
+  ADJECTIVES, CULTURE_VALUE_TABLE, GOAL_REASONS, FLAG_COLORS, GOVERNMENT_TABLE, HISTORICAL_EVENT_TABLE, MOTTO_VIRTUES, NOUNS, ORG_COUNTS,
+  ORG_MOTTO_PATTERNS, ORG_NAME_PATTERNS, ORG_TYPE_TABLE, RELIGION_KIND_TABLE, SETTLEMENT_TYPE_TABLE, SPECIAL_ORG_NAMES,
+  STATE_ROLE_LEADER_TITLES, meets,
 } from '../content';
 import { fillPattern, makeBareName, makeFamilyName, pickPattern } from '../naming';
 import type { Rng } from '../rng';
@@ -9,14 +10,13 @@ import {
   EVENT_OUTCOMES, GOAL_TYPES, HISTORICAL_EVENT_TYPES, INFLUENCE_LEVELS, LAW_LEVELS, LEGALITY_LEVELS, MOTIVE_REASONS,
   ORG_ACTIVITIES, ORG_RESOURCES, ORG_SIZES, ORG_STRUCTURES, ORG_TYPES, RECRUITMENT_METHODS, VISIBILITY_LEVELS,
   WEALTH_LEVELS,
-  type GoalType, type Legality, type TechLevel, type MotiveReason, type OrgType, type ScopeLevel, type StateRole, type Visibility,
+  type GoalType, type GovernmentType, type Legality, type TechLevel, type MotiveReason, type OrgType, type ScopeLevel, type StateRole, type Visibility,
 } from '../types/enums';
 import { PLANET_ID, makeId } from '../types/ids';
 import { bundleContext } from './context';
 import { biased, scaleAt } from './util';
 
-const MONARCHIES = ['absolute_monarchy', 'constitutional_monarchy', 'elective_monarchy', 'feudal_realm'];
-const FAITH_ORGS: OrgType[] = ['church', 'cult', 'monastic_order'];
+const isMonarchy = (g: GovernmentType) => !!GOVERNMENT_TABLE[g].monarchy;
 
 interface OrgSpec {
   type: OrgType;
@@ -61,7 +61,7 @@ export function generateOrganizationsStep(bundle: PlanetBundle, rng: Rng): void 
   const churchedReligions = new Set<string>();
 
   const pickReligion = (r: Rng, shares: { religion_id: string; share: number }[], type: OrgType): string | null => {
-    if (!FAITH_ORGS.includes(type) || shares.length === 0) return null;
+    if (!ORG_TYPE_TABLE[type].faith || shares.length === 0) return null;
     // Churches serve faiths that do not yet have one; cults favor minor faiths.
     const pool = shares.map((s) => {
       const kind = RELIGION_KIND_TABLE[bundle.religions[s.religion_id].kind];
@@ -103,7 +103,7 @@ export function generateOrganizationsStep(bundle: PlanetBundle, rng: Rng): void 
     if (c.government_type === 'corporate_state') {
       guaranteed.push({ type: 'corporation', scope: 'country', homeRef: c.id, stateRole: 'state_corporation', religionId: null });
     }
-    if (MONARCHIES.includes(c.government_type) && r.chance(0.8)) {
+    if (isMonarchy(c.government_type) && r.chance(0.8)) {
       guaranteed.push({ type: 'noble_house', scope: 'country', homeRef: c.id, stateRole: 'royal_house', religionId: null });
     }
     specs.push(...guaranteed);
@@ -113,7 +113,7 @@ export function generateOrganizationsStep(bundle: PlanetBundle, rng: Rng): void 
       const type = typeFor(rr, 'country', c.tech_level, (t) => {
         if (t === 'rebel_movement') return LAW_LEVELS.indexOf(c.law_level) >= 3 ? 2.5 : 0.6;
         if (t === 'political_party') return ['democracy', 'republic', 'direct_democracy', 'constitutional_monarchy', 'merchant_republic'].includes(c.government_type) ? 2 : 0.4;
-        if (t === 'noble_house') return MONARCHIES.includes(c.government_type) || c.government_type === 'oligarchy' ? 2 : 0.3;
+        if (t === 'noble_house') return isMonarchy(c.government_type) || c.government_type === 'oligarchy' ? 2 : 0.3;
         return 1;
       });
       const religionId = pickReligion(rr, c.religions_or_ideologies, type);
@@ -261,7 +261,7 @@ function buildOrg(bundle: PlanetBundle, rng: Rng, id: string, spec: OrgSpec): Or
   const structure = spec.type === 'noble_house' ? 'dynasty' : mRng.weighted(biased(ORG_STRUCTURES, def.structures));
   const recruitment = mRng.weighted(biased(RECRUITMENT_METHODS, def.recruitment));
   const ranks = mRng.pick(def.ranks);
-  const leaderTitle = spec.stateRole === 'royal_house' ? 'Head of the Royal House' : mRng.pick(def.leaderTitles);
+  const leaderTitle = STATE_ROLE_LEADER_TITLES[spec.stateRole] ?? mRng.pick(def.leaderTitles);
 
   // History
   const history = orgHistory(rng.fork('history'), id, spec, bundle, country, hq);
@@ -275,9 +275,11 @@ function buildOrg(bundle: PlanetBundle, rng: Rng, id: string, spec: OrgSpec): Or
   const homeName = spec.scope === 'planet' ? p.native_name : spec.scope === 'country' ? country!.name.split(' of ').pop()!.replace(/^The /, '') : hq.name;
   let name: string;
   if (spec.type === 'noble_house') {
-    name = `House ${makeFamilyName(ph, nRng.fork('house'))}`;
+    name = fillPattern(SPECIAL_ORG_NAMES.noble_house, { family: () => makeFamilyName(ph, nRng.fork('house')) });
   } else if (religion?.focus_name && nRng.chance(0.5)) {
-    name = `The ${nRng.pick(ADJECTIVES)} ${nRng.pick(def.nouns)} of ${religion.focus_name}`;
+    name = fillPattern(SPECIAL_ORG_NAMES.faith, {
+      adjective: () => nRng.pick(ADJECTIVES), orgNoun: () => nRng.pick(def.nouns), focus: () => religion.focus_name!,
+    });
   } else {
     name = fillPattern(pickPattern(nRng, ORG_NAME_PATTERNS), {
       adjective: () => nRng.pick(ADJECTIVES),
@@ -287,7 +289,7 @@ function buildOrg(bundle: PlanetBundle, rng: Rng, id: string, spec: OrgSpec): Or
       place: () => homeName,
     });
   }
-  const shortName = makeShortName(name, def.nouns);
+  const shortName = spec.type === 'noble_house' ? name : makeShortName(name, def.nouns);
   const [c1, c2] = nRng.sample(FLAG_COLORS, 2);
   const symbol = `${withArticle(c1, true)} ${nRng.pick(def.emblems)} on ${withArticle(c2)} field`;
   const valueNouns = (country?.values ?? []).map((v) => CULTURE_VALUE_TABLE[v].noun);
@@ -342,7 +344,6 @@ export function withArticle(word: string, capital = false): string {
 }
 
 function makeShortName(name: string, nouns: string[]): string {
-  if (name.startsWith('House ')) return name;
   const words = name.split(/\s+/).filter((w) => /^[A-Z]/.test(w) && w !== 'The');
   if (words.length >= 3) return words.map((w) => w[0]).join('');
   const noun = words.find((w) => nouns.includes(w));

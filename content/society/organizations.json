@@ -22,6 +22,7 @@
     },
     "church": {
       "weight": 1,
+      "faith": true,
       "scopes": { "settlement": 2, "country": 2, "planet": 3 },
       "visibility": { "public": 10 },
       "legality": { "official": 7, "tolerated": 3, "outlawed": 0.3 },
@@ -199,6 +200,7 @@
     },
     "cult": {
       "weight": 1,
+      "faith": true,
       "scopes": { "settlement": 1.5, "country": 1, "planet": 1 },
       "visibility": { "secret": 5, "discreet": 4, "public": 1 },
       "legality": { "tolerated": 4, "outlawed": 4 },
@@ -247,6 +249,7 @@
     },
     "monastic_order": {
       "weight": 1,
+      "faith": true,
       "scopes": { "settlement": 1, "country": 1, "planet": 1 },
       "visibility": { "public": 6, "discreet": 4 },
       "legality": { "official": 6, "tolerated": 4 },
@@ -330,6 +333,8 @@
     { "pattern": "{virtue} unto the last", "weight": 1.5 },
     { "pattern": "Stand {virtue}", "weight": 1 }
   ],
+  "special_org_names": { "noble_house": "House {family}", "faith": "The {adjective} {orgNoun} of {focus}" },
+  "state_role_leader_titles": { "royal_house": "Head of the Royal House" },
   "motto_virtues": [
     "faithful", "vigilant", "free", "true", "loyal", "unbroken", "steadfast", "silent", "patient", "unbowed", "just",
     "humble", "fearless", "generous", "hungry", "awake", "resolute", "merciful", "proud", "united"

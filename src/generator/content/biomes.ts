@@ -32,8 +32,17 @@ export interface SatmapStop {
 /**
  * A satmap: a colour ramp that terrain shading samples by height or a mask,
  * in the spirit of Gaea's satmaps. Original colours.
+ *
+ * `materials`, `streak` and `stopCount` are the authoring source; `npm run
+ * content:satmaps` builds `stops` from them. Readers only need `stops`.
  */
 export interface SatmapDef {
+  /** Materials in order, "#rrggbb"; a leading "|" starts that material with a hard cut instead of a blend. */
+  materials: string[];
+  /** Lightness variation between streaks (default 0.07). */
+  streak?: number;
+  /** Approximate number of stops to build (default 140). */
+  stopCount?: number;
   stops: SatmapStop[];
 }
 

@@ -1,6 +1,7 @@
 import { CONFIG } from '../config';
 import {
-  ATTITUDE_THRESHOLDS, GOVERNMENT_FAMILY, ORG_AFFINITY, RELATIONSHIP_INVERSE, RELATIONSHIP_NOTE_TABLE, RELIGION_KIND_TABLE, SAME_TYPE_RIVALRY,
+  ATTITUDE_THRESHOLDS, GOVERNMENT_FAMILY, GOVERNMENT_TABLE, ORG_AFFINITY, RELATIONSHIP_INVERSE, RELATIONSHIP_NOTE_TABLE, RELIGION_KIND_TABLE,
+  SAME_TYPE_RIVALRY,
 } from '../content';
 import type { Rng } from '../rng';
 import type { Country, Npc, Organization, PlanetBundle, Relation } from '../types/entities';
@@ -92,8 +93,7 @@ function countryRelations(bundle: PlanetBundle, rng: Rng): void {
       if (a.primary_industries.includes('mining') && b.primary_industries.includes('mining')) factors.push({ score: -0.3, reason: 'resources' });
       if (p.political_structure === 'federation') factors.push({ score: 0.8, reason: 'alliance_treaty' });
       if (unstable) factors.push({ score: -0.8, reason: 'history' });
-      const royals = ['absolute_monarchy', 'constitutional_monarchy', 'elective_monarchy', 'feudal_realm'];
-      if (royals.includes(a.government_type) && royals.includes(b.government_type) && r.chance(0.4)) factors.push({ score: 0.5, reason: 'marriage' });
+      if (GOVERNMENT_TABLE[a.government_type].monarchy && GOVERNMENT_TABLE[b.government_type].monarchy && r.chance(0.4)) factors.push({ score: 0.5, reason: 'marriage' });
 
       const score = factors.reduce((s, f) => s + f.score, 0) + r.normal(0, 0.7);
       const attitude = attitudeFor(score, neighbors || warHistory);

@@ -5,6 +5,8 @@ import type { WeightedDef } from './constraints';
 import { contentFile } from './store';
 
 export interface GovernmentDef extends WeightedDef {
+  /** A monarchy: countries of this type usually get a royal house, and noble houses are common. */
+  monarchy?: boolean;
   /** Weight multipliers by planetary political structure (missing = 1). */
   structures: Partial<Record<PoliticalStructure, number>>;
   origins?: Partial<Record<SettlementOrigin, number>>;

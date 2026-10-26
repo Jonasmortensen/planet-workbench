@@ -1,5 +1,5 @@
 import { CULTURE_VALUE_TABLE, CURRENT_EVENT_TABLE } from '../content';
-import { DISPOSITION_TONE } from '../content/prose/lexicon';
+import { DAY_LENGTH_PHRASE, DISPOSITION_TONE, MOON_PHRASE, PHRASES, WATER_PHRASE } from '../content/prose/lexicon';
 import {
   AGE_ADJ, APPEARANCE_PHRASE, ATMOSPHERE_ADJ, ATTITUDE_PHRASE, BIOME_PHRASE, BIOSPHERE_SENTENCES, CLOTHING_PHRASE,
   CURRENT_EVENT_PHRASE, DISPOSITION_PHRASE, DOCTRINE_PHRASE, ORG_STRUCTURE_PHRASE, EVENT_NOUN, GOVERNMENT_NOUN,
@@ -19,7 +19,10 @@ import { entityName } from '../types/ids';
 import { eventIndex } from '../validate/refs';
 import { renderPoi, renderTreasure, showcasePois } from './places';
 import { fill, listOf, render, renderGroups, type RenderContext } from './engine';
-import { IT, fearPhrase, goalPhrase, populationWords, pronounsFor, tempWords, words, yearsAgo, yearsShort } from './words';
+import {
+  fearPhrase, goalPhrase, numberPhrase, orgPronouns, populationWords, pronounsFor, rangePhrase, tempWords, words, yearsAgo,
+  yearsShort,
+} from './words';
 
 const yes = (b: boolean) => (b ? 'yes' : 'no');
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -52,7 +55,7 @@ function renderPlanet(b: PlanetBundle, rng: Rng): void {
   const species = p.species.map((s) => b.species[s.species_id].plural_name);
   const wg = p.world_government;
   const seat = wg?.leader_npc_id ? b.settlements[b.npcs[wg.leader_npc_id].settlement_id].name : '';
-  const water = p.water_coverage > 0.6 ? 'seas covering most of its surface' : p.water_coverage > 0.15 ? 'scattered seas' : '';
+  const water = rangePhrase(WATER_PHRASE, p.water_coverage);
   const [first, last] = [p.history[0], p.history.length > 1 ? p.history[p.history.length - 1] : undefined];
   const ctx: RenderContext = {
     facts: {
@@ -63,14 +66,15 @@ function renderPlanet(b: PlanetBundle, rng: Rng): void {
       name: p.name, native_name: p.native_name, system: p.star_system, type_noun: PLANET_TYPE_NOUN[p.planet_type],
       size: SIZE_ADJ[p.size_class], atmosphere: ATMOSPHERE_ADJ[p.atmosphere.composition], biome1: biomes[0], biome2: biomes[1] ?? '',
       biomes: listOf(biomes.slice(0, 3)), water, temp_min: tempWords(p.temperature_range.min), temp_max: tempWords(p.temperature_range.max),
-      day: p.tidally_locked ? 'unending' : p.day_length_hours < 16 ? 'short' : p.day_length_hours > 40 ? 'long' : 'ordinary',
-      moons: p.moons.length === 0 ? '' : p.moons.length === 1 ? `a single moon, ${p.moons[0].name}` : `${p.moons.length} moons`,
+      day: p.tidally_locked ? DAY_LENGTH_PHRASE.locked : rangePhrase(DAY_LENGTH_PHRASE, p.day_length_hours),
+      moons: p.moons.length === 0 ? MOON_PHRASE.none
+        : fill(p.moons.length === 1 ? MOON_PHRASE.one : MOON_PHRASE.many, { facts: {}, slots: { name: p.moons[0].name, count: String(p.moons.length) } }),
       biosphere_sentence: rng.fork('biosphere').pick(BIOSPHERE_SENTENCES[p.biosphere]),
       population: populationWords(p.population), species_main: species[0], species_minor: listOf(species.slice(1)),
       species_list: listOf(species), languages: listOf(p.dominant_languages.map((id) => b.languages[id].name)),
       world_gov: wg?.name ?? '', seat, politics: fill(POLITICAL_PHRASE[p.political_structure], { facts: {}, slots: { count: String(p.country_count) } }),
       stability: p.stability, wealth: p.wealth_level,
-      first_event: first ? EVENT_NOUN[first.event_type] : 'its founding', first_ago: first ? yearsAgo(first.date) : '',
+      first_event: first ? EVENT_NOUN[first.event_type] : PHRASES.first_event_fallback, first_ago: first ? yearsAgo(first.date) : '',
       first_outcome: first ? OUTCOME_PHRASE[first.outcome] : '', last_event: last ? EVENT_NOUN[last.event_type] : '',
       last_ago: last ? yearsAgo(last.date) : '', last_outcome: last ? OUTCOME_PHRASE[last.outcome] : '',
     },
@@ -169,7 +173,7 @@ function renderOrg(b: PlanetBundle, rng: Rng, o: Organization): void {
   const ctx: RenderContext = {
     facts: { visibility: o.visibility, state: yes(o.state_role !== 'none'), has_rival: yes(!!rel), leader_known: yes(leaderKnown) },
     slots: {
-      name: o.name, org_noun: ORG_NOUN[o.org_type], home: entityName(b, o.home_ref), stated_goal: goalPhrase(b, o.stated_goal, IT),
+      name: o.name, org_noun: ORG_NOUN[o.org_type], home: entityName(b, o.home_ref), stated_goal: goalPhrase(b, o.stated_goal, orgPronouns()),
       hq: hq.name, motto: o.motto, symbol: o.symbol_description, influence: o.influence, wealth: o.wealth_level,
       relation: rel ? ATTITUDE_PHRASE[rel.attitude] : '', relation_short: rel ? words(rel.attitude) : '',
       rival: rel ? entityName(b, rel.target_ref) : '', relation_reason: rel ? RELATION_REASON_PHRASE[rel.reason] : '',
@@ -234,7 +238,7 @@ function renderNpc(b: PlanetBundle, rng: Rng, n: Npc, events: ReturnType<typeof 
     const parent = e.parent_event_id ? events.get(e.parent_event_id) : undefined;
     parts.push(render(r, NPC_BACKSTORY_EVENTS, {
       facts, plural: pr.plural,
-      slots: { ...slots, clause, when: yearsAgo(e.date), age_then: `age ${n.age + e.date}`, parent_event: parent ? EVENT_NOUN[parent.event_type] : '' },
+      slots: { ...slots, clause, when: yearsAgo(e.date), age_then: numberPhrase(PHRASES.age_then, String(n.age + e.date)), parent_event: parent ? EVENT_NOUN[parent.event_type] : '' },
     }));
   });
   parts.push(render(br.fork('role'), NPC_BACKSTORY_ROLES, ctx));
