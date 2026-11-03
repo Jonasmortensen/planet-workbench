@@ -1,0 +1,96 @@
+{
+  "$schema": "../schemas/enums.schema.json",
+  "title": "Planet: physical",
+  "enums": {
+    "planet_types": {
+      "type": "PlanetType",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "terrestrial", "ocean", "archipelago", "desert", "arctic", "tundra", "jungle", "swamp", "savanna", "steppe",
+        "mountainous", "volcanic", "barren", "toxic", "storm", "garden", "fungal", "ash", "glass", "moon_world",
+        "ecumenopolis", "crystal", "hollow", "shattered", "living", "machine"
+      ]
+    },
+    "size_classes": {
+      "type": "SizeClass",
+      "ordered": true,
+      "extensible": false,
+      "values": ["tiny", "small", "medium", "large", "huge"]
+    },
+    "atmosphere_compositions": {
+      "type": "AtmosphereComposition",
+      "ordered": false,
+      "extensible": true,
+      "values": ["none", "breathable", "tainted", "toxic", "corrosive", "inert", "methane", "spore_laden", "exotic"]
+    },
+    "atmosphere_pressures": {
+      "type": "AtmospherePressure",
+      "ordered": true,
+      "extensible": false,
+      "values": ["none", "trace", "thin", "standard", "dense", "crushing"]
+    },
+    "seasonality_levels": {
+      "type": "Seasonality",
+      "ordered": true,
+      "extensible": false,
+      "values": ["none", "mild", "moderate", "strong", "extreme", "erratic"]
+    },
+    "moon_types": {
+      "type": "MoonType",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "rocky", "icy", "volcanic", "captured_asteroid", "dusty", "oceanic", "crystalline", "artificial", "shattered",
+        "habitable", "metallic"
+      ]
+    },
+    "biomes": {
+      "type": "Biome",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "ocean", "shallow_sea", "reef", "coast", "temperate_forest", "rainforest", "boreal_forest", "grassland",
+        "savanna", "steppe", "desert", "dunes", "badlands", "salt_flats", "tundra", "ice_sheet", "mountains",
+        "highlands", "wetland", "volcanic_fields", "ash_wastes", "caverns", "crystal_fields", "fungal_forest",
+        "toxic_marsh", "glass_plains", "storm_plains", "floating_isles", "flesh_plains", "machine_wastes",
+        "urban_sprawl", "shard_fields"
+      ]
+    },
+    "terrains": {
+      "type": "Terrain",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "flat", "hills", "mountain", "valley", "coastal", "riverside", "island", "cliffside", "underground", "floating",
+        "crater", "plateau", "canyon", "lakeside", "delta", "glacier", "orbit", "submerged"
+      ]
+    },
+    "hazard_types": {
+      "type": "HazardType",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "earthquakes", "volcanism", "superstorms", "radiation", "toxic_flora", "apex_predators", "endemic_disease",
+        "floods", "sandstorms", "blizzards", "acid_rain", "meteor_showers", "extreme_tides", "sinkholes", "spore_blooms",
+        "psychic_echoes", "feral_machines", "gravity_tides", "solar_flares", "wildfires", "extreme_cold", "extreme_heat",
+        "crushing_pressure", "vacuum_exposure", "migratory_swarms", "crystal_growth", "tectonic_shear"
+      ]
+    },
+    "satmaps": {
+      "type": "Satmap",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "deep_ocean", "shallow_water", "reef_lagoon", "beach_sand", "temperate_meadow", "green_plain",
+        "rainforest_canopy", "boreal_floor", "savanna_gold", "steppe_sage", "desert_sand", "dune_sea", "salt_crust",
+        "tundra_moss", "highland_heath", "alpine_scree", "wetland_marsh", "snow_ice", "granite_cliff", "sandstone_cliff",
+        "limestone_cliff", "mossy_rock", "red_badlands", "glacier_ice", "dark_basalt", "volcanic_lava", "ash_grey",
+        "cavern_dark", "storm_slate", "crystal_glow", "crystal_rock", "fungal_spore", "spore_rock", "toxic_bloom",
+        "toxic_rock", "glass_shimmer", "obsidian_glass", "sky_isle", "flesh_tone", "sinew", "machine_rust",
+        "steel_plate", "urban_concrete", "shard_iridescent"
+      ],
+      "comment": "Colour ramps in world/biomes.json satmap_table; biomes pick one for flat and one for sloped ground."
+    }
+  }
+}

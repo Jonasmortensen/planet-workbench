@@ -1,0 +1,126 @@
+{
+  "$schema": "../schemas/enums.schema.json",
+  "title": "Settlements",
+  "enums": {
+    "settlement_types": {
+      "type": "SettlementType",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "capital", "city", "town", "village", "outpost", "orbital_station", "floating_city", "underground", "fortress",
+        "port", "mining_colony", "research_station", "monastery", "nomad_camp", "arcology", "submerged_city",
+        "trade_hub", "ruin_town", "frontier_camp", "hive_city", "tree_city", "cliff_city"
+      ]
+    },
+    "social_structures": {
+      "type": "SocialStructure",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "caste", "class", "egalitarian", "clan", "guild_based", "meritocratic", "feudal", "hive", "religious_hierarchy",
+        "wealth_tiers", "age_hierarchy", "communal"
+      ]
+    },
+    "governing_bodies": {
+      "type": "GoverningBody",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "mayor", "council", "noble_lord", "military_governor", "guild_council", "elders", "corporate_board",
+        "high_priest", "assembly", "warlord", "appointed_administrator", "ai_steward", "crime_boss", "collective"
+      ]
+    },
+    "link_types": {
+      "type": "LinkType",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "road", "river", "rail", "sea_route", "air_route", "orbital_shuttle", "tunnel", "caravan_trail", "portal",
+        "maglev", "footpath"
+      ]
+    },
+    "defense_types": {
+      "type": "DefenseType",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "walls", "moat", "watchtowers", "shield_generator", "orbital_defense", "gun_emplacements", "militia",
+        "minefields", "natural_barrier", "fortified_gates", "drone_patrols", "psionic_wards", "beast_guardians",
+        "hidden_location"
+      ]
+    },
+    "poi_types": {
+      "type": "PoiType",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "tavern", "temple", "guild_hall", "ruin", "spaceport", "black_market", "market", "palace", "barracks", "library",
+        "laboratory", "hospital", "arena", "bathhouse", "workshop", "shrine", "prison", "embassy", "observatory",
+        "museum", "gambling_den", "inn", "docks", "monument", "archive", "shipyard", "salvage_yard", "theater", "garden",
+        "crypt", "city_hall", "courthouse", "counting_house", "trading_house", "warehouse", "farmstead", "mine",
+        "hunting_lodge", "stables", "meeting_hall", "monastery", "college", "citadel", "hideout", "estate", "manor",
+        "townhouse", "house", "cottage", "tenement", "hovel", "cave", "tomb", "wreck", "battlefield", "outpost",
+        "precursor_site"
+      ]
+    },
+    "poi_statuses": {
+      "type": "PoiStatus",
+      "ordered": false,
+      "extensible": false,
+      "comment": "in_use: a living place in a settlement. Outside settlements: abandoned (known, but nobody goes) or forgotten (lost; maps lead there).",
+      "values": ["in_use", "abandoned", "forgotten"]
+    },
+    "poi_significances": {
+      "type": "PoiSignificance",
+      "ordered": true,
+      "extensible": false,
+      "values": ["minor", "notable", "major", "landmark"]
+    },
+    "location_reasons": {
+      "type": "LocationReason",
+      "ordered": false,
+      "extensible": true,
+      "comment": "Why an NPC can be found where they are. The first three are ordinary; the rest are \"surprising\".",
+      "values": [
+        "works_here", "lives_here", "owns_it", "visiting_family", "visiting_lover", "visiting_friend", "secret_meeting",
+        "hiding", "worshipping", "drinking", "gambling", "training", "imprisoned", "guarding", "negotiating",
+        "recovering", "studying"
+      ]
+    },
+    "treasure_categories": {
+      "type": "TreasureCategory",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "weapon", "armor", "artifact", "technology", "resource", "wealth", "relic", "knowledge", "intel", "leverage",
+        "access", "map"
+      ]
+    },
+    "treasure_rarities": {
+      "type": "TreasureRarity",
+      "ordered": true,
+      "extensible": false,
+      "values": ["rare", "exceptional", "legendary"]
+    },
+    "moods": {
+      "type": "Mood",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "bustling", "tense", "festive", "grim", "decadent", "fearful", "hopeful", "sleepy", "militant", "pious", "rowdy",
+        "secretive", "mournful", "defiant", "serene"
+      ]
+    },
+    "current_event_types": {
+      "type": "CurrentEventType",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "plague", "festival", "succession_dispute", "monster_sighting", "famine", "strike", "riot", "election",
+        "trade_boom", "crime_wave", "religious_revival", "foreign_delegation", "natural_disaster", "siege",
+        "refugee_influx", "murder_investigation", "tournament", "scandal", "construction", "disappearances",
+        "smuggling_crackdown", "discovery", "cult_activity", "protest"
+      ]
+    }
+  }
+}

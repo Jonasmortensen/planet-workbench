@@ -1,0 +1,48 @@
+{
+  "$schema": "../schemas/enums.schema.json",
+  "title": "Motives and hooks",
+  "enums": {
+    "goal_types": {
+      "type": "GoalType",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "revenge", "wealth", "power", "love", "knowledge", "redemption", "protect_family", "overthrow",
+        "expand_influence", "find_relic", "escape", "recognition", "justice", "peace", "freedom", "spread_faith",
+        "find_cure", "discovery", "legacy", "survival", "restore_honor", "monopoly", "secession", "rescue", "reform",
+        "reunite"
+      ]
+    },
+    "fear_types": {
+      "type": "FearType",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "exposure", "death", "poverty", "loss_of_power", "betrayal", "abandonment", "failure", "disease", "monsters",
+        "divine_wrath", "offworlders", "machines", "the_unknown", "rival_success", "imprisonment", "madness", "aging",
+        "replacement", "war", "scandal", "loss_of_faith", "the_past"
+      ]
+    },
+    "secret_types": {
+      "type": "SecretType",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "secret_leadership", "hidden_identity", "affair", "past_crime", "crippling_debt", "forbidden_faith",
+        "double_agent", "illegitimate_child", "stolen_wealth", "false_credentials", "addiction", "murder",
+        "offworld_heritage", "cowardice", "blackmailed", "smuggling", "true_loyalty", "hidden_illness",
+        "prophecy_knowledge", "relic_possession"
+      ]
+    },
+    "motive_reasons": {
+      "type": "MotiveReason",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "financial_ruin", "family_death", "betrayal", "ambition", "love", "faith", "duty", "honor", "greed", "fear",
+        "ideology", "curiosity", "jealousy", "humiliation", "prophecy", "debt", "survival", "loyalty", "guilt", "oath",
+        "injustice", "boredom"
+      ]
+    }
+  }
+}

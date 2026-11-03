@@ -1,0 +1,47 @@
+{
+  "$schema": "../schemas/world/geography.schema.json",
+  "hazard_table": {
+    "earthquakes": { "weight": 5 },
+    "volcanism": { "weight": 3 },
+    "superstorms": { "weight": 3, "constraints": { "requiresAtmosphere": true } },
+    "radiation": { "weight": 3 },
+    "toxic_flora": { "weight": 2, "constraints": { "biospheres": ["complex", "lush", "exotic"] } },
+    "apex_predators": { "weight": 3, "constraints": { "biospheres": ["complex", "lush", "exotic"] } },
+    "endemic_disease": {
+      "weight": 3,
+      "constraints": { "biospheres": ["microbial", "sparse", "complex", "lush", "exotic", "dying"] }
+    },
+    "floods": { "weight": 3, "constraints": { "requiresLiquidWater": true } },
+    "sandstorms": {
+      "weight": 2,
+      "constraints": {
+        "requiresAtmosphere": true,
+        "anyBiome": ["desert", "dunes", "badlands", "salt_flats", "ash_wastes"]
+      }
+    },
+    "blizzards": { "weight": 2, "constraints": { "requiresAtmosphere": true, "maxMeanTemp": 15 } },
+    "acid_rain": { "weight": 1.5, "constraints": { "requiresAtmosphere": true } },
+    "meteor_showers": { "weight": 2 },
+    "extreme_tides": { "weight": 1.5, "constraints": { "requiresLiquidWater": true } },
+    "sinkholes": { "weight": 1.5 },
+    "spore_blooms": { "weight": 1, "constraints": { "biospheres": ["complex", "lush", "exotic"] } },
+    "psychic_echoes": { "weight": 0.3 },
+    "feral_machines": {
+      "weight": 0.4,
+      "constraints": { "planetTypes": ["machine", "ecumenopolis", "glass", "ash", "shattered", "barren"] }
+    },
+    "gravity_tides": { "weight": 0.4 },
+    "solar_flares": { "weight": 1.5 },
+    "wildfires": {
+      "weight": 2,
+      "constraints": { "requiresAtmosphere": true, "biospheres": ["sparse", "complex", "lush"] }
+    },
+    "extreme_cold": { "weight": 2, "constraints": { "maxMeanTemp": -5 } },
+    "extreme_heat": { "weight": 2, "constraints": { "minMeanTemp": 30 } },
+    "crushing_pressure": { "weight": 3, "constraints": { "pressures": ["crushing"] } },
+    "vacuum_exposure": { "weight": 3, "constraints": { "pressures": ["none", "trace"] } },
+    "migratory_swarms": { "weight": 1, "constraints": { "biospheres": ["complex", "lush", "exotic"] } },
+    "crystal_growth": { "weight": 0.4, "constraints": { "anyBiome": ["crystal_fields", "shard_fields"] } },
+    "tectonic_shear": { "weight": 0.8 }
+  }
+}

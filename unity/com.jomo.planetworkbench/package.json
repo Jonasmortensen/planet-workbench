@@ -1,0 +1,12 @@
+{
+  "name": "com.jomo.planetworkbench",
+  "version": "0.3.0",
+  "displayName": "Planet Workbench",
+  "description": "Deterministic planet, nation and settlement generator. A C# port of the planet-workbench web tool, driven by the same JSON content.",
+  "unity": "6000.0",
+  "author": { "name": "Jonas Mortensen" },
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  },
+  "keywords": ["procedural", "generation", "planet", "worldbuilding"]
+}

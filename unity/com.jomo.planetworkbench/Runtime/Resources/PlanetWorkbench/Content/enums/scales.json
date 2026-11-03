@@ -1,0 +1,72 @@
+{
+  "$schema": "../schemas/enums.schema.json",
+  "title": "Shared scales",
+  "enums": {
+    "wealth_levels": {
+      "type": "WealthLevel",
+      "ordered": true,
+      "extensible": false,
+      "values": ["destitute", "poor", "modest", "comfortable", "wealthy", "opulent"]
+    },
+    "stability_levels": {
+      "type": "StabilityLevel",
+      "ordered": true,
+      "extensible": false,
+      "values": ["collapsing", "volatile", "unstable", "tense", "stable", "secure"]
+    },
+    "law_levels": {
+      "type": "LawLevel",
+      "ordered": true,
+      "extensible": false,
+      "values": ["lawless", "lax", "moderate", "strict", "oppressive", "absolute"]
+    },
+    "freedom_levels": {
+      "type": "FreedomLevel",
+      "ordered": true,
+      "extensible": false,
+      "values": ["subjugated", "restricted", "guarded", "moderate", "free", "unbounded"]
+    },
+    "corruption_levels": {
+      "type": "CorruptionLevel",
+      "ordered": true,
+      "extensible": false,
+      "values": ["none", "low", "moderate", "high", "rampant"]
+    },
+    "military_strengths": {
+      "type": "MilitaryStrength",
+      "ordered": true,
+      "extensible": false,
+      "values": ["negligible", "weak", "modest", "strong", "formidable", "overwhelming"]
+    },
+    "garrison_strengths": {
+      "type": "GarrisonStrength",
+      "ordered": true,
+      "extensible": false,
+      "values": ["none", "token", "light", "moderate", "heavy", "fortress"]
+    },
+    "market_sizes": {
+      "type": "MarketSize",
+      "ordered": true,
+      "extensible": false,
+      "values": ["none", "tiny", "small", "medium", "large", "vast"]
+    },
+    "influence_levels": {
+      "type": "InfluenceLevel",
+      "ordered": true,
+      "extensible": false,
+      "values": ["negligible", "minor", "moderate", "major", "dominant"]
+    },
+    "org_sizes": {
+      "type": "OrgSize",
+      "ordered": true,
+      "extensible": false,
+      "values": ["tiny", "small", "medium", "large", "massive"]
+    },
+    "severity_levels": {
+      "type": "Severity",
+      "ordered": true,
+      "extensible": false,
+      "values": ["minor", "moderate", "severe", "catastrophic"]
+    }
+  }
+}

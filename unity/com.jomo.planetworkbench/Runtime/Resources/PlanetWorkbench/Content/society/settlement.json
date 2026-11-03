@@ -1,0 +1,350 @@
+{
+  "$schema": "../schemas/society/settlement.schema.json",
+  "settlement_type_table": {
+    "capital": {
+      "weight": 0,
+      "size": 5,
+      "pop": { "urbanShare": [0.12, 0.3] },
+      "governingBodies": {},
+      "industries": { "trade": 3, "finance": 2, "crafts": 1, "manufacturing": 1 },
+      "namePatterns": [{ "pattern": "{place}", "weight": 8 }]
+    },
+    "city": {
+      "weight": 10,
+      "size": 4,
+      "pop": { "urbanShare": [0.03, 0.1] },
+      "constraints": {},
+      "governingBodies": {},
+      "industries": { "trade": 3, "manufacturing": 2, "crafts": 2 },
+      "namePatterns": [{ "pattern": "{place}", "weight": 6 }]
+    },
+    "town": {
+      "weight": 14,
+      "size": 3,
+      "pop": { "fixed": [2000, 60000] },
+      "governingBodies": { "mayor": 3, "council": 2 },
+      "industries": { "agriculture": 2, "crafts": 2, "trade": 2 },
+      "namePatterns": [{ "pattern": "{place}", "weight": 6 }]
+    },
+    "village": {
+      "weight": 12,
+      "size": 1,
+      "pop": { "fixed": [80, 2500] },
+      "constraints": {},
+      "governingBodies": { "elders": 4, "mayor": 2 },
+      "industries": { "agriculture": 4, "herding": 2, "fishing": 2, "forestry": 1 },
+      "namePatterns": [{ "pattern": "{place}", "weight": 6 }, { "pattern": "{suffixed}", "weight": 2 }]
+    },
+    "outpost": {
+      "weight": 6,
+      "size": 1,
+      "pop": { "fixed": [20, 600] },
+      "governingBodies": { "appointed_administrator": 3, "military_governor": 2 },
+      "industries": { "mining": 2, "research": 1, "trade": 1 },
+      "namePatterns": [{ "pattern": "{place}", "weight": 3 }, { "pattern": "{place} Outpost", "weight": 2 }]
+    },
+    "orbital_station": {
+      "weight": 4,
+      "size": 3,
+      "pop": { "fixed": [500, 250000] },
+      "constraints": { "minTech": "space_faring" },
+      "terrains": ["orbit"],
+      "governingBodies": { "appointed_administrator": 3, "corporate_board": 2, "council": 1 },
+      "industries": { "trade": 3, "shipbuilding": 3, "research": 2, "energy": 1 },
+      "namePatterns": [
+        { "pattern": "{place} Station", "weight": 3 },
+        { "pattern": "{place} High", "weight": 2 },
+        { "pattern": "{adjective} {noun} Station", "weight": 1 }
+      ]
+    },
+    "floating_city": {
+      "weight": 2,
+      "size": 4,
+      "pop": { "fixed": [5000, 2000000] },
+      "constraints": { "minTech": "civilized" },
+      "terrains": ["floating"],
+      "biomes": ["floating_isles", "storm_plains", "ocean", "toxic_marsh", "shallow_sea", "ash_wastes"],
+      "governingBodies": { "council": 3, "corporate_board": 2 },
+      "industries": { "trade": 2, "energy": 2, "tourism": 2 },
+      "namePatterns": [
+        { "pattern": "{place}", "weight": 3 },
+        { "pattern": "{adjective} {noun}", "weight": 1 },
+        { "pattern": "Sky {place}", "weight": 1 }
+      ]
+    },
+    "underground": {
+      "weight": 4,
+      "size": 3,
+      "pop": { "fixed": [1000, 500000] },
+      "terrains": ["underground"],
+      "governingBodies": { "council": 2, "elders": 2, "mayor": 1 },
+      "industries": { "mining": 4, "crafts": 2, "construction": 1 },
+      "namePatterns": [
+        { "pattern": "{place}", "weight": 3 },
+        { "pattern": "Deep {place}", "weight": 1.5 },
+        { "pattern": "{root} Delve", "weight": 1 },
+        { "pattern": "Under-{place}", "weight": 0.8 }
+      ]
+    },
+    "fortress": {
+      "weight": 3,
+      "size": 2,
+      "pop": { "fixed": [300, 25000] },
+      "governingBodies": { "military_governor": 6, "noble_lord": 2 },
+      "industries": { "arms": 3, "mercenary_work": 2 },
+      "namePatterns": [
+        { "pattern": "{place}", "weight": 2 },
+        { "pattern": "Fort {place}", "weight": 2 },
+        { "pattern": "{place} Keep", "weight": 1.5 },
+        { "pattern": "the {adjective} Bastion", "weight": 1 }
+      ]
+    },
+    "port": {
+      "weight": 6,
+      "size": 3,
+      "pop": { "fixed": [5000, 800000] },
+      "biomes": ["coast", "ocean", "shallow_sea", "reef"],
+      "terrains": ["coastal", "delta", "island"],
+      "constraints": { "requiresLiquidWater": true },
+      "governingBodies": { "mayor": 2, "guild_council": 3, "council": 1 },
+      "industries": { "fishing": 3, "trade": 4, "shipbuilding": 2, "smuggling": 1 },
+      "namePatterns": [
+        { "pattern": "{place}", "weight": 3 },
+        { "pattern": "Port {place}", "weight": 2 },
+        { "pattern": "{place} Harbor", "weight": 1 },
+        { "pattern": "{adjective} Haven", "weight": 0.6 }
+      ]
+    },
+    "mining_colony": {
+      "weight": 4,
+      "size": 2,
+      "pop": { "fixed": [200, 40000] },
+      "biomes": [
+        "mountains", "highlands", "badlands", "caverns", "desert", "volcanic_fields", "ice_sheet", "crystal_fields",
+        "salt_flats", "machine_wastes", "shard_fields", "glass_plains", "ash_wastes", "tundra"
+      ],
+      "constraints": {},
+      "governingBodies": { "corporate_board": 4, "appointed_administrator": 2, "council": 1 },
+      "industries": { "mining": 6, "energy": 1, "salvage": 1 },
+      "namePatterns": [
+        { "pattern": "{place}", "weight": 2 },
+        { "pattern": "{place} Dig", "weight": 1 },
+        { "pattern": "{place} Works", "weight": 1 },
+        { "pattern": "{adjective} Seam", "weight": 0.8 }
+      ]
+    },
+    "research_station": {
+      "weight": 2,
+      "size": 1,
+      "pop": { "fixed": [30, 3000] },
+      "constraints": { "minTech": "civilized" },
+      "governingBodies": { "council": 3, "appointed_administrator": 2 },
+      "industries": { "research": 6, "biotech": 2 },
+      "namePatterns": [
+        { "pattern": "{place} Station", "weight": 2 },
+        { "pattern": "{place} Observatory", "weight": 1 },
+        { "pattern": "{place} Institute", "weight": 1 }
+      ]
+    },
+    "monastery": {
+      "weight": 2,
+      "size": 1,
+      "pop": { "fixed": [30, 2000] },
+      "governingBodies": { "high_priest": 6 },
+      "industries": { "pilgrimage": 3, "crafts": 2, "agriculture": 1, "education": 1 },
+      "namePatterns": [
+        { "pattern": "{place}", "weight": 2 },
+        { "pattern": "the Cloister of {root}", "weight": 1.5 },
+        { "pattern": "{adjective} {noun} Retreat", "weight": 1 }
+      ]
+    },
+    "nomad_camp": {
+      "weight": 2,
+      "size": 1,
+      "pop": { "fixed": [100, 6000] },
+      "constraints": { "maxTech": "civilized" },
+      "biomes": ["steppe", "desert", "dunes", "tundra", "savanna", "grassland", "salt_flats", "ash_wastes", "badlands"],
+      "governingBodies": { "elders": 5, "warlord": 1 },
+      "industries": { "herding": 4, "trade": 2, "crafts": 1 },
+      "namePatterns": [
+        { "pattern": "{place}", "weight": 2 },
+        { "pattern": "the {adjective} Camp", "weight": 1 },
+        { "pattern": "{root} Gathering", "weight": 1 }
+      ]
+    },
+    "arcology": {
+      "weight": 2,
+      "size": 4,
+      "pop": { "fixed": [100000, 6000000] },
+      "constraints": { "minTech": "space_faring" },
+      "governingBodies": { "corporate_board": 3, "ai_steward": 1, "council": 2 },
+      "industries": { "manufacturing": 2, "data_services": 3, "finance": 2, "entertainment": 2 },
+      "namePatterns": [
+        { "pattern": "{place} Arcology", "weight": 2 },
+        { "pattern": "{place} Spire", "weight": 1.5 },
+        { "pattern": "{adjective} Spire", "weight": 1 }
+      ]
+    },
+    "submerged_city": {
+      "weight": 3,
+      "size": 3,
+      "pop": { "fixed": [2000, 1000000] },
+      "constraints": { "minTech": "civilized", "requiresLiquidWater": true },
+      "biomes": ["ocean", "shallow_sea", "reef"],
+      "terrains": ["submerged"],
+      "governingBodies": { "council": 3, "guild_council": 1, "mayor": 1 },
+      "industries": { "fishing": 3, "biotech": 2, "energy": 2 },
+      "namePatterns": [
+        { "pattern": "{place}", "weight": 2 },
+        { "pattern": "{place} Deep", "weight": 1.5 },
+        { "pattern": "the {adjective} Dome", "weight": 1 }
+      ]
+    },
+    "trade_hub": {
+      "weight": 3,
+      "size": 3,
+      "pop": { "fixed": [10000, 2000000] },
+      "constraints": {},
+      "governingBodies": { "guild_council": 4, "council": 1, "corporate_board": 1 },
+      "industries": { "trade": 6, "finance": 2, "smuggling": 1 },
+      "namePatterns": [
+        { "pattern": "{place}", "weight": 3 },
+        { "pattern": "{place} Exchange", "weight": 1 },
+        { "pattern": "{place} Crossing", "weight": 1.5 }
+      ]
+    },
+    "ruin_town": {
+      "weight": 2,
+      "size": 2,
+      "pop": { "fixed": [200, 25000] },
+      "constraints": { "requiresPrecursors": true },
+      "governingBodies": { "elders": 2, "council": 2, "crime_boss": 1 },
+      "industries": { "salvage": 4, "relic_hunting": 3, "trade": 1 },
+      "namePatterns": [
+        { "pattern": "{place}", "weight": 2 },
+        { "pattern": "Old {place}", "weight": 2 },
+        { "pattern": "{place} Ruins", "weight": 1 }
+      ]
+    },
+    "frontier_camp": {
+      "weight": 2,
+      "size": 1,
+      "pop": { "fixed": [40, 2500] },
+      "constraints": { "origins": ["colonial", "mixed", "lost_colony"] },
+      "governingBodies": { "appointed_administrator": 2, "mayor": 2, "warlord": 1 },
+      "industries": { "mining": 2, "agriculture": 2, "salvage": 1 },
+      "namePatterns": [
+        { "pattern": "{root}'s Landing", "weight": 2 },
+        { "pattern": "{place}", "weight": 2 },
+        { "pattern": "Camp {root}", "weight": 1 }
+      ]
+    },
+    "hive_city": {
+      "weight": 3,
+      "size": 4,
+      "pop": { "fixed": [50000, 20000000] },
+      "constraints": { "bodyPlans": ["insectoid", "colonial"] },
+      "governingBodies": { "collective": 6 },
+      "industries": { "manufacturing": 3, "agriculture": 2, "construction": 2 },
+      "namePatterns": [{ "pattern": "{place}", "weight": 3 }, { "pattern": "{place} Hive", "weight": 2 }]
+    },
+    "tree_city": {
+      "weight": 2,
+      "size": 3,
+      "pop": { "fixed": [2000, 300000] },
+      "biomes": ["temperate_forest", "rainforest", "boreal_forest", "fungal_forest"],
+      "constraints": { "biospheres": ["complex", "lush", "exotic"] },
+      "governingBodies": { "elders": 3, "council": 2 },
+      "industries": { "forestry": 3, "crafts": 3, "medicine": 1 },
+      "namePatterns": [
+        { "pattern": "{place}", "weight": 3 },
+        { "pattern": "{root} Canopy", "weight": 1.5 },
+        { "pattern": "the {adjective} Bough", "weight": 1 }
+      ]
+    },
+    "cliff_city": {
+      "weight": 2,
+      "size": 3,
+      "pop": { "fixed": [2000, 400000] },
+      "biomes": ["mountains", "highlands", "badlands", "caverns", "coast"],
+      "terrains": ["cliffside", "canyon"],
+      "governingBodies": { "council": 2, "noble_lord": 2, "mayor": 1 },
+      "industries": { "mining": 2, "crafts": 2, "trade": 1 },
+      "namePatterns": [
+        { "pattern": "{place}", "weight": 3 },
+        { "pattern": "{place} Steps", "weight": 1 },
+        { "pattern": "the {adjective} Stair", "weight": 1 }
+      ]
+    }
+  },
+  "governing_body_table": {
+    "mayor": { "titles": ["Mayor", "Reeve", "Burgomaster", "Warden"] },
+    "council": { "titles": ["First Councillor", "Council Speaker", "Chair of the Council"] },
+    "noble_lord": { "titles": ["Lord-Governor", "Liege", "Margrave", "Thane"] },
+    "military_governor": { "titles": ["Commandant", "Castellan", "Garrison Marshal"] },
+    "guild_council": { "titles": ["Guildmaster-General", "Master of Guilds", "First Factor"] },
+    "elders": { "titles": ["Eldest", "Speaker of Elders", "Head Elder"] },
+    "corporate_board": { "titles": ["Site Director", "Board Chair", "Operations Chief"] },
+    "high_priest": { "titles": ["High Priest", "Abbot", "Prior", "Keeper of the Rite"] },
+    "assembly": { "titles": ["Assembly Speaker", "Moderator", "Tribune"] },
+    "warlord": { "titles": ["Warlord", "Boss", "Strongarm"] },
+    "appointed_administrator": { "titles": ["Administrator", "Prefect", "Overseer", "Magistrate"] },
+    "ai_steward": { "titles": ["Steward Intelligence", "Civic Mind", "Custodian Core"] },
+    "crime_boss": { "titles": ["Boss", "Kingpin", "Patron"] },
+    "collective": { "titles": ["Voice of the Collective", "Consensus Speaker", "Facilitator"] }
+  },
+  "link_type_table": {
+    "footpath": { "weight": 3, "maxTech": "primitive" },
+    "road": { "weight": 6 },
+    "river": { "weight": 2, "maxTech": "civilized" },
+    "rail": { "weight": 4, "minTech": "civilized" },
+    "sea_route": { "weight": 3 },
+    "air_route": { "weight": 3, "minTech": "civilized" },
+    "orbital_shuttle": { "weight": 2, "minTech": "space_faring" },
+    "tunnel": { "weight": 1.5 },
+    "caravan_trail": { "weight": 3, "maxTech": "civilized" },
+    "portal": { "weight": 0.3, "minTech": "space_faring" },
+    "maglev": { "weight": 3, "minTech": "space_faring" }
+  },
+  "defense_table": {
+    "walls": { "weight": 5, "constraints": {} },
+    "moat": { "weight": 1.5, "constraints": { "maxTech": "civilized" } },
+    "watchtowers": { "weight": 4, "constraints": {} },
+    "shield_generator": { "weight": 3, "constraints": { "minTech": "space_faring" } },
+    "orbital_defense": { "weight": 2, "constraints": { "minTech": "space_faring" } },
+    "gun_emplacements": { "weight": 3, "constraints": { "minTech": "civilized" } },
+    "militia": { "weight": 5 },
+    "minefields": { "weight": 1, "constraints": { "minTech": "civilized" } },
+    "natural_barrier": { "weight": 3 },
+    "fortified_gates": { "weight": 3, "constraints": {} },
+    "drone_patrols": { "weight": 3, "constraints": { "minTech": "space_faring" } },
+    "psionic_wards": { "weight": 1 },
+    "beast_guardians": { "weight": 1, "constraints": { "biospheres": ["complex", "lush", "exotic"] } },
+    "hidden_location": { "weight": 1 }
+  },
+  "nickname_patterns": [{ "pattern": "the {adjective} {epithetNoun}", "weight": 5 }],
+  "nickname_nouns": {
+    "1": ["Hamlet", "Hollow", "Stead", "Corner", "Nook", "Camp"],
+    "2": ["Hold", "Gate", "Watch", "Post", "Den"],
+    "3": ["Town", "Market", "Crossing", "Harbor", "Hearth"],
+    "4": ["City", "Jewel", "Lantern", "Furnace", "Hive"],
+    "5": ["Crown", "Throne", "Heart", "Jewel", "Seat", "Capital"]
+  },
+  "mood_by_stability": {
+    "bustling": [0.5, 1, 2, 3, 4, 4],
+    "tense": [4, 4, 3, 3, 1, 0.5],
+    "festive": [0.2, 0.5, 1, 1.5, 2, 2.5],
+    "grim": [4, 3, 2, 1, 0.5, 0.3],
+    "decadent": [0.5, 0.5, 1, 1, 1.5, 2],
+    "fearful": [4, 3, 2, 1, 0.3, 0.2],
+    "hopeful": [1, 1.5, 2, 2, 2, 1.5],
+    "sleepy": [0.2, 0.5, 1, 2, 3, 4],
+    "militant": [3, 3, 2, 1.5, 1, 0.5],
+    "pious": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5],
+    "rowdy": [2, 2, 2, 2, 1.5, 1],
+    "secretive": [2, 2, 1.5, 1.5, 1, 1],
+    "mournful": [3, 2, 1.5, 1, 0.5, 0.3],
+    "defiant": [3, 3, 2, 1, 0.5, 0.2],
+    "serene": [0.1, 0.2, 0.5, 1, 2, 3]
+  }
+}
