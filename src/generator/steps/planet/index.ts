@@ -2,7 +2,7 @@ import type { Rng } from '../../rng';
 import type { Planet, PlanetBundle } from '../../types/entities';
 import { PLANET_ID } from '../../types/ids';
 import { rollEconomy, rollSociety, rollTech } from './civilization';
-import { rollBiomes, rollHazards } from './geography';
+import { rollBiomes, rollHazards, rollTerrains } from './geography';
 import { rollHistory } from './history';
 import { rollLife } from './life';
 import { rollPlanetNames } from './names';
@@ -18,7 +18,7 @@ export function emptyPlanet(seed: string): Planet {
     tidally_locked: false, year_length_days: 365, axial_tilt: 0, seasonality: 'none', moons: [],
     atmosphere: { composition: 'none', pressure: 'none' }, temperature_range: { min: 0, mean: 0, max: 0 },
     water_coverage: 0,
-    biomes: [], hazards: [],
+    biomes: [], terrains: [], hazards: [],
     biosphere: 'none', native_sapients: false, native_species_id: null, settlement_origin: 'colonial', species: [],
     population: 0, tech_level: 'primitive', political_structure: 'unified', world_government: null, country_count: 1,
     stability: 'stable', dominant_languages: [], dominant_religions_or_ideologies: [], history: [],
@@ -35,6 +35,7 @@ export function generatePlanetStep(bundle: PlanetBundle, rng: Rng): void {
   const p = bundle.planet;
   rollPhysical(p, rng.fork('physical'));
   rollBiomes(p, rng.fork('biomes'));
+  rollTerrains(p, rng.fork('terrains'));
   rollLife(p, rng.fork('life'));
   rollPrecursors(p, rng.fork('precursors'));
   rollTech(bundle, rng.fork('tech'));

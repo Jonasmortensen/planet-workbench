@@ -6,7 +6,7 @@ import {
 } from '../content';
 import { attachSuffix, fillPattern, makeBareName, makePlaceName, pickPattern } from '../naming';
 import { normalizeShares, type Rng } from '../rng';
-import { settlementTypeProblems } from '../rules/settlement';
+import { countrySiteProblems } from '../rules/settlement';
 import type {
   Country, HistoricalEvent, PlanetBundle, ReligionShare, Settlement, SpeciesShare,
 } from '../types/entities';
@@ -49,14 +49,13 @@ function buildCountrySettlements(
   const p = bundle.planet;
   const count = settlementCount(rng.fork('count'), country, p.country_count);
   const ctx = bundleContext(bundle, { techLevel: country.tech_level, biomes: country.biomes.map((b) => b.biome) });
-  const countryBiomes = country.biomes.map((b) => b.biome);
 
-  // Types: a capital, then a weighted mix the country's tech and biomes allow.
+  // Types: a capital, then a weighted mix the country's tech, biomes and terrains allow.
   const typeRng = rng.fork('types');
   const types: SettlementType[] = ['capital'];
   for (let i = 1; i < count; i++) {
     const pool = SETTLEMENT_TYPES.filter((t) => t !== 'capital')
-      .filter((t) => countryBiomes.some((b) => settlementTypeProblems(t, b, p, ctx).length === 0))
+      .filter((t) => countrySiteProblems(t, country, p, ctx).length === 0)
       .map((t) => ({ value: t, weight: typeWeight(t, country, bundle) }));
     types.push(typeRng.weighted(pool));
   }

@@ -1,9 +1,9 @@
 import { CONFIG } from '../../config';
-import { BIOME_TABLE, HAZARD_TABLE, PLANET_TYPE_TABLE, eligible, type ConstraintContext } from '../../content';
+import { BIOME_TABLE, HAZARD_TABLE, PLANET_TYPE_TABLE, TERRAIN_TABLE, eligible, type ConstraintContext } from '../../content';
 import { normalizeShares, type Rng } from '../../rng';
 import { hasAtmosphere, hasLiquidWater } from '../../rules/physical';
-import type { BiomeShare, Planet } from '../../types/entities';
-import { BIOMES, HAZARD_TYPES, SEVERITY_LEVELS, SIZE_CLASSES, type Biome } from '../../types/enums';
+import type { BiomeShare, Planet, TerrainShare } from '../../types/entities';
+import { BIOMES, HAZARD_TYPES, SEVERITY_LEVELS, SIZE_CLASSES, TERRAINS, type Biome, type Terrain } from '../../types/enums';
 
 /** Assign biome shares. Sea biomes take the water share; land biomes split the rest. */
 export function rollBiomes(p: Planet, rng: Rng): void {
@@ -66,7 +66,38 @@ export function rollBiomes(p: Planet, rng: Rng): void {
     .map((s, i): BiomeShare => ({ biome: s.biome, share: normalized[i] }))
     .filter((b) => b.share > 0)
     .sort((a, b) => b.share - a.share);
+}
 
+/**
+ * Assign terrain shares, independently of the biomes except for water: the
+ * sea terrains cover exactly what the sea biomes do, so run this after
+ * rollBiomes.
+ */
+export function rollTerrains(p: Planet, rng: Rng): void {
+  const def = PLANET_TYPE_TABLE[p.planet_type];
+  const biomeShare = (...of: Biome[]) => p.biomes.reduce((a, b) => a + (of.includes(b.biome) ? b.share : 0), 0);
+  const shares: { terrain: Terrain; weight: number }[] = [
+    { terrain: 'ocean_basin' as const, weight: biomeShare('ocean') },
+    { terrain: 'shelf' as const, weight: biomeShare('shallow_sea', 'reef') },
+    { terrain: 'ice_pack' as const, weight: biomeShare('ice_sheet') },
+  ].filter((s) => s.weight > 0);
+
+  const land = p.biomes.reduce((a, b) => a + (BIOME_TABLE[b.biome].water !== 'sea' ? b.share : 0), 0);
+  if (land > 0) {
+    let pool = TERRAINS.filter((t) => TERRAIN_TABLE[t].water === 'land' && (def.terrains[t] ?? 0) > 0)
+      .map((t) => ({ value: t, weight: def.terrains[t]! }));
+    if (pool.length === 0) pool = [{ value: 'plains', weight: 1 }];
+    const chosen = rng.weightedSample(pool, Math.min(pool.length, rng.int(2, 5)));
+    const weights = chosen.map((t) => (def.terrains[t] ?? 1) * rng.float(0.3, 1.6));
+    const landShares = normalizeShares(weights, land);
+    chosen.forEach((t, i) => shares.push({ terrain: t, weight: landShares[i] }));
+  }
+
+  const normalized = normalizeShares(shares.map((s) => s.weight));
+  p.terrains = shares
+    .map((s, i): TerrainShare => ({ terrain: s.terrain, share: normalized[i] }))
+    .filter((t) => t.share > 0)
+    .sort((a, b) => b.share - a.share);
 }
 
 function clamp01(x: number): number {

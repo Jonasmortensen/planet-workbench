@@ -31,6 +31,12 @@ namespace Jomo.PlanetWorkbench
         [JsonProperty("share")] public double Share { get; set; }
     }
 
+    public sealed class TerrainShare
+    {
+        [JsonProperty("terrain")] public string Terrain { get; set; }
+        [JsonProperty("share")] public double Share { get; set; }
+    }
+
     public sealed class BiomeShare
     {
         [JsonProperty("biome")] public string Biome { get; set; }
@@ -172,6 +178,8 @@ namespace Jomo.PlanetWorkbench
         // Geography and hazards
         /// <summary>Biome shares of the whole surface, largest first, summing to 1.</summary>
         [JsonProperty("biomes")] public List<BiomeShare> Biomes { get; set; } = new List<BiomeShare>();
+        /// <summary>Terrain shares of the whole surface, largest first, summing to 1.</summary>
+        [JsonProperty("terrains")] public List<TerrainShare> Terrains { get; set; } = new List<TerrainShare>();
         [JsonProperty("hazards")] public List<Hazard> Hazards { get; set; } = new List<Hazard>();
 
         // Life

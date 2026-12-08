@@ -90,6 +90,59 @@ namespace Jomo.PlanetWorkbench.Generation
             p.Biomes = result;
         }
 
+        /// <summary>
+        /// Assign terrain shares, independently of the biomes except for water: the
+        /// sea terrains cover exactly what the sea biomes do, so run this after
+        /// <see cref="RollBiomes"/>.
+        /// </summary>
+        public static void RollTerrains(Gen g, Planet p, Rng rng)
+        {
+            var def = g.C.Planet.PlanetTypeTable[p.PlanetType];
+            var terrainTable = g.C.Terrains.TerrainTable;
+            double BiomeShare(params string[] of)
+            {
+                double sum = 0;
+                foreach (var b in p.Biomes)
+                    if (Array.IndexOf(of, b.Biome) >= 0) sum += b.Share;
+                return sum;
+            }
+
+            var shares = new List<WeightedEntry<string>>();
+            void Sea(string terrain, double share)
+            {
+                if (share > 0) shares.Add(new WeightedEntry<string>(terrain, share));
+            }
+            Sea(E.Terrain.OceanBasin, BiomeShare(E.Biome.Ocean));
+            Sea(E.Terrain.Shelf, BiomeShare(E.Biome.ShallowSea, E.Biome.Reef));
+            Sea(E.Terrain.IcePack, BiomeShare(E.Biome.IceSheet));
+
+            double land = 0;
+            foreach (var b in p.Biomes)
+                if (g.C.Biomes.BiomeTable[b.Biome].Water != "sea") land += b.Share;
+            if (land > 0)
+            {
+                var pool = new List<WeightedEntry<string>>();
+                foreach (var t in g.Values(E.Terrain.Key))
+                    if (terrainTable[t].Water == "land" && def.Terrains.GetOr(t, 0) > 0)
+                        pool.Add(new WeightedEntry<string>(t, def.Terrains[t]));
+                if (pool.Count == 0) pool.Add(new WeightedEntry<string>(E.Terrain.Plains, 1));
+                var chosen = rng.WeightedSample(pool, Math.Min(pool.Count, rng.Int(2, 5)));
+                var weights = new List<double>(chosen.Count);
+                foreach (var t in chosen) weights.Add(def.Terrains.GetOr(t, 1) * rng.Float(0.3, 1.6));
+                var landShares = Rng.NormalizeShares(weights, land);
+                for (var i = 0; i < chosen.Count; i++) shares.Add(new WeightedEntry<string>(chosen[i], landShares[i]));
+            }
+
+            var raw = new List<double>(shares.Count);
+            foreach (var s in shares) raw.Add(s.Weight);
+            var normalized = Rng.NormalizeShares(raw);
+            var result = new List<TerrainShare>();
+            for (var i = 0; i < shares.Count; i++)
+                if (normalized[i] > 0) result.Add(new TerrainShare { Terrain = shares[i].Value, Share = normalized[i] });
+            Js.Sort(result, (a, b) => b.Share - a.Share);
+            p.Terrains = result;
+        }
+
         static double Clamp01(double x) => Math.Min(1, Math.Max(0, x));
 
         public static void RollHazards(Gen g, Planet p, Rng rng)

@@ -1,4 +1,4 @@
-import type { BiomeShare, CountryId, SettlementId } from './entities';
+import type { BiomeShare, CountryId, SettlementId, TerrainShare } from './entities';
 
 /**
  * The hand-offs to the external placement system. That system owns the
@@ -17,6 +17,11 @@ export interface CountryPlacement {
   center: Point;
   /** Biomes within its borders, with shares summing to 1. Only biomes the planet has. */
   biomes: BiomeShare[];
+  /**
+   * Terrains within its borders, with shares summing to 1. Only terrains the planet has. At least one must
+   * share water or land with one of the biomes.
+   */
+  terrains: TerrainShare[];
   /** Countries sharing a border. Must be symmetric. */
   neighbor_ids: CountryId[];
 }

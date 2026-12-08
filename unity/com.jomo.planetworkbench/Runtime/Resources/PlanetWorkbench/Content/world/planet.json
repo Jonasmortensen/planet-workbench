@@ -13,19 +13,19 @@
         "temperate_forest": 5,
         "grassland": 4,
         "boreal_forest": 3,
-        "mountains": 3,
+        "alpine": 3,
         "coast": 3,
         "desert": 2,
         "tundra": 2,
         "wetland": 2,
-        "highlands": 2,
+        "heath": 2,
         "rainforest": 2,
         "savanna": 2,
         "steppe": 2,
         "ice_sheet": 1,
-        "badlands": 1,
-        "caverns": 0.5
-      }
+        "barren_rock": 1.5
+      },
+      "terrains": { "plains": 5, "hills": 4, "mountains": 3, "plateau": 2, "canyons": 1, "caverns": 0.5 }
     },
     "ocean": {
       "weight": 8,
@@ -36,6 +36,7 @@
       "pressures": { "thin": 2, "standard": 8, "dense": 1 },
       "density": 0.95,
       "biomes": { "coast": 4, "reef": 3, "shallow_sea": 3, "rainforest": 1, "wetland": 1, "grassland": 1 },
+      "terrains": { "plains": 3, "hills": 2, "mountains": 1 },
       "hazardBias": { "superstorms": 2, "extreme_tides": 3, "floods": 2 }
     },
     "archipelago": {
@@ -53,8 +54,9 @@
         "shallow_sea": 3,
         "volcanic_fields": 1,
         "grassland": 1,
-        "mountains": 1
+        "alpine": 1
       },
+      "terrains": { "plains": 3, "hills": 3, "volcanoes": 2, "mountains": 1 },
       "hazardBias": { "superstorms": 2, "extreme_tides": 2, "volcanism": 1.5 }
     },
     "desert": {
@@ -65,16 +67,8 @@
       "atmospheres": { "breathable": 4, "tainted": 3, "inert": 2, "toxic": 1 },
       "pressures": { "thin": 4, "standard": 5, "dense": 1 },
       "density": 1,
-      "biomes": {
-        "desert": 6,
-        "dunes": 5,
-        "badlands": 4,
-        "salt_flats": 3,
-        "mountains": 2,
-        "steppe": 2,
-        "caverns": 1,
-        "savanna": 1
-      },
+      "biomes": { "desert": 11, "barren_rock": 5, "salt_flats": 3, "alpine": 2, "steppe": 2, "savanna": 1 },
+      "terrains": { "dunes": 5, "plains": 4, "canyons": 4, "plateau": 3, "mountains": 2, "craters": 1, "caverns": 1 },
       "hazardBias": { "sandstorms": 5, "extreme_heat": 3 }
     },
     "arctic": {
@@ -85,7 +79,8 @@
       "atmospheres": { "breathable": 3, "tainted": 2, "inert": 3, "methane": 1 },
       "pressures": { "thin": 2, "standard": 8, "dense": 1 },
       "density": 1,
-      "biomes": { "ice_sheet": 6, "tundra": 5, "mountains": 3, "boreal_forest": 2, "caverns": 1, "coast": 1 },
+      "biomes": { "ice_sheet": 6, "tundra": 5, "alpine": 3, "boreal_forest": 2, "barren_rock": 1, "coast": 1 },
+      "terrains": { "plains": 5, "mountains": 3, "hills": 3, "plateau": 2, "canyons": 1, "caverns": 1 },
       "hazardBias": { "blizzards": 5, "extreme_cold": 5 }
     },
     "tundra": {
@@ -96,15 +91,8 @@
       "atmospheres": { "breathable": 8, "tainted": 2, "inert": 0.5 },
       "pressures": { "thin": 2, "standard": 8, "dense": 1 },
       "density": 1,
-      "biomes": {
-        "tundra": 6,
-        "boreal_forest": 4,
-        "ice_sheet": 3,
-        "steppe": 2,
-        "wetland": 2,
-        "highlands": 2,
-        "mountains": 2
-      },
+      "biomes": { "tundra": 6, "boreal_forest": 4, "ice_sheet": 3, "steppe": 2, "wetland": 2, "heath": 2, "alpine": 2 },
+      "terrains": { "plains": 6, "hills": 4, "mountains": 2, "plateau": 2 },
       "hazardBias": { "blizzards": 3, "extreme_cold": 3, "migratory_swarms": 1 }
     },
     "jungle": {
@@ -119,11 +107,12 @@
         "rainforest": 8,
         "wetland": 3,
         "coast": 2,
-        "mountains": 1,
+        "alpine": 1,
         "savanna": 1,
-        "highlands": 1,
+        "heath": 1,
         "fungal_forest": 0.3
       },
+      "terrains": { "hills": 4, "plains": 4, "mountains": 2, "plateau": 1, "canyons": 1 },
       "hazardBias": { "toxic_flora": 4, "apex_predators": 4, "endemic_disease": 3 }
     },
     "swamp": {
@@ -135,6 +124,7 @@
       "pressures": { "thin": 2, "standard": 8, "dense": 1 },
       "density": 1,
       "biomes": { "wetland": 7, "rainforest": 3, "toxic_marsh": 2, "coast": 2, "fungal_forest": 1 },
+      "terrains": { "plains": 8, "hills": 2, "caverns": 0.5 },
       "hazardBias": { "endemic_disease": 4, "floods": 3, "toxic_flora": 2 }
     },
     "savanna": {
@@ -145,7 +135,8 @@
       "atmospheres": { "breathable": 8, "tainted": 2, "inert": 0.5 },
       "pressures": { "thin": 2, "standard": 8, "dense": 1 },
       "density": 1,
-      "biomes": { "savanna": 7, "grassland": 4, "desert": 2, "badlands": 1, "highlands": 1, "wetland": 1, "coast": 1 },
+      "biomes": { "savanna": 7, "grassland": 4, "desert": 2, "barren_rock": 1, "heath": 1, "wetland": 1, "coast": 1 },
+      "terrains": { "plains": 7, "hills": 3, "plateau": 2, "canyons": 1 },
       "hazardBias": { "wildfires": 4, "apex_predators": 3, "migratory_swarms": 2 }
     },
     "steppe": {
@@ -156,7 +147,8 @@
       "atmospheres": { "breathable": 8, "tainted": 2, "inert": 0.5 },
       "pressures": { "thin": 2, "standard": 8, "dense": 1 },
       "density": 1,
-      "biomes": { "steppe": 7, "grassland": 4, "highlands": 3, "mountains": 2, "desert": 1, "tundra": 1, "badlands": 1 },
+      "biomes": { "steppe": 7, "grassland": 4, "heath": 3, "alpine": 2, "desert": 1, "tundra": 1, "barren_rock": 1 },
+      "terrains": { "plains": 6, "hills": 3, "plateau": 3, "mountains": 1 },
       "hazardBias": { "blizzards": 2, "wildfires": 2 }
     },
     "mountainous": {
@@ -168,15 +160,16 @@
       "pressures": { "thin": 5, "standard": 5 },
       "density": 1.05,
       "biomes": {
-        "mountains": 8,
-        "highlands": 5,
+        "alpine": 8,
+        "heath": 5,
         "boreal_forest": 2,
         "tundra": 2,
-        "caverns": 2,
+        "barren_rock": 2,
         "temperate_forest": 2,
         "ice_sheet": 1,
         "grassland": 1
       },
+      "terrains": { "mountains": 8, "plateau": 4, "hills": 3, "canyons": 2, "caverns": 2, "plains": 1 },
       "hazardBias": { "earthquakes": 3, "sinkholes": 1, "blizzards": 2 }
     },
     "volcanic": {
@@ -191,12 +184,12 @@
       "biomes": {
         "volcanic_fields": 8,
         "ash_wastes": 4,
-        "badlands": 3,
-        "mountains": 3,
-        "caverns": 2,
+        "barren_rock": 5,
+        "alpine": 3,
         "glass_plains": 1,
         "salt_flats": 1
       },
+      "terrains": { "volcanoes": 8, "plains": 3, "mountains": 3, "canyons": 2, "craters": 2, "caverns": 2 },
       "hazardBias": { "volcanism": 6, "earthquakes": 3, "acid_rain": 2, "extreme_heat": 3 }
     },
     "barren": {
@@ -209,14 +202,14 @@
       "density": 1,
       "sizes": { "tiny": 3, "small": 4, "medium": 3, "large": 1, "huge": 0.5 },
       "biomes": {
-        "badlands": 4,
+        "barren_rock": 7,
         "desert": 3,
-        "mountains": 3,
-        "caverns": 3,
+        "alpine": 3,
         "salt_flats": 2,
         "glass_plains": 0.5,
         "crystal_fields": 0.3
       },
+      "terrains": { "craters": 6, "plains": 4, "mountains": 3, "canyons": 3, "caverns": 2, "plateau": 1, "dunes": 1 },
       "biosphereBias": { "none": 5, "microbial": 1, "sparse": 0.2, "complex": 0.05, "lush": 0.02 },
       "hazardBias": { "radiation": 4, "meteor_showers": 4, "vacuum_exposure": 4, "extreme_cold": 2 }
     },
@@ -230,13 +223,14 @@
       "density": 1,
       "biomes": {
         "toxic_marsh": 6,
-        "badlands": 3,
+        "barren_rock": 3,
         "volcanic_fields": 2,
         "desert": 2,
         "fungal_forest": 1,
         "storm_plains": 1,
         "wetland": 1
       },
+      "terrains": { "plains": 5, "canyons": 2, "hills": 2, "volcanoes": 2, "mountains": 1 },
       "hazardBias": { "acid_rain": 5, "toxic_flora": 2, "crushing_pressure": 2 }
     },
     "storm": {
@@ -247,15 +241,8 @@
       "atmospheres": { "tainted": 3, "breathable": 2, "toxic": 2, "inert": 2 },
       "pressures": { "standard": 2, "dense": 6, "crushing": 2 },
       "density": 1,
-      "biomes": {
-        "storm_plains": 7,
-        "highlands": 2,
-        "badlands": 2,
-        "coast": 2,
-        "grassland": 1,
-        "mountains": 1,
-        "floating_isles": 0.3
-      },
+      "biomes": { "storm_plains": 7, "heath": 2, "barren_rock": 2, "coast": 2, "grassland": 1, "alpine": 1 },
+      "terrains": { "plains": 6, "plateau": 2, "hills": 2, "canyons": 2, "mountains": 1, "floating_isles": 0.3 },
       "hazardBias": { "superstorms": 8, "floods": 2 }
     },
     "garden": {
@@ -272,10 +259,10 @@
         "rainforest": 3,
         "coast": 3,
         "wetland": 2,
-        "highlands": 2,
-        "savanna": 2,
-        "floating_isles": 0.3
+        "heath": 2,
+        "savanna": 2
       },
+      "terrains": { "plains": 5, "hills": 5, "mountains": 2, "plateau": 1, "floating_isles": 0.3 },
       "biosphereBias": { "lush": 6, "complex": 3, "sparse": 0.2 },
       "populationFactor": 1.5
     },
@@ -287,7 +274,8 @@
       "atmospheres": { "spore_laden": 6, "tainted": 3, "breathable": 1 },
       "pressures": { "thin": 2, "standard": 8, "dense": 1 },
       "density": 1,
-      "biomes": { "fungal_forest": 8, "caverns": 3, "wetland": 2, "toxic_marsh": 2, "badlands": 1 },
+      "biomes": { "fungal_forest": 8, "barren_rock": 4, "wetland": 2, "toxic_marsh": 2 },
+      "terrains": { "plains": 4, "hills": 3, "caverns": 4, "canyons": 1 },
       "biosphereBias": { "complex": 3, "lush": 4, "exotic": 2 },
       "hazardBias": { "spore_blooms": 7, "endemic_disease": 2 }
     },
@@ -299,7 +287,8 @@
       "atmospheres": { "tainted": 4, "toxic": 3, "inert": 2 },
       "pressures": { "thin": 2, "standard": 8, "dense": 1 },
       "density": 1,
-      "biomes": { "ash_wastes": 8, "badlands": 3, "volcanic_fields": 2, "glass_plains": 2, "tundra": 1, "caverns": 1 },
+      "biomes": { "ash_wastes": 8, "barren_rock": 4, "volcanic_fields": 2, "glass_plains": 2, "tundra": 1 },
+      "terrains": { "plains": 6, "volcanoes": 3, "hills": 2, "craters": 2, "canyons": 2, "caverns": 1 },
       "biosphereBias": { "dying": 4, "sparse": 3, "microbial": 2, "lush": 0.1 },
       "hazardBias": { "acid_rain": 3, "radiation": 2, "extreme_cold": 2 }
     },
@@ -311,7 +300,8 @@
       "atmospheres": { "inert": 4, "none": 2, "tainted": 2 },
       "pressures": { "trace": 2, "thin": 4, "standard": 2 },
       "density": 1,
-      "biomes": { "glass_plains": 8, "desert": 3, "ash_wastes": 2, "badlands": 2, "crystal_fields": 1 },
+      "biomes": { "glass_plains": 8, "desert": 3, "ash_wastes": 2, "barren_rock": 2, "crystal_fields": 1 },
+      "terrains": { "plains": 7, "craters": 3, "dunes": 2, "canyons": 2, "plateau": 1 },
       "biosphereBias": { "none": 3, "microbial": 3, "dying": 2, "lush": 0.05 },
       "hazardBias": { "radiation": 4, "extreme_heat": 2 }
     },
@@ -331,10 +321,11 @@
         "temperate_forest": 3,
         "grassland": 2,
         "ice_sheet": 2,
-        "mountains": 2,
+        "alpine": 2,
         "coast": 2,
         "volcanic_fields": 1
       },
+      "terrains": { "plains": 3, "hills": 3, "mountains": 2, "craters": 3, "volcanoes": 1 },
       "hazardBias": { "extreme_tides": 4, "radiation": 2, "volcanism": 2 }
     },
     "ecumenopolis": {
@@ -348,6 +339,7 @@
       "pressures": { "thin": 2, "standard": 8, "dense": 1 },
       "density": 1,
       "biomes": { "urban_sprawl": 10, "machine_wastes": 1, "coast": 1 },
+      "terrains": { "plains": 8, "plateau": 2, "caverns": 1, "hills": 1 },
       "biosphereBias": { "sparse": 4, "dying": 3, "synthetic": 2, "lush": 0.05, "complex": 0.3 },
       "populationFactor": 40,
       "hazardBias": { "endemic_disease": 3, "feral_machines": 2 }
@@ -360,14 +352,8 @@
       "atmospheres": { "inert": 3, "exotic": 3, "none": 1, "tainted": 1 },
       "pressures": { "trace": 2, "thin": 4, "standard": 3 },
       "density": 0.8,
-      "biomes": {
-        "crystal_fields": 9,
-        "caverns": 3,
-        "badlands": 2,
-        "mountains": 2,
-        "glass_plains": 1,
-        "shard_fields": 1
-      },
+      "biomes": { "crystal_fields": 9, "barren_rock": 5, "alpine": 2, "glass_plains": 1 },
+      "terrains": { "plains": 4, "canyons": 3, "caverns": 3, "mountains": 2, "plateau": 2, "craters": 1 },
       "biosphereBias": { "exotic": 5, "none": 2, "microbial": 1, "lush": 0.1, "complex": 0.3 },
       "hazardBias": { "crystal_growth": 6, "radiation": 2, "psychic_echoes": 1 }
     },
@@ -382,13 +368,14 @@
       "pressures": { "thin": 2, "standard": 8, "dense": 1 },
       "sizes": { "medium": 2, "large": 3, "huge": 2 },
       "biomes": {
-        "caverns": 9,
+        "barren_rock": 9,
         "fungal_forest": 3,
-        "mountains": 2,
+        "alpine": 2,
         "temperate_forest": 1,
         "wetland": 1,
         "crystal_fields": 1
       },
+      "terrains": { "caverns": 9, "mountains": 2, "plains": 2, "canyons": 1 },
       "hazardBias": { "sinkholes": 4, "gravity_tides": 3, "earthquakes": 2 }
     },
     "shattered": {
@@ -399,7 +386,8 @@
       "density": 0.7,
       "atmospheres": { "none": 2, "inert": 3, "tainted": 2, "breathable": 1 },
       "pressures": { "none": 2, "trace": 4, "thin": 4 },
-      "biomes": { "shard_fields": 8, "badlands": 3, "floating_isles": 2, "caverns": 2, "ice_sheet": 2, "mountains": 2 },
+      "biomes": { "barren_rock": 8, "ice_sheet": 2, "alpine": 2, "crystal_fields": 2 },
+      "terrains": { "shards": 8, "floating_isles": 3, "canyons": 3, "caverns": 2, "craters": 2, "mountains": 2 },
       "hazardBias": { "gravity_tides": 5, "meteor_showers": 5, "tectonic_shear": 5, "vacuum_exposure": 3 }
     },
     "living": {
@@ -410,7 +398,8 @@
       "atmospheres": { "breathable": 3, "spore_laden": 3, "tainted": 2, "exotic": 1 },
       "pressures": { "thin": 2, "standard": 8, "dense": 1 },
       "density": 0.9,
-      "biomes": { "flesh_plains": 8, "fungal_forest": 2, "wetland": 2, "rainforest": 2, "caverns": 1 },
+      "biomes": { "flesh_plains": 8, "fungal_forest": 2, "wetland": 2, "rainforest": 2, "barren_rock": 1 },
+      "terrains": { "plains": 5, "hills": 4, "canyons": 2, "caverns": 2 },
       "biosphereBias": {
         "lush": 6,
         "exotic": 6,
@@ -430,7 +419,8 @@
       "density": 1.3,
       "atmospheres": { "inert": 4, "none": 2, "tainted": 2, "toxic": 1 },
       "pressures": { "none": 2, "trace": 2, "thin": 3, "standard": 3 },
-      "biomes": { "machine_wastes": 9, "urban_sprawl": 2, "badlands": 2, "glass_plains": 1, "caverns": 1 },
+      "biomes": { "machine_wastes": 9, "urban_sprawl": 2, "barren_rock": 3, "glass_plains": 1 },
+      "terrains": { "plains": 6, "plateau": 3, "canyons": 3, "caverns": 2, "craters": 1 },
       "biosphereBias": { "synthetic": 12, "none": 1, "microbial": 0.2 },
       "hazardBias": { "feral_machines": 7, "radiation": 3 }
     }

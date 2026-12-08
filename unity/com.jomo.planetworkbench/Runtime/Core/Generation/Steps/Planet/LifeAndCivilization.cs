@@ -107,18 +107,11 @@ namespace Jomo.PlanetWorkbench.Generation
             // Population
             var popRng = rng.Fork("population");
             var area = 4 * Math.PI * p.RadiusKm * p.RadiusKm;
-            double landShare = 0, habitabilitySum = 0;
-            foreach (var b in p.Biomes)
-            {
-                if (biomeTable[b.Biome].Water == "sea") continue;
-                landShare += b.Share;
-            }
-            foreach (var b in p.Biomes)
-            {
-                if (biomeTable[b.Biome].Water == "sea") continue;
-                habitabilitySum += b.Share * biomeTable[b.Biome].Habitability;
-            }
-            var habitability = landShare > 0 ? habitabilitySum / landShare : 0.05;
+            var landBiomes = p.Biomes.FindAll(b => biomeTable[b.Biome].Water != "sea");
+            double landShare = 0;
+            foreach (var b in landBiomes) landShare += b.Share;
+            var landTerrains = p.Terrains.FindAll(t => g.C.Terrains.TerrainTable[t.Terrain].Water != "sea");
+            var livable = landShare > 0 ? g.Habitability(landBiomes, landTerrains) : 0.05;
             var interior = p.PlanetType == E.PlanetType.Hollow ? 2 : 1;
             var seaLiving = p.TechLevel == E.TechLevel.SpaceFaring ? (1 - landShare) * 0.05 : 0;
             var originFactor = p.SettlementOrigin == E.SettlementOrigin.Colonial
@@ -130,7 +123,7 @@ namespace Jomo.PlanetWorkbench.Generation
             // Peoples who cannot breathe the air live in domes and habitats.
             var breathable = mainSpecies.Breathes.Contains(p.Atmosphere.Composition) ? 1 : 0.08;
             var airless = p.Atmosphere.Pressure == E.AtmospherePressure.None || p.Atmosphere.Pressure == E.AtmospherePressure.Trace ? 0.5 : 1;
-            var raw = area * (landShare * interior + seaLiving) * habitability
+            var raw = area * (landShare * interior + seaLiving) * livable
                 * g.C.Civilization.DensityByTech[p.TechLevel] * (def.PopulationFactor ?? 1) * originFactor
                 * (comfortable ? 1 : 0.3) * breathable * airless * Math.Exp(popRng.Normal(0, 0.5));
             p.Population = (long)Math.Max(5000, Gen.RoundSig(raw, 3));

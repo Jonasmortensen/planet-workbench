@@ -1,0 +1,54 @@
+{
+  "$id": "world/terrains.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/TerrainsContent",
+  "definitions": {
+    "TerrainsContent": {
+      "type": "object",
+      "properties": {
+        "$schema": { "type": "string" },
+        "terrain_table": {
+          "type": "object",
+          "properties": {
+            "ocean_basin": { "$ref": "#/definitions/TerrainDef" },
+            "shelf": { "$ref": "#/definitions/TerrainDef" },
+            "ice_pack": { "$ref": "#/definitions/TerrainDef" },
+            "plains": { "$ref": "#/definitions/TerrainDef" },
+            "hills": { "$ref": "#/definitions/TerrainDef" },
+            "plateau": { "$ref": "#/definitions/TerrainDef" },
+            "mountains": { "$ref": "#/definitions/TerrainDef" },
+            "canyons": { "$ref": "#/definitions/TerrainDef" },
+            "dunes": { "$ref": "#/definitions/TerrainDef" },
+            "volcanoes": { "$ref": "#/definitions/TerrainDef" },
+            "craters": { "$ref": "#/definitions/TerrainDef" },
+            "caverns": { "$ref": "#/definitions/TerrainDef" },
+            "shards": { "$ref": "#/definitions/TerrainDef" },
+            "floating_isles": { "$ref": "#/definitions/TerrainDef" }
+          },
+          "required": [
+            "ocean_basin", "shelf", "ice_pack", "plains", "hills", "plateau", "mountains", "canyons", "dunes",
+            "volcanoes", "craters", "caverns", "shards", "floating_isles"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": ["terrain_table"],
+      "additionalProperties": false,
+      "description": "Shape of content/world/terrains.json."
+    },
+    "TerrainDef": {
+      "type": "object",
+      "properties": {
+        "water": {
+          "type": "string",
+          "enum": ["sea", "land"],
+          "description": "'sea' terrains take their share from water coverage; the rest share the land."
+        },
+        "habitability": { "type": "number", "description": "0..1, how well this landform supports dense population." },
+        "frozen": { "type": "boolean", "description": "Frozen water counts as surface water but can be built on." }
+      },
+      "required": ["water", "habitability"],
+      "additionalProperties": false
+    }
+  }
+}

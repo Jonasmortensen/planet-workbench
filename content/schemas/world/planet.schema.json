@@ -238,28 +238,45 @@
             "rainforest": { "type": "number" },
             "boreal_forest": { "type": "number" },
             "grassland": { "type": "number" },
-            "dunes": { "type": "number" },
-            "badlands": { "type": "number" },
+            "heath": { "type": "number" },
             "salt_flats": { "type": "number" },
             "ice_sheet": { "type": "number" },
-            "mountains": { "type": "number" },
-            "highlands": { "type": "number" },
+            "alpine": { "type": "number" },
+            "barren_rock": { "type": "number" },
             "wetland": { "type": "number" },
             "volcanic_fields": { "type": "number" },
             "ash_wastes": { "type": "number" },
-            "caverns": { "type": "number" },
             "crystal_fields": { "type": "number" },
             "fungal_forest": { "type": "number" },
             "toxic_marsh": { "type": "number" },
             "glass_plains": { "type": "number" },
             "storm_plains": { "type": "number" },
-            "floating_isles": { "type": "number" },
             "flesh_plains": { "type": "number" },
             "machine_wastes": { "type": "number" },
-            "urban_sprawl": { "type": "number" },
-            "shard_fields": { "type": "number" }
+            "urban_sprawl": { "type": "number" }
           },
           "additionalProperties": false
+        },
+        "terrains": {
+          "type": "object",
+          "properties": {
+            "ocean_basin": { "type": "number" },
+            "shelf": { "type": "number" },
+            "ice_pack": { "type": "number" },
+            "plains": { "type": "number" },
+            "hills": { "type": "number" },
+            "plateau": { "type": "number" },
+            "mountains": { "type": "number" },
+            "canyons": { "type": "number" },
+            "dunes": { "type": "number" },
+            "volcanoes": { "type": "number" },
+            "craters": { "type": "number" },
+            "caverns": { "type": "number" },
+            "shards": { "type": "number" },
+            "floating_isles": { "type": "number" }
+          },
+          "additionalProperties": false,
+          "description": "Landform weights; independent of the biomes. Sea terrains follow the water coverage instead."
         },
         "biosphereBias": {
           "type": "object",
@@ -319,7 +336,7 @@
           "additionalProperties": false
         }
       },
-      "required": ["atmospheres", "biomes", "density", "exotic", "meanTemp", "pressures", "water", "weight"],
+      "required": ["atmospheres", "biomes", "density", "exotic", "meanTemp", "pressures", "terrains", "water", "weight"],
       "additionalProperties": false
     },
     "Constraints": {
@@ -387,10 +404,9 @@
       "type": "string",
       "enum": [
         "ocean", "desert", "tundra", "savanna", "steppe", "shallow_sea", "reef", "coast", "temperate_forest",
-        "rainforest", "boreal_forest", "grassland", "dunes", "badlands", "salt_flats", "ice_sheet", "mountains",
-        "highlands", "wetland", "volcanic_fields", "ash_wastes", "caverns", "crystal_fields", "fungal_forest",
-        "toxic_marsh", "glass_plains", "storm_plains", "floating_isles", "flesh_plains", "machine_wastes",
-        "urban_sprawl", "shard_fields"
+        "rainforest", "boreal_forest", "grassland", "heath", "salt_flats", "ice_sheet", "alpine", "barren_rock",
+        "wetland", "volcanic_fields", "ash_wastes", "crystal_fields", "fungal_forest", "toxic_marsh", "glass_plains",
+        "storm_plains", "flesh_plains", "machine_wastes", "urban_sprawl"
       ]
     },
     "AtmospherePressure": { "type": "string", "enum": ["none", "trace", "thin", "standard", "dense", "crushing"] },

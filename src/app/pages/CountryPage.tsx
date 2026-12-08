@@ -36,6 +36,9 @@ export function CountryPage({ country: c }: { country: Country }) {
       <Section title="Territory">
         <Field label="Area share"><ShareBar share={c.area_share} /></Field>
         <Field label="Center" hint="Normalized planet-surface coordinates">{c.center && `${c.center.x.toFixed(2)}, ${c.center.y.toFixed(2)}`}</Field>
+        <Field label="Terrains">
+          <Table head={['Terrain', 'Share']} rows={c.terrains.map((t) => [<Enum value={t.terrain} />, <ShareBar share={t.share} />])} />
+        </Field>
         <Field label="Biomes">
           <Table head={['Biome', 'Share']} rows={c.biomes.map((b) => [<Enum value={b.biome} />, <ShareBar share={b.share} />])} />
         </Field>

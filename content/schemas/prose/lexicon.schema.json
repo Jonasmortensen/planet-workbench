@@ -89,33 +89,28 @@
             "rainforest": { "type": "string" },
             "boreal_forest": { "type": "string" },
             "grassland": { "type": "string" },
-            "dunes": { "type": "string" },
-            "badlands": { "type": "string" },
+            "heath": { "type": "string" },
             "salt_flats": { "type": "string" },
             "ice_sheet": { "type": "string" },
-            "mountains": { "type": "string" },
-            "highlands": { "type": "string" },
+            "alpine": { "type": "string" },
+            "barren_rock": { "type": "string" },
             "wetland": { "type": "string" },
             "volcanic_fields": { "type": "string" },
             "ash_wastes": { "type": "string" },
-            "caverns": { "type": "string" },
             "crystal_fields": { "type": "string" },
             "fungal_forest": { "type": "string" },
             "toxic_marsh": { "type": "string" },
             "glass_plains": { "type": "string" },
             "storm_plains": { "type": "string" },
-            "floating_isles": { "type": "string" },
             "flesh_plains": { "type": "string" },
             "machine_wastes": { "type": "string" },
-            "urban_sprawl": { "type": "string" },
-            "shard_fields": { "type": "string" }
+            "urban_sprawl": { "type": "string" }
           },
           "required": [
             "ocean", "desert", "tundra", "savanna", "steppe", "shallow_sea", "reef", "coast", "temperate_forest",
-            "rainforest", "boreal_forest", "grassland", "dunes", "badlands", "salt_flats", "ice_sheet", "mountains",
-            "highlands", "wetland", "volcanic_fields", "ash_wastes", "caverns", "crystal_fields", "fungal_forest",
-            "toxic_marsh", "glass_plains", "storm_plains", "floating_isles", "flesh_plains", "machine_wastes",
-            "urban_sprawl", "shard_fields"
+            "rainforest", "boreal_forest", "grassland", "heath", "salt_flats", "ice_sheet", "alpine", "barren_rock",
+            "wetland", "volcanic_fields", "ash_wastes", "crystal_fields", "fungal_forest", "toxic_marsh", "glass_plains",
+            "storm_plains", "flesh_plains", "machine_wastes", "urban_sprawl"
           ],
           "additionalProperties": false
         },
@@ -188,7 +183,6 @@
         "settlement_noun": {
           "type": "object",
           "properties": {
-            "underground": { "type": "string" },
             "capital": { "type": "string" },
             "city": { "type": "string" },
             "town": { "type": "string" },
@@ -196,6 +190,7 @@
             "outpost": { "type": "string" },
             "orbital_station": { "type": "string" },
             "floating_city": { "type": "string" },
+            "underground": { "type": "string" },
             "fortress": { "type": "string" },
             "port": { "type": "string" },
             "mining_colony": { "type": "string" },
@@ -212,7 +207,7 @@
             "cliff_city": { "type": "string" }
           },
           "required": [
-            "underground", "capital", "city", "town", "village", "outpost", "orbital_station", "floating_city",
+            "capital", "city", "town", "village", "outpost", "orbital_station", "floating_city", "underground",
             "fortress", "port", "mining_colony", "research_station", "monastery", "nomad_camp", "arcology",
             "submerged_city", "trade_hub", "ruin_town", "frontier_camp", "hive_city", "tree_city", "cliff_city"
           ],

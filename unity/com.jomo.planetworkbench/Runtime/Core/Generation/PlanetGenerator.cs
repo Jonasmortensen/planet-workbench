@@ -21,7 +21,7 @@ namespace Jomo.PlanetWorkbench
     public sealed class PlanetGenerator
     {
         /// <summary>The web tool's generator version this port matches.</summary>
-        public const string Version = "0.8.0";
+        public const string Version = "0.9.0";
 
         delegate void Step(Gen g, PlanetBundle bundle, Rng rng);
 
@@ -76,7 +76,7 @@ namespace Jomo.PlanetWorkbench
         {
             RequireStage(world, GenerationStage.World, nameof(GenerateSettlements));
             if (landscape == null) throw new ArgumentNullException(nameof(landscape));
-            var problems = landscape.Problems(world);
+            var problems = landscape.Problems(world, Content);
             if (problems.Count > 0) throw new PlacementException("Landscape", problems);
 
             var bundle = world.Clone();
@@ -88,6 +88,8 @@ namespace Jomo.PlanetWorkbench
                 c.Center = placed.Center;
                 c.Biomes = placed.Biomes.ConvertAll(b => new BiomeShare { Biome = b.Biome, Share = b.Share });
                 Js.Sort(c.Biomes, (a, b) => b.Share - a.Share);
+                c.Terrains = placed.Terrains.ConvertAll(t => new TerrainShare { Terrain = t.Terrain, Share = t.Share });
+                Js.Sort(c.Terrains, (a, b) => b.Share - a.Share);
                 c.NeighborIds = new List<string>(placed.NeighborIds);
             }
             RunSteps(bundle, Settlements);

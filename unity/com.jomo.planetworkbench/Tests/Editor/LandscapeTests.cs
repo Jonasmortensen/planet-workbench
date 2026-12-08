@@ -18,15 +18,22 @@ namespace Jomo.PlanetWorkbench.Tests
             }
         }
 
+        /// <summary>A planet terrain that can meet its largest biome.</summary>
+        static string Ground(PlanetBundle world)
+        {
+            var sea = Fixtures.Content.Biomes.BiomeTable[world.Planet.Biomes[0].Biome].Water == "sea";
+            return world.Planet.Terrains.First(t => (Fixtures.Content.Terrains.TerrainTable[t.Terrain].Water == "sea") == sea).Terrain;
+        }
+
         static LandscapeBuilder FullBuilder(PlanetBundle world)
         {
-            var b = new LandscapeBuilder(world);
+            var b = new LandscapeBuilder(world, Fixtures.Content);
             var biomes = world.Planet.Biomes;
             var i = 0;
             foreach (var id in world.Countries.Keys)
             {
                 b.Country(id).Area(100 + 50 * i).Center(0.1 + 0.05 * i, 0.5)
-                    .Biome(biomes[0].Biome, 30 + i).Biome(biomes[1].Biome, 10);
+                    .Biome(biomes[0].Biome, 30 + i).Biome(biomes[1].Biome, 10).Terrain(Ground(world), 5);
                 i++;
             }
             return b;
@@ -51,7 +58,7 @@ namespace Jomo.PlanetWorkbench.Tests
             Assert.AreEqual(new[] { ids[1], ids[2] }, landscape.Countries[ids[0]].NeighborIds.ToArray());
             Assert.AreEqual(new[] { ids[0] }, landscape.Countries[ids[1]].NeighborIds.ToArray());
             Assert.AreEqual(new[] { ids[0] }, landscape.Countries[ids[2]].NeighborIds.ToArray());
-            Assert.IsEmpty(landscape.Problems(world));
+            Assert.IsEmpty(landscape.Problems(world, Fixtures.Content));
             Assert.DoesNotThrow(() => Generator.GenerateSettlements(world, landscape));
         }
 
@@ -60,8 +67,8 @@ namespace Jomo.PlanetWorkbench.Tests
         {
             var world = World();
             var ids = world.Countries.Keys.ToList();
-            var b = new LandscapeBuilder(world);
-            b.Country(ids[0]).Area(10).Center(2, 0.5).Biome("not_a_biome", 1);
+            var b = new LandscapeBuilder(world, Fixtures.Content);
+            b.Country(ids[0]).Area(10).Center(2, 0.5).Biome("not_a_biome", 1).Terrain("not_a_terrain", 1);
             b.Country(ids[1]).Biome(world.Planet.Biomes[0].Biome, 1);
             b.Country("country_99").Area(1).Center(0.5, 0.5).Biome(world.Planet.Biomes[0].Biome, 1);
             b.Border(ids[0], "nowhere");
@@ -69,6 +76,8 @@ namespace Jomo.PlanetWorkbench.Tests
             var problems = string.Join("\n", e.Problems);
             StringAssert.Contains($"{ids[0]} has its center outside the planet surface", problems);
             StringAssert.Contains($"{ids[0]} has biome not_a_biome", problems);
+            StringAssert.Contains($"{ids[0]} has terrain not_a_terrain", problems);
+            StringAssert.Contains($"{ids[1]} has no terrains", problems);
             StringAssert.Contains($"{ids[0]} borders unknown country nowhere", problems);
             StringAssert.Contains($"{ids[1]} has no area", problems);
             StringAssert.Contains($"{ids[1]} has no center", problems);

@@ -1,4 +1,4 @@
-import type { Biome, Satmap, Terrain } from '../types/enums';
+import type { Biome, Satmap } from '../types/enums';
 import { contentFile } from './store';
 
 export type BiomeWater = 'sea' | 'wet' | 'dry' | 'any';
@@ -13,8 +13,6 @@ export interface BiomeDef {
   /** Frozen water counts as surface water but is not liquid. */
   frozen?: boolean;
   exotic?: boolean;
-  /** Typical terrains for settlements in this biome, a hint for the placement system. */
-  terrains: Terrain[];
   /** Colour ramp for flat ground (satmap_table key). Used by the placement system, not the generator. */
   gradientFlat: Satmap;
   /** Colour ramp for sloped ground and cliffs (satmap_table key). */

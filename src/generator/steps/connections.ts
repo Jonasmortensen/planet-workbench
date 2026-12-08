@@ -1,9 +1,9 @@
-import { LINK_TYPE_TABLE, SETTLEMENT_TYPE_TABLE, techWithin } from '../content';
+import { LINK_TYPE_TABLE, techWithin } from '../content';
 import type { Rng } from '../rng';
 import { hasLiquidWater } from '../rules/physical';
 import { techIndex } from '../rules/tech';
 import type { PlanetBundle, Settlement } from '../types/entities';
-import { LINK_TYPES, TECH_LEVELS, type LinkType } from '../types/enums';
+import { LINK_TYPES, TECH_LEVELS, type LinkType, type SettlementType } from '../types/enums';
 import type { Distribution } from '../types/placement';
 import { dist, spanningTree } from './geometry';
 
@@ -63,10 +63,12 @@ export function generateConnectionsStep(bundle: PlanetBundle, rng: Rng, distribu
 function linkType(a: Settlement, b: Settlement, bundle: PlanetBundle, rng: Rng): LinkType {
   const p = bundle.planet;
   const tech = TECH_LEVELS[Math.min(techIndex(bundle.countries[a.country_id].tech_level), techIndex(bundle.countries[b.country_id].tech_level))];
-  // Only what a settlement type implies (an orbital station is in orbit); local terrain is the placement system's.
-  const terrains = [a, b].flatMap((s) => SETTLEMENT_TYPE_TABLE[s.settlement_type].terrains ?? []);
-  const biomes = [a, b].flatMap((s) => bundle.countries[s.country_id].biomes.map((x) => x.biome));
-  if (terrains.includes('orbit')) return tech === 'space_faring' ? 'orbital_shuttle' : 'air_route';
+  // Only what a settlement type implies (an orbital station is in orbit); local ground is the placement system's.
+  const either = (...types: SettlementType[]) => types.includes(a.settlement_type) || types.includes(b.settlement_type);
+  const countries = [a, b].map((s) => bundle.countries[s.country_id]);
+  const sandy = countries.some((c) => c.biomes.some((x) => ['desert', 'steppe', 'salt_flats', 'savanna'].includes(x.biome))
+    || c.terrains.some((x) => x.terrain === 'dunes'));
+  if (either('orbital_station')) return tech === 'space_faring' ? 'orbital_shuttle' : 'air_route';
   const water = hasLiquidWater(p);
   return rng.weightedBy(LINK_TYPES, (t) => {
     const d = LINK_TYPE_TABLE[t];
@@ -75,11 +77,11 @@ function linkType(a: Settlement, b: Settlement, bundle: PlanetBundle, rng: Rng):
     if (t === 'orbital_shuttle') return 0;
     if (t === 'portal' && p.precursor_presence !== 'active_tech') return 0;
     if ((t === 'sea_route' || t === 'river') && !water) return 0;
-    if (t === 'tunnel' && terrains.some((x) => x === 'underground' || x === 'submerged' || x === 'mountain')) w *= 6;
-    if (t === 'sea_route' && terrains.some((x) => x === 'coastal' || x === 'island' || x === 'submerged' || x === 'delta')) w *= 4;
-    if (t === 'river' && terrains.some((x) => x === 'riverside' || x === 'delta' || x === 'lakeside')) w *= 4;
-    if (t === 'air_route' && terrains.includes('floating')) w *= 6;
-    if (t === 'caravan_trail' && biomes.some((x) => ['desert', 'dunes', 'steppe', 'salt_flats', 'savanna'].includes(x))) w *= 3;
+    if (t === 'tunnel' && either('underground', 'submerged_city')) w *= 6;
+    if (t === 'sea_route' && either('port', 'submerged_city')) w *= 4;
+    if (t === 'river' && either('port')) w *= 4;
+    if (t === 'air_route' && either('floating_city')) w *= 6;
+    if (t === 'caravan_trail' && sandy) w *= 3;
     return w;
   });
 }

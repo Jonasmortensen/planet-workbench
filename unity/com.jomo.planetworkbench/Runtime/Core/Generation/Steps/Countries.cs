@@ -295,13 +295,11 @@ namespace Jomo.PlanetWorkbench.Generation
         {
             var countries = new List<Country>();
             foreach (var pair in bundle.Countries) countries.Add(pair.Value);
-            var biomeTable = g.C.Biomes.BiomeTable;
             var total = Math.Floor(bundle.Planet.Population * rng.Float(0.9, 0.99));
             var weights = new List<double>();
             foreach (var c in countries)
             {
-                double hab = 0;
-                foreach (var b in c.Biomes) hab += b.Share * biomeTable[b.Biome].Habitability;
+                var hab = g.Habitability(c.Biomes, c.Terrains);
                 weights.Add(c.AreaShare * Math.Max(0.05, hab) * rng.Float(0.6, 1.4));
             }
             double sum = 0;

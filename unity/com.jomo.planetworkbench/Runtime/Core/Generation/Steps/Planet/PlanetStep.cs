@@ -14,6 +14,7 @@ namespace Jomo.PlanetWorkbench.Generation
             var p = bundle.Planet;
             Physical.Roll(g, p, rng.Fork("physical"));
             Geography.RollBiomes(g, p, rng.Fork("biomes"));
+            Geography.RollTerrains(g, p, rng.Fork("terrains"));
             Life.Roll(g, p, rng.Fork("life"));
             Life.RollPrecursors(g, p, rng.Fork("precursors"));
             Civilization.RollTech(g, bundle, rng.Fork("tech"));

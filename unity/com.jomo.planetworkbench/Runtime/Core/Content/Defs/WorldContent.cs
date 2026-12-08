@@ -42,6 +42,8 @@ namespace Jomo.PlanetWorkbench
         [JsonProperty("density")] public double Density { get; set; }
         [JsonProperty("sizes")] public Table<double> Sizes { get; set; }
         [JsonProperty("biomes")] public Table<double> Biomes { get; set; }
+        /// <summary>Landform weights; independent of the biomes. Sea terrains follow the water coverage instead.</summary>
+        [JsonProperty("terrains")] public Table<double> Terrains { get; set; }
         /// <summary>Multipliers applied to the derived biosphere weights (missing = 1).</summary>
         [JsonProperty("biosphereBias")] public Table<double> BiosphereBias { get; set; }
         /// <summary>Internal heat or other warming in °C, added after the greenhouse effect.</summary>
@@ -92,8 +94,6 @@ namespace Jomo.PlanetWorkbench
         /// <summary>Frozen water counts as surface water but is not liquid.</summary>
         [JsonProperty("frozen")] public bool Frozen { get; set; }
         [JsonProperty("exotic")] public bool Exotic { get; set; }
-        /// <summary>Typical terrains for settlements in this biome, a hint for the placement system.</summary>
-        [JsonProperty("terrains")] public string[] Terrains { get; set; }
         /// <summary>Colour ramp for flat ground (a satmap_table key). For the placement system.</summary>
         [JsonProperty("gradientFlat")] public string GradientFlat { get; set; }
         /// <summary>Colour ramp for sloped ground and cliffs (a satmap_table key).</summary>
@@ -118,6 +118,25 @@ namespace Jomo.PlanetWorkbench
         [JsonProperty("at")] public double At { get; set; }
         /// <summary>sRGB colour, "#rrggbb".</summary>
         [JsonProperty("color")] public string Color { get; set; }
+    }
+
+    // ---------------------------------------------------------------------
+    // world/terrains.json
+    // ---------------------------------------------------------------------
+
+    public sealed class TerrainsContent : ContentFile
+    {
+        [JsonProperty("terrain_table")] public Table<TerrainDef> TerrainTable { get; set; }
+    }
+
+    public sealed class TerrainDef
+    {
+        /// <summary>"sea" terrains take their share from water coverage; "land" terrains share the rest.</summary>
+        [JsonProperty("water")] public string Water { get; set; }
+        /// <summary>0..1, how well this landform supports dense population.</summary>
+        [JsonProperty("habitability")] public double Habitability { get; set; }
+        /// <summary>Frozen water counts as surface water but can be built on.</summary>
+        [JsonProperty("frozen")] public bool Frozen { get; set; }
     }
 
     // ---------------------------------------------------------------------

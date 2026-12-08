@@ -60,20 +60,23 @@ The landscape says, for every country of the world bundle:
 - its share of the surface
 - its center (x and y in [0, 1])
 - the biomes within its borders, as shares (only biomes the planet has)
+- the terrains within its borders, as shares (only terrains the planet has)
 - its neighbors
 
 Fill a `Landscape` directly when the placement system already has shares,
 or let a `LandscapeBuilder` turn raw measurements into them:
 
 ```csharp
-var b = new LandscapeBuilder(world);
+var b = new LandscapeBuilder(world, content);
 foreach (var region in myMap.Regions)
 {
     b.Country(region.CountryId)
      .Area(region.CellCount)                        // any unit; normalized to shares
      .Center(region.Centroid.ToPoint())             // Vector2 → Point
      .Biome(E.Biome.Desert, region.DesertCells)     // any unit; amounts add up
-     .Biome(E.Biome.Coast, region.CoastCells);
+     .Biome(E.Biome.Coast, region.CoastCells)
+     .Terrain(E.Terrain.Plains, region.PlainsCells)
+     .Terrain(E.Terrain.Mountains, region.MountainCells);
 }
 foreach (var (a, c) in myMap.Borders) b.Border(a, c);   // both directions
 Landscape landscape = b.Build();
@@ -81,18 +84,20 @@ Landscape landscape = b.Build();
 
 `Build()`, and `GenerateSettlements` for a hand-made landscape, throw a
 `PlacementException` that lists every problem: a missing or unknown country,
-no area, a missing or off-surface center, no biomes or one the planet lacks,
-or a border with an unknown country. `landscape.Problems(world)` gives the
-same list without throwing.
+no area, a missing or off-surface center, no biomes or terrains or one the
+planet lacks, no terrain that can meet a biome (a sea biome needs a sea
+terrain, a land biome a land one), or a border with an unknown country.
+`landscape.Problems(world, content)` gives the same list without throwing.
 
 What a placement system can read to decide:
 
 - `world.Countries`: names, governments, tech and peoples
 - `world.Planet.Biomes`: which biomes exist and their planet-wide shares
-- `content.Biomes.BiomeTable[biome]`:
+- `world.Planet.Terrains`: the same for terrains, which dictate height
+- `content.Terrains.TerrainTable[terrain]`: `Water`, `Frozen`, `Habitability`
+- `content.Biomes.BiomeTable[biome]` (biomes dictate colour):
   - `Habitability`: where people crowd
   - `Water`: sea biomes lie on the water share
-  - `Terrains`
   - `GradientFlat` and `GradientSlope`: satmap keys into `SatmapTable`
 
 ## Content

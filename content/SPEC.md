@@ -245,27 +245,38 @@ stage. Positions are normalized planet-surface coordinates, `{ x, y }` in
 [0, 1]. The two hand-offs:
 
 - After the world stage, for every country: `area_share` (all countries sum
-  to 1), `center`, `biomes` (biome shares within its borders, summing to 1,
-  only biomes the planet has) and `neighbor_ids` (countries sharing a border;
-  must be symmetric).
+  to 1), `center`, `biomes` and `terrains` (shares within its borders, each
+  list summing to 1, only ones the planet has) and `neighbor_ids` (countries
+  sharing a border; must be symmetric). At least one of a country's terrains
+  must share water or land with one of its biomes.
 - After the settlements stage, a position for every settlement.
 
 Content it should respect:
 
-- `world/biomes.json` `biome_table`: `habitability` (where people crowd),
-  `water` (sea biomes lie on the water share), `terrains` (typical terrain for
-  a settlement in that biome), and `gradientFlat` / `gradientSlope`, the
+- Terrain and biome are separate layers with separate shares: the terrain
+  dictates height, the biome dictates colour. They combine freely, except that
+  a sea biome lies on a sea terrain and a land biome on a land terrain. On a
+  planet the sea terrains cover exactly what the sea biomes do: `ocean_basin`
+  the ocean, `shelf` the shallow sea and reef, `ice_pack` the ice sheet.
+- `world/terrains.json` `terrain_table`: `water` (`sea` or `land`), `frozen`
+  (sea that can be built on) and `habitability`. Turning a terrain name into
+  heights is the placement system's job.
+- `world/biomes.json` `biome_table`: `habitability`, `water` (sea biomes lie
+  on the water share) and `gradientFlat` / `gradientSlope`, the
   colour ramps for flat and sloped ground. Both name an entry of
   `satmap_table`, a library of ramps (`stops`: `at` from 0 to 1 in increasing
   order, `color` as `#rrggbb`) sampled the way Gaea samples its satmaps.
   Readers only need `stops`. They are built from each entry's `materials`
   (plus optional `streak` and `stopCount`) by the web tool's
   `npm run content:satmaps`; edit the materials, not the stops.
-- `society/settlement.json` `settlement_type_table`: `biomes` (the only biomes
-  a type may stand in) and `terrains` (the terrain a type implies: an orbital
-  station is in orbit, a port on the coast). Every settlement must be placed
-  in one of its country's biomes that its type allows; the generator only
-  creates types that fit at least one.
+- `society/settlement.json` `settlement_type_table`: `biomes` and `terrains`,
+  the only ones a type may stand in and on (a mine needs rock to dig, a
+  submerged city lies under the sea). Omitted means any land (or frozen sea);
+  on a world without land, any. Every settlement must be placed on a biome and
+  terrain of its country that its type allows; the generator only creates types
+  that have such a spot.
+- Areas that need one habitability number (population) take the geometric mean
+  of the biome and terrain averages.
 - Places in the wilds have no position: each names the settlement it lies
   near (`near_settlement_id`), and the placement system puts it there.
 

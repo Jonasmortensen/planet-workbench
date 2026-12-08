@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Terrain and biome are now separate layers with separate shares (generator 0.9.0). Terrains dictate height, biomes colour: `Planet.Terrains`, `Country.Terrains`, `CountryPlacement.Terrains` and `world/terrains.json`.
+- Breaking: the landscape answer needs terrains per country; `LandscapeBuilder` takes the content and has `Terrain(...)`; `Landscape.Problems` takes the content.
+- Breaking: the biomes `mountains`, `highlands`, `badlands`, `caverns`, `dunes`, `floating_isles` and `shard_fields` are gone (now terrains, or replaced by `alpine`, `heath` and `barren_rock`), and so is the settlement terrain list on biomes.
+
 ## 0.3.0
 
 - Countries in the world stage, and `GenerateSettlements(world, landscape)`: territory, populations, military strength and country history.

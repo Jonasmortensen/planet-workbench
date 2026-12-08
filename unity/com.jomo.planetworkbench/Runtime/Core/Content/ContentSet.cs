@@ -49,6 +49,7 @@ namespace Jomo.PlanetWorkbench
 
         public PlanetContent Planet { get; }
         public BiomesContent Biomes { get; }
+        public TerrainsContent Terrains { get; }
         public GeographyContent Geography { get; }
         public SpeciesContent Species { get; }
         public CivilizationContent Civilization { get; }
@@ -78,6 +79,7 @@ namespace Jomo.PlanetWorkbench
             Config = Typed<GeneratorConfig>("config");
             Planet = Typed<PlanetContent>("world/planet");
             Biomes = Typed<BiomesContent>("world/biomes");
+            Terrains = Typed<TerrainsContent>("world/terrains");
             Geography = Typed<GeographyContent>("world/geography");
             Species = Typed<SpeciesContent>("world/species");
             Civilization = Typed<CivilizationContent>("world/civilization");

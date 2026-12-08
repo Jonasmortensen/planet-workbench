@@ -134,7 +134,7 @@ namespace Jomo.PlanetWorkbench
         [JsonProperty("pop")] public SettlementPopDef Pop { get; set; }
         /// <summary>Biomes this type can be built in. Null = any land biome.</summary>
         [JsonProperty("biomes")] public string[] Biomes { get; set; }
-        /// <summary>Terrain override; otherwise terrain comes from the biome.</summary>
+        /// <summary>Terrains this type can be built on. Null = any land terrain.</summary>
         [JsonProperty("terrains")] public string[] Terrains { get; set; }
         [JsonProperty("governingBodies")] public Table<double> GoverningBodies { get; set; }
         [JsonProperty("industries")] public Table<double> Industries { get; set; }

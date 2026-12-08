@@ -78,6 +78,9 @@ export function PlanetPage() {
       </Section>
 
       <Section title="Geography and hazards" wide>
+        <Field label="Terrains">
+          <Table head={['Terrain', 'Share']} rows={p.terrains.map((t) => [<Enum value={t.terrain} />, <ShareBar share={t.share} />])} />
+        </Field>
         <Field label="Biomes">
           <Table
             head={['Biome', 'Share', 'Flat', 'Slope']}

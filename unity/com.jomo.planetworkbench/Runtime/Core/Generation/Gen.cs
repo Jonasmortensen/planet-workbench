@@ -125,6 +125,35 @@ namespace Jomo.PlanetWorkbench.Generation
             return def.Water != "sea" || def.Frozen;
         }
 
+        /// <summary>Whether a biome and a terrain can be the same spot: both sea, or both land.</summary>
+        public static bool SameGround(ContentSet content, string biome, string terrain) =>
+            (content.Biomes.BiomeTable[biome].Water == "sea") == (content.Terrains.TerrainTable[terrain].Water == "sea");
+
+        // -----------------------------------------------------------------
+        // rules/habitability.ts
+
+        /// <summary>
+        /// 0..1, how well an area supports dense population: the geometric mean of
+        /// what its biomes and its terrains allow, each averaged by share.
+        /// </summary>
+        public double Habitability(IReadOnlyList<BiomeShare> biomes, IReadOnlyList<TerrainShare> terrains)
+        {
+            double biomeTotal = 0, biomeSum = 0, terrainTotal = 0, terrainSum = 0;
+            foreach (var b in biomes)
+            {
+                biomeTotal += b.Share;
+                biomeSum += b.Share * C.Biomes.BiomeTable[b.Biome].Habitability;
+            }
+            foreach (var t in terrains)
+            {
+                terrainTotal += t.Share;
+                terrainSum += t.Share * C.Terrains.TerrainTable[t.Terrain].Habitability;
+            }
+            var biomeAverage = biomeTotal > 0 ? biomeSum / biomeTotal : 0;
+            var terrainAverage = terrainTotal > 0 ? terrainSum / terrainTotal : 0;
+            return Math.Sqrt(biomeAverage * terrainAverage);
+        }
+
         public bool PlanetHasLand(Planet p)
         {
             foreach (var b in p.Biomes)

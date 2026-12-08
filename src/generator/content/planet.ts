@@ -1,6 +1,6 @@
 import type {
   AtmosphereComposition, AtmospherePressure, Biome, Biosphere, HazardType, MoonType,
-  PlanetType, Seasonality, SizeClass, TechLevel,
+  PlanetType, Seasonality, SizeClass, TechLevel, Terrain,
 } from '../types/enums';
 import type { WeightedDef } from './constraints';
 import { contentFile } from './store';
@@ -18,6 +18,8 @@ export interface PlanetTypeDef extends WeightedDef {
   density: number;
   sizes?: Partial<Record<SizeClass, number>>;
   biomes: Partial<Record<Biome, number>>;
+  /** Landform weights; independent of the biomes. Sea terrains follow the water coverage instead. */
+  terrains: Partial<Record<Terrain, number>>;
   /** Multipliers applied to the derived biosphere weights. */
   biosphereBias?: Partial<Record<Biosphere, number>>;
   /** Internal heat or other warming in °C, added after the greenhouse effect. */

@@ -14,10 +14,7 @@
     "floods": { "weight": 3, "constraints": { "requiresLiquidWater": true } },
     "sandstorms": {
       "weight": 2,
-      "constraints": {
-        "requiresAtmosphere": true,
-        "anyBiome": ["desert", "dunes", "badlands", "salt_flats", "ash_wastes"]
-      }
+      "constraints": { "requiresAtmosphere": true, "anyBiome": ["desert", "salt_flats", "ash_wastes", "barren_rock"] }
     },
     "blizzards": { "weight": 2, "constraints": { "requiresAtmosphere": true, "maxMeanTemp": 15 } },
     "acid_rain": { "weight": 1.5, "constraints": { "requiresAtmosphere": true } },
@@ -41,7 +38,7 @@
     "crushing_pressure": { "weight": 3, "constraints": { "pressures": ["crushing"] } },
     "vacuum_exposure": { "weight": 3, "constraints": { "pressures": ["none", "trace"] } },
     "migratory_swarms": { "weight": 1, "constraints": { "biospheres": ["complex", "lush", "exotic"] } },
-    "crystal_growth": { "weight": 0.4, "constraints": { "anyBiome": ["crystal_fields", "shard_fields"] } },
+    "crystal_growth": { "weight": 0.4, "constraints": { "anyBiome": ["crystal_fields"] } },
     "tectonic_shear": { "weight": 0.8 }
   }
 }

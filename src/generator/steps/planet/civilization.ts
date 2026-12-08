@@ -1,8 +1,9 @@
 import { CONFIG } from '../../config';
 import {
-  BIOME_TABLE, DENSITY_BY_TECH, PLANET_TYPE_TABLE, POLITICAL_STRUCTURE_TABLE, TECH_WEIGHTS_BY_ORIGIN,
+  BIOME_TABLE, DENSITY_BY_TECH, PLANET_TYPE_TABLE, POLITICAL_STRUCTURE_TABLE, TECH_WEIGHTS_BY_ORIGIN, TERRAIN_TABLE,
 } from '../../content';
 import type { Rng } from '../../rng';
+import { habitability } from '../../rules/habitability';
 import type { PlanetBundle } from '../../types/entities';
 import { POLITICAL_STRUCTURES, STABILITY_LEVELS, TECH_LEVELS, WEALTH_LEVELS } from '../../types/enums';
 import { biased, clamp, roundSig, scaleAt } from '../util';
@@ -26,9 +27,8 @@ export function rollSociety(bundle: PlanetBundle, rng: Rng): void {
   const area = 4 * Math.PI * p.radius_km * p.radius_km;
   const landBiomes = p.biomes.filter((b) => BIOME_TABLE[b.biome].water !== 'sea');
   const landShare = landBiomes.reduce((a, b) => a + b.share, 0);
-  const habitability = landShare > 0
-    ? landBiomes.reduce((a, b) => a + b.share * BIOME_TABLE[b.biome].habitability, 0) / landShare
-    : 0.05;
+  const landTerrains = p.terrains.filter((t) => TERRAIN_TABLE[t.terrain].water !== 'sea');
+  const livable = landShare > 0 ? habitability(landBiomes, landTerrains) : 0.05;
   const interior = p.planet_type === 'hollow' ? 2 : 1;
   const seaLiving = p.tech_level === 'space_faring' ? (1 - landShare) * 0.05 : 0;
   const originFactor = p.settlement_origin === 'colonial'
@@ -40,7 +40,7 @@ export function rollSociety(bundle: PlanetBundle, rng: Rng): void {
   // Peoples who cannot breathe the air live in domes and habitats.
   const breathable = mainSpecies.breathes.includes(p.atmosphere.composition) ? 1 : 0.08;
   const airless = p.atmosphere.pressure === 'none' || p.atmosphere.pressure === 'trace' ? 0.5 : 1;
-  const raw = area * (landShare * interior + seaLiving) * habitability
+  const raw = area * (landShare * interior + seaLiving) * livable
     * DENSITY_BY_TECH[p.tech_level] * (def.populationFactor ?? 1) * originFactor
     * (comfortable ? 1 : 0.3) * breathable * airless * Math.exp(popRng.normal(0, 0.5));
   p.population = Math.max(5000, roundSig(raw, 3));

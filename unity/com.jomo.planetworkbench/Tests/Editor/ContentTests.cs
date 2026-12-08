@@ -43,6 +43,7 @@ namespace Jomo.PlanetWorkbench.Tests
                 Assert.IsTrue(Content.Biomes.SatmapTable.ContainsKey(def.GradientFlat), b);
                 Assert.IsTrue(Content.Biomes.SatmapTable.ContainsKey(def.GradientSlope), b);
             }
+            foreach (var t in e.Values(E.Terrain.Key)) Assert.IsTrue(Content.Terrains.TerrainTable.ContainsKey(t), t);
             foreach (var g in e.Values(E.GovernmentType.Key)) Assert.IsTrue(Content.Government.GovernmentTable.ContainsKey(g), g);
             foreach (var s in e.Values(E.SettlementType.Key))
             {

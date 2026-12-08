@@ -15,6 +15,7 @@ namespace Jomo.PlanetWorkbench
     {
         /// <summary>How many of the planet's biomes one country gets, unless it is the only country.</summary>
         const int MinCountryBiomes = 1, MaxCountryBiomes = 4;
+        const int MinCountryTerrains = 1, MaxCountryTerrains = 4;
 
         /// <summary>Place every country of a world-stage bundle.</summary>
         public static Landscape Place(PlanetBundle world, ContentSet content)
@@ -41,13 +42,15 @@ namespace Jomo.PlanetWorkbench
             var landscape = new Landscape();
             for (var i = 0; i < ids.Count; i++)
             {
+                var biomes = CountryBiomes(g, world, rng.Fork($"biomes:{ids[i]}"));
                 var neighborIds = new List<string>();
                 foreach (var j in neighbors[i]) neighborIds.Add(ids[j]);
                 landscape.Countries.Add(ids[i], new CountryPlacement
                 {
                     AreaShare = shares[i],
                     Center = centers[i],
-                    Biomes = CountryBiomes(g, world, rng.Fork($"biomes:{ids[i]}")),
+                    Biomes = biomes,
+                    Terrains = CountryTerrains(g, world, biomes, rng.Fork($"terrains:{ids[i]}")),
                     NeighborIds = neighborIds,
                 });
             }
@@ -70,6 +73,38 @@ namespace Jomo.PlanetWorkbench
             var s = Rng.NormalizeShares(weights);
             var result = new List<BiomeShare>();
             for (var i = 0; i < chosen.Count; i++) result.Add(new BiomeShare { Biome = chosen[i], Share = s[i] });
+            Js.Sort(result, (a, b) => b.Share - a.Share);
+            return result;
+        }
+
+        /// <summary>
+        /// Terrains for one country: a few of the planet's landforms for its land,
+        /// and the sea terrain under each of its sea biomes. The whole planet for
+        /// a single country.
+        /// </summary>
+        static List<TerrainShare> CountryTerrains(Gen g, PlanetBundle world, List<BiomeShare> biomes, Rng r)
+        {
+            var p = world.Planet;
+            if (p.CountryCount == 1) return p.Terrains.ConvertAll(t => new TerrainShare { Terrain = t.Terrain, Share = t.Share });
+            bool IsSea(string biome) => g.C.Biomes.BiomeTable[biome].Water == "sea";
+            var chosen = new List<string>();
+            if (biomes.Exists(b => !IsSea(b.Biome)))
+            {
+                var pool = new List<WeightedEntry<string>>();
+                foreach (var t in p.Terrains)
+                    if (g.C.Terrains.TerrainTable[t.Terrain].Water == "land") pool.Add(new WeightedEntry<string>(t.Terrain, t.Share));
+                chosen.AddRange(r.WeightedSample(pool, r.Int(MinCountryTerrains, MaxCountryTerrains)));
+            }
+            foreach (var b in biomes)
+            {
+                if (!IsSea(b.Biome)) continue;
+                var under = b.Biome == E.Biome.IceSheet ? E.Terrain.IcePack : b.Biome == E.Biome.Ocean ? E.Terrain.OceanBasin : E.Terrain.Shelf;
+                if (!chosen.Contains(under) && p.Terrains.Exists(t => t.Terrain == under)) chosen.Add(under);
+            }
+            var weights = chosen.ConvertAll(t => (p.Terrains.Find(x => x.Terrain == t)?.Share ?? 0.1) * r.Float(0.5, 1.5));
+            var s = Rng.NormalizeShares(weights);
+            var result = new List<TerrainShare>();
+            for (var i = 0; i < chosen.Count; i++) result.Add(new TerrainShare { Terrain = chosen[i], Share = s[i] });
             Js.Sort(result, (a, b) => b.Share - a.Share);
             return result;
         }

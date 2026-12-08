@@ -1,6 +1,6 @@
 import { CONFIG } from '../config';
 import {
-  ADJECTIVES, AESTHETIC_TABLE, BIOME_TABLE, COUNTRY_NAME_PATTERNS, CULTURE_VALUE_TABLE, CURRENCY_NOUNS, CURRENCY_PATTERNS,
+  ADJECTIVES, AESTHETIC_TABLE, COUNTRY_NAME_PATTERNS, CULTURE_VALUE_TABLE, CURRENCY_NOUNS, CURRENCY_PATTERNS,
   CUSTOM_TABLE, DEMONYM_SUFFIXES, GOVERNMENT_TABLE, MULTI_COUNTRY_EVENTS, SINGLE_COUNTRY_EVENTS, HISTORICAL_EVENT_TABLE, INDUSTRY_TABLE, MILITARY_DOCTRINE_TABLE, MOTTO_PATTERNS, RELIGION_KIND_TABLE,
   eligible,
 } from '../content';
@@ -19,6 +19,7 @@ import { PLANET_ID, makeId } from '../types/ids';
 import { bundleContext } from './context';
 import { addLanguage, addReligion } from './planet/peoples';
 import { biased, clamp, floorSig, scaleAt, shiftScale } from './util';
+import { habitability } from '../rules/habitability';
 import { techIndex } from '../rules/tech';
 
 /**
@@ -146,6 +147,7 @@ function buildCountry(bundle: PlanetBundle, rng: Rng, id: string): Country {
     area_share: 0,
     center: null,
     biomes: [],
+    terrains: [],
     neighbor_ids: [],
     capital_settlement_id: null,
     population: 0,
@@ -252,7 +254,7 @@ function allocatePopulation(bundle: PlanetBundle, rng: Rng): void {
   const countries = Object.values(bundle.countries);
   const total = Math.floor(bundle.planet.population * rng.float(0.9, 0.99));
   const weights = countries.map((c) => {
-    const hab = c.biomes.reduce((a, b) => a + b.share * BIOME_TABLE[b.biome].habitability, 0);
+    const hab = habitability(c.biomes, c.terrains);
     return c.area_share * Math.max(0.05, hab) * rng.float(0.6, 1.4);
   });
   const sum = weights.reduce((a, b) => a + b, 0);

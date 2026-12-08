@@ -7,9 +7,10 @@
  */
 import {
   generateSettlements, generateSociety, generateWorld,
-  type BiomeShare, type Distribution, type Landscape, type PlanetBundle, type Settlement,
+  type BiomeShare, type Distribution, type Landscape, type PlanetBundle, type Settlement, type TerrainShare,
 } from '../generator';
-import { SETTLEMENT_TYPE_TABLE } from '../generator/content';
+import type { Terrain } from '../generator/types/enums';
+import { BIOME_TABLE, SETTLEMENT_TYPE_TABLE, TERRAIN_TABLE } from '../generator/content';
 import { Rng, normalizeShares } from '../generator/rng';
 import { isSettleableLand, planetHasLand } from '../generator/rules/settlement';
 import { dist } from '../generator/steps/geometry';
@@ -17,6 +18,7 @@ import { gabrielEdges, spreadPoints } from './geometry';
 
 /** How many of the planet's biomes one country gets, unless it is the only country. */
 const COUNTRY_BIOMES: [number, number] = [1, 4];
+const COUNTRY_TERRAINS: [number, number] = [1, 4];
 
 /** Place every country of a world-stage bundle. */
 export function mockLandscape(world: PlanetBundle): Landscape {
@@ -38,10 +40,12 @@ export function mockLandscape(world: PlanetBundle): Landscape {
 
   const landscape: Landscape = { countries: {} };
   ids.forEach((id, i) => {
+    const biomes = countryBiomes(world, rng.fork(`biomes:${id}`));
     landscape.countries[id] = {
       area_share: shares[i],
       center: centers[i],
-      biomes: countryBiomes(world, rng.fork(`biomes:${id}`)),
+      biomes,
+      terrains: countryTerrains(world, biomes, rng.fork(`terrains:${id}`)),
       neighbor_ids: [...neighbors[i]].sort((a, b) => a - b).map((j) => ids[j]),
     };
   });
@@ -60,6 +64,29 @@ function countryBiomes(world: PlanetBundle, r: Rng): BiomeShare[] {
   const weights = chosen.map((b) => (p.biomes.find((x) => x.biome === b)?.share ?? 0.1) * r.float(0.5, 1.5));
   const s = normalizeShares(weights);
   return chosen.map((b, i) => ({ biome: b, share: s[i] })).sort((a, b) => b.share - a.share);
+}
+
+/**
+ * Terrains for one country: a few of the planet's landforms for its land, and
+ * the sea terrain under each of its sea biomes. The whole planet for a single
+ * country.
+ */
+function countryTerrains(world: PlanetBundle, biomes: BiomeShare[], r: Rng): TerrainShare[] {
+  const p = world.planet;
+  if (p.country_count === 1) return p.terrains.map((t) => ({ ...t }));
+  const chosen: Terrain[] = [];
+  if (biomes.some((b) => BIOME_TABLE[b.biome].water !== 'sea')) {
+    const pool = p.terrains.filter((t) => TERRAIN_TABLE[t.terrain].water === 'land').map((t) => ({ value: t.terrain, weight: t.share }));
+    chosen.push(...r.weightedSample(pool, r.int(...COUNTRY_TERRAINS)));
+  }
+  for (const b of biomes) {
+    if (BIOME_TABLE[b.biome].water !== 'sea') continue;
+    const under: Terrain = b.biome === 'ice_sheet' ? 'ice_pack' : b.biome === 'ocean' ? 'ocean_basin' : 'shelf';
+    if (!chosen.includes(under) && p.terrains.some((t) => t.terrain === under)) chosen.push(under);
+  }
+  const weights = chosen.map((t) => (p.terrains.find((x) => x.terrain === t)?.share ?? 0.1) * r.float(0.5, 1.5));
+  const s = normalizeShares(weights);
+  return chosen.map((t, i) => ({ terrain: t, share: s[i] })).sort((a, b) => b.share - a.share);
 }
 
 /** Place every settlement inside its country's territory: the biggest nearest the heartland. */

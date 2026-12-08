@@ -22,33 +22,28 @@
             "rainforest": { "$ref": "#/definitions/BiomeDef" },
             "boreal_forest": { "$ref": "#/definitions/BiomeDef" },
             "grassland": { "$ref": "#/definitions/BiomeDef" },
-            "dunes": { "$ref": "#/definitions/BiomeDef" },
-            "badlands": { "$ref": "#/definitions/BiomeDef" },
+            "heath": { "$ref": "#/definitions/BiomeDef" },
             "salt_flats": { "$ref": "#/definitions/BiomeDef" },
             "ice_sheet": { "$ref": "#/definitions/BiomeDef" },
-            "mountains": { "$ref": "#/definitions/BiomeDef" },
-            "highlands": { "$ref": "#/definitions/BiomeDef" },
+            "alpine": { "$ref": "#/definitions/BiomeDef" },
+            "barren_rock": { "$ref": "#/definitions/BiomeDef" },
             "wetland": { "$ref": "#/definitions/BiomeDef" },
             "volcanic_fields": { "$ref": "#/definitions/BiomeDef" },
             "ash_wastes": { "$ref": "#/definitions/BiomeDef" },
-            "caverns": { "$ref": "#/definitions/BiomeDef" },
             "crystal_fields": { "$ref": "#/definitions/BiomeDef" },
             "fungal_forest": { "$ref": "#/definitions/BiomeDef" },
             "toxic_marsh": { "$ref": "#/definitions/BiomeDef" },
             "glass_plains": { "$ref": "#/definitions/BiomeDef" },
             "storm_plains": { "$ref": "#/definitions/BiomeDef" },
-            "floating_isles": { "$ref": "#/definitions/BiomeDef" },
             "flesh_plains": { "$ref": "#/definitions/BiomeDef" },
             "machine_wastes": { "$ref": "#/definitions/BiomeDef" },
-            "urban_sprawl": { "$ref": "#/definitions/BiomeDef" },
-            "shard_fields": { "$ref": "#/definitions/BiomeDef" }
+            "urban_sprawl": { "$ref": "#/definitions/BiomeDef" }
           },
           "required": [
             "ocean", "desert", "tundra", "savanna", "steppe", "shallow_sea", "reef", "coast", "temperate_forest",
-            "rainforest", "boreal_forest", "grassland", "dunes", "badlands", "salt_flats", "ice_sheet", "mountains",
-            "highlands", "wetland", "volcanic_fields", "ash_wastes", "caverns", "crystal_fields", "fungal_forest",
-            "toxic_marsh", "glass_plains", "storm_plains", "floating_isles", "flesh_plains", "machine_wastes",
-            "urban_sprawl", "shard_fields"
+            "rainforest", "boreal_forest", "grassland", "heath", "salt_flats", "ice_sheet", "alpine", "barren_rock",
+            "wetland", "volcanic_fields", "ash_wastes", "crystal_fields", "fungal_forest", "toxic_marsh", "glass_plains",
+            "storm_plains", "flesh_plains", "machine_wastes", "urban_sprawl"
           ],
           "additionalProperties": false
         },
@@ -133,11 +128,6 @@
         "habitability": { "type": "number", "description": "0..1, how well this biome supports dense population." },
         "frozen": { "type": "boolean", "description": "Frozen water counts as surface water but is not liquid." },
         "exotic": { "type": "boolean" },
-        "terrains": {
-          "type": "array",
-          "items": { "$ref": "#/definitions/Terrain" },
-          "description": "Typical terrains for settlements in this biome, a hint for the placement system."
-        },
         "gradientFlat": {
           "$ref": "#/definitions/Satmap",
           "description": "Colour ramp for flat ground (satmap_table key). Used by the placement system, not the generator."
@@ -147,17 +137,10 @@
           "description": "Colour ramp for sloped ground and cliffs (satmap_table key)."
         }
       },
-      "required": ["temp", "water", "habitability", "terrains", "gradientFlat", "gradientSlope"],
+      "required": ["temp", "water", "habitability", "gradientFlat", "gradientSlope"],
       "additionalProperties": false
     },
     "BiomeWater": { "type": "string", "enum": ["sea", "wet", "dry", "any"] },
-    "Terrain": {
-      "type": "string",
-      "enum": [
-        "floating", "flat", "hills", "mountain", "valley", "coastal", "riverside", "island", "cliffside", "underground",
-        "crater", "plateau", "canyon", "lakeside", "delta", "glacier", "orbit", "submerged"
-      ]
-    },
     "Satmap": {
       "type": "string",
       "enum": [

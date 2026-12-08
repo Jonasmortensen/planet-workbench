@@ -61,6 +61,11 @@ export interface ReligionShare {
   share: number;
 }
 
+export interface TerrainShare {
+  terrain: E.Terrain;
+  share: number;
+}
+
 export interface BiomeShare {
   biome: E.Biome;
   share: number;
@@ -179,6 +184,7 @@ export interface Planet {
 
   // Geography and hazards
   biomes: BiomeShare[];
+  terrains: TerrainShare[];
   hazards: Hazard[];
 
   // Life
@@ -227,6 +233,7 @@ export interface Country {
   /** Normalized planet-surface coordinates of the country's heartland, in [0, 1]. */
   center: Point | null;
   biomes: BiomeShare[];
+  terrains: TerrainShare[];
   neighbor_ids: CountryId[];
   capital_settlement_id: SettlementId | null;
 

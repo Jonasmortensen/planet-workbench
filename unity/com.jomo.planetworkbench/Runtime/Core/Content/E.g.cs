@@ -277,51 +277,46 @@ namespace Jomo.PlanetWorkbench
             public const string Grassland = "grassland";
             public const string Savanna = "savanna";
             public const string Steppe = "steppe";
+            public const string Heath = "heath";
             public const string Desert = "desert";
-            public const string Dunes = "dunes";
-            public const string Badlands = "badlands";
             public const string SaltFlats = "salt_flats";
             public const string Tundra = "tundra";
             public const string IceSheet = "ice_sheet";
-            public const string Mountains = "mountains";
-            public const string Highlands = "highlands";
+            public const string Alpine = "alpine";
+            public const string BarrenRock = "barren_rock";
             public const string Wetland = "wetland";
             public const string VolcanicFields = "volcanic_fields";
             public const string AshWastes = "ash_wastes";
-            public const string Caverns = "caverns";
             public const string CrystalFields = "crystal_fields";
             public const string FungalForest = "fungal_forest";
             public const string ToxicMarsh = "toxic_marsh";
             public const string GlassPlains = "glass_plains";
             public const string StormPlains = "storm_plains";
-            public const string FloatingIsles = "floating_isles";
             public const string FleshPlains = "flesh_plains";
             public const string MachineWastes = "machine_wastes";
             public const string UrbanSprawl = "urban_sprawl";
-            public const string ShardFields = "shard_fields";
         }
 
+        /// <summary>
+        /// Landforms (world/terrains.json): they dictate height, while biomes dictate colour.
+        /// </summary>
         public static class Terrain
         {
             public const string Key = "terrains";
-            public const string Flat = "flat";
+            public const string OceanBasin = "ocean_basin";
+            public const string Shelf = "shelf";
+            public const string IcePack = "ice_pack";
+            public const string Plains = "plains";
             public const string Hills = "hills";
-            public const string Mountain = "mountain";
-            public const string Valley = "valley";
-            public const string Coastal = "coastal";
-            public const string Riverside = "riverside";
-            public const string Island = "island";
-            public const string Cliffside = "cliffside";
-            public const string Underground = "underground";
-            public const string Floating = "floating";
-            public const string Crater = "crater";
             public const string Plateau = "plateau";
-            public const string Canyon = "canyon";
-            public const string Lakeside = "lakeside";
-            public const string Delta = "delta";
-            public const string Glacier = "glacier";
-            public const string Orbit = "orbit";
-            public const string Submerged = "submerged";
+            public const string Mountains = "mountains";
+            public const string Canyons = "canyons";
+            public const string Dunes = "dunes";
+            public const string Volcanoes = "volcanoes";
+            public const string Craters = "craters";
+            public const string Caverns = "caverns";
+            public const string Shards = "shards";
+            public const string FloatingIsles = "floating_isles";
         }
 
         public static class HazardType

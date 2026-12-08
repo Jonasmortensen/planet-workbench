@@ -5,6 +5,7 @@
 import config from '../../../content/config.json';
 import worldPlanet from '../../../content/world/planet.json';
 import worldBiomes from '../../../content/world/biomes.json';
+import worldTerrains from '../../../content/world/terrains.json';
 import worldGeography from '../../../content/world/geography.json';
 import worldSpecies from '../../../content/world/species.json';
 import worldCivilization from '../../../content/world/civilization.json';
@@ -31,6 +32,7 @@ export const CONTENT_FILES = {
   'config': config,
   'world/planet': worldPlanet,
   'world/biomes': worldBiomes,
+  'world/terrains': worldTerrains,
   'world/geography': worldGeography,
   'world/species': worldSpecies,
   'world/civilization': worldCivilization,

@@ -51,19 +51,19 @@
       "extensible": true,
       "values": [
         "ocean", "shallow_sea", "reef", "coast", "temperate_forest", "rainforest", "boreal_forest", "grassland",
-        "savanna", "steppe", "desert", "dunes", "badlands", "salt_flats", "tundra", "ice_sheet", "mountains",
-        "highlands", "wetland", "volcanic_fields", "ash_wastes", "caverns", "crystal_fields", "fungal_forest",
-        "toxic_marsh", "glass_plains", "storm_plains", "floating_isles", "flesh_plains", "machine_wastes",
-        "urban_sprawl", "shard_fields"
+        "savanna", "steppe", "heath", "desert", "salt_flats", "tundra", "ice_sheet", "alpine", "barren_rock", "wetland",
+        "volcanic_fields", "ash_wastes", "crystal_fields", "fungal_forest", "toxic_marsh", "glass_plains",
+        "storm_plains", "flesh_plains", "machine_wastes", "urban_sprawl"
       ]
     },
     "terrains": {
       "type": "Terrain",
       "ordered": false,
       "extensible": true,
+      "comment": "Landforms (world/terrains.json): they dictate height, while biomes dictate colour.",
       "values": [
-        "flat", "hills", "mountain", "valley", "coastal", "riverside", "island", "cliffside", "underground", "floating",
-        "crater", "plateau", "canyon", "lakeside", "delta", "glacier", "orbit", "submerged"
+        "ocean_basin", "shelf", "ice_pack", "plains", "hills", "plateau", "mountains", "canyons", "dunes", "volcanoes",
+        "craters", "caverns", "shards", "floating_isles"
       ]
     },
     "hazard_types": {

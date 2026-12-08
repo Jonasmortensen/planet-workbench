@@ -26,6 +26,8 @@ namespace Jomo.PlanetWorkbench
         [JsonProperty("center")] public Point? Center { get; set; }
         /// <summary>Biomes within its borders, largest first.</summary>
         [JsonProperty("biomes")] public List<BiomeShare> Biomes { get; set; } = new List<BiomeShare>();
+        /// <summary>Terrains within its borders, largest first.</summary>
+        [JsonProperty("terrains")] public List<TerrainShare> Terrains { get; set; } = new List<TerrainShare>();
         [JsonProperty("neighbor_ids")] public List<string> NeighborIds { get; set; } = new List<string>();
         [JsonProperty("capital_settlement_id")] public string CapitalSettlementId { get; set; }
 

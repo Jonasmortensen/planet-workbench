@@ -87,7 +87,6 @@
         "settlement_type_work": {
           "type": "object",
           "properties": {
-            "underground": { "$ref": "#/definitions/WorkFlavor" },
             "capital": { "$ref": "#/definitions/WorkFlavor" },
             "city": { "$ref": "#/definitions/WorkFlavor" },
             "town": { "$ref": "#/definitions/WorkFlavor" },
@@ -95,6 +94,7 @@
             "outpost": { "$ref": "#/definitions/WorkFlavor" },
             "orbital_station": { "$ref": "#/definitions/WorkFlavor" },
             "floating_city": { "$ref": "#/definitions/WorkFlavor" },
+            "underground": { "$ref": "#/definitions/WorkFlavor" },
             "fortress": { "$ref": "#/definitions/WorkFlavor" },
             "port": { "$ref": "#/definitions/WorkFlavor" },
             "mining_colony": { "$ref": "#/definitions/WorkFlavor" },
@@ -111,7 +111,7 @@
             "cliff_city": { "$ref": "#/definitions/WorkFlavor" }
           },
           "required": [
-            "underground", "capital", "city", "town", "village", "outpost", "orbital_station", "floating_city",
+            "capital", "city", "town", "village", "outpost", "orbital_station", "floating_city", "underground",
             "fortress", "port", "mining_colony", "research_station", "monastery", "nomad_camp", "arcology",
             "submerged_city", "trade_hub", "ruin_town", "frontier_camp", "hive_city", "tree_city", "cliff_city"
           ],
@@ -377,10 +377,9 @@
       "type": "string",
       "enum": [
         "ocean", "desert", "tundra", "savanna", "steppe", "shallow_sea", "reef", "coast", "temperate_forest",
-        "rainforest", "boreal_forest", "grassland", "dunes", "badlands", "salt_flats", "ice_sheet", "mountains",
-        "highlands", "wetland", "volcanic_fields", "ash_wastes", "caverns", "crystal_fields", "fungal_forest",
-        "toxic_marsh", "glass_plains", "storm_plains", "floating_isles", "flesh_plains", "machine_wastes",
-        "urban_sprawl", "shard_fields"
+        "rainforest", "boreal_forest", "grassland", "heath", "salt_flats", "ice_sheet", "alpine", "barren_rock",
+        "wetland", "volcanic_fields", "ash_wastes", "crystal_fields", "fungal_forest", "toxic_marsh", "glass_plains",
+        "storm_plains", "flesh_plains", "machine_wastes", "urban_sprawl"
       ]
     },
     "AtmospherePressure": { "type": "string", "enum": ["none", "trace", "thin", "standard", "dense", "crushing"] },
