@@ -191,10 +191,9 @@
     "Biome": {
       "type": "string",
       "enum": [
-        "ocean", "desert", "tundra", "savanna", "steppe", "shallow_sea", "reef", "coast", "temperate_forest",
-        "rainforest", "boreal_forest", "grassland", "heath", "salt_flats", "ice_sheet", "alpine", "barren_rock",
-        "wetland", "volcanic_fields", "ash_wastes", "crystal_fields", "fungal_forest", "toxic_marsh", "glass_plains",
-        "storm_plains", "flesh_plains", "machine_wastes", "urban_sprawl"
+        "desert", "tundra", "savanna", "steppe", "coast", "temperate_forest", "rainforest", "boreal_forest", "grassland",
+        "heath", "salt_flats", "alpine", "barren_rock", "wetland", "volcanic_fields", "ash_wastes", "crystal_fields",
+        "fungal_forest", "toxic_marsh", "glass_plains", "storm_plains", "flesh_plains", "machine_wastes", "urban_sprawl"
       ]
     },
     "AtmospherePressure": { "type": "string", "enum": ["none", "trace", "thin", "standard", "dense", "crushing"] },

@@ -86,11 +86,6 @@ namespace Jomo.PlanetWorkbench
                 else
                     foreach (var t in placed.Terrains)
                         if (!planetTerrains.Contains(t.Terrain)) problems.Add($"{id} has terrain {t.Terrain}, which the planet does not have");
-                var known = placed.Biomes?.FindAll(b => planetBiomes.Contains(b.Biome));
-                var grounds = placed.Terrains?.FindAll(t => planetTerrains.Contains(t.Terrain));
-                if (known?.Count > 0 && grounds?.Count > 0
-                    && !known.Exists(b => grounds.Exists(t => Gen.SameGround(content, b.Biome, t.Terrain))))
-                    problems.Add($"{id} has no terrain that can meet its biomes");
                 if (placed.NeighborIds != null)
                     foreach (var n in placed.NeighborIds)
                         if (!world.Countries.ContainsKey(n) || n == id) problems.Add($"{id} borders unknown country {n}");

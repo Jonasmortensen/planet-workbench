@@ -2,18 +2,11 @@
   "$schema": "../schemas/world/terrains.schema.json",
   "terrain_table": {
     "ocean_basin": { "water": "sea", "habitability": 0.05 },
-    "shelf": { "water": "sea", "habitability": 0.15 },
-    "ice_pack": { "water": "sea", "habitability": 0.05, "frozen": true },
     "plains": { "water": "land", "habitability": 1 },
     "hills": { "water": "land", "habitability": 0.8 },
-    "plateau": { "water": "land", "habitability": 0.65 },
     "mountains": { "water": "land", "habitability": 0.35 },
     "canyons": { "water": "land", "habitability": 0.35 },
-    "dunes": { "water": "land", "habitability": 0.2 },
     "volcanoes": { "water": "land", "habitability": 0.15 },
-    "craters": { "water": "land", "habitability": 0.35 },
-    "caverns": { "water": "land", "habitability": 0.4 },
-    "shards": { "water": "land", "habitability": 0.2 },
-    "floating_isles": { "water": "land", "habitability": 0.35 }
+    "craters": { "water": "land", "habitability": 0.35 }
   }
 }

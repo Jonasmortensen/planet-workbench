@@ -267,9 +267,6 @@ namespace Jomo.PlanetWorkbench
         public static class Biome
         {
             public const string Key = "biomes";
-            public const string Ocean = "ocean";
-            public const string ShallowSea = "shallow_sea";
-            public const string Reef = "reef";
             public const string Coast = "coast";
             public const string TemperateForest = "temperate_forest";
             public const string Rainforest = "rainforest";
@@ -281,7 +278,6 @@ namespace Jomo.PlanetWorkbench
             public const string Desert = "desert";
             public const string SaltFlats = "salt_flats";
             public const string Tundra = "tundra";
-            public const string IceSheet = "ice_sheet";
             public const string Alpine = "alpine";
             public const string BarrenRock = "barren_rock";
             public const string Wetland = "wetland";
@@ -304,19 +300,12 @@ namespace Jomo.PlanetWorkbench
         {
             public const string Key = "terrains";
             public const string OceanBasin = "ocean_basin";
-            public const string Shelf = "shelf";
-            public const string IcePack = "ice_pack";
             public const string Plains = "plains";
             public const string Hills = "hills";
-            public const string Plateau = "plateau";
             public const string Mountains = "mountains";
             public const string Canyons = "canyons";
-            public const string Dunes = "dunes";
             public const string Volcanoes = "volcanoes";
             public const string Craters = "craters";
-            public const string Caverns = "caverns";
-            public const string Shards = "shards";
-            public const string FloatingIsles = "floating_isles";
         }
 
         public static class HazardType
@@ -357,9 +346,6 @@ namespace Jomo.PlanetWorkbench
         public static class Satmap
         {
             public const string Key = "satmaps";
-            public const string DeepOcean = "deep_ocean";
-            public const string ShallowWater = "shallow_water";
-            public const string ReefLagoon = "reef_lagoon";
             public const string BeachSand = "beach_sand";
             public const string TemperateMeadow = "temperate_meadow";
             public const string GreenPlain = "green_plain";

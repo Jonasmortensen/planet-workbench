@@ -94,18 +94,14 @@ export const MOON_TYPES = e(
 export type MoonType = Of<typeof MOON_TYPES>;
 
 export const BIOMES = e(
-  'ocean', 'shallow_sea', 'reef', 'coast', 'temperate_forest', 'rainforest', 'boreal_forest', 'grassland', 'savanna',
-  'steppe', 'heath', 'desert', 'salt_flats', 'tundra', 'ice_sheet', 'alpine', 'barren_rock', 'wetland',
-  'volcanic_fields', 'ash_wastes', 'crystal_fields', 'fungal_forest', 'toxic_marsh', 'glass_plains', 'storm_plains',
-  'flesh_plains', 'machine_wastes', 'urban_sprawl',
+  'coast', 'temperate_forest', 'rainforest', 'boreal_forest', 'grassland', 'savanna', 'steppe', 'heath', 'desert',
+  'salt_flats', 'tundra', 'alpine', 'barren_rock', 'wetland', 'volcanic_fields', 'ash_wastes', 'crystal_fields',
+  'fungal_forest', 'toxic_marsh', 'glass_plains', 'storm_plains', 'flesh_plains', 'machine_wastes', 'urban_sprawl',
 );
 export type Biome = Of<typeof BIOMES>;
 
 /** Landforms (world/terrains.json): they dictate height, while biomes dictate colour. */
-export const TERRAINS = e(
-  'ocean_basin', 'shelf', 'ice_pack', 'plains', 'hills', 'plateau', 'mountains', 'canyons', 'dunes', 'volcanoes',
-  'craters', 'caverns', 'shards', 'floating_isles',
-);
+export const TERRAINS = e('ocean_basin', 'plains', 'hills', 'mountains', 'canyons', 'volcanoes', 'craters');
 export type Terrain = Of<typeof TERRAINS>;
 
 export const HAZARD_TYPES = e(
@@ -118,13 +114,12 @@ export type HazardType = Of<typeof HAZARD_TYPES>;
 
 /** Colour ramps in world/biomes.json satmap_table; biomes pick one for flat and one for sloped ground. */
 export const SATMAPS = e(
-  'deep_ocean', 'shallow_water', 'reef_lagoon', 'beach_sand', 'temperate_meadow', 'green_plain', 'rainforest_canopy',
-  'boreal_floor', 'savanna_gold', 'steppe_sage', 'desert_sand', 'dune_sea', 'salt_crust', 'tundra_moss',
-  'highland_heath', 'alpine_scree', 'wetland_marsh', 'snow_ice', 'granite_cliff', 'sandstone_cliff', 'limestone_cliff',
-  'mossy_rock', 'red_badlands', 'glacier_ice', 'dark_basalt', 'volcanic_lava', 'ash_grey', 'cavern_dark',
-  'storm_slate', 'crystal_glow', 'crystal_rock', 'fungal_spore', 'spore_rock', 'toxic_bloom', 'toxic_rock',
-  'glass_shimmer', 'obsidian_glass', 'sky_isle', 'flesh_tone', 'sinew', 'machine_rust', 'steel_plate',
-  'urban_concrete', 'shard_iridescent',
+  'beach_sand', 'temperate_meadow', 'green_plain', 'rainforest_canopy', 'boreal_floor', 'savanna_gold', 'steppe_sage',
+  'desert_sand', 'dune_sea', 'salt_crust', 'tundra_moss', 'highland_heath', 'alpine_scree', 'wetland_marsh',
+  'snow_ice', 'granite_cliff', 'sandstone_cliff', 'limestone_cliff', 'mossy_rock', 'red_badlands', 'glacier_ice',
+  'dark_basalt', 'volcanic_lava', 'ash_grey', 'cavern_dark', 'storm_slate', 'crystal_glow', 'crystal_rock',
+  'fungal_spore', 'spore_rock', 'toxic_bloom', 'toxic_rock', 'glass_shimmer', 'obsidian_glass', 'sky_isle',
+  'flesh_tone', 'sinew', 'machine_rust', 'steel_plate', 'urban_concrete', 'shard_iridescent',
 );
 export type Satmap = Of<typeof SATMAPS>;
 

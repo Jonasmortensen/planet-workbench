@@ -50,7 +50,7 @@ namespace Jomo.PlanetWorkbench
                     AreaShare = shares[i],
                     Center = centers[i],
                     Biomes = biomes,
-                    Terrains = CountryTerrains(g, world, biomes, rng.Fork($"terrains:{ids[i]}")),
+                    Terrains = CountryTerrains(g, world, rng.Fork($"terrains:{ids[i]}")),
                     NeighborIds = neighborIds,
                 });
             }
@@ -62,13 +62,9 @@ namespace Jomo.PlanetWorkbench
         {
             var p = world.Planet;
             if (p.CountryCount == 1) return p.Biomes.ConvertAll(b => new BiomeShare { Biome = b.Biome, Share = b.Share });
-            var hasLand = g.PlanetHasLand(p);
             var pool = new List<WeightedEntry<string>>();
-            foreach (var b in p.Biomes)
-                if (!hasLand || g.IsSettleableLand(b.Biome)) pool.Add(new WeightedEntry<string>(b.Biome, b.Share));
+            foreach (var b in p.Biomes) pool.Add(new WeightedEntry<string>(b.Biome, b.Share));
             var chosen = r.WeightedSample(pool, r.Int(MinCountryBiomes, MaxCountryBiomes));
-            var sea = p.Biomes.Find(b => !g.IsSettleableLand(b.Biome) && !chosen.Contains(b.Biome));
-            if (hasLand && sea != null && r.Chance(0.2 + 0.6 * p.WaterCoverage)) chosen.Add(sea.Biome);
             var weights = chosen.ConvertAll(b => (p.Biomes.Find(x => x.Biome == b)?.Share ?? 0.1) * r.Float(0.5, 1.5));
             var s = Rng.NormalizeShares(weights);
             var result = new List<BiomeShare>();
@@ -78,29 +74,22 @@ namespace Jomo.PlanetWorkbench
         }
 
         /// <summary>
-        /// Terrains for one country: a few of the planet's landforms for its land,
-        /// and the sea terrain under each of its sea biomes. The whole planet for
-        /// a single country.
+        /// Terrains for one country: a few of the planet's landforms, and sometimes
+        /// a sea terrain. The whole planet for a single country.
         /// </summary>
-        static List<TerrainShare> CountryTerrains(Gen g, PlanetBundle world, List<BiomeShare> biomes, Rng r)
+        static List<TerrainShare> CountryTerrains(Gen g, PlanetBundle world, Rng r)
         {
             var p = world.Planet;
             if (p.CountryCount == 1) return p.Terrains.ConvertAll(t => new TerrainShare { Terrain = t.Terrain, Share = t.Share });
-            bool IsSea(string biome) => g.C.Biomes.BiomeTable[biome].Water == "sea";
+            var pool = new List<WeightedEntry<string>>();
+            foreach (var t in p.Terrains)
+                if (g.C.Terrains.TerrainTable[t.Terrain].Water == "land") pool.Add(new WeightedEntry<string>(t.Terrain, t.Share));
             var chosen = new List<string>();
-            if (biomes.Exists(b => !IsSea(b.Biome)))
-            {
-                var pool = new List<WeightedEntry<string>>();
-                foreach (var t in p.Terrains)
-                    if (g.C.Terrains.TerrainTable[t.Terrain].Water == "land") pool.Add(new WeightedEntry<string>(t.Terrain, t.Share));
-                chosen.AddRange(r.WeightedSample(pool, r.Int(MinCountryTerrains, MaxCountryTerrains)));
-            }
-            foreach (var b in biomes)
-            {
-                if (!IsSea(b.Biome)) continue;
-                var under = b.Biome == E.Biome.IceSheet ? E.Terrain.IcePack : b.Biome == E.Biome.Ocean ? E.Terrain.OceanBasin : E.Terrain.Shelf;
-                if (!chosen.Contains(under) && p.Terrains.Exists(t => t.Terrain == under)) chosen.Add(under);
-            }
+            if (pool.Count > 0) chosen.AddRange(r.WeightedSample(pool, r.Int(MinCountryTerrains, MaxCountryTerrains)));
+            foreach (var t in p.Terrains)
+                if (g.C.Terrains.TerrainTable[t.Terrain].Water == "sea" && !chosen.Contains(t.Terrain) && r.Chance(0.2 + 0.6 * p.WaterCoverage))
+                    chosen.Add(t.Terrain);
+            if (chosen.Count == 0) chosen.Add(p.Terrains[0].Terrain);
             var weights = chosen.ConvertAll(t => (p.Terrains.Find(x => x.Terrain == t)?.Share ?? 0.1) * r.Float(0.5, 1.5));
             var s = Rng.NormalizeShares(weights);
             var result = new List<TerrainShare>();

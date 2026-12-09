@@ -10,13 +10,10 @@
         "biome_table": {
           "type": "object",
           "properties": {
-            "ocean": { "$ref": "#/definitions/BiomeDef" },
             "desert": { "$ref": "#/definitions/BiomeDef" },
             "tundra": { "$ref": "#/definitions/BiomeDef" },
             "savanna": { "$ref": "#/definitions/BiomeDef" },
             "steppe": { "$ref": "#/definitions/BiomeDef" },
-            "shallow_sea": { "$ref": "#/definitions/BiomeDef" },
-            "reef": { "$ref": "#/definitions/BiomeDef" },
             "coast": { "$ref": "#/definitions/BiomeDef" },
             "temperate_forest": { "$ref": "#/definitions/BiomeDef" },
             "rainforest": { "$ref": "#/definitions/BiomeDef" },
@@ -24,7 +21,6 @@
             "grassland": { "$ref": "#/definitions/BiomeDef" },
             "heath": { "$ref": "#/definitions/BiomeDef" },
             "salt_flats": { "$ref": "#/definitions/BiomeDef" },
-            "ice_sheet": { "$ref": "#/definitions/BiomeDef" },
             "alpine": { "$ref": "#/definitions/BiomeDef" },
             "barren_rock": { "$ref": "#/definitions/BiomeDef" },
             "wetland": { "$ref": "#/definitions/BiomeDef" },
@@ -40,19 +36,16 @@
             "urban_sprawl": { "$ref": "#/definitions/BiomeDef" }
           },
           "required": [
-            "ocean", "desert", "tundra", "savanna", "steppe", "shallow_sea", "reef", "coast", "temperate_forest",
-            "rainforest", "boreal_forest", "grassland", "heath", "salt_flats", "ice_sheet", "alpine", "barren_rock",
-            "wetland", "volcanic_fields", "ash_wastes", "crystal_fields", "fungal_forest", "toxic_marsh", "glass_plains",
-            "storm_plains", "flesh_plains", "machine_wastes", "urban_sprawl"
+            "desert", "tundra", "savanna", "steppe", "coast", "temperate_forest", "rainforest", "boreal_forest",
+            "grassland", "heath", "salt_flats", "alpine", "barren_rock", "wetland", "volcanic_fields", "ash_wastes",
+            "crystal_fields", "fungal_forest", "toxic_marsh", "glass_plains", "storm_plains", "flesh_plains",
+            "machine_wastes", "urban_sprawl"
           ],
           "additionalProperties": false
         },
         "satmap_table": {
           "type": "object",
           "properties": {
-            "deep_ocean": { "$ref": "#/definitions/SatmapDef" },
-            "shallow_water": { "$ref": "#/definitions/SatmapDef" },
-            "reef_lagoon": { "$ref": "#/definitions/SatmapDef" },
             "beach_sand": { "$ref": "#/definitions/SatmapDef" },
             "temperate_meadow": { "$ref": "#/definitions/SatmapDef" },
             "green_plain": { "$ref": "#/definitions/SatmapDef" },
@@ -96,13 +89,13 @@
             "shard_iridescent": { "$ref": "#/definitions/SatmapDef" }
           },
           "required": [
-            "deep_ocean", "shallow_water", "reef_lagoon", "beach_sand", "temperate_meadow", "green_plain",
-            "rainforest_canopy", "boreal_floor", "savanna_gold", "steppe_sage", "desert_sand", "dune_sea", "salt_crust",
-            "tundra_moss", "highland_heath", "alpine_scree", "wetland_marsh", "snow_ice", "granite_cliff",
-            "sandstone_cliff", "limestone_cliff", "mossy_rock", "red_badlands", "glacier_ice", "dark_basalt",
-            "volcanic_lava", "ash_grey", "cavern_dark", "storm_slate", "crystal_glow", "crystal_rock", "fungal_spore",
-            "spore_rock", "toxic_bloom", "toxic_rock", "glass_shimmer", "obsidian_glass", "sky_isle", "flesh_tone",
-            "sinew", "machine_rust", "steel_plate", "urban_concrete", "shard_iridescent"
+            "beach_sand", "temperate_meadow", "green_plain", "rainforest_canopy", "boreal_floor", "savanna_gold",
+            "steppe_sage", "desert_sand", "dune_sea", "salt_crust", "tundra_moss", "highland_heath", "alpine_scree",
+            "wetland_marsh", "snow_ice", "granite_cliff", "sandstone_cliff", "limestone_cliff", "mossy_rock",
+            "red_badlands", "glacier_ice", "dark_basalt", "volcanic_lava", "ash_grey", "cavern_dark", "storm_slate",
+            "crystal_glow", "crystal_rock", "fungal_spore", "spore_rock", "toxic_bloom", "toxic_rock", "glass_shimmer",
+            "obsidian_glass", "sky_isle", "flesh_tone", "sinew", "machine_rust", "steel_plate", "urban_concrete",
+            "shard_iridescent"
           ],
           "additionalProperties": false
         }
@@ -121,10 +114,7 @@
           "maxItems": 2,
           "description": "Local temperature range (°C) in which this biome can exist."
         },
-        "water": {
-          "$ref": "#/definitions/BiomeWater",
-          "description": "'sea' biomes take their share from water coverage; the rest share the land."
-        },
+        "water": { "$ref": "#/definitions/BiomeWater", "description": "'wet' biomes need liquid surface water." },
         "habitability": { "type": "number", "description": "0..1, how well this biome supports dense population." },
         "frozen": { "type": "boolean", "description": "Frozen water counts as surface water but is not liquid." },
         "exotic": { "type": "boolean" },
@@ -140,17 +130,16 @@
       "required": ["temp", "water", "habitability", "gradientFlat", "gradientSlope"],
       "additionalProperties": false
     },
-    "BiomeWater": { "type": "string", "enum": ["sea", "wet", "dry", "any"] },
+    "BiomeWater": { "type": "string", "enum": ["wet", "dry", "any"] },
     "Satmap": {
       "type": "string",
       "enum": [
-        "deep_ocean", "shallow_water", "reef_lagoon", "beach_sand", "temperate_meadow", "green_plain",
-        "rainforest_canopy", "boreal_floor", "savanna_gold", "steppe_sage", "desert_sand", "dune_sea", "salt_crust",
-        "tundra_moss", "highland_heath", "alpine_scree", "wetland_marsh", "snow_ice", "granite_cliff", "sandstone_cliff",
-        "limestone_cliff", "mossy_rock", "red_badlands", "glacier_ice", "dark_basalt", "volcanic_lava", "ash_grey",
-        "cavern_dark", "storm_slate", "crystal_glow", "crystal_rock", "fungal_spore", "spore_rock", "toxic_bloom",
-        "toxic_rock", "glass_shimmer", "obsidian_glass", "sky_isle", "flesh_tone", "sinew", "machine_rust",
-        "steel_plate", "urban_concrete", "shard_iridescent"
+        "beach_sand", "temperate_meadow", "green_plain", "rainforest_canopy", "boreal_floor", "savanna_gold",
+        "steppe_sage", "desert_sand", "dune_sea", "salt_crust", "tundra_moss", "highland_heath", "alpine_scree",
+        "wetland_marsh", "snow_ice", "granite_cliff", "sandstone_cliff", "limestone_cliff", "mossy_rock", "red_badlands",
+        "glacier_ice", "dark_basalt", "volcanic_lava", "ash_grey", "cavern_dark", "storm_slate", "crystal_glow",
+        "crystal_rock", "fungal_spore", "spore_rock", "toxic_bloom", "toxic_rock", "glass_shimmer", "obsidian_glass",
+        "sky_isle", "flesh_tone", "sinew", "machine_rust", "steel_plate", "urban_concrete", "shard_iridescent"
       ]
     },
     "SatmapDef": {
@@ -162,7 +151,10 @@
           "description": "Materials in order, \"#rrggbb\"; a leading \"|\" starts that material with a hard cut instead of a blend."
         },
         "streak": { "type": "number", "description": "Lightness variation between streaks (default 0.07)." },
-        "stopCount": { "type": "number", "description": "Approximate number of stops to build (default 140)." },
+        "stopCount": {
+          "type": "number",
+          "description": "Density of stops to build (default 140: roughly 35 stops, spaced 1.4-4.3% apart)."
+        },
         "stops": { "type": "array", "items": { "$ref": "#/definitions/SatmapStop" } }
       },
       "required": ["materials", "stops"],

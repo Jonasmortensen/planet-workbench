@@ -41,9 +41,6 @@
     "exotic": "strange"
   },
   "biome_phrase": {
-    "ocean": "open ocean",
-    "shallow_sea": "shallow seas",
-    "reef": "bright reefs",
     "coast": "long coastlines",
     "temperate_forest": "temperate forests",
     "rainforest": "steaming rainforests",
@@ -55,7 +52,6 @@
     "desert": "deserts",
     "salt_flats": "white salt flats",
     "tundra": "tundra",
-    "ice_sheet": "ice sheets",
     "alpine": "alpine scree",
     "barren_rock": "bare rock",
     "wetland": "wetlands",

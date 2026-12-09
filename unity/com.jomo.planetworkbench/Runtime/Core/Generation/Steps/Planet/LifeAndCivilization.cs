@@ -107,11 +107,10 @@ namespace Jomo.PlanetWorkbench.Generation
             // Population
             var popRng = rng.Fork("population");
             var area = 4 * Math.PI * p.RadiusKm * p.RadiusKm;
-            var landBiomes = p.Biomes.FindAll(b => biomeTable[b.Biome].Water != "sea");
-            double landShare = 0;
-            foreach (var b in landBiomes) landShare += b.Share;
             var landTerrains = p.Terrains.FindAll(t => g.C.Terrains.TerrainTable[t.Terrain].Water != "sea");
-            var livable = landShare > 0 ? g.Habitability(landBiomes, landTerrains) : 0.05;
+            double landShare = 0;
+            foreach (var t in landTerrains) landShare += t.Share;
+            var livable = landShare > 0 ? g.Habitability(p.Biomes, landTerrains) : 0.05;
             var interior = p.PlanetType == E.PlanetType.Hollow ? 2 : 1;
             var seaLiving = p.TechLevel == E.TechLevel.SpaceFaring ? (1 - landShare) * 0.05 : 0;
             var originFactor = p.SettlementOrigin == E.SettlementOrigin.Colonial
@@ -134,9 +133,9 @@ namespace Jomo.PlanetWorkbench.Generation
             var structure = polRng.WeightedBy(g.Values(E.PoliticalStructure.Key), s =>
             {
                 var w = structures[s].WeightByTech.Require(p.TechLevel, "weightByTech");
-                if (p.Population < 200_000 && s == E.PoliticalStructure.Fragmented) w = 0;
-                if (p.Population < 200_000 && s == E.PoliticalStructure.Federation) w *= 0.3;
-                if (p.Population < 2_000_000 && s == E.PoliticalStructure.Unified) w *= 2;
+                if (raw < 2_000 && s == E.PoliticalStructure.Fragmented) w = 0;
+                if (raw < 2_000 && s == E.PoliticalStructure.Federation) w *= 0.3;
+                if (raw < 20_000 && s == E.PoliticalStructure.Unified) w *= 2;
                 if (p.SettlementOrigin == E.SettlementOrigin.LostColony && s == E.PoliticalStructure.Fragmented) w *= 1.5;
                 return w;
             });

@@ -1,4 +1,3 @@
-import { sameGround } from './rules/settlement';
 import type { PlanetBundle } from './types/entities';
 import type { Distribution, Landscape, Point } from './types/placement';
 
@@ -28,11 +27,6 @@ export function applyLandscape(bundle: PlanetBundle, landscape: Landscape): void
     for (const b of placed.biomes) if (!planetBiomes.has(b.biome)) problems.push(`${id} has biome ${b.biome}, which the planet does not have`);
     if (placed.terrains.length === 0) problems.push(`${id} has no terrains`);
     for (const t of placed.terrains) if (!planetTerrains.has(t.terrain)) problems.push(`${id} has terrain ${t.terrain}, which the planet does not have`);
-    const known = placed.biomes.filter((b) => planetBiomes.has(b.biome));
-    const grounds = placed.terrains.filter((t) => planetTerrains.has(t.terrain));
-    if (known.length && grounds.length && !known.some((b) => grounds.some((t) => sameGround(b.biome, t.terrain)))) {
-      problems.push(`${id} has no terrain that can meet its biomes`);
-    }
     for (const n of placed.neighbor_ids) if (!(n in bundle.countries) || n === id) problems.push(`${id} borders unknown country ${n}`);
   }
   for (const id of Object.keys(landscape.countries)) if (!(id in bundle.countries)) problems.push(`${id} is not a country of this planet`);

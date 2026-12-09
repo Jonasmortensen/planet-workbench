@@ -87,7 +87,7 @@ namespace Jomo.PlanetWorkbench
     {
         /// <summary>Local temperature range (°C) in which this biome can exist.</summary>
         [JsonProperty("temp")] public MinMax Temp { get; set; }
-        /// <summary>"sea" biomes take their share from water coverage; "wet", "dry" and "any" share the land.</summary>
+        /// <summary>"wet" biomes need liquid surface water.</summary>
         [JsonProperty("water")] public string Water { get; set; }
         /// <summary>0..1, how well this biome supports dense population.</summary>
         [JsonProperty("habitability")] public double Habitability { get; set; }

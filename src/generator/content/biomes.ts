@@ -1,12 +1,12 @@
 import type { Biome, Satmap } from '../types/enums';
 import { contentFile } from './store';
 
-export type BiomeWater = 'sea' | 'wet' | 'dry' | 'any';
+export type BiomeWater = 'wet' | 'dry' | 'any';
 
 export interface BiomeDef {
   /** Local temperature range (°C) in which this biome can exist. */
   temp: [number, number];
-  /** 'sea' biomes take their share from water coverage; the rest share the land. */
+  /** 'wet' biomes need liquid surface water. */
   water: BiomeWater;
   /** 0..1, how well this biome supports dense population. */
   habitability: number;
@@ -39,7 +39,7 @@ export interface SatmapDef {
   materials: string[];
   /** Lightness variation between streaks (default 0.07). */
   streak?: number;
-  /** Approximate number of stops to build (default 140). */
+  /** Density of stops to build (default 140: roughly 35 stops, spaced 1.4-4.3% apart). */
   stopCount?: number;
   stops: SatmapStop[];
 }

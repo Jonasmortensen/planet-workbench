@@ -10,9 +10,8 @@ import {
   type BiomeShare, type Distribution, type Landscape, type PlanetBundle, type Settlement, type TerrainShare,
 } from '../generator';
 import type { Terrain } from '../generator/types/enums';
-import { BIOME_TABLE, SETTLEMENT_TYPE_TABLE, TERRAIN_TABLE } from '../generator/content';
+import { SETTLEMENT_TYPE_TABLE, TERRAIN_TABLE } from '../generator/content';
 import { Rng, normalizeShares } from '../generator/rng';
-import { isSettleableLand, planetHasLand } from '../generator/rules/settlement';
 import { dist } from '../generator/steps/geometry';
 import { gabrielEdges, spreadPoints } from './geometry';
 
@@ -45,7 +44,7 @@ export function mockLandscape(world: PlanetBundle): Landscape {
       area_share: shares[i],
       center: centers[i],
       biomes,
-      terrains: countryTerrains(world, biomes, rng.fork(`terrains:${id}`)),
+      terrains: countryTerrains(world, rng.fork(`terrains:${id}`)),
       neighbor_ids: [...neighbors[i]].sort((a, b) => a - b).map((j) => ids[j]),
     };
   });
@@ -56,34 +55,26 @@ export function mockLandscape(world: PlanetBundle): Landscape {
 function countryBiomes(world: PlanetBundle, r: Rng): BiomeShare[] {
   const p = world.planet;
   if (p.country_count === 1) return p.biomes.map((b) => ({ ...b }));
-  const hasLand = planetHasLand(p);
-  const pool = p.biomes.filter((b) => !hasLand || isSettleableLand(b.biome)).map((b) => ({ value: b.biome, weight: b.share }));
+  const pool = p.biomes.map((b) => ({ value: b.biome, weight: b.share }));
   const chosen = r.weightedSample(pool, r.int(...COUNTRY_BIOMES));
-  const sea = p.biomes.find((b) => !isSettleableLand(b.biome) && !chosen.includes(b.biome));
-  if (hasLand && sea && r.chance(0.2 + 0.6 * p.water_coverage)) chosen.push(sea.biome);
   const weights = chosen.map((b) => (p.biomes.find((x) => x.biome === b)?.share ?? 0.1) * r.float(0.5, 1.5));
   const s = normalizeShares(weights);
   return chosen.map((b, i) => ({ biome: b, share: s[i] })).sort((a, b) => b.share - a.share);
 }
 
 /**
- * Terrains for one country: a few of the planet's landforms for its land, and
- * the sea terrain under each of its sea biomes. The whole planet for a single
- * country.
+ * Terrains for one country: a few of the planet's landforms, and sometimes a
+ * sea terrain. The whole planet for a single country.
  */
-function countryTerrains(world: PlanetBundle, biomes: BiomeShare[], r: Rng): TerrainShare[] {
+function countryTerrains(world: PlanetBundle, r: Rng): TerrainShare[] {
   const p = world.planet;
   if (p.country_count === 1) return p.terrains.map((t) => ({ ...t }));
-  const chosen: Terrain[] = [];
-  if (biomes.some((b) => BIOME_TABLE[b.biome].water !== 'sea')) {
-    const pool = p.terrains.filter((t) => TERRAIN_TABLE[t.terrain].water === 'land').map((t) => ({ value: t.terrain, weight: t.share }));
-    chosen.push(...r.weightedSample(pool, r.int(...COUNTRY_TERRAINS)));
+  const pool = p.terrains.filter((t) => TERRAIN_TABLE[t.terrain].water === 'land').map((t) => ({ value: t.terrain, weight: t.share }));
+  const chosen: Terrain[] = pool.length ? r.weightedSample(pool, r.int(...COUNTRY_TERRAINS)) : [];
+  for (const t of p.terrains) {
+    if (TERRAIN_TABLE[t.terrain].water === 'sea' && !chosen.includes(t.terrain) && r.chance(0.2 + 0.6 * p.water_coverage)) chosen.push(t.terrain);
   }
-  for (const b of biomes) {
-    if (BIOME_TABLE[b.biome].water !== 'sea') continue;
-    const under: Terrain = b.biome === 'ice_sheet' ? 'ice_pack' : b.biome === 'ocean' ? 'ocean_basin' : 'shelf';
-    if (!chosen.includes(under) && p.terrains.some((t) => t.terrain === under)) chosen.push(under);
-  }
+  if (chosen.length === 0) chosen.push(p.terrains[0].terrain);
   const weights = chosen.map((t) => (p.terrains.find((x) => x.terrain === t)?.share ?? 0.1) * r.float(0.5, 1.5));
   const s = normalizeShares(weights);
   return chosen.map((t, i) => ({ terrain: t, share: s[i] })).sort((a, b) => b.share - a.share);

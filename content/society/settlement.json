@@ -61,11 +61,8 @@
       "size": 4,
       "pop": { "fixed": [5000, 2000000] },
       "constraints": { "minTech": "civilized" },
-      "biomes": [
-        "ocean", "shallow_sea", "storm_plains", "toxic_marsh", "ash_wastes", "grassland", "temperate_forest",
-        "barren_rock"
-      ],
-      "terrains": ["floating_isles", "ocean_basin", "shelf"],
+      "biomes": ["storm_plains", "toxic_marsh", "ash_wastes", "grassland", "temperate_forest", "barren_rock"],
+      "terrains": ["ocean_basin"],
       "governingBodies": { "council": 3, "corporate_board": 2 },
       "industries": { "trade": 2, "energy": 2, "tourism": 2 },
       "namePatterns": [
@@ -78,7 +75,7 @@
       "weight": 4,
       "size": 3,
       "pop": { "fixed": [1000, 500000] },
-      "terrains": ["caverns", "mountains", "hills", "plateau", "canyons", "craters", "volcanoes"],
+      "terrains": ["mountains", "hills", "canyons", "craters", "volcanoes"],
       "governingBodies": { "council": 2, "elders": 2, "mayor": 1 },
       "industries": { "mining": 4, "crafts": 2, "construction": 1 },
       "namePatterns": [
@@ -106,8 +103,8 @@
       "size": 3,
       "pop": { "fixed": [5000, 800000] },
       "constraints": { "requiresLiquidWater": true },
-      "biomes": ["coast", "ocean", "shallow_sea", "reef"],
-      "terrains": ["plains", "hills", "ocean_basin", "shelf"],
+      "biomes": ["coast"],
+      "terrains": ["plains", "hills", "ocean_basin"],
       "governingBodies": { "mayor": 2, "guild_council": 3, "council": 1 },
       "industries": { "fishing": 3, "trade": 4, "shipbuilding": 2, "smuggling": 1 },
       "namePatterns": [
@@ -122,7 +119,7 @@
       "size": 2,
       "pop": { "fixed": [200, 40000] },
       "constraints": {},
-      "terrains": ["mountains", "hills", "plateau", "canyons", "craters", "caverns", "volcanoes", "shards"],
+      "terrains": ["mountains", "hills", "canyons", "craters", "volcanoes"],
       "governingBodies": { "corporate_board": 4, "appointed_administrator": 2, "council": 1 },
       "industries": { "mining": 6, "energy": 1, "salvage": 1 },
       "namePatterns": [
@@ -163,7 +160,7 @@
       "pop": { "fixed": [100, 6000] },
       "constraints": { "maxTech": "civilized" },
       "biomes": ["steppe", "desert", "tundra", "savanna", "grassland", "salt_flats", "ash_wastes", "barren_rock"],
-      "terrains": ["plains", "hills", "plateau", "dunes", "canyons"],
+      "terrains": ["plains", "hills", "canyons"],
       "governingBodies": { "elders": 5, "warlord": 1 },
       "industries": { "herding": 4, "trade": 2, "crafts": 1 },
       "namePatterns": [
@@ -190,8 +187,7 @@
       "size": 3,
       "pop": { "fixed": [2000, 1000000] },
       "constraints": { "minTech": "civilized", "requiresLiquidWater": true },
-      "biomes": ["ocean", "shallow_sea", "reef"],
-      "terrains": ["ocean_basin", "shelf"],
+      "terrains": ["ocean_basin"],
       "governingBodies": { "council": 3, "guild_council": 1, "mayor": 1 },
       "industries": { "fishing": 3, "biotech": 2, "energy": 2 },
       "namePatterns": [
@@ -254,7 +250,7 @@
       "pop": { "fixed": [2000, 300000] },
       "constraints": { "biospheres": ["complex", "lush", "exotic"] },
       "biomes": ["temperate_forest", "rainforest", "boreal_forest", "fungal_forest"],
-      "terrains": ["plains", "hills", "mountains", "plateau", "canyons", "floating_isles"],
+      "terrains": ["plains", "hills", "mountains", "canyons"],
       "governingBodies": { "elders": 3, "council": 2 },
       "industries": { "forestry": 3, "crafts": 3, "medicine": 1 },
       "namePatterns": [
@@ -267,7 +263,7 @@
       "weight": 2,
       "size": 3,
       "pop": { "fixed": [2000, 400000] },
-      "terrains": ["mountains", "canyons", "plateau", "shards"],
+      "terrains": ["mountains", "canyons"],
       "governingBodies": { "council": 2, "noble_lord": 2, "mayor": 1 },
       "industries": { "mining": 2, "crafts": 2, "trade": 1 },
       "namePatterns": [

@@ -247,22 +247,20 @@ stage. Positions are normalized planet-surface coordinates, `{ x, y }` in
 - After the world stage, for every country: `area_share` (all countries sum
   to 1), `center`, `biomes` and `terrains` (shares within its borders, each
   list summing to 1, only ones the planet has) and `neighbor_ids` (countries
-  sharing a border; must be symmetric). At least one of a country's terrains
-  must share water or land with one of its biomes.
+  sharing a border; must be symmetric).
 - After the settlements stage, a position for every settlement.
 
 Content it should respect:
 
 - Terrain and biome are separate layers with separate shares: the terrain
-  dictates height, the biome dictates colour. They combine freely, except that
-  a sea biome lies on a sea terrain and a land biome on a land terrain. On a
-  planet the sea terrains cover exactly what the sea biomes do: `ocean_basin`
-  the ocean, `shelf` the shallow sea and reef, `ice_pack` the ice sheet.
+  dictates height, the biome dictates colour. Biomes are all land; water comes
+  only from the sea terrain (`ocean_basin`), which takes the planet's water share
+  when the water is liquid, and the water level itself.
 - `world/terrains.json` `terrain_table`: `water` (`sea` or `land`), `frozen`
   (sea that can be built on) and `habitability`. Turning a terrain name into
   heights is the placement system's job.
-- `world/biomes.json` `biome_table`: `habitability`, `water` (sea biomes lie
-  on the water share) and `gradientFlat` / `gradientSlope`, the
+- `world/biomes.json` `biome_table`: `habitability`, `water` (`wet` needs liquid
+  water) and `gradientFlat` / `gradientSlope`, the
   colour ramps for flat and sloped ground. Both name an entry of
   `satmap_table`, a library of ramps (`stops`: `at` from 0 to 1 in increasing
   order, `color` as `#rrggbb`) sampled the way Gaea samples its satmaps.

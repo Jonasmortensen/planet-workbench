@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BIOME_TABLE, TERRAIN_TABLE } from '../src/generator/content';
+import { TERRAIN_TABLE } from '../src/generator/content';
 import { countrySiteProblems } from '../src/generator/rules/settlement';
 import { bundleContext } from '../src/generator/steps/context';
 import { generatePlanet } from '../src/mock';
@@ -17,11 +17,10 @@ describe('terrain and biomes', () => {
     }
   });
 
-  it('agree on how much of the planet is sea', () => {
+  it('keep sea terrains within the water coverage', () => {
     for (const { planet } of bundles) {
-      const seaBiomes = total(planet.biomes.filter((b) => BIOME_TABLE[b.biome].water === 'sea'));
-      const seaTerrains = total(planet.terrains.filter((t) => TERRAIN_TABLE[t.terrain].water === 'sea'));
-      expect(seaTerrains, planet.seed).toBeCloseTo(seaBiomes, 2);
+      const sea = total(planet.terrains.filter((t) => TERRAIN_TABLE[t.terrain].water === 'sea'));
+      expect(sea, planet.seed).toBeLessThanOrEqual(planet.water_coverage + 0.01);
     }
   });
 

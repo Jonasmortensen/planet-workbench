@@ -6,55 +6,34 @@ namespace Jomo.PlanetWorkbench.Generation
     /// <summary>steps/planet/geography.ts</summary>
     static class Geography
     {
-        /// <summary>Assign biome shares. Sea biomes take the water share; land biomes split the rest.</summary>
+        /// <summary>How the planet's surface water behaves, from its temperature and air.</summary>
+        static string LiquidStateOf(Planet p)
+        {
+            var mean = p.TemperatureRange.Mean;
+            var water = p.WaterCoverage;
+            // Without real air pressure, surface water can only exist as ice.
+            var airless = p.Atmosphere.Pressure == E.AtmospherePressure.None || p.Atmosphere.Pressure == E.AtmospherePressure.Trace;
+            return water < 0.005 ? "none" : mean < -20 || airless ? "frozen" : mean > 100 ? "boiled" : "liquid";
+        }
+
+        /// <summary>Assign biome shares. Biomes are all land; water is a matter of terrain and water level.</summary>
         public static void RollBiomes(Gen g, Planet p, Rng rng)
         {
             var def = g.C.Planet.PlanetTypeTable[p.PlanetType];
             var biomeTable = g.C.Biomes.BiomeTable;
             var t = p.TemperatureRange;
-            double min = t.Min, mean = t.Mean, max = t.Max;
-            var water = p.WaterCoverage;
-            // Without real air pressure, surface water can only exist as ice.
-            var airless = p.Atmosphere.Pressure == E.AtmospherePressure.None || p.Atmosphere.Pressure == E.AtmospherePressure.Trace;
-            var liquidState = water < 0.005 ? "none" : mean < -20 || airless ? "frozen" : mean > 100 ? "boiled" : "liquid";
-            var liquid = liquidState == "liquid";
+            double min = t.Min, max = t.Max;
+            var liquid = LiquidStateOf(p) == "liquid";
 
             var shares = new List<WeightedEntry<string>>();
 
-            // Sea biomes
-            if (water >= 0.005)
-            {
-                if (liquid)
-                {
-                    var iceFraction = Clamp01((-min - 10) / 80) * 0.5;
-                    var ice = water * iceFraction;
-                    var open = water - ice;
-                    var sRng = rng.Fork("sea");
-                    var reefFraction = mean > 18 ? sRng.Float(0.03, 0.15) : 0;
-                    var shallowFraction = sRng.Float(0.08, 0.3);
-                    shares.Add(new WeightedEntry<string>(E.Biome.Ocean, open * (1 - reefFraction - shallowFraction)));
-                    shares.Add(new WeightedEntry<string>(E.Biome.ShallowSea, open * shallowFraction));
-                    if (reefFraction > 0) shares.Add(new WeightedEntry<string>(E.Biome.Reef, open * reefFraction));
-                    if (ice > 0.005) shares.Add(new WeightedEntry<string>(E.Biome.IceSheet, ice));
-                }
-                else if (liquidState == "frozen")
-                {
-                    shares.Add(new WeightedEntry<string>(E.Biome.IceSheet, water));
-                }
-                // "boiled" water was already reduced to near zero in the physical step.
-            }
-
-            // Land biomes
-            double seaTotal = 0;
-            foreach (var s in shares) seaTotal += s.Weight;
-            var land = 1 - seaTotal;
+            var land = 1.0;
             var lRng = rng.Fork("land");
             var biomes = g.Values(E.Biome.Key);
             var candidates = new List<string>();
             foreach (var b in biomes)
             {
                 var bd = biomeTable[b];
-                if (bd.Water == "sea") continue;
                 if (def.Biomes.GetOr(b, 0) <= 0) continue;
                 if (bd.Water == "wet" && !liquid) continue;
                 if (bd.Temp.Min <= max && bd.Temp.Max >= min) candidates.Add(b);
@@ -68,7 +47,7 @@ namespace Jomo.PlanetWorkbench.Generation
                     // Nothing fits the climate: fall back to the type's most typical dry biome.
                     var dry = new List<string>();
                     foreach (var b in biomes)
-                        if (biomeTable[b].Water != "sea" && biomeTable[b].Water != "wet") dry.Add(b);
+                        if (biomeTable[b].Water != "wet") dry.Add(b);
                     Js.Sort(dry, (a, b) => def.Biomes.GetOr(b, 0) - def.Biomes.GetOr(a, 0));
                     pool.Add(new WeightedEntry<string>(dry[0], 1));
                 }
@@ -91,35 +70,22 @@ namespace Jomo.PlanetWorkbench.Generation
         }
 
         /// <summary>
-        /// Assign terrain shares, independently of the biomes except for water: the
-        /// sea terrains cover exactly what the sea biomes do, so run this after
-        /// <see cref="RollBiomes"/>.
+        /// Assign terrain shares. The sea terrain takes the water share when the
+        /// water is liquid; land terrains split the rest.
         /// </summary>
         public static void RollTerrains(Gen g, Planet p, Rng rng)
         {
             var def = g.C.Planet.PlanetTypeTable[p.PlanetType];
             var terrainTable = g.C.Terrains.TerrainTable;
-            double BiomeShare(params string[] of)
-            {
-                double sum = 0;
-                foreach (var b in p.Biomes)
-                    if (Array.IndexOf(of, b.Biome) >= 0) sum += b.Share;
-                return sum;
-            }
 
             var shares = new List<WeightedEntry<string>>();
-            void Sea(string terrain, double share)
-            {
-                if (share > 0) shares.Add(new WeightedEntry<string>(terrain, share));
-            }
-            Sea(E.Terrain.OceanBasin, BiomeShare(E.Biome.Ocean));
-            Sea(E.Terrain.Shelf, BiomeShare(E.Biome.ShallowSea, E.Biome.Reef));
-            Sea(E.Terrain.IcePack, BiomeShare(E.Biome.IceSheet));
+            // Frozen water is no sea, and "boiled" water was already reduced to near zero in the physical step.
+            if (LiquidStateOf(p) == "liquid") shares.Add(new WeightedEntry<string>(E.Terrain.OceanBasin, p.WaterCoverage));
 
-            double land = 0;
-            foreach (var b in p.Biomes)
-                if (g.C.Biomes.BiomeTable[b.Biome].Water != "sea") land += b.Share;
-            if (land > 0)
+            double seaTotal = 0;
+            foreach (var s in shares) seaTotal += s.Weight;
+            var land = 1 - seaTotal;
+            if (land > 0.005)
             {
                 var pool = new List<WeightedEntry<string>>();
                 foreach (var t in g.Values(E.Terrain.Key))
@@ -142,8 +108,6 @@ namespace Jomo.PlanetWorkbench.Generation
             Js.Sort(result, (a, b) => b.Share - a.Share);
             p.Terrains = result;
         }
-
-        static double Clamp01(double x) => Math.Min(1, Math.Max(0, x));
 
         public static void RollHazards(Gen g, Planet p, Rng rng)
         {

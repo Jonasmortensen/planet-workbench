@@ -226,13 +226,10 @@
         "biomes": {
           "type": "object",
           "properties": {
-            "ocean": { "type": "number" },
             "desert": { "type": "number" },
             "tundra": { "type": "number" },
             "savanna": { "type": "number" },
             "steppe": { "type": "number" },
-            "shallow_sea": { "type": "number" },
-            "reef": { "type": "number" },
             "coast": { "type": "number" },
             "temperate_forest": { "type": "number" },
             "rainforest": { "type": "number" },
@@ -240,7 +237,6 @@
             "grassland": { "type": "number" },
             "heath": { "type": "number" },
             "salt_flats": { "type": "number" },
-            "ice_sheet": { "type": "number" },
             "alpine": { "type": "number" },
             "barren_rock": { "type": "number" },
             "wetland": { "type": "number" },
@@ -261,19 +257,12 @@
           "type": "object",
           "properties": {
             "ocean_basin": { "type": "number" },
-            "shelf": { "type": "number" },
-            "ice_pack": { "type": "number" },
             "plains": { "type": "number" },
             "hills": { "type": "number" },
-            "plateau": { "type": "number" },
             "mountains": { "type": "number" },
             "canyons": { "type": "number" },
-            "dunes": { "type": "number" },
             "volcanoes": { "type": "number" },
-            "craters": { "type": "number" },
-            "caverns": { "type": "number" },
-            "shards": { "type": "number" },
-            "floating_isles": { "type": "number" }
+            "craters": { "type": "number" }
           },
           "additionalProperties": false,
           "description": "Landform weights; independent of the biomes. Sea terrains follow the water coverage instead."
@@ -403,10 +392,9 @@
     "Biome": {
       "type": "string",
       "enum": [
-        "ocean", "desert", "tundra", "savanna", "steppe", "shallow_sea", "reef", "coast", "temperate_forest",
-        "rainforest", "boreal_forest", "grassland", "heath", "salt_flats", "ice_sheet", "alpine", "barren_rock",
-        "wetland", "volcanic_fields", "ash_wastes", "crystal_fields", "fungal_forest", "toxic_marsh", "glass_plains",
-        "storm_plains", "flesh_plains", "machine_wastes", "urban_sprawl"
+        "desert", "tundra", "savanna", "steppe", "coast", "temperate_forest", "rainforest", "boreal_forest", "grassland",
+        "heath", "salt_flats", "alpine", "barren_rock", "wetland", "volcanic_fields", "ash_wastes", "crystal_fields",
+        "fungal_forest", "toxic_marsh", "glass_plains", "storm_plains", "flesh_plains", "machine_wastes", "urban_sprawl"
       ]
     },
     "AtmospherePressure": { "type": "string", "enum": ["none", "trace", "thin", "standard", "dense", "crushing"] },

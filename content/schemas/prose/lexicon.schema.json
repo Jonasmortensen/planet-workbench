@@ -77,13 +77,10 @@
         "biome_phrase": {
           "type": "object",
           "properties": {
-            "ocean": { "type": "string" },
             "desert": { "type": "string" },
             "tundra": { "type": "string" },
             "savanna": { "type": "string" },
             "steppe": { "type": "string" },
-            "shallow_sea": { "type": "string" },
-            "reef": { "type": "string" },
             "coast": { "type": "string" },
             "temperate_forest": { "type": "string" },
             "rainforest": { "type": "string" },
@@ -91,7 +88,6 @@
             "grassland": { "type": "string" },
             "heath": { "type": "string" },
             "salt_flats": { "type": "string" },
-            "ice_sheet": { "type": "string" },
             "alpine": { "type": "string" },
             "barren_rock": { "type": "string" },
             "wetland": { "type": "string" },
@@ -107,10 +103,10 @@
             "urban_sprawl": { "type": "string" }
           },
           "required": [
-            "ocean", "desert", "tundra", "savanna", "steppe", "shallow_sea", "reef", "coast", "temperate_forest",
-            "rainforest", "boreal_forest", "grassland", "heath", "salt_flats", "ice_sheet", "alpine", "barren_rock",
-            "wetland", "volcanic_fields", "ash_wastes", "crystal_fields", "fungal_forest", "toxic_marsh", "glass_plains",
-            "storm_plains", "flesh_plains", "machine_wastes", "urban_sprawl"
+            "desert", "tundra", "savanna", "steppe", "coast", "temperate_forest", "rainforest", "boreal_forest",
+            "grassland", "heath", "salt_flats", "alpine", "barren_rock", "wetland", "volcanic_fields", "ash_wastes",
+            "crystal_fields", "fungal_forest", "toxic_marsh", "glass_plains", "storm_plains", "flesh_plains",
+            "machine_wastes", "urban_sprawl"
           ],
           "additionalProperties": false
         },

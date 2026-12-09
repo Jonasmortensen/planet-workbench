@@ -72,19 +72,9 @@ describe('generation stages', () => {
     expect(() => generateSettlements(world, missing)).toThrow(/missing/);
 
     const foreignBiome: Landscape = structuredClone(landscape);
-    const unused = (['glass_plains', 'flesh_plains', 'machine_wastes', 'ocean'] as const).find((b) => !world.planet.biomes.some((x) => x.biome === b))!;
+    const unused = (['glass_plains', 'flesh_plains', 'machine_wastes', 'salt_flats'] as const).find((b) => !world.planet.biomes.some((x) => x.biome === b))!;
     foreignBiome.countries[first].biomes = [{ biome: unused, share: 1 }];
     expect(() => generateSettlements(world, foreignBiome)).toThrow(/does not have/);
-
-    const wet = new Set(['ocean_basin', 'shelf', 'ice_pack']);
-    const dryCountry: Landscape = structuredClone(landscape);
-    const land = world.planet.terrains.find((t) => !wet.has(t.terrain))!.terrain;
-    const sea = world.planet.biomes.find((b) => ['ocean', 'shallow_sea', 'reef', 'ice_sheet'].includes(b.biome));
-    if (sea) {
-      dryCountry.countries[first].biomes = [{ biome: sea.biome, share: 1 }];
-      dryCountry.countries[first].terrains = [{ terrain: land, share: 1 }];
-      expect(() => generateSettlements(world, dryCountry)).toThrow(/no terrain that can meet/);
-    }
 
     const [settlement] = Object.keys(settled.settlements);
     const lost = structuredClone(distribution);

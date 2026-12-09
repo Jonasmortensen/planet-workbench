@@ -1,6 +1,6 @@
 import { CONFIG } from '../../config';
 import {
-  BIOME_TABLE, DENSITY_BY_TECH, PLANET_TYPE_TABLE, POLITICAL_STRUCTURE_TABLE, TECH_WEIGHTS_BY_ORIGIN, TERRAIN_TABLE,
+  DENSITY_BY_TECH, PLANET_TYPE_TABLE, POLITICAL_STRUCTURE_TABLE, TECH_WEIGHTS_BY_ORIGIN, TERRAIN_TABLE,
 } from '../../content';
 import type { Rng } from '../../rng';
 import { habitability } from '../../rules/habitability';
@@ -25,10 +25,9 @@ export function rollSociety(bundle: PlanetBundle, rng: Rng): void {
   // Population
   const popRng = rng.fork('population');
   const area = 4 * Math.PI * p.radius_km * p.radius_km;
-  const landBiomes = p.biomes.filter((b) => BIOME_TABLE[b.biome].water !== 'sea');
-  const landShare = landBiomes.reduce((a, b) => a + b.share, 0);
   const landTerrains = p.terrains.filter((t) => TERRAIN_TABLE[t.terrain].water !== 'sea');
-  const livable = landShare > 0 ? habitability(landBiomes, landTerrains) : 0.05;
+  const landShare = landTerrains.reduce((a, t) => a + t.share, 0);
+  const livable = landShare > 0 ? habitability(p.biomes, landTerrains) : 0.05;
   const interior = p.planet_type === 'hollow' ? 2 : 1;
   const seaLiving = p.tech_level === 'space_faring' ? (1 - landShare) * 0.05 : 0;
   const originFactor = p.settlement_origin === 'colonial'
@@ -46,12 +45,13 @@ export function rollSociety(bundle: PlanetBundle, rng: Rng): void {
   p.population = Math.max(5000, roundSig(raw, 3));
 
   // Political structure: tech sets the baseline; small populations rarely fragment.
+  // Compared before the population floor, which is above these limits.
   const polRng = rng.fork('politics');
   const structure = polRng.weightedBy(POLITICAL_STRUCTURES, (s) => {
     let w = POLITICAL_STRUCTURE_TABLE[s].weightByTech[p.tech_level];
-    if (p.population < 200_000 && s === 'fragmented') w = 0;
-    if (p.population < 200_000 && s === 'federation') w *= 0.3;
-    if (p.population < 2_000_000 && s === 'unified') w *= 2;
+    if (raw < 2_000 && s === 'fragmented') w = 0;
+    if (raw < 2_000 && s === 'federation') w *= 0.3;
+    if (raw < 20_000 && s === 'unified') w *= 2;
     if (p.settlement_origin === 'lost_colony' && s === 'fragmented') w *= 1.5;
     return w;
   });

@@ -66,8 +66,7 @@ function linkType(a: Settlement, b: Settlement, bundle: PlanetBundle, rng: Rng):
   // Only what a settlement type implies (an orbital station is in orbit); local ground is the placement system's.
   const either = (...types: SettlementType[]) => types.includes(a.settlement_type) || types.includes(b.settlement_type);
   const countries = [a, b].map((s) => bundle.countries[s.country_id]);
-  const sandy = countries.some((c) => c.biomes.some((x) => ['desert', 'steppe', 'salt_flats', 'savanna'].includes(x.biome))
-    || c.terrains.some((x) => x.terrain === 'dunes'));
+  const sandy = countries.some((c) => c.biomes.some((x) => ['desert', 'steppe', 'salt_flats', 'savanna'].includes(x.biome)));
   if (either('orbital_station')) return tech === 'space_faring' ? 'orbital_shuttle' : 'air_route';
   const water = hasLiquidWater(p);
   return rng.weightedBy(LINK_TYPES, (t) => {

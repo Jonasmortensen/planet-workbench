@@ -93,17 +93,16 @@ namespace Jomo.PlanetWorkbench.Generation
         // rules/physical.ts, rules/tech.ts
 
         /// <summary>Reference radius for 1.0 g at density 1.0.</summary>
-        public const double StandardRadiusKm = 6371;
+        public const double StandardRadiusKm = 1500;
 
         /// <summary>Equilibrium temperature in kelvin at insolation 1.0 with no atmosphere.</summary>
         public const double BaseEquilibriumK = 255;
 
-        static readonly string[] LiquidSeaBiomes = { E.Biome.Ocean, E.Biome.ShallowSea, E.Biome.Reef };
-
+        /// <summary>Liquid water exists where the planet has sea terrain.</summary>
         public static bool HasLiquidWater(Planet p)
         {
-            foreach (var b in p.Biomes)
-                if (Array.IndexOf(LiquidSeaBiomes, b.Biome) >= 0 && b.Share > 0) return true;
+            foreach (var t in p.Terrains)
+                if (t.Terrain == E.Terrain.OceanBasin && t.Share > 0) return true;
             return false;
         }
 
@@ -118,16 +117,12 @@ namespace Jomo.PlanetWorkbench.Generation
         // -----------------------------------------------------------------
         // rules/settlement.ts
 
-        /// <summary>Biomes a settlement can stand on by default: land, plus frozen seas.</summary>
-        public bool IsSettleableLand(string biome)
+        /// <summary>Terrains a settlement can stand on by default: land, plus frozen seas.</summary>
+        public bool IsSettleableTerrain(string terrain)
         {
-            var def = C.Biomes.BiomeTable[biome];
+            var def = C.Terrains.TerrainTable[terrain];
             return def.Water != "sea" || def.Frozen;
         }
-
-        /// <summary>Whether a biome and a terrain can be the same spot: both sea, or both land.</summary>
-        public static bool SameGround(ContentSet content, string biome, string terrain) =>
-            (content.Biomes.BiomeTable[biome].Water == "sea") == (content.Terrains.TerrainTable[terrain].Water == "sea");
 
         // -----------------------------------------------------------------
         // rules/habitability.ts
@@ -152,13 +147,6 @@ namespace Jomo.PlanetWorkbench.Generation
             var biomeAverage = biomeTotal > 0 ? biomeSum / biomeTotal : 0;
             var terrainAverage = terrainTotal > 0 ? terrainSum / terrainTotal : 0;
             return Math.Sqrt(biomeAverage * terrainAverage);
-        }
-
-        public bool PlanetHasLand(Planet p)
-        {
-            foreach (var b in p.Biomes)
-                if (IsSettleableLand(b.Biome)) return true;
-            return false;
         }
 
         // -----------------------------------------------------------------
