@@ -54,6 +54,11 @@ namespace Jomo.PlanetWorkbench.Editor
                 {
                     var c = pair.Value;
                     lines.AppendLine($"  {c.Name}: {Words(c.GovernmentType)}, {c.AreaShare:P0} of the surface, {c.Population:N0} people");
+                    foreach (var s in settled.Settlements)
+                    {
+                        if (s.Value.CountryId != c.Id) continue;
+                        lines.AppendLine($"    {s.Value.Name} \"{s.Value.Nickname}\": {Words(s.Value.SettlementType)}, {s.Value.Population:N0}");
+                    }
                 }
                 summary = lines.ToString().TrimEnd();
                 json = settled.ToJson(indented: true);

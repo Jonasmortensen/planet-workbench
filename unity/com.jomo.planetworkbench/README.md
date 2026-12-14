@@ -39,7 +39,7 @@ PlanetBundle world = generator.GenerateWorld("my-seed");
 // Your placement system decides where the countries lie (or use the mock)
 Landscape landscape = MockLandscape.Place(world, content);
 
-// Stage 2: territory, populations, country history
+// Stage 2: territory, populations, country history, and the settlements
 PlanetBundle settled = generator.GenerateSettlements(world, landscape);
 
 string json = settled.ToJson(indented: true);   // the same JSON as the web tool's bundle
@@ -47,8 +47,11 @@ string json = settled.ToJson(indented: true);   // the same JSON as the web tool
 
 Each stage returns a new bundle and leaves its input alone, so the placement
 system can take as long as it needs (frames, jobs, a server) before the next
-call. Settlements themselves come in the next milestone. **Window → Planet
-Workbench** generates a planet from a seed in the editor.
+call. **Window → Planet Workbench** generates a planet from a seed in the
+editor.
+
+The society stage (connections, organizations, people, places and prose) is
+not ported yet.
 
 Everything public is in the `Jomo.PlanetWorkbench` namespace, whichever
 assembly it lives in, so one `using` covers it.
@@ -99,6 +102,26 @@ What a placement system can read to decide:
   - `Habitability`: where people crowd
   - `Water`: sea biomes lie on the water share
   - `GradientFlat` and `GradientSlope`: satmap keys into `SatmapTable`
+
+## Settlements
+
+`settled.Settlements` holds every settlement, keyed by id. Each country's
+`CapitalSettlementId` names its capital, its largest place. A settlement
+has a type, population, peoples, governance, economy, defences, mood,
+customs and history, but no position: placing the settlements is the
+distribution system's job. Its type tells the distribution system where it
+can stand:
+
+- `content.Settlement.SettlementTypeTable[type].Biomes` and `.Terrains`: the
+  only biomes and terrains it can stand on. Null biomes means any biome;
+  null terrains means any land terrain (or a frozen sea), and on a world
+  with no land, any terrain
+- every settlement but the capital has a type that fits at least one
+  biome and terrain pair of its country (the capital comes first, whatever
+  the ground)
+
+Connections, places, leaders, current events, organizations and prose stay
+empty until the society stage.
 
 ## Content
 

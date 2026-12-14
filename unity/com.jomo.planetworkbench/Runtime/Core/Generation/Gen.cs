@@ -124,6 +124,69 @@ namespace Jomo.PlanetWorkbench.Generation
             return def.Water != "sea" || def.Frozen;
         }
 
+        /// <summary>Whether the planet has ground to build on: any land terrain, or a frozen sea.</summary>
+        public bool PlanetHasLand(Planet p)
+        {
+            foreach (var t in p.Terrains)
+                if (IsSettleableTerrain(t.Terrain)) return true;
+            return false;
+        }
+
+        /// <summary>Whether a settlement type may stand in a biome: any, unless the type lists its own.</summary>
+        public bool TypeAllowsBiome(string type, string biome)
+        {
+            var def = C.Settlement.SettlementTypeTable[type];
+            return def.Biomes == null || Array.IndexOf(def.Biomes, biome) >= 0;
+        }
+
+        /// <summary>Whether a settlement type may stand on a terrain. Sea is allowed everywhere on worlds with no land at all.</summary>
+        public bool TypeAllowsTerrain(string type, string terrain, Planet planet)
+        {
+            var def = C.Settlement.SettlementTypeTable[type];
+            if (def.Terrains != null) return Array.IndexOf(def.Terrains, terrain) >= 0;
+            return IsSettleableTerrain(terrain) || !PlanetHasLand(planet);
+        }
+
+        /// <summary>Reasons a settlement type is incompatible with a spot and its context; empty when compatible.</summary>
+        public List<string> SettlementTypeProblems(string type, string biome, string terrain, Planet planet, ConstraintContext ctx)
+        {
+            var def = C.Settlement.SettlementTypeTable[type];
+            var problems = new List<string>();
+            if (!TypeAllowsBiome(type, biome)) problems.Add($"{type} cannot stand in biome {biome}");
+            if (!TypeAllowsTerrain(type, terrain, planet)) problems.Add($"{type} cannot stand on terrain {terrain}");
+            // Biome checks are handled above; the remaining constraints use the shared context.
+            var rest = ctx.Clone();
+            rest.Biomes = null;
+            if (!C.Meets(def.Constraints, rest))
+            {
+                var c = def.Constraints;
+                var parts = new List<string>();
+                if (c.MinTech != null && ctx.TechLevel != null && !C.TechWithin(ctx.TechLevel, c.MinTech, null)) parts.Add($"needs {c.MinTech} tech or higher");
+                if (c.MaxTech != null && ctx.TechLevel != null && !C.TechWithin(ctx.TechLevel, null, c.MaxTech)) parts.Add($"needs {c.MaxTech} tech or lower");
+                problems.Add($"{type} is incompatible with its context{(parts.Count > 0 ? $" ({string.Join(", ", parts)})" : "")}");
+            }
+            return problems;
+        }
+
+        /// <summary>
+        /// The problems of the first spot a country offers, or none if any of
+        /// its biome and terrain combinations suits the type.
+        /// </summary>
+        public List<string> CountrySiteProblems(string type, Country country, Planet planet, ConstraintContext ctx)
+        {
+            List<string> first = null;
+            foreach (var b in country.Biomes)
+            {
+                foreach (var t in country.Terrains)
+                {
+                    var problems = SettlementTypeProblems(type, b.Biome, t.Terrain, planet, ctx);
+                    if (problems.Count == 0) return problems;
+                    if (first == null) first = problems;
+                }
+            }
+            return first ?? new List<string> { $"{type} has nowhere to stand" };
+        }
+
         // -----------------------------------------------------------------
         // rules/habitability.ts
 
@@ -181,6 +244,19 @@ namespace Jomo.PlanetWorkbench.Generation
             var plans = new List<string>();
             foreach (var s in bundle.Planet.Species) plans.Add(bundle.Species[s.SpeciesId].BodyPlan);
             ctx.BodyPlans = plans;
+            return ctx;
+        }
+
+        /// <summary>
+        /// Context for a country's settlements: the bundle context with the
+        /// country's tech and biomes. Which biome a settlement itself stands
+        /// in is up to the placement system.
+        /// </summary>
+        public ConstraintContext CountryContext(PlanetBundle bundle, Country country)
+        {
+            var ctx = BundleContext(bundle);
+            ctx.TechLevel = country.TechLevel;
+            ctx.Biomes = country.Biomes.ConvertAll(b => b.Biome);
             return ctx;
         }
     }

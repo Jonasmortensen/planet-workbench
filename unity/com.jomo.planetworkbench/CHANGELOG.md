@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+- `GenerateSettlements` now makes the settlements too, matching the web tool for every fixture seed: count and types per country, populations, peoples, governance, economy, defences, names and nicknames, mood, customs and history. `PlanetBundle.Settlements` holds them, and each country's `CapitalSettlementId` is set.
+- `Settlement`, `Connection` and `CurrentEvent` model types. Connections, places, leaders, current events and prose stay empty until the society stage.
+- The Planet Workbench window lists each country's settlements.
+
 ## 0.4.0
 
 - Terrain and biome are now separate layers with separate shares (generator 0.9.0). Terrains dictate height, biomes colour: `Planet.Terrains`, `Country.Terrains`, `CountryPlacement.Terrains` and `world/terrains.json`.

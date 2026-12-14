@@ -17,6 +17,14 @@ namespace Jomo.PlanetWorkbench.Tests
             ["planet"] = b.Planet, ["countries"] = b.Countries, ["species"] = b.Species, ["languages"] = b.Languages, ["religions"] = b.Religions,
         });
 
+        static readonly string[] SettledParts = { "planet", "countries", "settlements", "species", "languages", "religions" };
+
+        static JObject SettledParts_(PlanetBundle b) => (JObject)JsonDiff.ToJson(new Dictionary<string, object>
+        {
+            ["planet"] = b.Planet, ["countries"] = b.Countries, ["settlements"] = b.Settlements,
+            ["species"] = b.Species, ["languages"] = b.Languages, ["religions"] = b.Religions,
+        });
+
         static void Expect(System.Func<JObject, PlanetBundle, (JToken expected, JToken actual)> pick)
         {
             var failures = new List<string>();
@@ -56,10 +64,8 @@ namespace Jomo.PlanetWorkbench.Tests
                 var landscape = Landscape.FromJson(fixture["landscape"].ToString());
                 var settled = Generator.GenerateSettlements(world, landscape);
                 var expected = new JObject();
-                foreach (var part in Parts) expected[part] = fixture["settlements"][part].DeepClone();
-                // Capitals are chosen by the settlements step (milestone 3).
-                foreach (var c in ((JObject)expected["countries"]).Properties()) c.Value["capital_settlement_id"] = null;
-                return (expected, Parts_(settled));
+                foreach (var part in SettledParts) expected[part] = fixture["settlements"][part];
+                return (expected, SettledParts_(settled));
             });
         }
 

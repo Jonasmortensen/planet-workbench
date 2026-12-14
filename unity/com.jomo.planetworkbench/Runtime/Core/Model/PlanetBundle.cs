@@ -23,6 +23,8 @@ namespace Jomo.PlanetWorkbench
         [JsonProperty("stage")] public string Stage { get; set; }
         [JsonProperty("planet")] public Planet Planet { get; set; }
         [JsonProperty("countries")] public Table<Country> Countries { get; set; } = new Table<Country>();
+        /// <summary>Made in the settlements stage; empty in the world stage.</summary>
+        [JsonProperty("settlements")] public Table<Settlement> Settlements { get; set; } = new Table<Settlement>();
         [JsonProperty("species")] public Table<Species> Species { get; set; } = new Table<Species>();
         [JsonProperty("languages")] public Table<Language> Languages { get; set; } = new Table<Language>();
         [JsonProperty("religions")] public Table<Religion> Religions { get; set; } = new Table<Religion>();

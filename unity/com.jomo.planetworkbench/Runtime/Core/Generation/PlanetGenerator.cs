@@ -35,6 +35,7 @@ namespace Jomo.PlanetWorkbench
         static readonly List<(string key, Step run)> Settlements = new List<(string, Step)>
         {
             ("territory", Countries.Settle),
+            ("settlements", Generation.Settlements.Generate),
         };
 
         readonly Gen g;
@@ -68,8 +69,9 @@ namespace Jomo.PlanetWorkbench
 
         /// <summary>
         /// Stage 2, once the placement system has placed the countries:
-        /// territory, populations and country history. (Settlements follow in
-        /// milestone 3.) Returns a new bundle; <paramref name="world"/> is not changed.
+        /// territory, populations and country history, and every settlement
+        /// (without a position: the distribution system places them). Returns a
+        /// new bundle; <paramref name="world"/> is not changed.
         /// Throws a <see cref="PlacementException"/> when the landscape cannot be used.
         /// </summary>
         public PlanetBundle GenerateSettlements(PlanetBundle world, Landscape landscape)
