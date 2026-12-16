@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- The sea is a biome now, not a terrain (generator 0.10.0): the `ocean` biome (water `"sea"`) takes the liquid water coverage and land biomes share the rest. Terrains are all land and share the whole surface.
+- Every planet biome has a water level: `Planet.Biomes` holds `PlanetBiomeShare` with `WaterLevel`, 0..1, rolled per planet from `BiomeDef.WaterLevel` (0 on planets without liquid water): how wet the ground under the biome is, roughly the fraction of it the placement system puts under water. 0 is dry land, 0.5 a wetland that is half water, 1 the sea floor; below 0.5 counts as land.
+- Breaking: `ocean_basin` is gone, and so are `TerrainDef.Water` and `TerrainDef.Frozen`. `Gen.HasLiquidWater`, `PlanetHasLand` and the settlement rules read the sea from the biomes (`IsSeaBiome`); `submerged_city` stands in the ocean biome, `floating_city` may, and `port` stands on plains or hills by the coast.
+
 ## 0.5.0
 
 - `GenerateSettlements` now makes the settlements too, matching the web tool for every fixture seed: count and types per country, populations, peoples, governance, economy, defences, names and nicknames, mood, customs and history. `PlanetBundle.Settlements` holds them, and each country's `CapitalSettlementId` is set.

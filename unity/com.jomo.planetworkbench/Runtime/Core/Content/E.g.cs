@@ -267,6 +267,7 @@ namespace Jomo.PlanetWorkbench
         public static class Biome
         {
             public const string Key = "biomes";
+            public const string Ocean = "ocean";
             public const string Coast = "coast";
             public const string TemperateForest = "temperate_forest";
             public const string Rainforest = "rainforest";
@@ -299,7 +300,6 @@ namespace Jomo.PlanetWorkbench
         public static class Terrain
         {
             public const string Key = "terrains";
-            public const string OceanBasin = "ocean_basin";
             public const string Plains = "plains";
             public const string Hills = "hills";
             public const string Mountains = "mountains";

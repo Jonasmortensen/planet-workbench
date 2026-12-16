@@ -57,14 +57,23 @@ namespace Jomo.PlanetWorkbench
             return landscape;
         }
 
-        /// <summary>A subset of the planet's biomes, weighted by planet share; the whole planet for a single country.</summary>
+        /// <summary>
+        /// Biomes for one country: a few of the planet's land biomes, and sometimes the sea along its coast. The
+        /// whole planet for a single country.
+        /// </summary>
         static List<BiomeShare> CountryBiomes(Gen g, PlanetBundle world, Rng r)
         {
             var p = world.Planet;
             if (p.CountryCount == 1) return p.Biomes.ConvertAll(b => new BiomeShare { Biome = b.Biome, Share = b.Share });
             var pool = new List<WeightedEntry<string>>();
-            foreach (var b in p.Biomes) pool.Add(new WeightedEntry<string>(b.Biome, b.Share));
-            var chosen = r.WeightedSample(pool, r.Int(MinCountryBiomes, MaxCountryBiomes));
+            foreach (var b in p.Biomes)
+                if (!g.IsSeaBiome(b.Biome)) pool.Add(new WeightedEntry<string>(b.Biome, b.Share));
+            var chosen = new List<string>();
+            if (pool.Count > 0) chosen.AddRange(r.WeightedSample(pool, r.Int(MinCountryBiomes, MaxCountryBiomes)));
+            foreach (var b in p.Biomes)
+                if (g.IsSeaBiome(b.Biome) && !chosen.Contains(b.Biome) && r.Chance(0.2 + 0.6 * p.WaterCoverage))
+                    chosen.Add(b.Biome);
+            if (chosen.Count == 0) chosen.Add(p.Biomes[0].Biome);
             var weights = chosen.ConvertAll(b => (p.Biomes.Find(x => x.Biome == b)?.Share ?? 0.1) * r.Float(0.5, 1.5));
             var s = Rng.NormalizeShares(weights);
             var result = new List<BiomeShare>();
@@ -73,23 +82,14 @@ namespace Jomo.PlanetWorkbench
             return result;
         }
 
-        /// <summary>
-        /// Terrains for one country: a few of the planet's landforms, and sometimes
-        /// a sea terrain. The whole planet for a single country.
-        /// </summary>
+        /// <summary>Terrains for one country: a few of the planet's landforms. The whole planet for a single country.</summary>
         static List<TerrainShare> CountryTerrains(Gen g, PlanetBundle world, Rng r)
         {
             var p = world.Planet;
             if (p.CountryCount == 1) return p.Terrains.ConvertAll(t => new TerrainShare { Terrain = t.Terrain, Share = t.Share });
             var pool = new List<WeightedEntry<string>>();
-            foreach (var t in p.Terrains)
-                if (g.C.Terrains.TerrainTable[t.Terrain].Water == "land") pool.Add(new WeightedEntry<string>(t.Terrain, t.Share));
-            var chosen = new List<string>();
-            if (pool.Count > 0) chosen.AddRange(r.WeightedSample(pool, r.Int(MinCountryTerrains, MaxCountryTerrains)));
-            foreach (var t in p.Terrains)
-                if (g.C.Terrains.TerrainTable[t.Terrain].Water == "sea" && !chosen.Contains(t.Terrain) && r.Chance(0.2 + 0.6 * p.WaterCoverage))
-                    chosen.Add(t.Terrain);
-            if (chosen.Count == 0) chosen.Add(p.Terrains[0].Terrain);
+            foreach (var t in p.Terrains) pool.Add(new WeightedEntry<string>(t.Terrain, t.Share));
+            var chosen = r.WeightedSample(pool, r.Int(MinCountryTerrains, MaxCountryTerrains));
             var weights = chosen.ConvertAll(t => (p.Terrains.Find(x => x.Terrain == t)?.Share ?? 0.1) * r.Float(0.5, 1.5));
             var s = Rng.NormalizeShares(weights);
             var result = new List<TerrainShare>();

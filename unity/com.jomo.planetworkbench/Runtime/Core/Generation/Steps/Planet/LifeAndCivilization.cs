@@ -9,7 +9,7 @@ namespace Jomo.PlanetWorkbench.Generation
         /// <summary>Biosphere weights derived from water, air and temperature.</summary>
         static Dictionary<string, double> DerivedBiosphereWeights(Gen g, Planet p)
         {
-            var liquid = Gen.HasLiquidWater(p);
+            var liquid = g.HasLiquidWater(p);
             var air = g.HasAtmosphere(p);
             var mean = p.TemperatureRange.Mean;
             var tempOk = mean >= -25 && mean <= 55;
@@ -41,7 +41,7 @@ namespace Jomo.PlanetWorkbench.Generation
             var derived = DerivedBiosphereWeights(g, p);
             // Complex life needs air, liquid water and survivable temperatures, whatever the planet type.
             var mean = p.TemperatureRange.Mean;
-            var harsh = !g.HasAtmosphere(p) || !Gen.HasLiquidWater(p) || mean < -40 || mean > 70;
+            var harsh = !g.HasAtmosphere(p) || !g.HasLiquidWater(p) || mean < -40 || mean > 70;
             var weights = new List<WeightedEntry<string>>();
             var anyPositive = false;
             foreach (var b in g.Values(E.Biosphere.Key))
@@ -107,10 +107,10 @@ namespace Jomo.PlanetWorkbench.Generation
             // Population
             var popRng = rng.Fork("population");
             var area = 4 * Math.PI * p.RadiusKm * p.RadiusKm;
-            var landTerrains = p.Terrains.FindAll(t => g.C.Terrains.TerrainTable[t.Terrain].Water != "sea");
+            var landBiomes = p.Biomes.FindAll(b => !g.IsSeaBiome(b.Biome));
             double landShare = 0;
-            foreach (var t in landTerrains) landShare += t.Share;
-            var livable = landShare > 0 ? g.Habitability(p.Biomes, landTerrains) : 0.05;
+            foreach (var b in landBiomes) landShare += b.Share;
+            var livable = landShare > 0 ? g.Habitability(landBiomes, p.Terrains) : 0.05;
             var interior = p.PlanetType == E.PlanetType.Hollow ? 2 : 1;
             var seaLiving = p.TechLevel == E.TechLevel.SpaceFaring ? (1 - landShare) * 0.05 : 0;
             var originFactor = p.SettlementOrigin == E.SettlementOrigin.Colonial

@@ -37,10 +37,17 @@ namespace Jomo.PlanetWorkbench
         [JsonProperty("share")] public double Share { get; set; }
     }
 
-    public sealed class BiomeShare
+    public class BiomeShare
     {
         [JsonProperty("biome")] public string Biome { get; set; }
         [JsonProperty("share")] public double Share { get; set; }
+    }
+
+    /// <summary>A biome of the planet: its share and its water level, rolled from the biome's range (BiomeDef.WaterLevel).</summary>
+    public sealed class PlanetBiomeShare : BiomeShare
+    {
+        /// <summary>0..1: how wet the ground under the biome is, roughly the fraction of it under water (1 the sea floor). 0 on planets without liquid water.</summary>
+        [JsonProperty("water_level")] public double WaterLevel { get; set; }
     }
 
     // ---------------------------------------------------------------------
@@ -177,7 +184,8 @@ namespace Jomo.PlanetWorkbench
 
         // Geography and hazards
         /// <summary>Biome shares of the whole surface, largest first, summing to 1.</summary>
-        [JsonProperty("biomes")] public List<BiomeShare> Biomes { get; set; } = new List<BiomeShare>();
+        /// <summary>The ocean biome takes the liquid water coverage; land biomes share the rest.</summary>
+        [JsonProperty("biomes")] public List<PlanetBiomeShare> Biomes { get; set; } = new List<PlanetBiomeShare>();
         /// <summary>Terrain shares of the whole surface, largest first, summing to 1.</summary>
         [JsonProperty("terrains")] public List<TerrainShare> Terrains { get; set; } = new List<TerrainShare>();
         [JsonProperty("hazards")] public List<Hazard> Hazards { get; set; } = new List<Hazard>();

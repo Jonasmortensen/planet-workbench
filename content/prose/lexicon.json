@@ -41,6 +41,7 @@
     "exotic": "strange"
   },
   "biome_phrase": {
+    "ocean": "open ocean",
     "coast": "long coastlines",
     "temperate_forest": "temperate forests",
     "rainforest": "steaming rainforests",

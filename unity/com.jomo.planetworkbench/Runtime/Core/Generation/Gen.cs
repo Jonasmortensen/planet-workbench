@@ -98,11 +98,14 @@ namespace Jomo.PlanetWorkbench.Generation
         /// <summary>Equilibrium temperature in kelvin at insolation 1.0 with no atmosphere.</summary>
         public const double BaseEquilibriumK = 255;
 
-        /// <summary>Liquid water exists where the planet has sea terrain.</summary>
-        public static bool HasLiquidWater(Planet p)
+        /// <summary>Whether a biome is open sea (water "sea"): the ocean.</summary>
+        public bool IsSeaBiome(string biome) => C.Biomes.BiomeTable[biome].Water == "sea";
+
+        /// <summary>Liquid water exists where the planet has a sea biome.</summary>
+        public bool HasLiquidWater(Planet p)
         {
-            foreach (var t in p.Terrains)
-                if (t.Terrain == E.Terrain.OceanBasin && t.Share > 0) return true;
+            foreach (var b in p.Biomes)
+                if (IsSeaBiome(b.Biome) && b.Share > 0) return true;
             return false;
         }
 
@@ -117,34 +120,33 @@ namespace Jomo.PlanetWorkbench.Generation
         // -----------------------------------------------------------------
         // rules/settlement.ts
 
-        /// <summary>Terrains a settlement can stand on by default: land, plus frozen seas.</summary>
-        public bool IsSettleableTerrain(string terrain)
-        {
-            var def = C.Terrains.TerrainTable[terrain];
-            return def.Water != "sea" || def.Frozen;
-        }
+        /// <summary>Biomes a settlement can stand in by default: land, not open sea.</summary>
+        public bool IsSettleableBiome(string biome) => !IsSeaBiome(biome);
 
-        /// <summary>Whether the planet has ground to build on: any land terrain, or a frozen sea.</summary>
+        /// <summary>Whether the planet has ground to build on: any land biome.</summary>
         public bool PlanetHasLand(Planet p)
         {
-            foreach (var t in p.Terrains)
-                if (IsSettleableTerrain(t.Terrain)) return true;
+            foreach (var b in p.Biomes)
+                if (IsSettleableBiome(b.Biome) && b.Share > 0) return true;
             return false;
         }
 
-        /// <summary>Whether a settlement type may stand in a biome: any, unless the type lists its own.</summary>
-        public bool TypeAllowsBiome(string type, string biome)
+        /// <summary>
+        /// Whether a settlement type may stand in a biome: the ones the type lists, or by default any land biome. Sea
+        /// is allowed everywhere on worlds with no land at all.
+        /// </summary>
+        public bool TypeAllowsBiome(string type, string biome, Planet planet)
         {
             var def = C.Settlement.SettlementTypeTable[type];
-            return def.Biomes == null || Array.IndexOf(def.Biomes, biome) >= 0;
+            if (def.Biomes != null) return Array.IndexOf(def.Biomes, biome) >= 0;
+            return IsSettleableBiome(biome) || !PlanetHasLand(planet);
         }
 
-        /// <summary>Whether a settlement type may stand on a terrain. Sea is allowed everywhere on worlds with no land at all.</summary>
-        public bool TypeAllowsTerrain(string type, string terrain, Planet planet)
+        /// <summary>Whether a settlement type may stand on a terrain: any, unless the type lists its own.</summary>
+        public bool TypeAllowsTerrain(string type, string terrain)
         {
             var def = C.Settlement.SettlementTypeTable[type];
-            if (def.Terrains != null) return Array.IndexOf(def.Terrains, terrain) >= 0;
-            return IsSettleableTerrain(terrain) || !PlanetHasLand(planet);
+            return def.Terrains == null || Array.IndexOf(def.Terrains, terrain) >= 0;
         }
 
         /// <summary>Reasons a settlement type is incompatible with a spot and its context; empty when compatible.</summary>
@@ -152,8 +154,8 @@ namespace Jomo.PlanetWorkbench.Generation
         {
             var def = C.Settlement.SettlementTypeTable[type];
             var problems = new List<string>();
-            if (!TypeAllowsBiome(type, biome)) problems.Add($"{type} cannot stand in biome {biome}");
-            if (!TypeAllowsTerrain(type, terrain, planet)) problems.Add($"{type} cannot stand on terrain {terrain}");
+            if (!TypeAllowsBiome(type, biome, planet)) problems.Add($"{type} cannot stand in biome {biome}");
+            if (!TypeAllowsTerrain(type, terrain)) problems.Add($"{type} cannot stand on terrain {terrain}");
             // Biome checks are handled above; the remaining constraints use the shared context.
             var rest = ctx.Clone();
             rest.Biomes = null;

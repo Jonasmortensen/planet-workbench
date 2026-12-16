@@ -1,3 +1,4 @@
+import { isSeaBiome } from '../rules/physical';
 import { CULTURE_VALUE_TABLE, CURRENT_EVENT_TABLE } from '../content';
 import { DAY_LENGTH_PHRASE, DISPOSITION_TONE, MOON_PHRASE, PHRASES, WATER_PHRASE } from '../content/prose/lexicon';
 import {
@@ -49,7 +50,9 @@ function prose(rng: Rng, key: string, fn: (r: Rng) => string): string {
 
 function renderPlanet(b: PlanetBundle, rng: Rng): void {
   const p = b.planet;
-  const biomes = p.biomes.map((x) => BIOME_PHRASE[x.biome]);
+  // The sea has its own sentence (water); the biome slots name the land, or the sea on a world without land
+  const land = p.biomes.filter((x) => !isSeaBiome(x.biome));
+  const biomes = (land.length ? land : p.biomes).map((x) => BIOME_PHRASE[x.biome]);
   const species = p.species.map((s) => b.species[s.species_id].plural_name);
   const wg = p.world_government;
   const seat = wg?.leader_npc_id ? b.settlements[b.npcs[wg.leader_npc_id].settlement_id].name : '';

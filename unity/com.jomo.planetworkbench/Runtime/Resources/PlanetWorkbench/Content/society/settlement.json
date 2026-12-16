@@ -61,8 +61,7 @@
       "size": 4,
       "pop": { "fixed": [5000, 2000000] },
       "constraints": { "minTech": "civilized" },
-      "biomes": ["storm_plains", "toxic_marsh", "ash_wastes", "grassland", "temperate_forest", "barren_rock"],
-      "terrains": ["ocean_basin"],
+      "biomes": ["ocean", "storm_plains", "toxic_marsh", "ash_wastes", "grassland", "temperate_forest", "barren_rock"],
       "governingBodies": { "council": 3, "corporate_board": 2 },
       "industries": { "trade": 2, "energy": 2, "tourism": 2 },
       "namePatterns": [
@@ -104,7 +103,7 @@
       "pop": { "fixed": [5000, 800000] },
       "constraints": { "requiresLiquidWater": true },
       "biomes": ["coast"],
-      "terrains": ["plains", "hills", "ocean_basin"],
+      "terrains": ["plains", "hills"],
       "governingBodies": { "mayor": 2, "guild_council": 3, "council": 1 },
       "industries": { "fishing": 3, "trade": 4, "shipbuilding": 2, "smuggling": 1 },
       "namePatterns": [
@@ -187,7 +186,7 @@
       "size": 3,
       "pop": { "fixed": [2000, 1000000] },
       "constraints": { "minTech": "civilized", "requiresLiquidWater": true },
-      "terrains": ["ocean_basin"],
+      "biomes": ["ocean"],
       "governingBodies": { "council": 3, "guild_council": 1, "mayor": 1 },
       "industries": { "fishing": 3, "biotech": 2, "energy": 2 },
       "namePatterns": [

@@ -87,10 +87,16 @@ namespace Jomo.PlanetWorkbench
     {
         /// <summary>Local temperature range (°C) in which this biome can exist.</summary>
         [JsonProperty("temp")] public MinMax Temp { get; set; }
-        /// <summary>"wet" biomes need liquid surface water.</summary>
+        /// <summary>"wet" biomes need liquid surface water. The "sea" biome takes the liquid water coverage; the rest share the land.</summary>
         [JsonProperty("water")] public string Water { get; set; }
         /// <summary>0..1, how well this biome supports dense population.</summary>
         [JsonProperty("habitability")] public double Habitability { get; set; }
+        /// <summary>
+        /// Range each planet rolls its water level in (PlanetBiomeShare.WaterLevel), 0..1: how wet the ground under
+        /// this biome is. Roughly that fraction of it ends up under water in the placement system: 0 dry land, 0.5 a
+        /// wetland that is half water, 1 the sea floor. Below 0.5 counts as land.
+        /// </summary>
+        [JsonProperty("waterLevel")] public MinMax WaterLevel { get; set; }
         /// <summary>Frozen water counts as surface water but is not liquid.</summary>
         [JsonProperty("frozen")] public bool Frozen { get; set; }
         [JsonProperty("exotic")] public bool Exotic { get; set; }
@@ -129,14 +135,11 @@ namespace Jomo.PlanetWorkbench
         [JsonProperty("terrain_table")] public Table<TerrainDef> TerrainTable { get; set; }
     }
 
+    /// <summary>A landform. Every terrain is land; the sea is the ocean biome.</summary>
     public sealed class TerrainDef
     {
-        /// <summary>"sea" terrains take their share from water coverage; "land" terrains share the rest.</summary>
-        [JsonProperty("water")] public string Water { get; set; }
         /// <summary>0..1, how well this landform supports dense population.</summary>
         [JsonProperty("habitability")] public double Habitability { get; set; }
-        /// <summary>Frozen water counts as surface water but can be built on.</summary>
-        [JsonProperty("frozen")] public bool Frozen { get; set; }
     }
 
     // ---------------------------------------------------------------------

@@ -94,14 +94,15 @@ export const MOON_TYPES = e(
 export type MoonType = Of<typeof MOON_TYPES>;
 
 export const BIOMES = e(
-  'coast', 'temperate_forest', 'rainforest', 'boreal_forest', 'grassland', 'savanna', 'steppe', 'heath', 'desert',
-  'salt_flats', 'tundra', 'alpine', 'barren_rock', 'wetland', 'volcanic_fields', 'ash_wastes', 'crystal_fields',
-  'fungal_forest', 'toxic_marsh', 'glass_plains', 'storm_plains', 'flesh_plains', 'machine_wastes', 'urban_sprawl',
+  'ocean', 'coast', 'temperate_forest', 'rainforest', 'boreal_forest', 'grassland', 'savanna', 'steppe', 'heath',
+  'desert', 'salt_flats', 'tundra', 'alpine', 'barren_rock', 'wetland', 'volcanic_fields', 'ash_wastes',
+  'crystal_fields', 'fungal_forest', 'toxic_marsh', 'glass_plains', 'storm_plains', 'flesh_plains', 'machine_wastes',
+  'urban_sprawl',
 );
 export type Biome = Of<typeof BIOMES>;
 
 /** Landforms (world/terrains.json): they dictate height, while biomes dictate colour. */
-export const TERRAINS = e('ocean_basin', 'plains', 'hills', 'mountains', 'canyons', 'volcanoes', 'craters');
+export const TERRAINS = e('plains', 'hills', 'mountains', 'canyons', 'volcanoes', 'craters');
 export type Terrain = Of<typeof TERRAINS>;
 
 export const HAZARD_TYPES = e(

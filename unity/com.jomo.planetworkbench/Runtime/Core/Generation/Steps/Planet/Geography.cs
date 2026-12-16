@@ -16,7 +16,10 @@ namespace Jomo.PlanetWorkbench.Generation
             return water < 0.005 ? "none" : mean < -20 || airless ? "frozen" : mean > 100 ? "boiled" : "liquid";
         }
 
-        /// <summary>Assign biome shares. Biomes are all land; water is a matter of terrain and water level.</summary>
+        /// <summary>
+        /// Assign biome shares. The sea biome takes the water share when the water is liquid; land biomes split the
+        /// rest. Each biome then rolls its water level from its range, or 0 on a planet without liquid water.
+        /// </summary>
         public static void RollBiomes(Gen g, Planet p, Rng rng)
         {
             var def = g.C.Planet.PlanetTypeTable[p.PlanetType];
@@ -24,17 +27,27 @@ namespace Jomo.PlanetWorkbench.Generation
             var t = p.TemperatureRange;
             double min = t.Min, max = t.Max;
             var liquid = LiquidStateOf(p) == "liquid";
+            var biomes = g.Values(E.Biome.Key);
 
             var shares = new List<WeightedEntry<string>>();
+            // Frozen water is no sea, and "boiled" water was already reduced to near zero in the physical step.
+            if (liquid)
+            {
+                var sea = new List<string>();
+                foreach (var b in biomes)
+                    if (g.IsSeaBiome(b)) sea.Add(b);
+                foreach (var b in sea) shares.Add(new WeightedEntry<string>(b, p.WaterCoverage / sea.Count));
+            }
 
-            var land = 1.0;
+            double seaTotal = 0;
+            foreach (var s in shares) seaTotal += s.Weight;
+            var land = 1 - seaTotal;
             var lRng = rng.Fork("land");
-            var biomes = g.Values(E.Biome.Key);
             var candidates = new List<string>();
             foreach (var b in biomes)
             {
                 var bd = biomeTable[b];
-                if (def.Biomes.GetOr(b, 0) <= 0) continue;
+                if (bd.Water == "sea" || def.Biomes.GetOr(b, 0) <= 0) continue;
                 if (bd.Water == "wet" && !liquid) continue;
                 if (bd.Temp.Min <= max && bd.Temp.Max >= min) candidates.Add(b);
             }
@@ -47,7 +60,7 @@ namespace Jomo.PlanetWorkbench.Generation
                     // Nothing fits the climate: fall back to the type's most typical dry biome.
                     var dry = new List<string>();
                     foreach (var b in biomes)
-                        if (biomeTable[b].Water != "wet") dry.Add(b);
+                        if (biomeTable[b].Water == "dry" || biomeTable[b].Water == "any") dry.Add(b);
                     Js.Sort(dry, (a, b) => def.Biomes.GetOr(b, 0) - def.Biomes.GetOr(a, 0));
                     pool.Add(new WeightedEntry<string>(dry[0], 1));
                 }
@@ -62,49 +75,34 @@ namespace Jomo.PlanetWorkbench.Generation
             var raw = new List<double>(shares.Count);
             foreach (var s in shares) raw.Add(s.Weight);
             var normalized = Rng.NormalizeShares(raw);
-            var result = new List<BiomeShare>();
+            var wRng = rng.Fork("water_level");
+            var result = new List<PlanetBiomeShare>();
             for (var i = 0; i < shares.Count; i++)
-                if (normalized[i] > 0) result.Add(new BiomeShare { Biome = shares[i].Value, Share = normalized[i] });
+            {
+                var range = biomeTable[shares[i].Value].WaterLevel;
+                var level = wRng.Float(range.Min, range.Max);
+                if (normalized[i] > 0)
+                    result.Add(new PlanetBiomeShare { Biome = shares[i].Value, Share = normalized[i], WaterLevel = liquid ? Gen.Round(level, 3) : 0 });
+            }
             Js.Sort(result, (a, b) => b.Share - a.Share);
             p.Biomes = result;
         }
 
-        /// <summary>
-        /// Assign terrain shares. The sea terrain takes the water share when the
-        /// water is liquid; land terrains split the rest.
-        /// </summary>
+        /// <summary>Assign terrain shares: landforms of the land. The sea is the ocean biome.</summary>
         public static void RollTerrains(Gen g, Planet p, Rng rng)
         {
             var def = g.C.Planet.PlanetTypeTable[p.PlanetType];
-            var terrainTable = g.C.Terrains.TerrainTable;
-
-            var shares = new List<WeightedEntry<string>>();
-            // Frozen water is no sea, and "boiled" water was already reduced to near zero in the physical step.
-            if (LiquidStateOf(p) == "liquid") shares.Add(new WeightedEntry<string>(E.Terrain.OceanBasin, p.WaterCoverage));
-
-            double seaTotal = 0;
-            foreach (var s in shares) seaTotal += s.Weight;
-            var land = 1 - seaTotal;
-            if (land > 0.005)
-            {
-                var pool = new List<WeightedEntry<string>>();
-                foreach (var t in g.Values(E.Terrain.Key))
-                    if (terrainTable[t].Water == "land" && def.Terrains.GetOr(t, 0) > 0)
-                        pool.Add(new WeightedEntry<string>(t, def.Terrains[t]));
-                if (pool.Count == 0) pool.Add(new WeightedEntry<string>(E.Terrain.Plains, 1));
-                var chosen = rng.WeightedSample(pool, Math.Min(pool.Count, rng.Int(2, 5)));
-                var weights = new List<double>(chosen.Count);
-                foreach (var t in chosen) weights.Add(def.Terrains.GetOr(t, 1) * rng.Float(0.3, 1.6));
-                var landShares = Rng.NormalizeShares(weights, land);
-                for (var i = 0; i < chosen.Count; i++) shares.Add(new WeightedEntry<string>(chosen[i], landShares[i]));
-            }
-
-            var raw = new List<double>(shares.Count);
-            foreach (var s in shares) raw.Add(s.Weight);
-            var normalized = Rng.NormalizeShares(raw);
+            var pool = new List<WeightedEntry<string>>();
+            foreach (var t in g.Values(E.Terrain.Key))
+                if (def.Terrains.GetOr(t, 0) > 0) pool.Add(new WeightedEntry<string>(t, def.Terrains[t]));
+            if (pool.Count == 0) pool.Add(new WeightedEntry<string>(E.Terrain.Plains, 1));
+            var chosen = rng.WeightedSample(pool, Math.Min(pool.Count, rng.Int(2, 5)));
+            var weights = new List<double>(chosen.Count);
+            foreach (var t in chosen) weights.Add(def.Terrains.GetOr(t, 1) * rng.Float(0.3, 1.6));
+            var normalized = Rng.NormalizeShares(weights);
             var result = new List<TerrainShare>();
-            for (var i = 0; i < shares.Count; i++)
-                if (normalized[i] > 0) result.Add(new TerrainShare { Terrain = shares[i].Value, Share = normalized[i] });
+            for (var i = 0; i < chosen.Count; i++)
+                if (normalized[i] > 0) result.Add(new TerrainShare { Terrain = chosen[i], Share = normalized[i] });
             Js.Sort(result, (a, b) => b.Share - a.Share);
             p.Terrains = result;
         }

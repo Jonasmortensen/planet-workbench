@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { TERRAIN_TABLE } from '../src/generator/content';
+import { BIOME_TABLE } from '../src/generator/content';
+import { hasLiquidWater, isSeaBiome } from '../src/generator/rules/physical';
 import { countrySiteProblems } from '../src/generator/rules/settlement';
 import { bundleContext } from '../src/generator/steps/context';
 import { generatePlanet } from '../src/mock';
@@ -17,10 +18,24 @@ describe('terrain and biomes', () => {
     }
   });
 
-  it('keep sea terrains within the water coverage', () => {
+  it('keep the sea biome within the water coverage', () => {
     for (const { planet } of bundles) {
-      const sea = total(planet.terrains.filter((t) => TERRAIN_TABLE[t.terrain].water === 'sea'));
+      const sea = total(planet.biomes.filter((b) => isSeaBiome(b.biome)));
       expect(sea, planet.seed).toBeLessThanOrEqual(planet.water_coverage + 0.01);
+    }
+  });
+
+  it('roll each planet biome a water level within its range, and none without liquid water', () => {
+    for (const { planet } of bundles) {
+      const liquid = hasLiquidWater(planet);
+      for (const b of planet.biomes) {
+        const [low, high] = BIOME_TABLE[b.biome].waterLevel;
+        if (!liquid) expect(b.water_level, planet.seed).toBe(0);
+        else {
+          expect(b.water_level, planet.seed).toBeGreaterThanOrEqual(low - 0.001);
+          expect(b.water_level, planet.seed).toBeLessThanOrEqual(high + 0.001);
+        }
+      }
     }
   });
 

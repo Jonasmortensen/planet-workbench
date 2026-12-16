@@ -10,7 +10,6 @@
         "terrain_table": {
           "type": "object",
           "properties": {
-            "ocean_basin": { "$ref": "#/definitions/TerrainDef" },
             "plains": { "$ref": "#/definitions/TerrainDef" },
             "hills": { "$ref": "#/definitions/TerrainDef" },
             "mountains": { "$ref": "#/definitions/TerrainDef" },
@@ -18,7 +17,7 @@
             "volcanoes": { "$ref": "#/definitions/TerrainDef" },
             "craters": { "$ref": "#/definitions/TerrainDef" }
           },
-          "required": ["ocean_basin", "plains", "hills", "mountains", "canyons", "volcanoes", "craters"],
+          "required": ["plains", "hills", "mountains", "canyons", "volcanoes", "craters"],
           "additionalProperties": false
         }
       },
@@ -29,16 +28,11 @@
     "TerrainDef": {
       "type": "object",
       "properties": {
-        "water": {
-          "type": "string",
-          "enum": ["sea", "land"],
-          "description": "'sea' terrains take their share from water coverage; the rest share the land."
-        },
-        "habitability": { "type": "number", "description": "0..1, how well this landform supports dense population." },
-        "frozen": { "type": "boolean", "description": "Frozen water counts as surface water but can be built on." }
+        "habitability": { "type": "number", "description": "0..1, how well this landform supports dense population." }
       },
-      "required": ["water", "habitability"],
-      "additionalProperties": false
+      "required": ["habitability"],
+      "additionalProperties": false,
+      "description": "A landform. Every terrain is land; the sea is the ocean biome (world/biomes.json)."
     }
   }
 }

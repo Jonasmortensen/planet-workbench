@@ -18,12 +18,8 @@ namespace Jomo.PlanetWorkbench.Tests
             }
         }
 
-        /// <summary>A planet terrain that can meet its largest biome.</summary>
-        static string Ground(PlanetBundle world)
-        {
-            var sea = Fixtures.Content.Biomes.BiomeTable[world.Planet.Biomes[0].Biome].Water == "sea";
-            return world.Planet.Terrains.First(t => (Fixtures.Content.Terrains.TerrainTable[t.Terrain].Water == "sea") == sea).Terrain;
-        }
+        /// <summary>A planet terrain; every terrain is land and can meet any biome.</summary>
+        static string Ground(PlanetBundle world) => world.Planet.Terrains[0].Terrain;
 
         static LandscapeBuilder FullBuilder(PlanetBundle world)
         {

@@ -77,6 +77,7 @@
         "biome_phrase": {
           "type": "object",
           "properties": {
+            "ocean": { "type": "string" },
             "desert": { "type": "string" },
             "tundra": { "type": "string" },
             "savanna": { "type": "string" },
@@ -103,7 +104,7 @@
             "urban_sprawl": { "type": "string" }
           },
           "required": [
-            "desert", "tundra", "savanna", "steppe", "coast", "temperate_forest", "rainforest", "boreal_forest",
+            "ocean", "desert", "tundra", "savanna", "steppe", "coast", "temperate_forest", "rainforest", "boreal_forest",
             "grassland", "heath", "salt_flats", "alpine", "barren_rock", "wetland", "volcanic_fields", "ash_wastes",
             "crystal_fields", "fungal_forest", "toxic_marsh", "glass_plains", "storm_plains", "flesh_plains",
             "machine_wastes", "urban_sprawl"

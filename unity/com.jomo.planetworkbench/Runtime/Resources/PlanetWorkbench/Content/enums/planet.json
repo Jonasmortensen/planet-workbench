@@ -50,9 +50,10 @@
       "ordered": false,
       "extensible": true,
       "values": [
-        "coast", "temperate_forest", "rainforest", "boreal_forest", "grassland", "savanna", "steppe", "heath", "desert",
-        "salt_flats", "tundra", "alpine", "barren_rock", "wetland", "volcanic_fields", "ash_wastes", "crystal_fields",
-        "fungal_forest", "toxic_marsh", "glass_plains", "storm_plains", "flesh_plains", "machine_wastes", "urban_sprawl"
+        "ocean", "coast", "temperate_forest", "rainforest", "boreal_forest", "grassland", "savanna", "steppe", "heath",
+        "desert", "salt_flats", "tundra", "alpine", "barren_rock", "wetland", "volcanic_fields", "ash_wastes",
+        "crystal_fields", "fungal_forest", "toxic_marsh", "glass_plains", "storm_plains", "flesh_plains",
+        "machine_wastes", "urban_sprawl"
       ]
     },
     "terrains": {
@@ -60,7 +61,7 @@
       "ordered": false,
       "extensible": true,
       "comment": "Landforms (world/terrains.json): they dictate height, while biomes dictate colour.",
-      "values": ["ocean_basin", "plains", "hills", "mountains", "canyons", "volcanoes", "craters"]
+      "values": ["plains", "hills", "mountains", "canyons", "volcanoes", "craters"]
     },
     "hazard_types": {
       "type": "HazardType",

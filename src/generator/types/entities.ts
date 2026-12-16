@@ -71,6 +71,12 @@ export interface BiomeShare {
   share: number;
 }
 
+/** A biome of the planet: its share and its water level, rolled from the biome's range (BiomeDef.waterLevel). */
+export interface PlanetBiomeShare extends BiomeShare {
+  /** 0..1; 0 on planets without liquid water. */
+  water_level: number;
+}
+
 // ---------------------------------------------------------------------------
 // Peoples: species, languages, religions
 // ---------------------------------------------------------------------------
@@ -183,7 +189,9 @@ export interface Planet {
   water_coverage: number;
 
   // Geography and hazards
-  biomes: BiomeShare[];
+  /** The ocean biome takes the liquid water coverage; land biomes share the rest. */
+  biomes: PlanetBiomeShare[];
+  /** Landforms of the land; the sea is the ocean biome. */
   terrains: TerrainShare[];
   hazards: Hazard[];
 

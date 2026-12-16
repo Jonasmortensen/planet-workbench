@@ -10,6 +10,7 @@
         "biome_table": {
           "type": "object",
           "properties": {
+            "ocean": { "$ref": "#/definitions/BiomeDef" },
             "desert": { "$ref": "#/definitions/BiomeDef" },
             "tundra": { "$ref": "#/definitions/BiomeDef" },
             "savanna": { "$ref": "#/definitions/BiomeDef" },
@@ -36,7 +37,7 @@
             "urban_sprawl": { "$ref": "#/definitions/BiomeDef" }
           },
           "required": [
-            "desert", "tundra", "savanna", "steppe", "coast", "temperate_forest", "rainforest", "boreal_forest",
+            "ocean", "desert", "tundra", "savanna", "steppe", "coast", "temperate_forest", "rainforest", "boreal_forest",
             "grassland", "heath", "salt_flats", "alpine", "barren_rock", "wetland", "volcanic_fields", "ash_wastes",
             "crystal_fields", "fungal_forest", "toxic_marsh", "glass_plains", "storm_plains", "flesh_plains",
             "machine_wastes", "urban_sprawl"
@@ -114,8 +115,18 @@
           "maxItems": 2,
           "description": "Local temperature range (°C) in which this biome can exist."
         },
-        "water": { "$ref": "#/definitions/BiomeWater", "description": "'wet' biomes need liquid surface water." },
+        "water": {
+          "$ref": "#/definitions/BiomeWater",
+          "description": "'wet' biomes need liquid surface water. The 'sea' biome takes the liquid water coverage; the rest share the land."
+        },
         "habitability": { "type": "number", "description": "0..1, how well this biome supports dense population." },
+        "waterLevel": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Range each planet rolls its water level in (see PlanetBiomeShare.water_level), 0..1: how wet the ground under this biome is. Roughly that fraction of it ends up under water in the placement system: 0 dry land, 0.5 a wetland that is half water, 1 the sea floor. Below 0.5 counts as land."
+        },
         "frozen": { "type": "boolean", "description": "Frozen water counts as surface water but is not liquid." },
         "exotic": { "type": "boolean" },
         "gradientFlat": {
@@ -127,10 +138,10 @@
           "description": "Colour ramp for sloped ground and cliffs (satmap_table key)."
         }
       },
-      "required": ["temp", "water", "habitability", "gradientFlat", "gradientSlope"],
+      "required": ["temp", "water", "habitability", "waterLevel", "gradientFlat", "gradientSlope"],
       "additionalProperties": false
     },
-    "BiomeWater": { "type": "string", "enum": ["wet", "dry", "any"] },
+    "BiomeWater": { "type": "string", "enum": ["wet", "dry", "any", "sea"] },
     "Satmap": {
       "type": "string",
       "enum": [

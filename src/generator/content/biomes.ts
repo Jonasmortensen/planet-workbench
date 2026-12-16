@@ -1,15 +1,21 @@
 import type { Biome, Satmap } from '../types/enums';
 import { contentFile } from './store';
 
-export type BiomeWater = 'wet' | 'dry' | 'any';
+export type BiomeWater = 'wet' | 'dry' | 'any' | 'sea';
 
 export interface BiomeDef {
   /** Local temperature range (°C) in which this biome can exist. */
   temp: [number, number];
-  /** 'wet' biomes need liquid surface water. */
+  /** 'wet' biomes need liquid surface water. The 'sea' biome takes the liquid water coverage; the rest share the land. */
   water: BiomeWater;
   /** 0..1, how well this biome supports dense population. */
   habitability: number;
+  /**
+   * Range each planet rolls its water level in (see PlanetBiomeShare.water_level), 0..1: how wet the ground
+   * under this biome is. Roughly that fraction of it ends up under water in the placement system: 0 dry land,
+   * 0.5 a wetland that is half water, 1 the sea floor. Below 0.5 counts as land.
+   */
+  waterLevel: [number, number];
   /** Frozen water counts as surface water but is not liquid. */
   frozen?: boolean;
   exotic?: boolean;
