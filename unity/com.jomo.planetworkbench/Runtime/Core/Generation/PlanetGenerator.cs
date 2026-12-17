@@ -21,7 +21,7 @@ namespace Jomo.PlanetWorkbench
     public sealed class PlanetGenerator
     {
         /// <summary>The web tool's generator version this port matches.</summary>
-        public const string Version = "0.10.0";
+        public const string Version = "0.11.0";
 
         delegate void Step(Gen g, PlanetBundle bundle, Rng rng);
 

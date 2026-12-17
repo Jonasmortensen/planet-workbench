@@ -26,6 +26,12 @@ namespace Jomo.PlanetWorkbench
         [JsonProperty("seasonality_by_tilt")] public SeasonalityByTilt[] SeasonalityByTilt { get; set; }
         [JsonProperty("spread_by_pressure")] public Table<double> SpreadByPressure { get; set; }
         [JsonProperty("spread_by_season")] public Table<double> SpreadBySeason { get; set; }
+        /// <summary>Most cloud cover the air can hold, by pressure (0..1).</summary>
+        [JsonProperty("cloud_by_pressure")] public Table<double> CloudByPressure { get; set; }
+        /// <summary>Haze that is not water cloud (smog, sulfur, spores), by composition (0..1). Overlaps with water clouds.</summary>
+        [JsonProperty("haze_by_composition")] public Table<double> HazeByComposition { get; set; }
+        /// <summary>How much energy weather can have, by pressure (0..1).</summary>
+        [JsonProperty("storm_by_pressure")] public Table<double> StormByPressure { get; set; }
     }
 
     public sealed class PlanetTypeDef : WeightedDef
@@ -53,6 +59,10 @@ namespace Jomo.PlanetWorkbench
         [JsonProperty("populationFactor")] public double? PopulationFactor { get; set; }
         /// <summary>Hazard weight multipliers (missing = 1).</summary>
         [JsonProperty("hazardBias")] public Table<double> HazardBias { get; set; }
+        /// <summary>Multiplier on cloud cover (missing = 1).</summary>
+        [JsonProperty("cloudBias")] public double? CloudBias { get; set; }
+        /// <summary>Multiplier on storminess, before weather hazards add theirs (missing = 1).</summary>
+        [JsonProperty("stormBias")] public double? StormBias { get; set; }
     }
 
     public sealed class SizeClassDef
@@ -148,7 +158,13 @@ namespace Jomo.PlanetWorkbench
 
     public sealed class GeographyContent : ContentFile
     {
-        [JsonProperty("hazard_table")] public Table<WeightedDef> HazardTable { get; set; }
+        [JsonProperty("hazard_table")] public Table<HazardDef> HazardTable { get; set; }
+    }
+
+    public sealed class HazardDef : WeightedDef
+    {
+        /// <summary>Weather hazards: added to the planet's storminess at catastrophic severity, scaled down for milder ones.</summary>
+        [JsonProperty("storminess")] public double? Storminess { get; set; }
     }
 
     public sealed class OdditiesContent : ContentFile

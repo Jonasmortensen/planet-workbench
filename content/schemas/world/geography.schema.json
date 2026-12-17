@@ -52,13 +52,18 @@
       "additionalProperties": false,
       "description": "Shape of content/world/geography.json."
     },
-    "HazardDef": { "$ref": "#/definitions/WeightedDef" },
-    "WeightedDef": {
+    "HazardDef": {
       "type": "object",
-      "properties": { "weight": { "type": "number" }, "constraints": { "$ref": "#/definitions/Constraints" } },
-      "required": ["weight"],
+      "properties": {
+        "weight": { "type": "number" },
+        "constraints": { "$ref": "#/definitions/Constraints" },
+        "storminess": {
+          "type": "number",
+          "description": "Weather hazards: added to the planet's storminess at catastrophic severity, scaled down for milder ones."
+        }
+      },
       "additionalProperties": false,
-      "description": "A content entry with a base weight and optional constraints."
+      "required": ["weight"]
     },
     "Constraints": {
       "type": "object",

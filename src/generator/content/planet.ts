@@ -28,6 +28,10 @@ export interface PlanetTypeDef extends WeightedDef {
   minTech?: TechLevel;
   populationFactor?: number;
   hazardBias?: Partial<Record<HazardType, number>>;
+  /** Multiplier on cloud cover (missing = 1). */
+  cloudBias?: number;
+  /** Multiplier on storminess, before weather hazards add theirs (missing = 1). */
+  stormBias?: number;
 }
 
 /** Shape of content/world/planet.json. */
@@ -44,6 +48,12 @@ export interface PlanetContent {
   seasonality_by_tilt: { maxTilt: number; value: 'none' | 'mild' | 'moderate' | 'strong' | 'extreme' }[];
   spread_by_pressure: Record<AtmospherePressure, number>;
   spread_by_season: Record<Seasonality, number>;
+  /** Most cloud cover the air can hold, by pressure (0..1). */
+  cloud_by_pressure: Record<AtmospherePressure, number>;
+  /** Haze that is not water cloud (smog, sulfur, spores), by composition (0..1). Overlaps with water clouds. */
+  haze_by_composition: Record<AtmosphereComposition, number>;
+  /** How much energy weather can have, by pressure (0..1). */
+  storm_by_pressure: Record<AtmospherePressure, number>;
 }
 
 const data = contentFile<PlanetContent>('world/planet');
@@ -57,6 +67,9 @@ export const MOON_COUNT_WEIGHTS = data.moon_count_weights;
 export const SEASONALITY_BY_TILT = data.seasonality_by_tilt;
 export const SPREAD_BY_PRESSURE = data.spread_by_pressure;
 export const SPREAD_BY_SEASON = data.spread_by_season;
+export const CLOUD_BY_PRESSURE = data.cloud_by_pressure;
+export const HAZE_BY_COMPOSITION = data.haze_by_composition;
+export const STORM_BY_PRESSURE = data.storm_by_pressure;
 
 export interface SizeClassDef {
   weight: number;

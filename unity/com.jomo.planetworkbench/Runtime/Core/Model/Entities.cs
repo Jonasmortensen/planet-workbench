@@ -181,6 +181,10 @@ namespace Jomo.PlanetWorkbench
         [JsonProperty("temperature_range")] public TemperatureRange TemperatureRange { get; set; } = new TemperatureRange();
         /// <summary>Fraction of the surface covered by water (liquid or frozen).</summary>
         [JsonProperty("water_coverage")] public double WaterCoverage { get; set; }
+        /// <summary>Share of the sky under cloud or haze on a typical day, 0 (clear) to 1 (never clear).</summary>
+        [JsonProperty("cloud_cover")] public double CloudCover { get; set; }
+        /// <summary>How stormy the weather is, 0 (calm or no air) to 1 (violent storms all the time).</summary>
+        [JsonProperty("storminess")] public double Storminess { get; set; }
 
         // Geography and hazards
         /// <summary>Biome shares of the whole surface, largest first, summing to 1.</summary>

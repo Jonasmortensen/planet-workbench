@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0
+
+- Weather per planet (generator 0.11.0): `Planet.CloudCover` and `Planet.Storminess`, both 0..1. Cloud cover comes from moisture (open sea, warmth, ice), hazes from the atmosphere's composition, and the air pressure. Storminess comes from pressure, moisture, seasons, temperature contrast and spin, plus weather hazards (superstorms, sandstorms, blizzards, floods, acid rain) by severity. Every other generated value is unchanged.
+- Content: `cloud_by_pressure`, `haze_by_composition` and `storm_by_pressure` in `world/planet.json`, `CloudBias` and `StormBias` on planet types, and `HazardDef.Storminess` in `world/geography.json`.
+
 ## 0.6.0
 
 - The sea is a biome now, not a terrain (generator 0.10.0): the `ocean` biome (water `"sea"`) takes the liquid water coverage and land biomes share the rest. Terrains are all land and share the whole surface.

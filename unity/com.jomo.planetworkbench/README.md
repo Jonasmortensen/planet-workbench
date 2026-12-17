@@ -97,6 +97,8 @@ What a placement system can read to decide:
 - `world.Countries`: names, governments, tech and peoples
 - `world.Planet.Biomes`: which biomes exist and their planet-wide shares
 - `world.Planet.Terrains`: the same for terrains, which dictate height
+- `world.Planet.CloudCover` and `world.Planet.Storminess`: the weather,
+  each 0..1 (clear to never clear, calm to violent storms all the time)
 - `content.Terrains.TerrainTable[terrain]`: `Water`, `Frozen`, `Habitability`
 - `content.Biomes.BiomeTable[biome]` (biomes dictate colour):
   - `Habitability`: where people crowd

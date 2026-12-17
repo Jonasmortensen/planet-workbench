@@ -20,6 +20,7 @@ namespace Jomo.PlanetWorkbench.Generation
             Civilization.RollTech(g, bundle, rng.Fork("tech"));
             Peoples.Roll(g, bundle, rng.Fork("peoples"));
             Geography.RollHazards(g, p, rng.Fork("hazards"));
+            Weather.Roll(g, p, rng.Fork("weather"));
             Civilization.RollSociety(g, bundle, rng.Fork("society"));
             Civilization.RollEconomy(g, bundle, rng.Fork("economy"));
             History.Roll(g, bundle, rng.Fork("history"));

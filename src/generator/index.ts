@@ -32,7 +32,7 @@ import type { Distribution, Landscape } from './types/placement';
 import { applyLandscape, checkDistribution } from './placement';
 import { validate } from './validate';
 
-export const GENERATOR_VERSION = '0.10.0';
+export const GENERATOR_VERSION = '0.11.0';
 
 type Step = { key: string; run: (bundle: PlanetBundle, rng: Rng) => void };
 

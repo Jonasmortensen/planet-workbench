@@ -187,6 +187,10 @@ export interface Planet {
   temperature_range: { min: number; mean: number; max: number };
   /** Fraction of the surface covered by water (liquid or frozen). */
   water_coverage: number;
+  /** Share of the sky under cloud or haze on a typical day, 0 (clear) to 1 (never clear). */
+  cloud_cover: number;
+  /** How stormy the weather is, 0 (calm or no air) to 1 (violent storms all the time). */
+  storminess: number;
 
   // Geography and hazards
   /** The ocean biome takes the liquid water coverage; land biomes share the rest. */
