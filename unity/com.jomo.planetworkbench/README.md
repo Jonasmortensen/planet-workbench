@@ -94,7 +94,8 @@ terrain, a land biome a land one), or a border with an unknown country.
 
 What a placement system can read to decide:
 
-- `world.Countries`: names, governments, tech and peoples
+- `world.Countries`: names, governments, tech, peoples and stance toward
+  the empire (`ImperialAllegiance`)
 - `world.Planet.Biomes`: which biomes exist and their planet-wide shares
 - `world.Planet.Terrains`: the same for terrains, which dictate height
 - `world.Planet.CloudCover` and `world.Planet.Storminess`: the weather,

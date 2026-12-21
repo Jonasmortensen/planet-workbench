@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0
+
+- Imperial allegiance per nation (generator 0.12.0): `Country.ImperialAllegiance` is `indifferent`, `enemy` or `ally`, set in the world stage. The planet's tech level picks a planet-wide pattern (`country.imperialPatterns` in `config.json`):
+  - primitive: all indifferent, or (1 in 4) one nation took the empire for a god and is an ally
+  - civilized: all indifferent (40%), mostly indifferent (40%: one nation, up to a third of them, each an ally or an enemy), all allies (10%) or all enemies (10%)
+  - space-faring: all allies, all enemies, or a mix of both (a third each)
+- A space-faring nation is never indifferent, whatever its planet's pattern. Every other generated value is unchanged.
+
 ## 0.7.0
 
 - Weather per planet (generator 0.11.0): `Planet.CloudCover` and `Planet.Storminess`, both 0..1. Cloud cover comes from moisture (open sea, warmth, ice), hazes from the atmosphere's composition, and the air pressure. Storminess comes from pressure, moisture, seasons, temperature contrast and spin, plus weather hazards (superstorms, sandstorms, blizzards, floods, acid rain) by severity. Every other generated value is unchanged.

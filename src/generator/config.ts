@@ -1,5 +1,5 @@
 import { contentFile } from './content/store';
-import type { PoliticalStructure, TechLevel } from './types/enums';
+import type { ImperialPattern, PoliticalStructure, TechLevel } from './types/enums';
 
 /**
  * Generator tuning: counts and probabilities, loaded from content/config.json.
@@ -31,6 +31,12 @@ export interface GeneratorConfig {
     techDeviationChance: number;
     maxLanguages: number;
     maxReligions: number;
+    /**
+     * How a planet's nations stand toward the empire: weights of each pattern,
+     * by the planet's tech level. A space-faring nation always takes a side,
+     * whatever the pattern.
+     */
+    imperialPatterns: Record<TechLevel, Partial<Record<ImperialPattern, number>>>;
   };
 
   settlement: {

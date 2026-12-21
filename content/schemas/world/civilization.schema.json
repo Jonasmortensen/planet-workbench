@@ -10,7 +10,7 @@
         "tech_weights_by_origin": {
           "type": "object",
           "properties": {
-            "native": {
+            "mixed": {
               "type": "object",
               "properties": {
                 "primitive": { "type": "number" },
@@ -20,7 +20,7 @@
               "required": ["primitive", "civilized", "space_faring"],
               "additionalProperties": false
             },
-            "mixed": {
+            "native": {
               "type": "object",
               "properties": {
                 "primitive": { "type": "number" },
@@ -51,7 +51,7 @@
               "additionalProperties": false
             }
           },
-          "required": ["native", "mixed", "colonial", "lost_colony"],
+          "required": ["mixed", "native", "colonial", "lost_colony"],
           "additionalProperties": false,
           "description": "Tech level weights by settlement origin."
         },
@@ -92,8 +92,8 @@
         "withNatives": {
           "type": "object",
           "properties": {
-            "native": { "type": "number" },
             "mixed": { "type": "number" },
+            "native": { "type": "number" },
             "colonial": { "type": "number" },
             "lost_colony": { "type": "number" }
           },
@@ -103,8 +103,8 @@
         "withoutNatives": {
           "type": "object",
           "properties": {
-            "native": { "type": "number" },
             "mixed": { "type": "number" },
+            "native": { "type": "number" },
             "colonial": { "type": "number" },
             "lost_colony": { "type": "number" }
           },

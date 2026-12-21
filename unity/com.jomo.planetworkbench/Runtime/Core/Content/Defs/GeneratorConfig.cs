@@ -43,6 +43,12 @@ namespace Jomo.PlanetWorkbench
         [JsonProperty("techDeviationChance")] public double TechDeviationChance { get; set; }
         [JsonProperty("maxLanguages")] public int MaxLanguages { get; set; }
         [JsonProperty("maxReligions")] public int MaxReligions { get; set; }
+        /// <summary>
+        /// How a planet's nations stand toward the empire: weights of each
+        /// pattern (E.ImperialPattern), by the planet's tech level. A
+        /// space-faring nation always takes a side, whatever the pattern.
+        /// </summary>
+        [JsonProperty("imperialPatterns")] public Table<Table<double>> ImperialPatterns { get; set; }
     }
 
     public sealed class SettlementConfig

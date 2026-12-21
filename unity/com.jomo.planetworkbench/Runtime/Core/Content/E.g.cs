@@ -776,6 +776,31 @@ namespace Jomo.PlanetWorkbench
             public const string Luminous = "luminous";
         }
 
+        /// <summary>
+        /// A nation's stance toward the empire.
+        /// </summary>
+        public static class ImperialAllegiance
+        {
+            public const string Key = "imperial_allegiances";
+            public const string Indifferent = "indifferent";
+            public const string Enemy = "enemy";
+            public const string Ally = "ally";
+        }
+
+        /// <summary>
+        /// How a planet's nations stand toward the empire, picked per planet by its tech level (config country.imperialPatterns). one_ally: one nation took the empire for a god. mostly_indifferent: one nation, up to a third of them, takes a side each. mixed: allies and enemies, at least one of each.
+        /// </summary>
+        public static class ImperialPattern
+        {
+            public const string Key = "imperial_patterns";
+            public const string Indifferent = "indifferent";
+            public const string OneAlly = "one_ally";
+            public const string MostlyIndifferent = "mostly_indifferent";
+            public const string AllAlly = "all_ally";
+            public const string AllEnemy = "all_enemy";
+            public const string Mixed = "mixed";
+        }
+
 
         // Oddities
 

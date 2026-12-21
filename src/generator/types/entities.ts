@@ -270,6 +270,8 @@ export interface Country {
 
   military_strength: E.MilitaryStrength;
   military_doctrine: E.MilitaryDoctrine;
+  /** Stance toward the empire. Space-faring nations are never indifferent. */
+  imperial_allegiance: E.ImperialAllegiance;
 
   relations: Relation[];
 

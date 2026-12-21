@@ -89,6 +89,20 @@
         "monumental", "neon", "nomadic", "austere", "baroque", "biomechanical", "stilted", "terraced", "ancestral",
         "salvaged", "luminous"
       ]
+    },
+    "imperial_allegiances": {
+      "type": "ImperialAllegiance",
+      "ordered": false,
+      "extensible": false,
+      "values": ["indifferent", "enemy", "ally"],
+      "comment": "A nation's stance toward the empire."
+    },
+    "imperial_patterns": {
+      "type": "ImperialPattern",
+      "ordered": false,
+      "extensible": false,
+      "values": ["indifferent", "one_ally", "mostly_indifferent", "all_ally", "all_enemy", "mixed"],
+      "comment": "How a planet's nations stand toward the empire, picked per planet by its tech level (config country.imperialPatterns). one_ally: one nation took the empire for a god. mostly_indifferent: one nation, up to a third of them, takes a side each. mixed: allies and enemies, at least one of each."
     }
   }
 }

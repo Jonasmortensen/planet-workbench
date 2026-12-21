@@ -77,6 +77,7 @@ export function CountryPage({ country: c }: { country: Country }) {
       <Section title="Military and relations">
         <Field label="Military strength"><Scale value={c.military_strength} scale={MILITARY_STRENGTHS} /></Field>
         <Field label="Doctrine"><Enum value={c.military_doctrine} /></Field>
+        <Field label="Imperial allegiance"><Enum value={c.imperial_allegiance} /></Field>
       </Section>
 
       <Section title="Relations with countries">

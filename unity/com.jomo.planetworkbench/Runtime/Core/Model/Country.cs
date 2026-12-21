@@ -55,6 +55,8 @@ namespace Jomo.PlanetWorkbench
         /// <summary>Provisional in the world stage; final once populations are known.</summary>
         [JsonProperty("military_strength")] public string MilitaryStrength { get; set; }
         [JsonProperty("military_doctrine")] public string MilitaryDoctrine { get; set; }
+        /// <summary>Stance toward the empire (E.ImperialAllegiance). Space-faring nations are never indifferent.</summary>
+        [JsonProperty("imperial_allegiance")] public string ImperialAllegiance { get; set; } = E.ImperialAllegiance.Indifferent;
 
         /// <summary>Relations with other countries and organizations (society stage).</summary>
         [JsonProperty("relations")] public List<Relation> Relations { get; set; } = new List<Relation>();

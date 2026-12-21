@@ -19,6 +19,62 @@ namespace Jomo.PlanetWorkbench.Generation
                 var id = Ids.Make(Ids.Country, i);
                 bundle.Countries.Add(id, BuildCountry(g, bundle, rng.Fork(id), id));
             }
+            AssignImperialAllegiance(g, bundle, rng.Fork("imperial_allegiance"));
+        }
+
+        /// <summary>
+        /// Each nation's stance toward the empire. The planet's tech level picks
+        /// a planet-wide pattern (config country.imperialPatterns); a
+        /// space-faring nation always takes a side, whatever the pattern.
+        /// </summary>
+        static void AssignImperialAllegiance(Gen g, PlanetBundle bundle, Rng rng)
+        {
+            var countries = new List<Country>();
+            foreach (var pair in bundle.Countries) countries.Add(pair.Value);
+            var n = countries.Count;
+            var indices = new List<int>(n);
+            var stances = new string[n];
+            for (var i = 0; i < n; i++)
+            {
+                indices.Add(i);
+                stances[i] = E.ImperialAllegiance.Indifferent;
+            }
+            string Side() => rng.Chance(0.5) ? E.ImperialAllegiance.Ally : E.ImperialAllegiance.Enemy;
+            var pattern = rng.WeightedKeys(g.Values(E.ImperialPattern.Key), g.Config.Country.ImperialPatterns[bundle.Planet.TechLevel]);
+            switch (pattern)
+            {
+                case E.ImperialPattern.OneAlly:
+                    // The empire presented itself as a god, and one nation believed it.
+                    stances[rng.Int(0, n - 1)] = E.ImperialAllegiance.Ally;
+                    break;
+                case E.ImperialPattern.MostlyIndifferent:
+                    // One nation, up to a third of them, each on its own side; at least one stays indifferent.
+                    var k = Math.Min(rng.Int(1, Math.Max(1, n / 3)), n - 1);
+                    foreach (var i in rng.Sample(indices, k)) stances[i] = Side();
+                    break;
+                case E.ImperialPattern.AllAlly:
+                    for (var i = 0; i < n; i++) stances[i] = E.ImperialAllegiance.Ally;
+                    break;
+                case E.ImperialPattern.AllEnemy:
+                    for (var i = 0; i < n; i++) stances[i] = E.ImperialAllegiance.Enemy;
+                    break;
+                case E.ImperialPattern.Mixed:
+                    // Allies and enemies, at least one of each when there are two nations or more.
+                    if (n == 1)
+                    {
+                        stances[0] = Side();
+                        break;
+                    }
+                    for (var i = 0; i < n; i++) stances[i] = E.ImperialAllegiance.Enemy;
+                    foreach (var i in rng.Sample(indices, rng.Int(1, n - 1))) stances[i] = E.ImperialAllegiance.Ally;
+                    break;
+            }
+            for (var i = 0; i < n; i++)
+            {
+                countries[i].ImperialAllegiance = stances[i] == E.ImperialAllegiance.Indifferent && countries[i].TechLevel == E.TechLevel.SpaceFaring
+                    ? Side()
+                    : stances[i];
+            }
         }
 
         /// <summary>

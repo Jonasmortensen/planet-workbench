@@ -11,9 +11,9 @@ import type {
 } from '../types/entities';
 import {
   AESTHETICS, CULTURE_VALUES, CUSTOMS, EVENT_OUTCOMES, FREEDOM_LEVELS, GOVERNMENT_TYPES,
-  HISTORICAL_EVENT_TYPES, INDUSTRIES, LAW_LEVELS, MILITARY_DOCTRINES, MILITARY_STRENGTHS, RELIGION_KINDS,
+  HISTORICAL_EVENT_TYPES, IMPERIAL_PATTERNS, INDUSTRIES, LAW_LEVELS, MILITARY_DOCTRINES, MILITARY_STRENGTHS, RELIGION_KINDS,
   STABILITY_LEVELS, TECH_LEVELS, TRADE_GOODS, WEALTH_LEVELS,
-  type CultureValue, type HistoricalEventType, type TradeGood,
+  type CultureValue, type HistoricalEventType, type ImperialAllegiance, type TradeGood,
 } from '../types/enums';
 import { PLANET_ID, makeId } from '../types/ids';
 import { bundleContext } from './context';
@@ -32,6 +32,54 @@ export function generateCountriesStep(bundle: PlanetBundle, rng: Rng): void {
     const id = makeId('country', i);
     bundle.countries[id] = buildCountry(bundle, rng.fork(id), id);
   }
+  assignImperialAllegiance(bundle, rng.fork('imperial_allegiance'));
+}
+
+/**
+ * Each nation's stance toward the empire. The planet's tech level picks a
+ * planet-wide pattern (config country.imperialPatterns); a space-faring
+ * nation always takes a side, whatever the pattern.
+ */
+function assignImperialAllegiance(bundle: PlanetBundle, rng: Rng): void {
+  const countries = Object.values(bundle.countries);
+  const n = countries.length;
+  const indices = countries.map((_, i) => i);
+  const side = (): ImperialAllegiance => (rng.chance(0.5) ? 'ally' : 'enemy');
+  const stances: ImperialAllegiance[] = countries.map(() => 'indifferent');
+  const pattern = rng.weightedKeys(IMPERIAL_PATTERNS, CONFIG.country.imperialPatterns[bundle.planet.tech_level]);
+  switch (pattern) {
+    case 'indifferent':
+      break;
+    case 'one_ally':
+      // The empire presented itself as a god, and one nation believed it.
+      stances[rng.int(0, n - 1)] = 'ally';
+      break;
+    case 'mostly_indifferent': {
+      // One nation, up to a third of them, each on its own side; at least one stays indifferent.
+      const k = Math.min(rng.int(1, Math.max(1, Math.floor(n / 3))), n - 1);
+      for (const i of rng.sample(indices, k)) stances[i] = side();
+      break;
+    }
+    case 'all_ally':
+      stances.fill('ally');
+      break;
+    case 'all_enemy':
+      stances.fill('enemy');
+      break;
+    case 'mixed': {
+      // Allies and enemies, at least one of each when there are two nations or more.
+      if (n === 1) {
+        stances[0] = side();
+        break;
+      }
+      stances.fill('enemy');
+      for (const i of rng.sample(indices, rng.int(1, n - 1))) stances[i] = 'ally';
+      break;
+    }
+  }
+  countries.forEach((c, i) => {
+    c.imperial_allegiance = stances[i] === 'indifferent' && c.tech_level === 'space_faring' ? side() : stances[i];
+  });
 }
 
 /**
@@ -169,6 +217,8 @@ function buildCountry(bundle: PlanetBundle, rng: Rng, id: string): Country {
     // Provisional; finalized in allocatePopulation once populations are known.
     military_strength: scaleAt(MILITARY_STRENGTHS, militaryScore),
     military_doctrine: doctrine,
+    // Set once every country exists (assignImperialAllegiance).
+    imperial_allegiance: 'indifferent',
     relations: [],
     values,
     customs,

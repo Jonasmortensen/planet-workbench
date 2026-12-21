@@ -250,6 +250,16 @@ export const AESTHETICS = e(
 );
 export type Aesthetic = Of<typeof AESTHETICS>;
 
+/** A nation's stance toward the empire. */
+export const IMPERIAL_ALLEGIANCES = e('indifferent', 'enemy', 'ally');
+export type ImperialAllegiance = Of<typeof IMPERIAL_ALLEGIANCES>;
+
+/**
+ * How a planet's nations stand toward the empire, picked per planet by its tech level (config country.imperialPatterns). one_ally: one nation took the empire for a god. mostly_indifferent: one nation, up to a third of them, takes a side each. mixed: allies and enemies, at least one of each.
+ */
+export const IMPERIAL_PATTERNS = e('indifferent', 'one_ally', 'mostly_indifferent', 'all_ally', 'all_enemy', 'mixed');
+export type ImperialPattern = Of<typeof IMPERIAL_PATTERNS>;
+
 // ---------------------------------------------------------------------------
 // Oddities
 // ---------------------------------------------------------------------------

@@ -17,7 +17,12 @@
     "localFaithChance": 0.12,
     "techDeviationChance": 0.15,
     "maxLanguages": 10,
-    "maxReligions": 10
+    "maxReligions": 10,
+    "imperialPatterns": {
+      "primitive": { "indifferent": 3, "one_ally": 1 },
+      "civilized": { "indifferent": 40, "mostly_indifferent": 40, "all_ally": 10, "all_enemy": 10 },
+      "space_faring": { "all_ally": 1, "all_enemy": 1, "mixed": 1 }
+    }
   },
   "settlement": {
     "perCountry": [3, 8],

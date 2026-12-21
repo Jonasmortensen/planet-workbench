@@ -103,8 +103,8 @@
         "origins": {
           "type": "object",
           "properties": {
-            "native": { "type": "number" },
             "mixed": { "type": "number" },
+            "native": { "type": "number" },
             "colonial": { "type": "number" },
             "lost_colony": { "type": "number" }
           },
@@ -468,7 +468,7 @@
       "enum": ["none", "exotic", "microbial", "sparse", "complex", "lush", "synthetic", "dying"]
     },
     "SizeClass": { "type": "string", "enum": ["tiny", "small", "medium", "large", "huge"] },
-    "SettlementOrigin": { "type": "string", "enum": ["native", "mixed", "colonial", "lost_colony"] },
+    "SettlementOrigin": { "type": "string", "enum": ["mixed", "native", "colonial", "lost_colony"] },
     "GovernmentType": {
       "type": "string",
       "enum": [

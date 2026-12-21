@@ -48,11 +48,55 @@
               "description": "Chance a country's tech level deviates from the planet's."
             },
             "maxLanguages": { "type": "number" },
-            "maxReligions": { "type": "number" }
+            "maxReligions": { "type": "number" },
+            "imperialPatterns": {
+              "type": "object",
+              "properties": {
+                "primitive": {
+                  "type": "object",
+                  "properties": {
+                    "indifferent": { "type": "number" },
+                    "one_ally": { "type": "number" },
+                    "mostly_indifferent": { "type": "number" },
+                    "all_ally": { "type": "number" },
+                    "all_enemy": { "type": "number" },
+                    "mixed": { "type": "number" }
+                  },
+                  "additionalProperties": false
+                },
+                "civilized": {
+                  "type": "object",
+                  "properties": {
+                    "indifferent": { "type": "number" },
+                    "one_ally": { "type": "number" },
+                    "mostly_indifferent": { "type": "number" },
+                    "all_ally": { "type": "number" },
+                    "all_enemy": { "type": "number" },
+                    "mixed": { "type": "number" }
+                  },
+                  "additionalProperties": false
+                },
+                "space_faring": {
+                  "type": "object",
+                  "properties": {
+                    "indifferent": { "type": "number" },
+                    "one_ally": { "type": "number" },
+                    "mostly_indifferent": { "type": "number" },
+                    "all_ally": { "type": "number" },
+                    "all_enemy": { "type": "number" },
+                    "mixed": { "type": "number" }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": ["primitive", "civilized", "space_faring"],
+              "additionalProperties": false,
+              "description": "How a planet's nations stand toward the empire: weights of each pattern, by the planet's tech level. A space-faring nation always takes a side, whatever the pattern."
+            }
           },
           "required": [
             "values", "customs", "industries", "keyEvents", "dialectChance", "localFaithChance", "techDeviationChance",
-            "maxLanguages", "maxReligions"
+            "maxLanguages", "maxReligions", "imperialPatterns"
           ],
           "additionalProperties": false
         },
