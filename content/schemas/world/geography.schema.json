@@ -52,13 +52,18 @@
       "additionalProperties": false,
       "description": "Shape of content/world/geography.json."
     },
-    "HazardDef": { "$ref": "#/definitions/WeightedDef" },
-    "WeightedDef": {
+    "HazardDef": {
       "type": "object",
-      "properties": { "weight": { "type": "number" }, "constraints": { "$ref": "#/definitions/Constraints" } },
-      "required": ["weight"],
+      "properties": {
+        "weight": { "type": "number" },
+        "constraints": { "$ref": "#/definitions/Constraints" },
+        "storminess": {
+          "type": "number",
+          "description": "Weather hazards: added to the planet's storminess at catastrophic severity, scaled down for milder ones."
+        }
+      },
       "additionalProperties": false,
-      "description": "A content entry with a base weight and optional constraints."
+      "required": ["weight"]
     },
     "Constraints": {
       "type": "object",
@@ -124,11 +129,10 @@
     "Biome": {
       "type": "string",
       "enum": [
-        "ocean", "desert", "tundra", "savanna", "steppe", "shallow_sea", "reef", "coast", "temperate_forest",
-        "rainforest", "boreal_forest", "grassland", "dunes", "badlands", "salt_flats", "ice_sheet", "mountains",
-        "highlands", "wetland", "volcanic_fields", "ash_wastes", "caverns", "crystal_fields", "fungal_forest",
-        "toxic_marsh", "glass_plains", "storm_plains", "floating_isles", "flesh_plains", "machine_wastes",
-        "urban_sprawl", "shard_fields"
+        "ocean", "desert", "tundra", "savanna", "steppe", "coast", "temperate_forest", "rainforest", "boreal_forest",
+        "grassland", "heath", "salt_flats", "alpine", "barren_rock", "wetland", "volcanic_fields", "ash_wastes",
+        "crystal_fields", "fungal_forest", "toxic_marsh", "glass_plains", "storm_plains", "flesh_plains",
+        "machine_wastes", "urban_sprawl"
       ]
     },
     "AtmospherePressure": { "type": "string", "enum": ["none", "trace", "thin", "standard", "dense", "crushing"] },

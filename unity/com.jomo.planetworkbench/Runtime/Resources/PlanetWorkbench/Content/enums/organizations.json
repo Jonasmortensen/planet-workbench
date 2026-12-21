@@ -1,0 +1,86 @@
+{
+  "$schema": "../schemas/enums.schema.json",
+  "title": "Organizations",
+  "enums": {
+    "org_types": {
+      "type": "OrgType",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "guild", "church", "corporation", "criminal_syndicate", "secret_society", "military_order", "academy",
+        "rebel_movement", "political_party", "noble_house", "cult", "mercenary_company", "trade_consortium",
+        "monastic_order", "explorers_society", "mutual_aid_society", "hacker_collective"
+      ]
+    },
+    "scope_levels": {
+      "type": "ScopeLevel",
+      "ordered": false,
+      "extensible": false,
+      "values": ["settlement", "country", "planet"]
+    },
+    "presence_strengths": {
+      "type": "PresenceStrength",
+      "ordered": false,
+      "extensible": true,
+      "values": ["minor", "established", "dominant"]
+    },
+    "org_structures": {
+      "type": "OrgStructure",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "hierarchy", "council", "cell_network", "autocracy", "democratic", "meritocracy", "dynasty", "loose_network",
+        "hive"
+      ]
+    },
+    "visibility_levels": {
+      "type": "Visibility",
+      "ordered": false,
+      "extensible": false,
+      "values": ["public", "discreet", "secret"]
+    },
+    "legality_levels": {
+      "type": "Legality",
+      "ordered": false,
+      "extensible": false,
+      "values": ["official", "tolerated", "outlawed"]
+    },
+    "org_activities": {
+      "type": "OrgActivity",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "trade", "smuggling", "worship", "charity", "research", "teaching", "extortion", "assassination", "espionage",
+        "lobbying", "protection", "mercenary_contracts", "manufacturing", "mining_operations", "banking",
+        "recruitment_drives", "propaganda", "sabotage", "rituals", "healing", "exploration", "relic_hunting",
+        "data_theft", "pilgrimages", "arbitration", "patrols", "festivals", "moneylending"
+      ]
+    },
+    "org_resources": {
+      "type": "OrgResource",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "wealth", "land", "ships", "weapons", "informants", "relics", "archives", "political_favors",
+        "fanatical_followers", "safehouses", "trade_routes", "laboratories", "fortresses", "blackmail_material",
+        "legal_charters", "mercenaries", "data_networks", "sacred_sites", "monopoly_rights", "trained_beasts"
+      ]
+    },
+    "state_roles": {
+      "type": "StateRole",
+      "ordered": false,
+      "extensible": false,
+      "comment": "Special ties between an organization and the state.",
+      "values": ["none", "state_church", "royal_house", "state_corporation"]
+    },
+    "recruitment_methods": {
+      "type": "Recruitment",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "open", "invitation", "birthright", "apprenticeship", "coercion", "examination", "initiation_rite", "purchase",
+        "conscription"
+      ]
+    }
+  }
+}

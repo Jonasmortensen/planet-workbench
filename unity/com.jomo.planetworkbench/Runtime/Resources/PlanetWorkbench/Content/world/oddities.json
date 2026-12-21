@@ -1,0 +1,4 @@
+{
+  "$schema": "../schemas/world/oddities.schema.json",
+  "precursor_weights": { "none": 75, "ruins": 20, "active_tech": 5 }
+}

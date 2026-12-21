@@ -1,3 +1,4 @@
+import { isSeaBiome } from '../rules/physical';
 import { CULTURE_VALUE_TABLE, CURRENT_EVENT_TABLE } from '../content';
 import { DAY_LENGTH_PHRASE, DISPOSITION_TONE, MOON_PHRASE, PHRASES, WATER_PHRASE } from '../content/prose/lexicon';
 import {
@@ -13,7 +14,6 @@ import {
 } from '../content/prose/templates';
 import type { Rng } from '../rng';
 import { isSpacefaring } from '../rules/tech';
-import { LIQUID_SEA_BIOMES } from '../rules/physical';
 import type { Country, Npc, Organization, PlanetBundle, Relation, Settlement } from '../types/entities';
 import { entityName } from '../types/ids';
 import { eventIndex } from '../validate/refs';
@@ -50,7 +50,8 @@ function prose(rng: Rng, key: string, fn: (r: Rng) => string): string {
 
 function renderPlanet(b: PlanetBundle, rng: Rng): void {
   const p = b.planet;
-  const land = p.biomes.filter((x) => !LIQUID_SEA_BIOMES.has(x.biome));
+  // The sea has its own sentence (water); the biome slots name the land, or the sea on a world without land
+  const land = p.biomes.filter((x) => !isSeaBiome(x.biome));
   const biomes = (land.length ? land : p.biomes).map((x) => BIOME_PHRASE[x.biome]);
   const species = p.species.map((s) => b.species[s.species_id].plural_name);
   const wg = p.world_government;
@@ -101,7 +102,7 @@ function renderCountry(b: PlanetBundle, rng: Rng, c: Country): void {
     slots: {
       name: c.name, government: GOVERNMENT_NOUN[c.government_type], stability: c.stability, ruler_title: c.ruler_title,
       ruler_name: ruler?.name ?? '', capital: c.capital_settlement_id ? b.settlements[c.capital_settlement_id].name : '',
-      demonym: c.demonym, motto: c.motto, biome1: BIOME_PHRASE[(c.biomes.find((x) => !LIQUID_SEA_BIOMES.has(x.biome)) ?? c.biomes[0]).biome], industry: words(c.primary_industries[0]),
+      demonym: c.demonym, motto: c.motto, biome1: BIOME_PHRASE[c.biomes[0].biome], industry: words(c.primary_industries[0]),
       species_main: species[0], species_minor: listOf(species.slice(1)), language: b.languages[c.languages[0]].name,
       faith: c.religions_or_ideologies[0] ? b.religions[c.religions_or_ideologies[0].religion_id].name : '',
       values: listOf(c.values.map((v) => CULTURE_VALUE_TABLE[v].noun.toLowerCase())), custom: c.customs[0] ? words(c.customs[0]) : '',

@@ -61,9 +61,20 @@ export interface ReligionShare {
   share: number;
 }
 
+export interface TerrainShare {
+  terrain: E.Terrain;
+  share: number;
+}
+
 export interface BiomeShare {
   biome: E.Biome;
   share: number;
+}
+
+/** A biome of the planet: its share and its water level, rolled from the biome's range (BiomeDef.waterLevel). */
+export interface PlanetBiomeShare extends BiomeShare {
+  /** 0..1; 0 on planets without liquid water. */
+  water_level: number;
 }
 
 // ---------------------------------------------------------------------------
@@ -176,9 +187,16 @@ export interface Planet {
   temperature_range: { min: number; mean: number; max: number };
   /** Fraction of the surface covered by water (liquid or frozen). */
   water_coverage: number;
+  /** Share of the sky under cloud or haze on a typical day, 0 (clear) to 1 (never clear). */
+  cloud_cover: number;
+  /** How stormy the weather is, 0 (calm or no air) to 1 (violent storms all the time). */
+  storminess: number;
 
   // Geography and hazards
-  biomes: BiomeShare[];
+  /** The ocean biome takes the liquid water coverage; land biomes share the rest. */
+  biomes: PlanetBiomeShare[];
+  /** Landforms of the land; the sea is the ocean biome. */
+  terrains: TerrainShare[];
   hazards: Hazard[];
 
   // Life
@@ -227,6 +245,7 @@ export interface Country {
   /** Normalized planet-surface coordinates of the country's heartland, in [0, 1]. */
   center: Point | null;
   biomes: BiomeShare[];
+  terrains: TerrainShare[];
   neighbor_ids: CountryId[];
   capital_settlement_id: SettlementId | null;
 

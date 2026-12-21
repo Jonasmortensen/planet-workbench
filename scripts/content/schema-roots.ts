@@ -6,6 +6,7 @@ export type { EnumsFile } from './enums';
 export type { GeneratorConfig } from '../../src/generator/config';
 export type { PlanetContent } from '../../src/generator/content/planet';
 export type { BiomesContent } from '../../src/generator/content/biomes';
+export type { TerrainsContent } from '../../src/generator/content/terrains';
 export type { GeographyContent } from '../../src/generator/content/geography';
 export type { SpeciesContent } from '../../src/generator/content/species';
 export type { CivilizationContent } from '../../src/generator/content/civilization';

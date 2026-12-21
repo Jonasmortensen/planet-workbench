@@ -109,7 +109,7 @@
     "organic": { "weight": 3 },
     "minimalist": { "weight": 3, "constraints": {} },
     "gothic": { "weight": 2, "constraints": {} },
-    "crystalline": { "weight": 1, "constraints": { "anyBiome": ["crystal_fields", "shard_fields", "glass_plains"] } },
+    "crystalline": { "weight": 1, "constraints": { "anyBiome": ["crystal_fields", "glass_plains"] } },
     "ramshackle": { "weight": 3 },
     "industrial": { "weight": 3, "constraints": { "minTech": "civilized" } },
     "pastoral": { "weight": 3, "constraints": {} },

@@ -1,0 +1,14 @@
+{
+    "name": "Jomo.PlanetWorkbench.Unity",
+    "rootNamespace": "Jomo.PlanetWorkbench",
+    "references": ["Jomo.PlanetWorkbench"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

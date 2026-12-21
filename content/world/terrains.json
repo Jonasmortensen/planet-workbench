@@ -1,0 +1,11 @@
+{
+  "$schema": "../schemas/world/terrains.schema.json",
+  "terrain_table": {
+    "plains": { "habitability": 1 },
+    "hills": { "habitability": 0.8 },
+    "mountains": { "habitability": 0.35 },
+    "canyons": { "habitability": 0.35 },
+    "volcanoes": { "habitability": 0.15 },
+    "craters": { "habitability": 0.35 }
+  }
+}

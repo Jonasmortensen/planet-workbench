@@ -16,6 +16,7 @@ describe('generation stages', () => {
       expect(c.area_share).toBe(0);
       expect(c.center).toBeNull();
       expect(c.biomes).toEqual([]);
+      expect(c.terrains).toEqual([]);
       expect(c.neighbor_ids).toEqual([]);
     }
     expect(world.settlements).toEqual({});
@@ -71,7 +72,7 @@ describe('generation stages', () => {
     expect(() => generateSettlements(world, missing)).toThrow(/missing/);
 
     const foreignBiome: Landscape = structuredClone(landscape);
-    const unused = (['glass_plains', 'flesh_plains', 'machine_wastes', 'ocean'] as const).find((b) => !world.planet.biomes.some((x) => x.biome === b))!;
+    const unused = (['glass_plains', 'flesh_plains', 'machine_wastes', 'salt_flats'] as const).find((b) => !world.planet.biomes.some((x) => x.biome === b))!;
     foreignBiome.countries[first].biomes = [{ biome: unused, share: 1 }];
     expect(() => generateSettlements(world, foreignBiome)).toThrow(/does not have/);
 

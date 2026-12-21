@@ -3,7 +3,7 @@
   "hazard_table": {
     "earthquakes": { "weight": 5 },
     "volcanism": { "weight": 3 },
-    "superstorms": { "weight": 3, "constraints": { "requiresAtmosphere": true } },
+    "superstorms": { "weight": 3, "constraints": { "requiresAtmosphere": true }, "storminess": 0.35 },
     "radiation": { "weight": 3 },
     "toxic_flora": { "weight": 2, "constraints": { "biospheres": ["complex", "lush", "exotic"] } },
     "apex_predators": { "weight": 3, "constraints": { "biospheres": ["complex", "lush", "exotic"] } },
@@ -11,16 +11,14 @@
       "weight": 3,
       "constraints": { "biospheres": ["microbial", "sparse", "complex", "lush", "exotic", "dying"] }
     },
-    "floods": { "weight": 3, "constraints": { "requiresLiquidWater": true } },
+    "floods": { "weight": 3, "constraints": { "requiresLiquidWater": true }, "storminess": 0.08 },
     "sandstorms": {
       "weight": 2,
-      "constraints": {
-        "requiresAtmosphere": true,
-        "anyBiome": ["desert", "dunes", "badlands", "salt_flats", "ash_wastes"]
-      }
+      "constraints": { "requiresAtmosphere": true, "anyBiome": ["desert", "salt_flats", "ash_wastes", "barren_rock"] },
+      "storminess": 0.15
     },
-    "blizzards": { "weight": 2, "constraints": { "requiresAtmosphere": true, "maxMeanTemp": 15 } },
-    "acid_rain": { "weight": 1.5, "constraints": { "requiresAtmosphere": true } },
+    "blizzards": { "weight": 2, "constraints": { "requiresAtmosphere": true, "maxMeanTemp": 15 }, "storminess": 0.15 },
+    "acid_rain": { "weight": 1.5, "constraints": { "requiresAtmosphere": true }, "storminess": 0.05 },
     "meteor_showers": { "weight": 2 },
     "extreme_tides": { "weight": 1.5, "constraints": { "requiresLiquidWater": true } },
     "sinkholes": { "weight": 1.5 },
@@ -41,7 +39,7 @@
     "crushing_pressure": { "weight": 3, "constraints": { "pressures": ["crushing"] } },
     "vacuum_exposure": { "weight": 3, "constraints": { "pressures": ["none", "trace"] } },
     "migratory_swarms": { "weight": 1, "constraints": { "biospheres": ["complex", "lush", "exotic"] } },
-    "crystal_growth": { "weight": 0.4, "constraints": { "anyBiome": ["crystal_fields", "shard_fields"] } },
+    "crystal_growth": { "weight": 0.4, "constraints": { "anyBiome": ["crystal_fields"] } },
     "tectonic_shear": { "weight": 0.8 }
   }
 }

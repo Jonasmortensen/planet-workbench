@@ -11,7 +11,10 @@
     "test:watch": "vitest",
     "golden:update": "tsx scripts/update-golden.ts",
     "content:build": "tsx scripts/content-build.ts",
-    "content:satmaps": "tsx scripts/satmaps.ts"
+    "content:satmaps": "tsx scripts/satmaps.ts",
+    "unity:sync": "tsx scripts/unity-sync.ts",
+    "unity:fixtures": "tsx scripts/unity-fixtures.ts",
+    "unity:test": "dotnet test unity/dotnet"
   },
   "dependencies": {
     "react": "^19.3.0",

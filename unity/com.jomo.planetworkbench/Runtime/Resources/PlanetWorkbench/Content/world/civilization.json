@@ -1,0 +1,41 @@
+{
+  "$schema": "../schemas/world/civilization.schema.json",
+  "tech_weights_by_origin": {
+    "native": { "primitive": 17, "civilized": 9, "space_faring": 3 },
+    "mixed": { "primitive": 3.7, "civilized": 12, "space_faring": 11.5 },
+    "colonial": { "primitive": 0.2, "civilized": 9, "space_faring": 14.8 },
+    "lost_colony": { "primitive": 10.5, "civilized": 5, "space_faring": 0 }
+  },
+  "settlement_origin_weights": {
+    "withNatives": { "native": 45, "mixed": 55 },
+    "withoutNatives": { "colonial": 88, "lost_colony": 12 }
+  },
+  "political_structure_table": {
+    "unified": {
+      "weightByTech": { "primitive": 1, "civilized": 3, "space_faring": 6 },
+      "hasWorldGovernment": true,
+      "stability": { "unstable": 1, "tense": 2, "stable": 5, "secure": 3 }
+    },
+    "federation": {
+      "weightByTech": { "primitive": 1, "civilized": 4, "space_faring": 5 },
+      "hasWorldGovernment": true,
+      "stability": { "volatile": 0.5, "unstable": 1, "tense": 3, "stable": 5, "secure": 1.5 }
+    },
+    "rival_powers": {
+      "weightByTech": { "primitive": 3, "civilized": 5, "space_faring": 3 },
+      "hasWorldGovernment": false,
+      "stability": { "volatile": 1, "unstable": 2, "tense": 5, "stable": 2 }
+    },
+    "fragmented": {
+      "weightByTech": { "primitive": 7, "civilized": 4, "space_faring": 1.5 },
+      "hasWorldGovernment": false,
+      "stability": { "volatile": 2, "unstable": 4, "tense": 3, "stable": 1 }
+    },
+    "anarchic": {
+      "weightByTech": { "primitive": 1.5, "civilized": 1, "space_faring": 0.6 },
+      "hasWorldGovernment": false,
+      "stability": { "collapsing": 4, "volatile": 4, "unstable": 1 }
+    }
+  },
+  "density_by_tech": { "primitive": 1.5, "civilized": 40, "space_faring": 130 }
+}

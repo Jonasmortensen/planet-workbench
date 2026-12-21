@@ -1,0 +1,12 @@
+{
+  "$schema": "../schemas/enums.schema.json",
+  "title": "Oddities",
+  "enums": {
+    "precursor_presence": {
+      "type": "PrecursorPresence",
+      "ordered": false,
+      "extensible": false,
+      "values": ["none", "ruins", "active_tech"]
+    }
+  }
+}

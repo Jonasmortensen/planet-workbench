@@ -1,0 +1,38 @@
+{
+  "$id": "world/terrains.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$ref": "#/definitions/TerrainsContent",
+  "definitions": {
+    "TerrainsContent": {
+      "type": "object",
+      "properties": {
+        "$schema": { "type": "string" },
+        "terrain_table": {
+          "type": "object",
+          "properties": {
+            "plains": { "$ref": "#/definitions/TerrainDef" },
+            "hills": { "$ref": "#/definitions/TerrainDef" },
+            "mountains": { "$ref": "#/definitions/TerrainDef" },
+            "canyons": { "$ref": "#/definitions/TerrainDef" },
+            "volcanoes": { "$ref": "#/definitions/TerrainDef" },
+            "craters": { "$ref": "#/definitions/TerrainDef" }
+          },
+          "required": ["plains", "hills", "mountains", "canyons", "volcanoes", "craters"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["terrain_table"],
+      "additionalProperties": false,
+      "description": "Shape of content/world/terrains.json."
+    },
+    "TerrainDef": {
+      "type": "object",
+      "properties": {
+        "habitability": { "type": "number", "description": "0..1, how well this landform supports dense population." }
+      },
+      "required": ["habitability"],
+      "additionalProperties": false,
+      "description": "A landform. Every terrain is land; the sea is the ocean biome (world/biomes.json)."
+    }
+  }
+}

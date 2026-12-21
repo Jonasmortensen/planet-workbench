@@ -70,6 +70,8 @@ export function PlanetPage() {
           {formatTemp(p.temperature_range.min)} to {formatTemp(p.temperature_range.max)}, mean {formatTemp(p.temperature_range.mean)}
         </Field>
         <Field label="Water coverage"><ShareBar share={p.water_coverage} /></Field>
+        <Field label="Cloud cover"><ShareBar share={p.cloud_cover} /></Field>
+        <Field label="Storminess"><ShareBar share={p.storminess} /></Field>
         <Field label="Moons">
           {p.moons.length > 0 && (
             <Table head={['Name', 'Size', 'Type']} rows={p.moons.map((m) => [m.name, <Enum value={m.size_class} />, <Enum value={m.moon_type} />])} />
@@ -78,6 +80,9 @@ export function PlanetPage() {
       </Section>
 
       <Section title="Geography and hazards" wide>
+        <Field label="Terrains">
+          <Table head={['Terrain', 'Share']} rows={p.terrains.map((t) => [<Enum value={t.terrain} />, <ShareBar share={t.share} />])} />
+        </Field>
         <Field label="Biomes">
           <Table
             head={['Biome', 'Share', 'Flat', 'Slope']}

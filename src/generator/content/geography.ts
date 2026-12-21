@@ -15,6 +15,9 @@ export const HAZARD_TABLE = data.hazard_table;
 
 
 
-export type HazardDef = WeightedDef;
+export interface HazardDef extends WeightedDef {
+  /** Weather hazards: added to the planet's storminess at catastrophic severity, scaled down for milder ones. */
+  storminess?: number;
+}
 
 

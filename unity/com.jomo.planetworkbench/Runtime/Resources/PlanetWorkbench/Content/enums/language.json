@@ -1,0 +1,18 @@
+{
+  "$schema": "../schemas/enums.schema.json",
+  "title": "Language and naming",
+  "enums": {
+    "language_styles": {
+      "type": "LanguageStyle",
+      "ordered": false,
+      "extensible": true,
+      "values": ["harsh", "flowing", "clipped", "melodic", "guttural", "alien", "sibilant", "mechanical"]
+    },
+    "language_origins": {
+      "type": "LanguageOrigin",
+      "ordered": false,
+      "extensible": false,
+      "values": ["native", "colonial", "creole"]
+    }
+  }
+}

@@ -42,6 +42,40 @@ function labToHex([L, A, B]: Lab): string {
   return '#' + rgb.map((c) => Math.round(Math.min(1, Math.max(0, toSrgb(c))) * 255).toString(16).padStart(2, '0')).join('');
 }
 const mix = (a: Lab, b: Lab, t: number): Lab => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const dist = (a: Lab, b: Lab) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+/** Minimum OKLab distance between neighbouring stops. */
+const MIN_DELTA = 0.05;
+/** Maximum OKLab distance between neighbouring stops. */
+const MAX_DELTA = 0.09;
+/** Pulls c toward prev until they are at most max apart. */
+function limit(prev: Lab, c: Lab, max: number): Lab {
+  const d = dist(prev, c);
+  return d <= max ? c : mix(prev, c, max / d);
+}
+/** The colour as it will be written: clipped to sRGB and rounded. */
+const realize = (c: Lab): Lab => hexToLab(labToHex(c));
+/**
+ * Moves c away from prev until they are at least min apart once written as
+ * sRGB: along their difference, against it, or in lightness; the first that
+ * works, else the best.
+ */
+function separate(prev: Lab, c: Lab, min: number, sign: number): Lab {
+  if (dist(prev, realize(c)) >= min) return c;
+  const d = dist(prev, c);
+  const dir: Lab = d > 1e-6 ? [(c[0] - prev[0]) / d, (c[1] - prev[1]) / d, (c[2] - prev[2]) / d] : [sign, 0, 0];
+  const dirs: Lab[] = [dir, [-dir[0], -dir[1], -dir[2]], [sign, 0, 0], [-sign, 0, 0]];
+  let best = c;
+  let bestD = 0;
+  for (const k of [1, 1.3]) {
+    for (const v of dirs) {
+      const out: Lab = [prev[0] + v[0] * min * k, prev[1] + v[1] * min * k, prev[2] + v[2] * min * k];
+      const got = dist(prev, realize(out));
+      if (got >= min) return out;
+      if (got > bestD) { bestD = got; best = out; }
+    }
+  }
+  return best;
+}
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
 type Stop = { at: number; color: string };
@@ -53,12 +87,18 @@ function build(name: string, map: Satmap): Stop[] {
   const target = map.stopCount ?? 140;
 
   // Segment boundaries: a few broad materials dominate, the rest are narrow bands.
-  const widths = segs.map(() => 0.12 + rng.next() ** 2.5 * 2.2);
+  const widths = segs.map(() => 0.4 + rng.next() ** 2.5 * 1.6);
   const sum = widths.reduce((a, b) => a + b, 0);
   const starts = [0];
   for (const w of widths) starts.push(starts[starts.length - 1] + w / sum);
 
   const raw: { x: number; c: Lab }[] = [];
+  const centre = (i: number) => (starts[i] + starts[i + 1]) / 2;
+  const colorAt = (x: number, i: number): Lab => {
+    const j = x < centre(i) ? i - 1 : i;
+    if (j < 0 || j + 1 >= segs.length || segs[j + 1].hard) return segs[i].color;
+    return mix(segs[j].color, segs[j + 1].color, smooth((x - centre(j)) / (centre(j + 1) - centre(j))));
+  };
   segs.forEach((seg, i) => {
     const [a, b] = [starts[i], starts[i + 1]];
     const next = segs[i + 1];
@@ -71,20 +111,20 @@ function build(name: string, map: Satmap): Stop[] {
     let drift = 0;
     let x = a + (seg.hard && i > 0 ? 0.004 : 0);
     while (x < b) {
-      const t = (x - a) / (b - a);
-      // Blend into the next material over the last stretch, unless it starts with a hard cut.
-      let c = next && !next.hard && t > 0.55 ? mix(seg.color, next.color, smooth((t - 0.55) / 0.45)) : seg.color;
+      // Material colours sit at segment centres and blend smoothly between them, so no stretch stays flat.
+      let c = colorAt(x, i);
       drift = drift * 0.7 + r.normal(0, streak * 0.6);
       let light = 1 + drift + r.normal(0, streak);
-      // The odd thin line of something much darker or brighter.
-      if (r.chance(0.035)) light *= r.pick([0.6, 0.75, 1.15, 1.25]);
       c = [c[0] * light, c[1] * (1 + r.normal(0, 0.12)) + r.normal(0, 0.004), c[2] * (1 + r.normal(0, 0.12)) + r.normal(0, 0.004)];
+      // Neighbouring stops must differ visibly: push away from the previous one if too close.
+      const prev = raw.length && !(seg.hard && raw[raw.length - 1].x < a + 0.01) ? raw[raw.length - 1].c : undefined;
+      if (prev) c = limit(prev, separate(realize(prev), c, MIN_DELTA, r.chance(0.5) ? 1 : -1), MAX_DELTA);
       raw.push({ x, c });
-      // Mostly thin streaks, some wide ones.
-      x += Math.max(0.0015, (-Math.log(1 - r.next()) / target) * (r.chance(0.12) ? 3 : 1));
+      // Evenly spread stops: spacing varies by at most a factor of three.
+      x += (4 / target) * r.float(0.5, 1.5);
     }
-    // Hold the colour right up to a hard cut.
-    if (next?.hard) raw.push({ x: b - 0.001, c: raw[raw.length - 1].c });
+    // The last stop sits right at a hard cut, so the colour holds up to it.
+    if (next?.hard) raw[raw.length - 1].x = b - 0.001;
   });
 
   // Stops at 3-decimal positions, strictly increasing, from exactly 0 to 1.
@@ -96,7 +136,7 @@ function build(name: string, map: Satmap): Stop[] {
     out.push({ at, color: labToHex(c) });
   }
   out[0].at = 0;
-  out.push({ at: 1, color: labToHex(raw[raw.length - 1].c) });
+  out[out.length - 1].at = 1;
   return out;
 }
 

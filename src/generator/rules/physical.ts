@@ -1,7 +1,7 @@
+import { BIOME_TABLE } from '../content/biomes';
 import { PLANET_TYPE_TABLE } from '../content/planet';
 import type { Planet } from '../types/entities';
-import type { Biome } from '../types/enums';
-import { ATMOSPHERE_PRESSURES, SIZE_CLASSES } from '../types/enums';
+import { ATMOSPHERE_PRESSURES, SIZE_CLASSES, type Biome } from '../types/enums';
 
 /**
  * Physical consistency rules. The generator is built to respect them; the
@@ -15,15 +15,19 @@ export interface PhysicalRule {
 }
 
 /** Reference radius for 1.0 g at density 1.0. */
-export const STANDARD_RADIUS_KM = 6371;
+export const STANDARD_RADIUS_KM = 1500;
 
 /** Equilibrium temperature in kelvin at insolation 1.0 with no atmosphere. */
 export const BASE_EQUILIBRIUM_K = 255;
 
-export const LIQUID_SEA_BIOMES: ReadonlySet<Biome> = new Set<Biome>(['ocean', 'shallow_sea', 'reef']);
+/** Whether a biome is open sea (water 'sea' in world/biomes.json): the ocean. */
+export function isSeaBiome(b: Biome): boolean {
+  return BIOME_TABLE[b].water === 'sea';
+}
 
+/** Liquid water exists where the planet has a sea biome. */
 export function hasLiquidWater(p: Pick<Planet, 'biomes'>): boolean {
-  return p.biomes.some((b) => LIQUID_SEA_BIOMES.has(b.biome) && b.share > 0);
+  return p.biomes.some((b) => isSeaBiome(b.biome) && b.share > 0);
 }
 
 export function pressureIndex(p: Pick<Planet, 'atmosphere'>): number {

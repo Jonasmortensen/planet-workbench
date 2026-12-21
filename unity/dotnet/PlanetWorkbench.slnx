@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Core/">
+    <Project Path="Core/Jomo.PlanetWorkbench.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/Jomo.PlanetWorkbench.Tests.csproj" />
+  </Folder>
+</Solution>

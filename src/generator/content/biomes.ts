@@ -1,20 +1,24 @@
-import type { Biome, Satmap, Terrain } from '../types/enums';
+import type { Biome, Satmap } from '../types/enums';
 import { contentFile } from './store';
 
-export type BiomeWater = 'sea' | 'wet' | 'dry' | 'any';
+export type BiomeWater = 'wet' | 'dry' | 'any' | 'sea';
 
 export interface BiomeDef {
   /** Local temperature range (°C) in which this biome can exist. */
   temp: [number, number];
-  /** 'sea' biomes take their share from water coverage; the rest share the land. */
+  /** 'wet' biomes need liquid surface water. The 'sea' biome takes the liquid water coverage; the rest share the land. */
   water: BiomeWater;
   /** 0..1, how well this biome supports dense population. */
   habitability: number;
+  /**
+   * Range each planet rolls its water level in (see PlanetBiomeShare.water_level), 0..1: how wet the ground
+   * under this biome is. Roughly that fraction of it ends up under water in the placement system: 0 dry land,
+   * 0.5 a wetland that is half water, 1 the sea floor. Below 0.5 counts as land.
+   */
+  waterLevel: [number, number];
   /** Frozen water counts as surface water but is not liquid. */
   frozen?: boolean;
   exotic?: boolean;
-  /** Typical terrains for settlements in this biome, a hint for the placement system. */
-  terrains: Terrain[];
   /** Colour ramp for flat ground (satmap_table key). Used by the placement system, not the generator. */
   gradientFlat: Satmap;
   /** Colour ramp for sloped ground and cliffs (satmap_table key). */
@@ -41,7 +45,7 @@ export interface SatmapDef {
   materials: string[];
   /** Lightness variation between streaks (default 0.07). */
   streak?: number;
-  /** Approximate number of stops to build (default 140). */
+  /** Density of stops to build (default 140: roughly 35 stops, spaced 1.4-4.3% apart). */
   stopCount?: number;
   stops: SatmapStop[];
 }

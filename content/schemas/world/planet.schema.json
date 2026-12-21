@@ -152,11 +152,59 @@
           },
           "required": ["none", "mild", "moderate", "strong", "extreme", "erratic"],
           "additionalProperties": false
+        },
+        "cloud_by_pressure": {
+          "type": "object",
+          "properties": {
+            "none": { "type": "number" },
+            "trace": { "type": "number" },
+            "thin": { "type": "number" },
+            "standard": { "type": "number" },
+            "dense": { "type": "number" },
+            "crushing": { "type": "number" }
+          },
+          "required": ["none", "trace", "thin", "standard", "dense", "crushing"],
+          "additionalProperties": false,
+          "description": "Most cloud cover the air can hold, by pressure (0..1)."
+        },
+        "haze_by_composition": {
+          "type": "object",
+          "properties": {
+            "toxic": { "type": "number" },
+            "none": { "type": "number" },
+            "breathable": { "type": "number" },
+            "tainted": { "type": "number" },
+            "corrosive": { "type": "number" },
+            "inert": { "type": "number" },
+            "methane": { "type": "number" },
+            "spore_laden": { "type": "number" },
+            "exotic": { "type": "number" }
+          },
+          "required": [
+            "toxic", "none", "breathable", "tainted", "corrosive", "inert", "methane", "spore_laden", "exotic"
+          ],
+          "additionalProperties": false,
+          "description": "Haze that is not water cloud (smog, sulfur, spores), by composition (0..1). Overlaps with water clouds."
+        },
+        "storm_by_pressure": {
+          "type": "object",
+          "properties": {
+            "none": { "type": "number" },
+            "trace": { "type": "number" },
+            "thin": { "type": "number" },
+            "standard": { "type": "number" },
+            "dense": { "type": "number" },
+            "crushing": { "type": "number" }
+          },
+          "required": ["none", "trace", "thin", "standard", "dense", "crushing"],
+          "additionalProperties": false,
+          "description": "How much energy weather can have, by pressure (0..1)."
         }
       },
       "required": [
         "planet_type_table", "size_class_table", "pressure_greenhouse", "composition_greenhouse", "moon_type_table",
-        "moon_count_weights", "seasonality_by_tilt", "spread_by_pressure", "spread_by_season"
+        "moon_count_weights", "seasonality_by_tilt", "spread_by_pressure", "spread_by_season", "cloud_by_pressure",
+        "haze_by_composition", "storm_by_pressure"
       ],
       "additionalProperties": false,
       "description": "Shape of content/world/planet.json."
@@ -231,35 +279,41 @@
             "tundra": { "type": "number" },
             "savanna": { "type": "number" },
             "steppe": { "type": "number" },
-            "shallow_sea": { "type": "number" },
-            "reef": { "type": "number" },
             "coast": { "type": "number" },
             "temperate_forest": { "type": "number" },
             "rainforest": { "type": "number" },
             "boreal_forest": { "type": "number" },
             "grassland": { "type": "number" },
-            "dunes": { "type": "number" },
-            "badlands": { "type": "number" },
+            "heath": { "type": "number" },
             "salt_flats": { "type": "number" },
-            "ice_sheet": { "type": "number" },
-            "mountains": { "type": "number" },
-            "highlands": { "type": "number" },
+            "alpine": { "type": "number" },
+            "barren_rock": { "type": "number" },
             "wetland": { "type": "number" },
             "volcanic_fields": { "type": "number" },
             "ash_wastes": { "type": "number" },
-            "caverns": { "type": "number" },
             "crystal_fields": { "type": "number" },
             "fungal_forest": { "type": "number" },
             "toxic_marsh": { "type": "number" },
             "glass_plains": { "type": "number" },
             "storm_plains": { "type": "number" },
-            "floating_isles": { "type": "number" },
             "flesh_plains": { "type": "number" },
             "machine_wastes": { "type": "number" },
-            "urban_sprawl": { "type": "number" },
-            "shard_fields": { "type": "number" }
+            "urban_sprawl": { "type": "number" }
           },
           "additionalProperties": false
+        },
+        "terrains": {
+          "type": "object",
+          "properties": {
+            "plains": { "type": "number" },
+            "hills": { "type": "number" },
+            "mountains": { "type": "number" },
+            "canyons": { "type": "number" },
+            "volcanoes": { "type": "number" },
+            "craters": { "type": "number" }
+          },
+          "additionalProperties": false,
+          "description": "Landform weights; independent of the biomes. Sea terrains follow the water coverage instead."
         },
         "biosphereBias": {
           "type": "object",
@@ -317,9 +371,14 @@
             "tectonic_shear": { "type": "number" }
           },
           "additionalProperties": false
+        },
+        "cloudBias": { "type": "number", "description": "Multiplier on cloud cover (missing = 1)." },
+        "stormBias": {
+          "type": "number",
+          "description": "Multiplier on storminess, before weather hazards add theirs (missing = 1)."
         }
       },
-      "required": ["atmospheres", "biomes", "density", "exotic", "meanTemp", "pressures", "water", "weight"],
+      "required": ["atmospheres", "biomes", "density", "exotic", "meanTemp", "pressures", "terrains", "water", "weight"],
       "additionalProperties": false
     },
     "Constraints": {
@@ -386,11 +445,10 @@
     "Biome": {
       "type": "string",
       "enum": [
-        "ocean", "desert", "tundra", "savanna", "steppe", "shallow_sea", "reef", "coast", "temperate_forest",
-        "rainforest", "boreal_forest", "grassland", "dunes", "badlands", "salt_flats", "ice_sheet", "mountains",
-        "highlands", "wetland", "volcanic_fields", "ash_wastes", "caverns", "crystal_fields", "fungal_forest",
-        "toxic_marsh", "glass_plains", "storm_plains", "floating_isles", "flesh_plains", "machine_wastes",
-        "urban_sprawl", "shard_fields"
+        "ocean", "desert", "tundra", "savanna", "steppe", "coast", "temperate_forest", "rainforest", "boreal_forest",
+        "grassland", "heath", "salt_flats", "alpine", "barren_rock", "wetland", "volcanic_fields", "ash_wastes",
+        "crystal_fields", "fungal_forest", "toxic_marsh", "glass_plains", "storm_plains", "flesh_plains",
+        "machine_wastes", "urban_sprawl"
       ]
     },
     "AtmospherePressure": { "type": "string", "enum": ["none", "trace", "thin", "standard", "dense", "crushing"] },

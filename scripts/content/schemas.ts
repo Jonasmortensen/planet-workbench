@@ -14,6 +14,7 @@ export const CONTENT_SCHEMAS: Record<string, string> = {
   config: 'GeneratorConfig',
   'world/planet': 'PlanetContent',
   'world/biomes': 'BiomesContent',
+  'world/terrains': 'TerrainsContent',
   'world/geography': 'GeographyContent',
   'world/species': 'SpeciesContent',
   'world/civilization': 'CivilizationContent',

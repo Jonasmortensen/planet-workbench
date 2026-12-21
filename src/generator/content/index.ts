@@ -7,6 +7,7 @@
 export * from './constraints';
 export * from './planet';
 export * from './biomes';
+export * from './terrains';
 export * from './geography';
 export * from './species';
 export * from './civilization';

@@ -1,6 +1,6 @@
 import { CONFIG } from '../config';
 import { PHYSICAL_RULES } from '../rules/physical';
-import { settlementTypeProblems } from '../rules/settlement';
+import { countrySiteProblems } from '../rules/settlement';
 import { bundleContext } from '../steps/context';
 import type { PlanetBundle, ValidationIssue } from '../types/entities';
 import { kindOf, resolveEntity } from '../types/ids';
@@ -85,6 +85,10 @@ const checkShares: Check = (bundle) => {
     if ('biomes' in h) {
       const s = sum(h.biomes.map((b) => b.share));
       if (!nearlyOne(s)) issues.push(error('shares.biomes', h.id, `Biome shares sum to ${s.toFixed(3)}, expected 1`));
+    }
+    if ('terrains' in h) {
+      const s = sum(h.terrains.map((t) => t.share));
+      if (!nearlyOne(s)) issues.push(error('shares.terrains', h.id, `Terrain shares sum to ${s.toFixed(3)}, expected 1`));
     }
     const sp = sum(h.species.map((s) => s.share));
     if (!nearlyOne(sp)) issues.push(error('shares.species', h.id, `Species shares sum to ${sp.toFixed(3)}, expected 1`));
@@ -203,15 +207,19 @@ const checkSettlements: Check = (bundle) => {
     const ctx = bundleContext(bundle, { techLevel: c.tech_level, biomes: c.biomes.map((b) => b.biome) });
     for (const s of settlements) {
       if (s.settlement_type === 'capital') continue;
-      // The type must fit at least one of the country's biomes, so the placement system has somewhere to put it.
-      const fits = c.biomes.map((b) => settlementTypeProblems(s.settlement_type, b.biome, bundle.planet, ctx));
-      if (!fits.some((problems) => problems.length === 0)) {
-        for (const problem of fits[0] ?? []) issues.push(warning('settlement.type', s.id, problem));
+      // The type must fit somewhere in the country, so the placement system has a spot for it.
+      for (const problem of countrySiteProblems(s.settlement_type, c, bundle.planet, ctx)) {
+        issues.push(warning('settlement.type', s.id, problem));
       }
     }
     for (const b of c.biomes) {
       if (!bundle.planet.biomes.some((pb) => pb.biome === b.biome)) {
         issues.push(warning('country.biome', c.id, `Biome ${b.biome} does not exist on the planet`));
+      }
+    }
+    for (const t of c.terrains) {
+      if (!bundle.planet.terrains.some((pt) => pt.terrain === t.terrain)) {
+        issues.push(warning('country.terrain', c.id, `Terrain ${t.terrain} does not exist on the planet`));
       }
     }
   }
@@ -258,7 +266,7 @@ const checkEmptyFields: Check = (bundle) => {
   };
   const p = bundle.planet;
   require(p.id, [
-    ['name', p.name], ['native_name', p.native_name], ['star_system', p.star_system], ['biomes', p.biomes],
+    ['name', p.name], ['native_name', p.native_name], ['star_system', p.star_system], ['biomes', p.biomes], ['terrains', p.terrains],
     ['species', p.species], ['dominant_languages', p.dominant_languages], ['history', p.history],
     ...(p.world_government ? [['world_government.name', p.world_government.name]] as [string, unknown][] : []),
   ]);
@@ -266,7 +274,7 @@ const checkEmptyFields: Check = (bundle) => {
   for (const c of Object.values(bundle.countries)) {
     require(c.id, [
       ['name', c.name], ['demonym', c.demonym], ['motto', c.motto],
-      ['biomes', c.biomes], ['species', c.species], ['languages', c.languages], ['ruler_title', c.ruler_title],
+      ['biomes', c.biomes], ['terrains', c.terrains], ['species', c.species], ['languages', c.languages], ['ruler_title', c.ruler_title],
       ['primary_industries', c.primary_industries], ['exports', c.exports], ['currency_name', c.currency_name],
       ['values', c.values], ['customs', c.customs], ['key_events', c.key_events],
     ]);

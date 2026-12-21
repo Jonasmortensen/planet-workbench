@@ -15,7 +15,7 @@ export interface SettlementTypeDef extends WeightedDef {
   pop: { fixed: [number, number] } | { urbanShare: [number, number] };
   /** Biomes this type can be built in. Omitted = any land biome. */
   biomes?: Biome[];
-  /** Terrain override; otherwise terrain comes from the biome. */
+  /** Terrains this type can be built on. Omitted = any land terrain. */
   terrains?: Terrain[];
   governingBodies: Partial<Record<GoverningBody, number>>;
   industries: Partial<Record<Industry, number>>;

@@ -1,0 +1,26 @@
+{
+  "$schema": "../schemas/enums.schema.json",
+  "title": "Belief",
+  "enums": {
+    "religion_kinds": {
+      "type": "ReligionKind",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "monotheism", "polytheism", "ancestor_veneration", "animism", "philosophy", "machine_cult", "star_worship",
+        "void_mysticism", "dualism", "nature_cult", "secular_ideology", "prophet_cult", "precursor_worship",
+        "death_cult", "revolutionary_ideology", "mercantile_creed", "world_soul"
+      ]
+    },
+    "religion_tenets": {
+      "type": "ReligionTenet",
+      "ordered": false,
+      "extensible": true,
+      "values": [
+        "pacifism", "asceticism", "charity", "conversion", "purity", "sacrifice", "pilgrimage", "ancestor_rites",
+        "tech_reverence", "tech_rejection", "cyclical_rebirth", "prophecy", "hierarchy", "equality", "secrecy",
+        "stewardship", "martial_duty", "contemplation"
+      ]
+    }
+  }
+}
