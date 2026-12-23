@@ -17,9 +17,20 @@ describe('places', () => {
         if (n.workplace_poi_id) expect(b.pois[n.workplace_poi_id].settlement_id).toBe(n.settlement_id);
       }
       for (const poi of Object.values(b.pois).filter((p) => p.settlement_id)) {
-        expect(npcsAt(b, poi.id).length, `${b.seed} ${poi.id}`).toBeGreaterThan(0);
+        // An organization's headquarters exists even when none of its people is there.
+        const headquarters = poi.organization_id && b.organizations[poi.organization_id].headquarters_settlement_id === poi.settlement_id;
+        if (!headquarters) expect(npcsAt(b, poi.id).length, `${b.seed} ${poi.id}`).toBeGreaterThan(0);
         expect(b.settlements[poi.settlement_id!].poi_ids).toContain(poi.id);
         expect(poi.status).toBe('in_use');
+      }
+    }
+  });
+
+  it('gives every organization its seat in its headquarters settlement', () => {
+    for (const b of bundles) {
+      for (const o of Object.values(b.organizations)) {
+        const seat = Object.values(b.pois).find((p) => p.organization_id === o.id && p.settlement_id === o.headquarters_settlement_id);
+        expect(seat, `${b.seed} ${o.id} (${o.org_type})`).toBeDefined();
       }
     }
   });
@@ -136,7 +147,8 @@ function codesAfter(mutate: (b: PlanetBundle) => void): string[] {
   mutate(b);
   return validate(b).map((i) => `${i.severity}:${i.code}`);
 }
-const firstPoi = (b: PlanetBundle) => Object.values(b.pois)[0];
+/** The first place in a settlement that is not an organization's headquarters (those may stand empty). */
+const firstPoi = (b: PlanetBundle) => Object.values(b.pois).find((p) => p.settlement_id && !p.organization_id)!;
 
 describe('validator catches broken places and treasures', () => {
   it('flags an empty place', () => {

@@ -26,7 +26,9 @@ import { settlementContext } from './context';
  *
  * 1. Every NPC gets a location in their home settlement: usually work or
  *    home, sometimes somewhere surprising that their data explains.
- * 2. Points of interest are created to hold them (or shared); none is empty.
+ * 2. Points of interest are created to hold them (or shared). Every
+ *    organization also has its seat in its headquarters settlement; that is
+ *    the only place in a settlement that can stand empty.
  * 3. Significance follows from the place type, the settlement and who is there.
  * 4. Abandoned and forgotten places lie in the wilds around settlements. Nobody is
  *    there, but they hold treasures of their own, and maps lead to them.
@@ -107,7 +109,9 @@ function placeNpcs(b: PlanetBundle, r: Rng, s: Settlement, locals: Npc[], ids: {
     ...homeOf(target), reason, ref: target.id, public: isPublicVisit,
   });
   const orgSeat = (o: Organization, reason: LocationReason, pub: boolean, ref: string | null): Intent | null => {
-    const types = fit(isPublic(o) ? ORG_SEATS[o.org_type] : ['hideout', ...ORG_SEATS[o.org_type]]);
+    let types = fit(isPublic(o) ? ORG_SEATS[o.org_type] : ['hideout', ...ORG_SEATS[o.org_type]]);
+    // A place too small for its usual seat (an academy in a village): it meets in the meeting hall.
+    if (!types.length) types = fit(['meeting_hall']);
     return types.length ? { reason, types, key: `org:${o.id}`, org: o.id, ref, public: pub } : null;
   };
   const venue = (reason: LocationReason, ref: string | null, pub: boolean, types = REASON_PLACES[reason] ?? []): Intent | null => {
@@ -341,6 +345,20 @@ function placeNpcs(b: PlanetBundle, r: Rng, s: Settlement, locals: Npc[], ids: {
     const boss = b.npcs[intent.follow!];
     if (b.pois[boss.location_poi_id]) assign(n, { ...intent, public: boss.location_public }, b.pois[boss.location_poi_id]);
     else { const home = homeOf(n); assign(n, home, realize(n, home)!); }
+  }
+
+  // Every organization headquartered here has its seat, even when none of its people is there now.
+  // Like a member arriving, it takes over a fitting venue half the time, otherwise it gets a building of its own.
+  for (const o of Object.values(b.organizations)) {
+    if (o.headquarters_settlement_id !== s.id || byKey.has(`org:${o.id}`)) continue;
+    const intent = orgSeat(o, 'works_here', true, null);
+    if (!intent) continue;
+    const pr = r.fork(`seat:${o.id}`);
+    const adopt = here().filter((p) => !p.organization_id && !POI_TABLE[p.type].residence && intent.types.includes(p.type));
+    let poi = adopt.length && pr.chance(0.5) ? pr.pick(adopt) : undefined;
+    if (poi) poi.organization_id = o.id;
+    else poi = create(pr, intent);
+    byKey.set(intent.key!, poi);
   }
 
   // Workplaces: where they work, if that place exists in town.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1
+
+- Generator 0.13.0: in the society stage (web tool only, not ported yet), every organization now has its seat in its headquarters settlement. No change to what this package generates; bundles from 0.12.0 are no longer accepted by `GenerateSettlements`.
+
 ## 0.8.0
 
 - Imperial allegiance per nation (generator 0.12.0): `Country.ImperialAllegiance` is `indifferent`, `enemy` or `ally`, set in the world stage. The planet's tech level picks a planet-wide pattern (`country.imperialPatterns` in `config.json`):
