@@ -59,6 +59,8 @@ namespace Jomo.PlanetWorkbench
         /// <summary>Fraction of a country's population living in its notable settlements, by tech level.</summary>
         [JsonProperty("urbanFraction")] public Table<double> UrbanFraction { get; set; }
         [JsonProperty("keyEvents")] public MinMax KeyEvents { get; set; }
+        /// <summary>Key buildings made with each settlement, by settlement size.</summary>
+        [JsonProperty("keyBuildings")] public Table<MinMax> KeyBuildings { get; set; }
     }
 
     public sealed class LeadersConfig

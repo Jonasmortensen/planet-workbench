@@ -66,7 +66,16 @@
             "tomb": { "$ref": "#/definitions/PoiDef" },
             "wreck": { "$ref": "#/definitions/PoiDef" },
             "battlefield": { "$ref": "#/definitions/PoiDef" },
-            "precursor_site": { "$ref": "#/definitions/PoiDef" }
+            "precursor_site": { "$ref": "#/definitions/PoiDef" },
+            "factory": { "$ref": "#/definitions/PoiDef" },
+            "foundry": { "$ref": "#/definitions/PoiDef" },
+            "refinery": { "$ref": "#/definitions/PoiDef" },
+            "textile_mill": { "$ref": "#/definitions/PoiDef" },
+            "power_plant": { "$ref": "#/definitions/PoiDef" },
+            "military_base": { "$ref": "#/definitions/PoiDef" },
+            "armory": { "$ref": "#/definitions/PoiDef" },
+            "clinic": { "$ref": "#/definitions/PoiDef" },
+            "granary": { "$ref": "#/definitions/PoiDef" }
           },
           "required": [
             "garden", "outpost", "monastery", "tavern", "temple", "guild_hall", "ruin", "spaceport", "black_market",
@@ -75,7 +84,8 @@
             "archive", "shipyard", "salvage_yard", "theater", "crypt", "city_hall", "courthouse", "counting_house",
             "trading_house", "warehouse", "farmstead", "mine", "hunting_lodge", "stables", "meeting_hall", "college",
             "citadel", "hideout", "estate", "manor", "townhouse", "house", "cottage", "tenement", "hovel", "cave",
-            "tomb", "wreck", "battlefield", "precursor_site"
+            "tomb", "wreck", "battlefield", "precursor_site", "factory", "foundry", "refinery", "textile_mill",
+            "power_plant", "military_base", "armory", "clinic", "granary"
           ],
           "additionalProperties": false
         },
@@ -306,7 +316,11 @@
           "additionalProperties": false,
           "description": "Treasure categories that fit here, weighted. Others still appear through world facts (intel, leverage)."
         },
-        "namePatterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } }
+        "namePatterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+        "key": {
+          "$ref": "#/definitions/KeyBuildingDef",
+          "description": "A settlement's key building of this type can be made in the settlements stage."
+        }
       },
       "required": ["minSize", "namePatterns", "significance", "treasures", "weight"],
       "additionalProperties": false,
@@ -428,6 +442,53 @@
       "additionalProperties": false,
       "description": "Naming patterns. Slots:   {root}       a word generated from the relevant language   {Root2}      a second generated word   {adjective}  from ADJECTIVES   {noun}       from NOUNS   {landform}   from LANDFORMS   {gov}        government noun   {epithet}    from EPITHETS   {name}       an already generated name   {numeral}    roman numeral Each pattern has a weight."
     },
+    "KeyBuildingDef": {
+      "type": "object",
+      "properties": {
+        "landUse": { "$ref": "#/definitions/LandUse" },
+        "weight": { "type": "number" },
+        "industries": {
+          "type": "object",
+          "properties": {
+            "energy": { "type": "number" },
+            "construction": { "type": "number" },
+            "pilgrimage": { "type": "number" },
+            "agriculture": { "type": "number" },
+            "fishing": { "type": "number" },
+            "mining": { "type": "number" },
+            "forestry": { "type": "number" },
+            "manufacturing": { "type": "number" },
+            "shipbuilding": { "type": "number" },
+            "trade": { "type": "number" },
+            "finance": { "type": "number" },
+            "tourism": { "type": "number" },
+            "research": { "type": "number" },
+            "mercenary_work": { "type": "number" },
+            "crafts": { "type": "number" },
+            "herding": { "type": "number" },
+            "biotech": { "type": "number" },
+            "salvage": { "type": "number" },
+            "entertainment": { "type": "number" },
+            "smuggling": { "type": "number" },
+            "data_services": { "type": "number" },
+            "arms": { "type": "number" },
+            "textiles": { "type": "number" },
+            "education": { "type": "number" },
+            "medicine": { "type": "number" },
+            "relic_hunting": { "type": "number" }
+          },
+          "additionalProperties": false,
+          "description": "Added to the multiplier for each of the settlement's industries listed."
+        }
+      },
+      "required": ["landUse", "weight"],
+      "additionalProperties": false,
+      "description": "How a type is picked as one of a settlement's key buildings: weight times the settlement's share of the land use, times 1 plus the boosts of the settlement's industries."
+    },
+    "LandUse": {
+      "type": "string",
+      "enum": ["industrial", "residential", "commercial", "military", "civic", "agricultural"]
+    },
     "WorkFlavor": {
       "type": "object",
       "properties": {
@@ -536,7 +597,16 @@
             "tomb": { "type": "number" },
             "wreck": { "type": "number" },
             "battlefield": { "type": "number" },
-            "precursor_site": { "type": "number" }
+            "precursor_site": { "type": "number" },
+            "factory": { "type": "number" },
+            "foundry": { "type": "number" },
+            "refinery": { "type": "number" },
+            "textile_mill": { "type": "number" },
+            "power_plant": { "type": "number" },
+            "military_base": { "type": "number" },
+            "armory": { "type": "number" },
+            "clinic": { "type": "number" },
+            "granary": { "type": "number" }
           },
           "additionalProperties": false
         }
@@ -564,7 +634,8 @@
         "salvage_yard", "theater", "crypt", "city_hall", "courthouse", "counting_house", "trading_house", "warehouse",
         "farmstead", "mine", "hunting_lodge", "stables", "meeting_hall", "college", "citadel", "hideout", "estate",
         "manor", "townhouse", "house", "cottage", "tenement", "hovel", "cave", "tomb", "wreck", "battlefield",
-        "precursor_site"
+        "precursor_site", "factory", "foundry", "refinery", "textile_mill", "power_plant", "military_base", "armory",
+        "clinic", "granary"
       ]
     },
     "LocationReason": {

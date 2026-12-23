@@ -145,11 +145,437 @@
           },
           "additionalProperties": false,
           "description": "Mood weights by stability index (0 collapsing .. 5 secure); refined in code by wealth and settlement type."
+        },
+        "land_use_base": {
+          "type": "object",
+          "properties": {
+            "industrial": { "type": "number" },
+            "residential": { "type": "number" },
+            "commercial": { "type": "number" },
+            "military": { "type": "number" },
+            "civic": { "type": "number" },
+            "agricultural": { "type": "number" }
+          },
+          "required": ["industrial", "residential", "commercial", "military", "civic", "agricultural"],
+          "additionalProperties": false,
+          "description": "Land use weights every settlement starts from."
+        },
+        "land_use_by_tech": {
+          "type": "object",
+          "properties": {
+            "primitive": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "civilized": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "space_faring": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": ["primitive", "civilized", "space_faring"],
+          "additionalProperties": false,
+          "description": "Land use multipliers by the country's tech level (missing = 1)."
+        },
+        "land_use_by_industry": {
+          "type": "object",
+          "properties": {
+            "energy": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "construction": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "pilgrimage": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "agriculture": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "fishing": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "mining": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "forestry": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "manufacturing": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "shipbuilding": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "trade": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "finance": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "tourism": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "research": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "mercenary_work": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "crafts": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "herding": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "biotech": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "salvage": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "entertainment": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "smuggling": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "data_services": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "arms": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "textiles": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "education": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "medicine": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            },
+            "relic_hunting": {
+              "type": "object",
+              "properties": {
+                "industrial": { "type": "number" },
+                "residential": { "type": "number" },
+                "commercial": { "type": "number" },
+                "military": { "type": "number" },
+                "civic": { "type": "number" },
+                "agricultural": { "type": "number" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "energy", "construction", "pilgrimage", "agriculture", "fishing", "mining", "forestry", "manufacturing",
+            "shipbuilding", "trade", "finance", "tourism", "research", "mercenary_work", "crafts", "herding", "biotech",
+            "salvage", "entertainment", "smuggling", "data_services", "arms", "textiles", "education", "medicine",
+            "relic_hunting"
+          ],
+          "additionalProperties": false,
+          "description": "Land use weights each of the settlement's industries adds."
+        },
+        "land_use_by_market": {
+          "type": "object",
+          "properties": {
+            "none": { "type": "number" },
+            "tiny": { "type": "number" },
+            "small": { "type": "number" },
+            "medium": { "type": "number" },
+            "large": { "type": "number" },
+            "vast": { "type": "number" }
+          },
+          "required": ["none", "tiny", "small", "medium", "large", "vast"],
+          "additionalProperties": false,
+          "description": "Multiplier on commercial land by market size."
+        },
+        "land_use_by_garrison": {
+          "type": "object",
+          "properties": {
+            "none": { "type": "number" },
+            "moderate": { "type": "number" },
+            "fortress": { "type": "number" },
+            "token": { "type": "number" },
+            "light": { "type": "number" },
+            "heavy": { "type": "number" }
+          },
+          "required": ["none", "moderate", "fortress", "token", "light", "heavy"],
+          "additionalProperties": false,
+          "description": "Multiplier on military land by garrison strength."
+        },
+        "land_use_by_military_strength": {
+          "type": "object",
+          "properties": {
+            "strong": { "type": "number" },
+            "negligible": { "type": "number" },
+            "weak": { "type": "number" },
+            "modest": { "type": "number" },
+            "formidable": { "type": "number" },
+            "overwhelming": { "type": "number" }
+          },
+          "required": ["strong", "negligible", "weak", "modest", "formidable", "overwhelming"],
+          "additionalProperties": false,
+          "description": "Multiplier on military land by the country's military strength."
         }
       },
       "required": [
         "settlement_type_table", "governing_body_table", "link_type_table", "defense_table", "nickname_patterns",
-        "nickname_nouns", "mood_by_stability"
+        "nickname_nouns", "mood_by_stability", "land_use_base", "land_use_by_tech", "land_use_by_industry",
+        "land_use_by_market", "land_use_by_garrison", "land_use_by_military_strength"
       ],
       "additionalProperties": false,
       "description": "Shape of content/society/settlement.json."
@@ -247,7 +673,20 @@
           },
           "additionalProperties": false
         },
-        "namePatterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } }
+        "namePatterns": { "type": "array", "items": { "$ref": "#/definitions/NamePattern" } },
+        "landUse": {
+          "type": "object",
+          "properties": {
+            "industrial": { "type": "number" },
+            "residential": { "type": "number" },
+            "commercial": { "type": "number" },
+            "military": { "type": "number" },
+            "civic": { "type": "number" },
+            "agricultural": { "type": "number" }
+          },
+          "additionalProperties": false,
+          "description": "Land use multipliers (missing = 1)."
+        }
       },
       "required": ["governingBodies", "industries", "namePatterns", "pop", "size", "weight"],
       "additionalProperties": false

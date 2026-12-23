@@ -120,9 +120,14 @@
               "additionalProperties": false,
               "description": "Fraction of a country's population living in its notable settlements, by tech level."
             },
-            "keyEvents": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+            "keyEvents": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "keyBuildings": {
+              "type": "object",
+              "additionalProperties": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+              "description": "Key buildings made with each settlement, by settlement size (1..5)."
+            }
           },
-          "required": ["perCountry", "pois", "urbanFraction", "keyEvents"],
+          "required": ["perCountry", "pois", "urbanFraction", "keyEvents", "keyBuildings"],
           "additionalProperties": false
         },
         "leaders": {

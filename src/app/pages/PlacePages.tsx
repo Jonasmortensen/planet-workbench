@@ -39,6 +39,7 @@ export function PoiPage({ poi }: { poi: PointOfInterest }) {
           <>
             <Field label="Settlement"><Ref id={s.id} /></Field>
             <Field label="Owner">{poi.owner_npc_id && <Ref id={poi.owner_npc_id} />}</Field>
+            {poi.key_building && <Field label="Key building">One of the settlement's key buildings</Field>}
           </>
         ) : (
           <>

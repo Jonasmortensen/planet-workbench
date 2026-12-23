@@ -54,6 +54,8 @@ namespace Jomo.PlanetWorkbench
 
         [JsonProperty("defenses")] public List<string> Defenses { get; set; }
         [JsonProperty("garrison_strength")] public string GarrisonStrength { get; set; }
+        /// <summary>Shares of the settlement's area by use, summing to 1. Set by the key buildings step.</summary>
+        [JsonProperty("land_use")] public Table<double> LandUse { get; set; } = new Table<double>();
 
         /// <summary>Filled by the places step.</summary>
         [JsonProperty("poi_ids")] public List<string> PoiIds { get; set; } = new List<string>();

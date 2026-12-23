@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.0
+
+- Land use and key buildings per settlement (generator 0.14.0), made in the settlements stage by a new `key_buildings` step.
+  - `Settlement.LandUse` gives the shares of the settlement's area that are residential, commercial, industrial, military, civic and agricultural. They come from its type, tech, industries, market, garrison and its country's military strength.
+  - `PlanetBundle.Pois` holds a new `PointOfInterest` model. In the settlements stage it holds each settlement's key buildings (`KeyBuilding` set), listed in `Settlement.PoiIds`. A capital gets 8–12 of them, a hamlet 1–2.
+- New place types: factory, foundry, refinery, textile mill, power plant, military base, armory, clinic and granary. Factories, refineries, power plants and military bases need civilized tech.
+- Content:
+  - `society/places.json` is now typed as `PlacesContent`, with `PoiDef.Key` (`KeyBuildingDef`).
+  - New `land_use_*` tables in `society/settlement.json`, and `SettlementTypeDef.LandUse`.
+  - `settlement.keyBuildings` in `config.json`.
+  - The `LandUse` enum.
+- Settlement names, populations and everything else are unchanged. Bundles from 0.13.0 are no longer accepted by `GenerateSettlements`.
+
 ## 0.8.1
 
 - Generator 0.13.0: in the society stage (web tool only, not ported yet), every organization now has its seat in its headquarters settlement. No change to what this package generates; bundles from 0.12.0 are no longer accepted by `GenerateSettlements`.

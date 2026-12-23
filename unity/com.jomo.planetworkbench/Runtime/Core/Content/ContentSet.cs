@@ -60,6 +60,7 @@ namespace Jomo.PlanetWorkbench
         public GovernmentContent Government { get; }
         public CultureContent Culture { get; }
         public SettlementContent Settlement { get; }
+        public PlacesContent Places { get; }
         public StylesContent Styles { get; }
         public WordsContent Words { get; }
         public PatternsContent Patterns { get; }
@@ -90,6 +91,7 @@ namespace Jomo.PlanetWorkbench
             Government = Typed<GovernmentContent>("society/government");
             Culture = Typed<CultureContent>("society/culture");
             Settlement = Typed<SettlementContent>("society/settlement");
+            Places = Typed<PlacesContent>("society/places");
             Styles = Typed<StylesContent>("naming/styles");
             Words = Typed<WordsContent>("naming/words");
             Patterns = Typed<PatternsContent>("naming/patterns");

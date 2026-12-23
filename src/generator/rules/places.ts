@@ -15,6 +15,18 @@ export const isSurprising = (reason: LocationReason) => !ORDINARY_REASONS.includ
 
 export const needsSubject = (c: TreasureCategory) => TREASURE_TABLE[c].needsSubject;
 
+/**
+ * Significance of a place type in a settlement of a size, before who is there
+ * counts: an index into POI_SIGNIFICANCES. Capitals make their great places
+ * greater; hamlets make everything humbler.
+ */
+export function sizedSignificance(type: PoiType, size: number): number {
+  let sig = POI_TABLE[type].significance;
+  if ((size >= 5 && sig >= 1) || (size === 4 && sig >= 2)) sig += 1;
+  if (size <= 1 && sig >= 2) sig -= 1;
+  return sig;
+}
+
 /** Evidence and secrets can be hidden anywhere; everything else should suit the place. */
 export function treasureFits(type: PoiType, c: TreasureCategory): boolean {
   return (POI_TABLE[type].treasures[c] ?? 0) > 0 || c === 'leverage' || c === 'intel';

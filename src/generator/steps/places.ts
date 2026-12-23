@@ -8,7 +8,7 @@ import type { NamePattern } from '../content/naming/patterns';
 import { fillPattern, makeBareName, pickPattern } from '../naming';
 import type { Rng } from '../rng';
 import {
-  needsSubject, residencesFor,
+  needsSubject, residencesFor, sizedSignificance,
 } from '../rules/places';
 import type { Npc, Organization, PlanetBundle, PointOfInterest, Settlement, Treasure, TreasureHolder } from '../types/entities';
 import {
@@ -36,7 +36,8 @@ import { settlementContext } from './context';
  *    Maps always lead to a real place.
  */
 export function generatePlacesStep(bundle: PlanetBundle, rng: Rng): void {
-  const ids = { poi: 0, treasure: 0 };
+  // Key buildings from the settlements stage hold the first ids.
+  const ids = { poi: Object.keys(bundle.pois).length, treasure: 0 };
   const bySettlement = groupBy(Object.values(bundle.npcs), (n) => n.settlement_id);
   for (const s of Object.values(bundle.settlements)) placeNpcs(bundle, rng.fork(`npcs:${s.id}`), s, bySettlement.get(s.id) ?? [], ids);
   const byPoi = groupBy(Object.values(bundle.npcs), (n) => n.location_poi_id);
@@ -262,7 +263,8 @@ function placeNpcs(b: PlanetBundle, r: Rng, s: Settlement, locals: Npc[], ids: {
   // Realize places: reuse what fits, otherwise open a new one.
   const byKey = new Map<string, PointOfInterest>();
   const here = () => s.poi_ids.map((id) => b.pois[id]);
-  const usedNames = new Set<string>();
+  // Key buildings already have their names.
+  const usedNames = new Set(here().map((p) => p.name));
   const ph = b.languages[s.languages[0]].phonology;
 
   // Places that suit the settlement: its type (a port's docks) and its industries (a mining town's mine).
@@ -292,7 +294,7 @@ function placeNpcs(b: PlanetBundle, r: Rng, s: Settlement, locals: Npc[], ids: {
     const id = `poi_${ids.poi++}`;
     const poi: PointOfInterest = {
       id, seed: pr.childSeed(id), settlement_id: s.id, near_settlement_id: null, status: 'in_use', name, type, significance: 'minor',
-      owner_npc_id: intent.owner ?? null, organization_id: intent.org ?? null, description: '',
+      owner_npc_id: intent.owner ?? null, organization_id: intent.org ?? null, key_building: false, description: '',
     };
     b.pois[id] = poi;
     s.poi_ids.push(id);
@@ -307,13 +309,22 @@ function placeNpcs(b: PlanetBundle, r: Rng, s: Settlement, locals: Npc[], ids: {
     if (intent.key?.startsWith('org:')) {
       // An organization can take over an existing venue of a fitting type.
       const adopt = here().filter((p) => !p.organization_id && !POI_TABLE[p.type].residence && intent.types.includes(p.type));
-      if (adopt.length && pr.chance(0.5)) {
-        poi = pr.pick(adopt);
+      // A free key building of a fitting type always becomes the seat, so no second one opens beside it.
+      const key = adopt.filter((p) => p.key_building);
+      if (key.length || (adopt.length && pr.chance(0.5))) {
+        poi = pr.pick(key.length ? key : adopt);
         poi.organization_id = intent.org!;
       }
+    } else if (intent.key?.startsWith('own:')) {
+      // An owner takes over a free key building of a fitting type before opening one of their own.
+      const key = here().filter((p) => p.key_building && !p.owner_npc_id && !p.organization_id && intent.types.includes(p.type));
+      if (key.length) poi = pr.pick(key);
     } else if (!intent.key) {
       const same = here().filter((p) => intent.types.includes(p.type) && !POI_TABLE[p.type].residence);
-      if (same.length && (same.some((p) => SINGLE_POI_TYPES.includes(p.type)) || pr.chance(CONFIG.places.reuseVenue))) poi = pr.pick(same);
+      // A key building of a fitting type is always where they go, so no second one opens.
+      const key = same.filter((p) => p.key_building);
+      if (key.length) poi = pr.pick(key);
+      else if (same.length && (same.some((p) => SINGLE_POI_TYPES.includes(p.type)) || pr.chance(CONFIG.places.reuseVenue))) poi = pr.pick(same);
     }
     poi ??= create(pr, intent);
     if (intent.key) byKey.set(intent.key, poi);
@@ -355,7 +366,8 @@ function placeNpcs(b: PlanetBundle, r: Rng, s: Settlement, locals: Npc[], ids: {
     if (!intent) continue;
     const pr = r.fork(`seat:${o.id}`);
     const adopt = here().filter((p) => !p.organization_id && !POI_TABLE[p.type].residence && intent.types.includes(p.type));
-    let poi = adopt.length && pr.chance(0.5) ? pr.pick(adopt) : undefined;
+    const key = adopt.filter((p) => p.key_building);
+    let poi = key.length ? pr.pick(key) : adopt.length && pr.chance(0.5) ? pr.pick(adopt) : undefined;
     if (poi) poi.organization_id = o.id;
     else poi = create(pr, intent);
     byKey.set(intent.key!, poi);
@@ -426,7 +438,7 @@ function placeWilds(b: PlanetBundle, r: Rng, s: Settlement, ids: { poi: number }
     b.pois[id] = {
       id, seed: wr.childSeed(id), settlement_id: null, near_settlement_id: s.id,
       status, name, type, significance: POI_SIGNIFICANCES[Math.min(3, def.significance + (wr.chance(cfg.greater) ? 1 : 0))],
-      owner_npc_id: null, organization_id: null, description: '',
+      owner_npc_id: null, organization_id: null, key_building: false, description: '',
     };
     s.nearby_poi_ids.push(id);
   }
@@ -436,10 +448,7 @@ function placeWilds(b: PlanetBundle, r: Rng, s: Settlement, ids: { poi: number }
 function significanceOf(b: PlanetBundle, poi: PointOfInterest, present: Npc[]): (typeof POI_SIGNIFICANCES)[number] {
   const s = b.settlements[poi.settlement_id!];
   const size = SETTLEMENT_TYPE_TABLE[s.settlement_type].size;
-  let sig = POI_TABLE[poi.type].significance;
-  // Capitals make their great places greater; hamlets make everything humbler.
-  if ((size >= 5 && sig >= 1) || (size === 4 && sig >= 2)) sig += 1;
-  if (size <= 1 && sig >= 2) sig -= 1;
+  let sig = sizedSignificance(poi.type, size);
   const importance = Math.max(0, ...present.map((n) => {
     if (n.leads.some((l) => l.entity_type === 'world_government' || l.entity_type === 'country')) return 2;
     if (n.leads.length > 0 || SOCIAL_RANKS.indexOf(n.social_rank) >= SOCIAL_RANKS.indexOf('noble')) return 1;

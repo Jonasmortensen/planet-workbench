@@ -2,7 +2,7 @@ import {
   POI_SIGNIFICANCES, npcsAt, treasuresAt,
   CORRUPTION_LEVELS, GARRISON_STRENGTHS, LAW_LEVELS, MARKET_SIZES, WEALTH_LEVELS, type Settlement,
 } from '../../generator';
-import { Enum, EnumList, Field, RawJson, Scale, Section, Table } from '../components/Fields';
+import { Enum, EnumList, Field, RawJson, Scale, Section, ShareBar, Table } from '../components/Fields';
 import { PresenceChip, SettlementTreasureTable } from '../components/Places';
 import { Ref, RefList } from '../components/Ref';
 import { HistoryTable, Prose, ReferencedBy, ReligionTable, SpeciesTable } from '../components/Shared';
@@ -80,6 +80,12 @@ export function SettlementPage({ settlement: s }: { settlement: Settlement }) {
         <Field label="Market size"><Scale value={s.market_size} scale={MARKET_SIZES} /></Field>
       </Section>
 
+      <Section title="Land use">
+        {Object.entries(s.land_use).map(([use, share]) => (
+          <Field key={use} label={humanize(use)}><ShareBar share={share} /></Field>
+        ))}
+      </Section>
+
       <Section title="Defense">
         <Field label="Defenses"><EnumList values={s.defenses} /></Field>
         <Field label="Garrison"><Scale value={s.garrison_strength} scale={GARRISON_STRENGTHS} /></Field>
@@ -87,9 +93,9 @@ export function SettlementPage({ settlement: s }: { settlement: Settlement }) {
 
       <Section title={`Points of interest (${pois.length})`} wide>
         <Table
-          head={['Name', 'Type', 'Significance', 'People', 'Treasures']}
+          head={['Name', 'Type', 'Significance', 'Key building', 'People', 'Treasures']}
           rows={pois.map((poi) => [
-            <Ref id={poi.id} />, <Enum value={poi.type} />, <Enum value={poi.significance} />,
+            <Ref id={poi.id} />, <Enum value={poi.type} />, <Enum value={poi.significance} />, poi.key_building ? 'yes' : '',
             npcsAt(bundle, poi.id).length,
             treasuresAt(bundle, poi.id).length,
           ])}

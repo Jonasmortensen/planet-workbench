@@ -309,6 +309,12 @@ export interface PointOfInterest {
   owner_npc_id: NpcId | null;
   /** Set when this is an organization's headquarters. */
   organization_id: OrgId | null;
+  /**
+   * One of the settlement's key buildings, made with it in the settlements
+   * stage (factories, barracks, the town hall). People work here once the
+   * society stage places them; it may stand empty.
+   */
+  key_building: boolean;
   description: string;
 }
 
@@ -368,6 +374,8 @@ export interface Settlement {
 
   defenses: E.DefenseType[];
   garrison_strength: E.GarrisonStrength;
+  /** Shares of the settlement's area by use, summing to 1. Set in the settlements stage. */
+  land_use: Record<E.LandUse, number>;
 
   /** Filled by the places step. */
   poi_ids: PoiId[];

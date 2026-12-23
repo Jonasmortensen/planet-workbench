@@ -17,9 +17,9 @@ describe('places', () => {
         if (n.workplace_poi_id) expect(b.pois[n.workplace_poi_id].settlement_id).toBe(n.settlement_id);
       }
       for (const poi of Object.values(b.pois).filter((p) => p.settlement_id)) {
-        // An organization's headquarters exists even when none of its people is there.
+        // An organization's headquarters and a key building exist even when none of their people is there.
         const headquarters = poi.organization_id && b.organizations[poi.organization_id].headquarters_settlement_id === poi.settlement_id;
-        if (!headquarters) expect(npcsAt(b, poi.id).length, `${b.seed} ${poi.id}`).toBeGreaterThan(0);
+        if (!headquarters && !poi.key_building) expect(npcsAt(b, poi.id).length, `${b.seed} ${poi.id}`).toBeGreaterThan(0);
         expect(b.settlements[poi.settlement_id!].poi_ids).toContain(poi.id);
         expect(poi.status).toBe('in_use');
       }
@@ -87,7 +87,10 @@ describe('places in the wilds', () => {
       expect(target, `${b.seed} ${t.id}`).toBeDefined();
       if ('poi_id' in t.holder) expect(t.holder.poi_id).not.toBe(target.id);
     }
-    expect(maps.filter(({ b, t }) => !b.pois[t.subject_refs[0]].settlement_id).length / maps.length).toBeGreaterThan(0.6);
+    // The wilds come first: nearly every place out there has a map leading to it. Settlements hold more maps
+    // than there are wild places (charts at spaceports and docks), so the rest lead into their hidden depths.
+    const mappedWild = wild.filter(({ b, p }) => maps.some((m) => m.b === b && m.t.subject_refs[0] === p.id));
+    expect(mappedWild.length / wild.length).toBeGreaterThan(0.9);
     const forgotten = wild.filter(({ p }) => p.status === 'forgotten');
     const mapped = forgotten.filter(({ b, p }) => maps.some((m) => m.b === b && m.t.subject_refs[0] === p.id));
     expect(mapped.length / forgotten.length).toBeGreaterThan(0.7);
@@ -147,8 +150,8 @@ function codesAfter(mutate: (b: PlanetBundle) => void): string[] {
   mutate(b);
   return validate(b).map((i) => `${i.severity}:${i.code}`);
 }
-/** The first place in a settlement that is not an organization's headquarters (those may stand empty). */
-const firstPoi = (b: PlanetBundle) => Object.values(b.pois).find((p) => p.settlement_id && !p.organization_id)!;
+/** The first place in a settlement that is neither an organization's headquarters nor a key building (those may stand empty). */
+const firstPoi = (b: PlanetBundle) => Object.values(b.pois).find((p) => p.settlement_id && !p.organization_id && !p.key_building)!;
 
 describe('validator catches broken places and treasures', () => {
   it('flags an empty place', () => {

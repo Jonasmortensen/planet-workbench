@@ -248,7 +248,10 @@ stage. Positions are normalized planet-surface coordinates, `{ x, y }` in
   to 1), `center`, `biomes` and `terrains` (shares within its borders, each
   list summing to 1, only ones the planet has) and `neighbor_ids` (countries
   sharing a border; must be symmetric).
-- After the settlements stage, a position for every settlement.
+- After the settlements stage, a position for every settlement. Each
+  settlement's `land_use` (area shares by use, summing to 1) and its key
+  buildings (points of interest with `key_building` set) can guide how the
+  placement system lays out its districts.
 
 Content it should respect:
 

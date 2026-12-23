@@ -8,8 +8,8 @@ const warning = (code: string, entity_ref: string, message: string): ValidationI
 
 /**
  * Every NPC is somewhere in their home settlement, and every place in a
- * settlement has someone in it, except an organization's headquarters, which
- * exists even when none of its people is there. Places in the wilds are empty.
+ * settlement has someone in it, except an organization's headquarters and a
+ * key building, which exist even when none of their people is there. Places in the wilds are empty.
  */
 export const checkPlaces: Check = (bundle) => {
   const issues: ValidationIssue[] = [];
@@ -33,7 +33,7 @@ export const checkPlaces: Check = (bundle) => {
   for (const poi of Object.values(bundle.pois)) {
     if (poi.settlement_id) {
       const headquarters = poi.organization_id && bundle.organizations[poi.organization_id]?.headquarters_settlement_id === poi.settlement_id;
-      if (!occupied.has(poi.id) && !headquarters) issues.push(error('poi.empty', poi.id, 'No NPC can be found here'));
+      if (!occupied.has(poi.id) && !headquarters && !poi.key_building) issues.push(error('poi.empty', poi.id, 'No NPC can be found here'));
       if (poi.status !== 'in_use' || poi.near_settlement_id) {
         issues.push(error('poi.setting', poi.id, 'A place in a settlement must be in use, with no near_settlement_id'));
       }

@@ -46,6 +46,8 @@ export interface GeneratorConfig {
     /** Fraction of a country's population living in its notable settlements, by tech level. */
     urbanFraction: Record<TechLevel, number>;
     keyEvents: [number, number];
+    /** Key buildings made with each settlement, by settlement size (1..5). */
+    keyBuildings: Record<number, [number, number]>;
   };
 
   leaders: {

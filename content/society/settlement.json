@@ -7,7 +7,8 @@
       "pop": { "urbanShare": [0.12, 0.3] },
       "governingBodies": {},
       "industries": { "trade": 3, "finance": 2, "crafts": 1, "manufacturing": 1 },
-      "namePatterns": [{ "pattern": "{place}", "weight": 8 }]
+      "namePatterns": [{ "pattern": "{place}", "weight": 8 }],
+      "landUse": { "civic": 2.5, "commercial": 1.5, "agricultural": 0.3 }
     },
     "city": {
       "weight": 10,
@@ -16,7 +17,8 @@
       "constraints": {},
       "governingBodies": {},
       "industries": { "trade": 3, "manufacturing": 2, "crafts": 2 },
-      "namePatterns": [{ "pattern": "{place}", "weight": 6 }]
+      "namePatterns": [{ "pattern": "{place}", "weight": 6 }],
+      "landUse": { "commercial": 1.5, "industrial": 1.5, "agricultural": 0.3 }
     },
     "town": {
       "weight": 14,
@@ -33,7 +35,8 @@
       "constraints": {},
       "governingBodies": { "elders": 4, "mayor": 2 },
       "industries": { "agriculture": 4, "herding": 2, "fishing": 2, "forestry": 1 },
-      "namePatterns": [{ "pattern": "{place}", "weight": 6 }, { "pattern": "{suffixed}", "weight": 2 }]
+      "namePatterns": [{ "pattern": "{place}", "weight": 6 }, { "pattern": "{suffixed}", "weight": 2 }],
+      "landUse": { "agricultural": 2, "industrial": 0.5, "civic": 0.6 }
     },
     "outpost": {
       "weight": 6,
@@ -41,7 +44,8 @@
       "pop": { "fixed": [20, 600] },
       "governingBodies": { "appointed_administrator": 3, "military_governor": 2 },
       "industries": { "mining": 2, "research": 1, "trade": 1 },
-      "namePatterns": [{ "pattern": "{place}", "weight": 3 }, { "pattern": "{place} Outpost", "weight": 2 }]
+      "namePatterns": [{ "pattern": "{place}", "weight": 3 }, { "pattern": "{place} Outpost", "weight": 2 }],
+      "landUse": { "military": 2, "agricultural": 0.5 }
     },
     "orbital_station": {
       "weight": 4,
@@ -54,7 +58,8 @@
         { "pattern": "{place} Station", "weight": 3 },
         { "pattern": "{place} High", "weight": 2 },
         { "pattern": "{adjective} {noun} Station", "weight": 1 }
-      ]
+      ],
+      "landUse": { "agricultural": 0.2, "industrial": 1.5 }
     },
     "floating_city": {
       "weight": 2,
@@ -82,7 +87,8 @@
         { "pattern": "Deep {place}", "weight": 1.5 },
         { "pattern": "{root} Delve", "weight": 1 },
         { "pattern": "Under-{place}", "weight": 0.8 }
-      ]
+      ],
+      "landUse": { "agricultural": 0.3, "industrial": 1.3 }
     },
     "fortress": {
       "weight": 3,
@@ -95,7 +101,8 @@
         { "pattern": "Fort {place}", "weight": 2 },
         { "pattern": "{place} Keep", "weight": 1.5 },
         { "pattern": "the {adjective} Bastion", "weight": 1 }
-      ]
+      ],
+      "landUse": { "military": 6, "commercial": 0.5 }
     },
     "port": {
       "weight": 6,
@@ -111,7 +118,8 @@
         { "pattern": "Port {place}", "weight": 2 },
         { "pattern": "{place} Harbor", "weight": 1 },
         { "pattern": "{adjective} Haven", "weight": 0.6 }
-      ]
+      ],
+      "landUse": { "commercial": 1.8, "industrial": 1.3 }
     },
     "mining_colony": {
       "weight": 4,
@@ -126,7 +134,8 @@
         { "pattern": "{place} Dig", "weight": 1 },
         { "pattern": "{place} Works", "weight": 1 },
         { "pattern": "{adjective} Seam", "weight": 0.8 }
-      ]
+      ],
+      "landUse": { "industrial": 4, "agricultural": 0.2 }
     },
     "research_station": {
       "weight": 2,
@@ -139,7 +148,8 @@
         { "pattern": "{place} Station", "weight": 2 },
         { "pattern": "{place} Observatory", "weight": 1 },
         { "pattern": "{place} Institute", "weight": 1 }
-      ]
+      ],
+      "landUse": { "civic": 3, "agricultural": 0.2 }
     },
     "monastery": {
       "weight": 2,
@@ -151,7 +161,8 @@
         { "pattern": "{place}", "weight": 2 },
         { "pattern": "the Cloister of {root}", "weight": 1.5 },
         { "pattern": "{adjective} {noun} Retreat", "weight": 1 }
-      ]
+      ],
+      "landUse": { "civic": 4, "commercial": 0.3 }
     },
     "nomad_camp": {
       "weight": 2,
@@ -166,7 +177,8 @@
         { "pattern": "{place}", "weight": 2 },
         { "pattern": "the {adjective} Camp", "weight": 1 },
         { "pattern": "{root} Gathering", "weight": 1 }
-      ]
+      ],
+      "landUse": { "agricultural": 2.5, "industrial": 0.2 }
     },
     "arcology": {
       "weight": 2,
@@ -179,7 +191,8 @@
         { "pattern": "{place} Arcology", "weight": 2 },
         { "pattern": "{place} Spire", "weight": 1.5 },
         { "pattern": "{adjective} Spire", "weight": 1 }
-      ]
+      ],
+      "landUse": { "residential": 1.3, "agricultural": 0.3 }
     },
     "submerged_city": {
       "weight": 3,
@@ -206,7 +219,8 @@
         { "pattern": "{place}", "weight": 3 },
         { "pattern": "{place} Exchange", "weight": 1 },
         { "pattern": "{place} Crossing", "weight": 1.5 }
-      ]
+      ],
+      "landUse": { "commercial": 3 }
     },
     "ruin_town": {
       "weight": 2,
@@ -232,7 +246,8 @@
         { "pattern": "{root}'s Landing", "weight": 2 },
         { "pattern": "{place}", "weight": 2 },
         { "pattern": "Camp {root}", "weight": 1 }
-      ]
+      ],
+      "landUse": { "military": 1.5, "agricultural": 1.5 }
     },
     "hive_city": {
       "weight": 3,
@@ -241,7 +256,8 @@
       "constraints": { "bodyPlans": ["insectoid", "colonial"] },
       "governingBodies": { "collective": 6 },
       "industries": { "manufacturing": 3, "agriculture": 2, "construction": 2 },
-      "namePatterns": [{ "pattern": "{place}", "weight": 3 }, { "pattern": "{place} Hive", "weight": 2 }]
+      "namePatterns": [{ "pattern": "{place}", "weight": 3 }, { "pattern": "{place} Hive", "weight": 2 }],
+      "landUse": { "residential": 1.3, "industrial": 1.3 }
     },
     "tree_city": {
       "weight": 2,
@@ -256,7 +272,8 @@
         { "pattern": "{place}", "weight": 3 },
         { "pattern": "{root} Canopy", "weight": 1.5 },
         { "pattern": "the {adjective} Bough", "weight": 1 }
-      ]
+      ],
+      "landUse": { "agricultural": 1.5 }
     },
     "cliff_city": {
       "weight": 2,
@@ -341,5 +358,56 @@
     "mournful": [3, 2, 1.5, 1, 0.5, 0.3],
     "defiant": [3, 3, 2, 1, 0.5, 0.2],
     "serene": [0.1, 0.2, 0.5, 1, 2, 3]
+  },
+  "land_use_base": {
+    "residential": 45,
+    "commercial": 12,
+    "industrial": 10,
+    "military": 4,
+    "civic": 8,
+    "agricultural": 20
+  },
+  "land_use_by_tech": {
+    "primitive": { "agricultural": 1.6, "industrial": 0.5, "commercial": 0.8 },
+    "civilized": {},
+    "space_faring": { "agricultural": 0.5, "industrial": 1.2, "civic": 1.2 }
+  },
+  "land_use_by_industry": {
+    "agriculture": { "agricultural": 15 },
+    "fishing": { "industrial": 4, "commercial": 3 },
+    "mining": { "industrial": 15 },
+    "forestry": { "industrial": 6, "agricultural": 4 },
+    "manufacturing": { "industrial": 15 },
+    "shipbuilding": { "industrial": 12 },
+    "trade": { "commercial": 15 },
+    "finance": { "commercial": 10, "civic": 2 },
+    "tourism": { "commercial": 8 },
+    "research": { "civic": 10, "industrial": 3 },
+    "mercenary_work": { "military": 12 },
+    "crafts": { "industrial": 5, "commercial": 4 },
+    "herding": { "agricultural": 12 },
+    "energy": { "industrial": 10 },
+    "biotech": { "industrial": 6, "civic": 4 },
+    "salvage": { "industrial": 8 },
+    "entertainment": { "commercial": 8 },
+    "pilgrimage": { "civic": 10 },
+    "smuggling": { "commercial": 5 },
+    "data_services": { "commercial": 6, "civic": 3 },
+    "arms": { "industrial": 10, "military": 4 },
+    "textiles": { "industrial": 10 },
+    "construction": { "industrial": 8 },
+    "education": { "civic": 10 },
+    "medicine": { "civic": 10 },
+    "relic_hunting": { "commercial": 4 }
+  },
+  "land_use_by_market": { "none": 0.3, "tiny": 0.6, "small": 0.85, "medium": 1, "large": 1.3, "vast": 1.6 },
+  "land_use_by_garrison": { "none": 0.15, "token": 0.4, "light": 0.7, "moderate": 1, "heavy": 1.6, "fortress": 2.5 },
+  "land_use_by_military_strength": {
+    "negligible": 0.6,
+    "weak": 0.8,
+    "modest": 1,
+    "strong": 1.2,
+    "formidable": 1.4,
+    "overwhelming": 1.7
   }
 }

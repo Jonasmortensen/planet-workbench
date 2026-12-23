@@ -26,13 +26,14 @@ import { generateNotablesStep } from './steps/notables';
 import { generateOrganizationsStep } from './steps/organizations';
 import { generatePlacesStep } from './steps/places';
 import { generateRelationshipsStep } from './steps/relationships';
+import { generateKeyBuildingsStep } from './steps/keyBuildings';
 import { generateSettlementsStep } from './steps/settlements';
 import type { GenerationStage, PlanetBundle } from './types/entities';
 import type { Distribution, Landscape } from './types/placement';
 import { applyLandscape, checkDistribution } from './placement';
 import { validate } from './validate';
 
-export const GENERATOR_VERSION = '0.13.0';
+export const GENERATOR_VERSION = '0.14.0';
 
 type Step = { key: string; run: (bundle: PlanetBundle, rng: Rng) => void };
 
@@ -44,6 +45,7 @@ const WORLD: Step[] = [
 const SETTLEMENTS: Step[] = [
   { key: 'territory', run: settleCountriesStep },
   { key: 'settlements', run: generateSettlementsStep },
+  { key: 'key_buildings', run: generateKeyBuildingsStep },
 ];
 const SOCIETY: Step[] = [
   { key: 'organizations', run: generateOrganizationsStep },

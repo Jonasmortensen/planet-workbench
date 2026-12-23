@@ -123,8 +123,25 @@ can stand:
   biome and terrain pair of its country (the capital comes first, whatever
   the ground)
 
-Connections, places, leaders, current events, organizations and prose stay
-empty until the society stage.
+Each settlement also has its land use and its key buildings:
+
+- `LandUse`: shares of its area that are residential, commercial,
+  industrial, military, civic and agricultural, summing to 1. They come from
+  its type (`SettlementTypeDef.LandUse`), its country's tech, its industries,
+  its market, its garrison and its country's military strength, with a
+  little noise (the `land_use_*` tables in `society/settlement.json`).
+- `PoiIds`: its key buildings, in `settled.Pois` with `KeyBuilding` set.
+  These are factories, warehouses, barracks, the town hall and the like, and
+  bigger places have more (`settlement.keyBuildings` in `config.json`). A
+  town's seat of government comes first, then a building for each of its
+  industries. The rest are drawn by land use, then by type within it
+  (`PoiDef.Key` in `society/places.json`). There is no repeated type, and
+  each type's tech and minimum size are respected. A city might get, for
+  example, a market, a foundry and a granary.
+
+Connections, the other places, leaders, current events, organizations and
+prose stay empty until the society stage. That stage puts people to work in
+the key buildings rather than opening a second one of the same type.
 
 ## Content
 

@@ -63,7 +63,8 @@
       "namePatterns": [
         { "pattern": "{root} Starport", "weight": 3 },
         { "pattern": "the {adjective} Landing", "weight": 2 }
-      ]
+      ],
+      "key": { "landUse": "commercial", "weight": 3, "industries": { "trade": 1 } }
     },
     "black_market": {
       "weight": 2,
@@ -84,7 +85,8 @@
       "namePatterns": [
         { "pattern": "the {adjective} Market", "weight": 3 },
         { "pattern": "{root} Square", "weight": 2 }
-      ]
+      ],
+      "key": { "landUse": "commercial", "weight": 3, "industries": { "trade": 1, "agriculture": 1, "crafts": 1 } }
     },
     "palace": {
       "weight": 1,
@@ -95,7 +97,8 @@
         { "pattern": "the {adjective} Palace", "weight": 3 },
         { "pattern": "the Palace of {root}", "weight": 2 },
         { "pattern": "the {noun} Seat", "weight": 1 }
-      ]
+      ],
+      "key": { "landUse": "civic", "weight": 1 }
     },
     "barracks": {
       "weight": 2,
@@ -105,7 +108,8 @@
       "namePatterns": [
         { "pattern": "the {adjective} Barracks", "weight": 2 },
         { "pattern": "{root} Garrison", "weight": 2 }
-      ]
+      ],
+      "key": { "landUse": "military", "weight": 3, "industries": { "mercenary_work": 2 } }
     },
     "library": {
       "weight": 2,
@@ -115,7 +119,8 @@
       "namePatterns": [
         { "pattern": "the {adjective} Library", "weight": 2 },
         { "pattern": "the {root} Athenaeum", "weight": 1 }
-      ]
+      ],
+      "key": { "landUse": "civic", "weight": 1, "industries": { "education": 2 } }
     },
     "laboratory": {
       "weight": 1.5,
@@ -126,7 +131,8 @@
       "namePatterns": [
         { "pattern": "the {root} Laboratory", "weight": 2 },
         { "pattern": "{adjective} {noun} Research", "weight": 1 }
-      ]
+      ],
+      "key": { "landUse": "civic", "weight": 1, "industries": { "research": 3, "biotech": 2, "medicine": 1 } }
     },
     "hospital": {
       "weight": 2,
@@ -137,7 +143,8 @@
         { "pattern": "the {adjective} Infirmary", "weight": 2 },
         { "pattern": "House of Mercy {root}", "weight": 1 },
         { "pattern": "{root} Hospice", "weight": 1.5 }
-      ]
+      ],
+      "key": { "landUse": "civic", "weight": 2.5, "industries": { "medicine": 3 } }
     },
     "arena": {
       "weight": 1.5,
@@ -168,7 +175,8 @@
       "namePatterns": [
         { "pattern": "{root}'s Workshop", "weight": 3 },
         { "pattern": "the {adjective} {noun} Works", "weight": 1.5 }
-      ]
+      ],
+      "key": { "landUse": "industrial", "weight": 2, "industries": { "crafts": 2 } }
     },
     "shrine": {
       "weight": 3,
@@ -193,7 +201,8 @@
       "minSize": 2,
       "significance": 1,
       "treasures": { "intel": 3, "access": 2, "leverage": 2 },
-      "namePatterns": [{ "pattern": "the {adjective} Gaol", "weight": 2 }, { "pattern": "{root} Hold", "weight": 2 }]
+      "namePatterns": [{ "pattern": "the {adjective} Gaol", "weight": 2 }, { "pattern": "{root} Hold", "weight": 2 }],
+      "key": { "landUse": "civic", "weight": 1 }
     },
     "embassy": {
       "weight": 1,
@@ -262,7 +271,8 @@
       "significance": 1,
       "constraints": { "requiresLiquidWater": true },
       "treasures": { "resource": 3, "map": 3, "wealth": 1 },
-      "namePatterns": [{ "pattern": "{root} Wharf", "weight": 2 }, { "pattern": "the {adjective} Quay", "weight": 2 }]
+      "namePatterns": [{ "pattern": "{root} Wharf", "weight": 2 }, { "pattern": "the {adjective} Quay", "weight": 2 }],
+      "key": { "landUse": "commercial", "weight": 2, "industries": { "fishing": 3, "trade": 1, "shipbuilding": 1 } }
     },
     "monument": {
       "weight": 2,
@@ -294,7 +304,8 @@
       "namePatterns": [
         { "pattern": "{root} Yards", "weight": 2 },
         { "pattern": "the {adjective} Slipway", "weight": 1 }
-      ]
+      ],
+      "key": { "landUse": "industrial", "weight": 1.5, "industries": { "shipbuilding": 4 } }
     },
     "salvage_yard": {
       "weight": 2,
@@ -304,7 +315,8 @@
       "namePatterns": [
         { "pattern": "{root}'s Salvage", "weight": 2 },
         { "pattern": "the {adjective} Scrapyard", "weight": 1.5 }
-      ]
+      ],
+      "key": { "landUse": "industrial", "weight": 1, "industries": { "salvage": 4 } }
     },
     "theater": {
       "weight": 1.5,
@@ -354,7 +366,8 @@
         { "pattern": "{root} Town Hall", "weight": 2 },
         { "pattern": "the {adjective} Hall", "weight": 1.5 },
         { "pattern": "the Hall of {root}", "weight": 1 }
-      ]
+      ],
+      "key": { "landUse": "civic", "weight": 3 }
     },
     "courthouse": {
       "weight": 1.5,
@@ -364,7 +377,8 @@
       "namePatterns": [
         { "pattern": "the {adjective} Court", "weight": 2 },
         { "pattern": "the {root} Assizes", "weight": 1 }
-      ]
+      ],
+      "key": { "landUse": "civic", "weight": 2 }
     },
     "counting_house": {
       "weight": 1.5,
@@ -375,7 +389,8 @@
         { "pattern": "{root}'s Counting House", "weight": 2 },
         { "pattern": "the {adjective} Exchange", "weight": 1.5 },
         { "pattern": "the {noun} Bank", "weight": 1 }
-      ]
+      ],
+      "key": { "landUse": "commercial", "weight": 1.5, "industries": { "finance": 3 } }
     },
     "trading_house": {
       "weight": 2,
@@ -386,7 +401,8 @@
         { "pattern": "{root} and Sons", "weight": 1.5 },
         { "pattern": "the {adjective} Company House", "weight": 1.5 },
         { "pattern": "{root}'s Trading House", "weight": 2 }
-      ]
+      ],
+      "key": { "landUse": "commercial", "weight": 2, "industries": { "trade": 2, "finance": 1 } }
     },
     "warehouse": {
       "weight": 2,
@@ -396,7 +412,8 @@
       "namePatterns": [
         { "pattern": "the {adjective} Warehouse", "weight": 2 },
         { "pattern": "{root}'s Stores", "weight": 2 }
-      ]
+      ],
+      "key": { "landUse": "commercial", "weight": 3, "industries": { "trade": 2, "smuggling": 1, "manufacturing": 1 } }
     },
     "farmstead": {
       "weight": 3,
@@ -406,7 +423,8 @@
       "namePatterns": [
         { "pattern": "{root}'s Farm", "weight": 3 },
         { "pattern": "{adjective} {noun} Farm", "weight": 1.5 }
-      ]
+      ],
+      "key": { "landUse": "agricultural", "weight": 3, "industries": { "agriculture": 2, "herding": 1 } }
     },
     "mine": {
       "weight": 2,
@@ -424,7 +442,8 @@
       "namePatterns": [
         { "pattern": "the {root} Diggings", "weight": 2 },
         { "pattern": "the {adjective} Shaft", "weight": 2 }
-      ]
+      ],
+      "key": { "landUse": "industrial", "weight": 2, "industries": { "mining": 4 } }
     },
     "hunting_lodge": {
       "weight": 1.5,
@@ -452,7 +471,8 @@
       "namePatterns": [
         { "pattern": "{root}'s Stables", "weight": 2 },
         { "pattern": "the {adjective} Stables", "weight": 1.5 }
-      ]
+      ],
+      "key": { "landUse": "agricultural", "weight": 1.5, "industries": { "herding": 3 } }
     },
     "meeting_hall": {
       "weight": 2,
@@ -490,7 +510,8 @@
       "namePatterns": [
         { "pattern": "the {root} College", "weight": 2 },
         { "pattern": "the College of the {adjective} {noun}", "weight": 1.5 }
-      ]
+      ],
+      "key": { "landUse": "civic", "weight": 1.5, "industries": { "education": 3, "research": 1 } }
     },
     "citadel": {
       "weight": 1,
@@ -505,7 +526,8 @@
           { "pattern": "the {adjective} Keep", "weight": 1.5 }
         ]
       },
-      "namePatterns": [{ "pattern": "the {adjective} Citadel", "weight": 2 }, { "pattern": "{root} Keep", "weight": 2 }]
+      "namePatterns": [{ "pattern": "the {adjective} Citadel", "weight": 2 }, { "pattern": "{root} Keep", "weight": 2 }],
+      "key": { "landUse": "military", "weight": 2 }
     },
     "hideout": {
       "weight": 1,
@@ -673,6 +695,116 @@
         { "pattern": "the {root} Vault", "weight": 2 },
         { "pattern": "the Gate of {root}", "weight": 1.5 }
       ]
+    },
+    "factory": {
+      "weight": 2,
+      "minSize": 2,
+      "significance": 1,
+      "constraints": { "minTech": "civilized" },
+      "treasures": { "technology": 3, "resource": 3, "wealth": 1 },
+      "namePatterns": [
+        { "pattern": "the {root} Works", "weight": 2 },
+        { "pattern": "{root} Factory", "weight": 2 },
+        { "pattern": "the {adjective} {noun} Manufactory", "weight": 1.5 }
+      ],
+      "key": {
+        "landUse": "industrial",
+        "weight": 4,
+        "industries": { "manufacturing": 3, "arms": 2, "construction": 1 }
+      }
+    },
+    "foundry": {
+      "weight": 2,
+      "minSize": 2,
+      "significance": 1,
+      "treasures": { "weapon": 3, "armor": 3, "resource": 2 },
+      "namePatterns": [
+        { "pattern": "the {root} Foundry", "weight": 2 },
+        { "pattern": "the {adjective} Forge", "weight": 1.5 }
+      ],
+      "key": {
+        "landUse": "industrial",
+        "weight": 3,
+        "industries": { "mining": 1, "arms": 2, "construction": 2, "manufacturing": 1 }
+      }
+    },
+    "refinery": {
+      "weight": 2,
+      "minSize": 2,
+      "significance": 1,
+      "constraints": { "minTech": "civilized" },
+      "treasures": { "resource": 4, "technology": 2, "wealth": 1 },
+      "namePatterns": [
+        { "pattern": "{root} Refinery", "weight": 2 },
+        { "pattern": "the {adjective} Refinery", "weight": 1.5 }
+      ],
+      "key": { "landUse": "industrial", "weight": 2, "industries": { "energy": 2, "mining": 2, "biotech": 1 } }
+    },
+    "textile_mill": {
+      "weight": 2,
+      "minSize": 2,
+      "significance": 0,
+      "treasures": { "resource": 3, "wealth": 2 },
+      "namePatterns": [{ "pattern": "{root} Mill", "weight": 2 }, { "pattern": "the {adjective} Looms", "weight": 1.5 }],
+      "key": { "landUse": "industrial", "weight": 2, "industries": { "textiles": 4 } }
+    },
+    "power_plant": {
+      "weight": 1,
+      "minSize": 3,
+      "significance": 1,
+      "constraints": { "minTech": "civilized" },
+      "treasures": { "technology": 4, "access": 2, "resource": 1 },
+      "namePatterns": [
+        { "pattern": "{root} Power Station", "weight": 2 },
+        { "pattern": "the {adjective} Dynamo", "weight": 1 }
+      ],
+      "key": { "landUse": "industrial", "weight": 2, "industries": { "energy": 4 } }
+    },
+    "military_base": {
+      "weight": 1,
+      "minSize": 3,
+      "significance": 2,
+      "constraints": { "minTech": "civilized" },
+      "treasures": { "weapon": 4, "armor": 2, "map": 2, "access": 2, "intel": 2 },
+      "namePatterns": [
+        { "pattern": "Fort {root}", "weight": 2 },
+        { "pattern": "{root} Base", "weight": 2 },
+        { "pattern": "Camp {root}", "weight": 1.5 }
+      ],
+      "key": { "landUse": "military", "weight": 3, "industries": { "arms": 1 } }
+    },
+    "armory": {
+      "weight": 1,
+      "minSize": 2,
+      "significance": 1,
+      "treasures": { "weapon": 5, "armor": 4, "access": 1 },
+      "namePatterns": [
+        { "pattern": "the {root} Armory", "weight": 2 },
+        { "pattern": "the {adjective} Arsenal", "weight": 1.5 }
+      ],
+      "key": { "landUse": "military", "weight": 2, "industries": { "arms": 2 } }
+    },
+    "clinic": {
+      "weight": 2,
+      "minSize": 1,
+      "significance": 0,
+      "treasures": { "knowledge": 2, "resource": 2, "technology": 1 },
+      "namePatterns": [
+        { "pattern": "{root}'s Clinic", "weight": 2 },
+        { "pattern": "the {adjective} Clinic", "weight": 1.5 }
+      ],
+      "key": { "landUse": "civic", "weight": 2, "industries": { "medicine": 2 } }
+    },
+    "granary": {
+      "weight": 2,
+      "minSize": 1,
+      "significance": 0,
+      "treasures": { "resource": 4, "wealth": 1 },
+      "namePatterns": [
+        { "pattern": "the {root} Granary", "weight": 2 },
+        { "pattern": "the {adjective} Silos", "weight": 1 }
+      ],
+      "key": { "landUse": "agricultural", "weight": 3, "industries": { "agriculture": 2 } }
     }
   },
   "street_patterns": [

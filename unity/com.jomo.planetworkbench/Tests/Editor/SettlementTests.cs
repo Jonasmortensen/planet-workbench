@@ -115,10 +115,40 @@ namespace Jomo.PlanetWorkbench.Tests
             ForEachSettlement((b, s, c) =>
             {
                 Assert.IsEmpty(s.Connections);
-                Assert.IsEmpty(s.PoiIds);
+                // Only the key buildings are there yet, and nobody is in them.
+                Assert.IsTrue(s.PoiIds.All(id => b.Pois[id].KeyBuilding && b.Pois[id].OwnerNpcId == null && b.Pois[id].OrganizationId == null));
                 Assert.IsEmpty(s.CurrentEvents);
                 Assert.IsNull(s.LeaderNpcId);
                 Assert.AreEqual("", s.Tagline);
+            });
+        }
+
+        [Test]
+        public void LandUseSharesSumToOne()
+        {
+            ForEachSettlement((b, s, c) =>
+            {
+                CollectionAssert.AreEqual(Fixtures.Content.Enums.Values(E.LandUse.Key), s.LandUse.Select(p => p.Key));
+                Assert.AreEqual(1, s.LandUse.Sum(p => p.Value), 1e-9);
+            });
+        }
+
+        [Test]
+        public void KeyBuildingsAreDistinctAndFitTheSettlement()
+        {
+            var places = Fixtures.Content.Places.PoiTable;
+            ForEachSettlement((b, s, c) =>
+            {
+                var size = Fixtures.Content.Settlement.SettlementTypeTable[s.SettlementType].Size;
+                var types = s.PoiIds.Select(id => b.Pois[id].Type).ToList();
+                Assert.IsNotEmpty(types, s.Id);
+                Assert.LessOrEqual(types.Count, Fixtures.Content.Config.Settlement.KeyBuildings[size.ToString()].Max);
+                Assert.AreEqual(types.Count, types.Distinct().Count());
+                foreach (var t in types)
+                {
+                    Assert.IsNotNull(places[t].Key, t);
+                    Assert.LessOrEqual(places[t].MinSize, size);
+                }
             });
         }
 

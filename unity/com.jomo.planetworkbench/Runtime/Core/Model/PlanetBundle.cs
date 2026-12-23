@@ -28,6 +28,8 @@ namespace Jomo.PlanetWorkbench
         [JsonProperty("species")] public Table<Species> Species { get; set; } = new Table<Species>();
         [JsonProperty("languages")] public Table<Language> Languages { get; set; } = new Table<Language>();
         [JsonProperty("religions")] public Table<Religion> Religions { get; set; } = new Table<Religion>();
+        /// <summary>Points of interest. The settlements stage makes the key buildings; the society stage the rest.</summary>
+        [JsonProperty("pois")] public Table<PointOfInterest> Pois { get; set; } = new Table<PointOfInterest>();
 
         static readonly JsonSerializerSettings Settings = new JsonSerializerSettings
         {

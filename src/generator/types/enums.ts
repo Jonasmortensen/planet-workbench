@@ -370,7 +370,8 @@ export const POI_TYPES = e(
   'gambling_den', 'inn', 'docks', 'monument', 'archive', 'shipyard', 'salvage_yard', 'theater', 'garden', 'crypt',
   'city_hall', 'courthouse', 'counting_house', 'trading_house', 'warehouse', 'farmstead', 'mine', 'hunting_lodge',
   'stables', 'meeting_hall', 'monastery', 'college', 'citadel', 'hideout', 'estate', 'manor', 'townhouse', 'house',
-  'cottage', 'tenement', 'hovel', 'cave', 'tomb', 'wreck', 'battlefield', 'outpost', 'precursor_site',
+  'cottage', 'tenement', 'hovel', 'cave', 'tomb', 'wreck', 'battlefield', 'outpost', 'precursor_site', 'factory',
+  'foundry', 'refinery', 'textile_mill', 'power_plant', 'military_base', 'armory', 'clinic', 'granary',
 );
 export type PoiType = Of<typeof POI_TYPES>;
 
@@ -415,6 +416,10 @@ export const CURRENT_EVENT_TYPES = e(
   'discovery', 'cult_activity', 'protest',
 );
 export type CurrentEventType = Of<typeof CURRENT_EVENT_TYPES>;
+
+/** What a settlement's area is used for. civic covers government, health, learning and worship. */
+export const LAND_USES = e('residential', 'commercial', 'industrial', 'military', 'civic', 'agricultural');
+export type LandUse = Of<typeof LAND_USES>;
 
 // ---------------------------------------------------------------------------
 // Organizations

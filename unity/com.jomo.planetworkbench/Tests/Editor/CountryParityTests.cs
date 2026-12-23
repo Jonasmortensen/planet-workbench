@@ -17,12 +17,12 @@ namespace Jomo.PlanetWorkbench.Tests
             ["planet"] = b.Planet, ["countries"] = b.Countries, ["species"] = b.Species, ["languages"] = b.Languages, ["religions"] = b.Religions,
         });
 
-        static readonly string[] SettledParts = { "planet", "countries", "settlements", "species", "languages", "religions" };
+        static readonly string[] SettledParts = { "planet", "countries", "settlements", "species", "languages", "religions", "pois" };
 
         static JObject SettledParts_(PlanetBundle b) => (JObject)JsonDiff.ToJson(new Dictionary<string, object>
         {
             ["planet"] = b.Planet, ["countries"] = b.Countries, ["settlements"] = b.Settlements,
-            ["species"] = b.Species, ["languages"] = b.Languages, ["religions"] = b.Religions,
+            ["species"] = b.Species, ["languages"] = b.Languages, ["religions"] = b.Religions, ["pois"] = b.Pois,
         });
 
         static void Expect(System.Func<JObject, PlanetBundle, (JToken expected, JToken actual)> pick)

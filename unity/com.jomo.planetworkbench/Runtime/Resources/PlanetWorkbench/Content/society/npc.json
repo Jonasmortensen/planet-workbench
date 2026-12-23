@@ -15,7 +15,7 @@
       "skills": { "trade": 4, "negotiation": 3, "deception": 1, "navigation": 1 },
       "clothing": { "flamboyant_silks": 2, "travel_leathers": 2, "practical_workwear": 1 },
       "roles": { "merchant": 6, "quest_giver": 2, "informant": 1 },
-      "pois": ["market", "trading_house", "warehouse", "docks", "black_market"]
+      "pois": ["market", "trading_house", "warehouse", "docks", "black_market", "granary"]
     },
     "innkeeper": {
       "weight": 4,
@@ -31,7 +31,7 @@
       "skills": { "crafting": 5, "melee": 1, "trade": 1 },
       "clothing": { "practical_workwear": 4 },
       "roles": { "artisan": 5, "merchant": 1 },
-      "pois": ["workshop", "guild_hall", "citadel"]
+      "pois": ["workshop", "guild_hall", "citadel", "foundry", "armory"]
     },
     "farmer": {
       "weight": 4,
@@ -39,7 +39,7 @@
       "skills": { "survival": 3, "animal_handling": 2, "crafting": 1 },
       "clothing": { "practical_workwear": 4, "patched_rags": 1 },
       "roles": { "ally": 2, "quest_giver": 2 },
-      "pois": ["farmstead", "market"]
+      "pois": ["farmstead", "market", "granary"]
     },
     "fisher": {
       "weight": 2,
@@ -56,7 +56,7 @@
       "skills": { "engineering": 2, "survival": 2, "melee": 1 },
       "clothing": { "practical_workwear": 4, "environment_suit": 1 },
       "roles": { "ally": 2, "quest_giver": 1 },
-      "pois": ["mine", "salvage_yard"]
+      "pois": ["mine", "salvage_yard", "refinery", "foundry"]
     },
     "soldier": {
       "weight": 4,
@@ -64,7 +64,7 @@
       "skills": { "melee": 3, "marksmanship": 3, "tactics": 2, "survival": 1 },
       "clothing": { "military_uniform": 5, "armor_plating": 2 },
       "roles": { "guard": 3, "ally": 2, "enforcer": 2, "rival": 1 },
-      "pois": ["barracks", "citadel"]
+      "pois": ["barracks", "citadel", "military_base", "armory"]
     },
     "guard": {
       "weight": 4,
@@ -72,7 +72,7 @@
       "skills": { "melee": 3, "intimidation": 2, "investigation": 1 },
       "clothing": { "military_uniform": 3, "armor_plating": 2 },
       "roles": { "guard": 6, "informant": 1 },
-      "pois": ["barracks", "prison", "city_hall", "palace", "citadel", "courthouse"]
+      "pois": ["barracks", "prison", "city_hall", "palace", "citadel", "courthouse", "armory", "military_base"]
     },
     "priest": {
       "weight": 4,
@@ -96,7 +96,7 @@
       "skills": { "medicine": 5, "chemistry": 2, "xenobiology": 1 },
       "clothing": { "practical_workwear": 2, "lab_coat": 2 },
       "roles": { "healer": 7, "ally": 1 },
-      "pois": ["hospital", "laboratory", "monastery"]
+      "pois": ["hospital", "laboratory", "monastery", "clinic"]
     },
     "engineer": {
       "weight": 3,
@@ -104,7 +104,7 @@
       "skills": { "engineering": 5, "hacking": 1, "piloting": 1, "crafting": 2 },
       "clothing": { "practical_workwear": 3, "lab_coat": 1, "environment_suit": 1 },
       "roles": { "artisan": 3, "ally": 2, "quest_giver": 1 },
-      "pois": ["workshop", "shipyard", "laboratory", "mine"],
+      "pois": ["workshop", "shipyard", "laboratory", "mine", "factory", "power_plant", "refinery"],
       "constraints": {}
     },
     "pilot": {
@@ -229,7 +229,7 @@
       "skills": { "engineering": 4, "crafting": 2, "piloting": 1 },
       "clothing": { "practical_workwear": 5 },
       "roles": { "artisan": 3, "ally": 3 },
-      "pois": ["workshop", "shipyard", "spaceport", "salvage_yard"],
+      "pois": ["workshop", "shipyard", "spaceport", "salvage_yard", "factory", "power_plant"],
       "constraints": { "minTech": "civilized" }
     },
     "archivist": {
@@ -246,7 +246,7 @@
       "skills": { "chemistry": 5, "medicine": 2, "lore": 1 },
       "clothing": { "lab_coat": 2, "hooded_cloak": 2 },
       "roles": { "merchant": 2, "healer": 2, "villain": 1 },
-      "pois": ["laboratory", "workshop"]
+      "pois": ["laboratory", "workshop", "refinery"]
     },
     "bounty_hunter": {
       "weight": 1,
@@ -318,7 +318,7 @@
       "skills": { "crafting": 5, "trade": 2 },
       "clothing": { "practical_workwear": 4 },
       "roles": { "artisan": 6, "merchant": 2 },
-      "pois": ["workshop", "guild_hall", "market"]
+      "pois": ["workshop", "guild_hall", "market", "textile_mill"]
     },
     "beast_tamer": {
       "weight": 0.8,

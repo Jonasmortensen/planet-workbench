@@ -230,6 +230,8 @@ function buildSettlement(
     market_size: marketSize,
     defenses,
     garrison_strength: garrison,
+    // Set by the key buildings step.
+    land_use: { residential: 0, commercial: 0, industrial: 0, military: 0, civic: 0, agricultural: 0 },
     poi_ids: [],
     nearby_poi_ids: [],
     mood,

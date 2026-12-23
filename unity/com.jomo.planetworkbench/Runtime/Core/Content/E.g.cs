@@ -1192,6 +1192,15 @@ namespace Jomo.PlanetWorkbench
             public const string Battlefield = "battlefield";
             public const string Outpost = "outpost";
             public const string PrecursorSite = "precursor_site";
+            public const string Factory = "factory";
+            public const string Foundry = "foundry";
+            public const string Refinery = "refinery";
+            public const string TextileMill = "textile_mill";
+            public const string PowerPlant = "power_plant";
+            public const string MilitaryBase = "military_base";
+            public const string Armory = "armory";
+            public const string Clinic = "clinic";
+            public const string Granary = "granary";
         }
 
         /// <summary>
@@ -1317,6 +1326,20 @@ namespace Jomo.PlanetWorkbench
             public const string Discovery = "discovery";
             public const string CultActivity = "cult_activity";
             public const string Protest = "protest";
+        }
+
+        /// <summary>
+        /// What a settlement's area is used for. civic covers government, health, learning and worship.
+        /// </summary>
+        public static class LandUse
+        {
+            public const string Key = "land_uses";
+            public const string Residential = "residential";
+            public const string Commercial = "commercial";
+            public const string Industrial = "industrial";
+            public const string Military = "military";
+            public const string Civic = "civic";
+            public const string Agricultural = "agricultural";
         }
 
 

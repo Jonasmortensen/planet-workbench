@@ -1,5 +1,6 @@
 import type {
-  GoverningBody, Industry, LocationReason, Occupation, OrgType, PoiSignificance, PoiType, SettlementType, TreasureCategory,
+  GoverningBody, Industry, LandUse, LocationReason, Occupation, OrgType, PoiSignificance, PoiType, SettlementType,
+  TreasureCategory,
 } from '../types/enums';
 import type { WeightedDef } from './constraints';
 import type { NamePattern } from './naming/patterns';
@@ -26,6 +27,20 @@ export interface PoiDef extends WeightedDef {
   /** Treasure categories that fit here, weighted. Others still appear through world facts (intel, leverage). */
   treasures: Partial<Record<TreasureCategory, number>>;
   namePatterns: NamePattern[];
+  /** A settlement's key building of this type can be made in the settlements stage. */
+  key?: KeyBuildingDef;
+}
+
+/**
+ * How a type is picked as one of a settlement's key buildings: weight times
+ * the settlement's share of the land use, times 1 plus the boosts of the
+ * settlement's industries.
+ */
+export interface KeyBuildingDef {
+  landUse: LandUse;
+  weight: number;
+  /** Added to the multiplier for each of the settlement's industries listed. */
+  industries?: Partial<Record<Industry, number>>;
 }
 
 /** A place outside settlements: how often it is picked there, and the share that is forgotten rather than abandoned. */

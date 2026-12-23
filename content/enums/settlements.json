@@ -60,7 +60,8 @@
         "crypt", "city_hall", "courthouse", "counting_house", "trading_house", "warehouse", "farmstead", "mine",
         "hunting_lodge", "stables", "meeting_hall", "monastery", "college", "citadel", "hideout", "estate", "manor",
         "townhouse", "house", "cottage", "tenement", "hovel", "cave", "tomb", "wreck", "battlefield", "outpost",
-        "precursor_site"
+        "precursor_site", "factory", "foundry", "refinery", "textile_mill", "power_plant", "military_base", "armory",
+        "clinic", "granary"
       ]
     },
     "poi_statuses": {
@@ -121,6 +122,13 @@
         "refugee_influx", "murder_investigation", "tournament", "scandal", "construction", "disappearances",
         "smuggling_crackdown", "discovery", "cult_activity", "protest"
       ]
+    },
+    "land_uses": {
+      "type": "LandUse",
+      "ordered": false,
+      "extensible": false,
+      "values": ["residential", "commercial", "industrial", "military", "civic", "agricultural"],
+      "comment": "What a settlement's area is used for. civic covers government, health, learning and worship."
     }
   }
 }

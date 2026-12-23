@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace Jomo.PlanetWorkbench
 {
@@ -125,6 +126,18 @@ namespace Jomo.PlanetWorkbench
         [JsonProperty("nickname_nouns")] public Table<string[]> NicknameNouns { get; set; }
         /// <summary>Mood weights by stability index (0 collapsing .. 5 secure).</summary>
         [JsonProperty("mood_by_stability")] public Table<double[]> MoodByStability { get; set; }
+        /// <summary>Land use weights every settlement starts from.</summary>
+        [JsonProperty("land_use_base")] public Table<double> LandUseBase { get; set; }
+        /// <summary>Land use multipliers by the country's tech level (missing = 1).</summary>
+        [JsonProperty("land_use_by_tech")] public Table<Table<double>> LandUseByTech { get; set; }
+        /// <summary>Land use weights each of the settlement's industries adds.</summary>
+        [JsonProperty("land_use_by_industry")] public Table<Table<double>> LandUseByIndustry { get; set; }
+        /// <summary>Multiplier on commercial land by market size.</summary>
+        [JsonProperty("land_use_by_market")] public Table<double> LandUseByMarket { get; set; }
+        /// <summary>Multiplier on military land by garrison strength.</summary>
+        [JsonProperty("land_use_by_garrison")] public Table<double> LandUseByGarrison { get; set; }
+        /// <summary>Multiplier on military land by the country's military strength.</summary>
+        [JsonProperty("land_use_by_military_strength")] public Table<double> LandUseByMilitaryStrength { get; set; }
     }
 
     public sealed class SettlementTypeDef : WeightedDef
@@ -139,6 +152,8 @@ namespace Jomo.PlanetWorkbench
         [JsonProperty("governingBodies")] public Table<double> GoverningBodies { get; set; }
         [JsonProperty("industries")] public Table<double> Industries { get; set; }
         [JsonProperty("namePatterns")] public NamePattern[] NamePatterns { get; set; }
+        /// <summary>Land use multipliers (missing = 1).</summary>
+        [JsonProperty("landUse")] public Table<double> LandUse { get; set; }
     }
 
     /// <summary>
@@ -161,5 +176,70 @@ namespace Jomo.PlanetWorkbench
         [JsonProperty("weight")] public double Weight { get; set; }
         [JsonProperty("minTech")] public string MinTech { get; set; }
         [JsonProperty("maxTech")] public string MaxTech { get; set; }
+    }
+
+    // ---------------------------------------------------------------------
+    // society/places.json
+    // ---------------------------------------------------------------------
+
+    /// <summary>
+    /// Points of interest. The port types what the settlements stage uses;
+    /// the tables of the society stage's places step are kept as JSON.
+    /// </summary>
+    public sealed class PlacesContent : ContentFile
+    {
+        [JsonProperty("poi_table")] public Table<PoiDef> PoiTable { get; set; }
+        [JsonProperty("street_patterns")] public NamePattern[] StreetPatterns { get; set; }
+        [JsonProperty("settlement_type_work")] public JToken SettlementTypeWork { get; set; }
+        [JsonProperty("industry_work")] public JToken IndustryWork { get; set; }
+        [JsonProperty("owners")] public string[] Owners { get; set; }
+        [JsonProperty("guards")] public string[] Guards { get; set; }
+        /// <summary>One of these per settlement is enough.</summary>
+        [JsonProperty("single_poi_types")] public string[] SinglePoiTypes { get; set; }
+        [JsonProperty("hidden_depths")] public string[] HiddenDepths { get; set; }
+        [JsonProperty("ordinary_reasons")] public string[] OrdinaryReasons { get; set; }
+        [JsonProperty("treasures_by_significance")] public Table<MinMax> TreasuresBySignificance { get; set; }
+        /// <summary>Where leaders of each kind of settlement government sit.</summary>
+        [JsonProperty("government_seats")] public Table<string[]> GovernmentSeats { get; set; }
+        [JsonProperty("org_seats")] public Table<string[]> OrgSeats { get; set; }
+        [JsonProperty("reason_places")] public Table<string[]> ReasonPlaces { get; set; }
+    }
+
+    public sealed class PoiDef : WeightedDef
+    {
+        /// <summary>Minimum settlement size (1 hamlet .. 5 capital).</summary>
+        [JsonProperty("minSize")] public int MinSize { get; set; }
+        /// <summary>Base significance, an index into the significances (minor .. landmark).</summary>
+        [JsonProperty("significance")] public int Significance { get; set; }
+        /// <summary>A home rather than a venue: NPCs live here.</summary>
+        [JsonProperty("residence")] public bool Residence { get; set; }
+        /// <summary>Can also lie abandoned or forgotten outside settlements.</summary>
+        [JsonProperty("wild")] public WildDef Wild { get; set; }
+        /// <summary>Only ever found outside settlements.</summary>
+        [JsonProperty("wildOnly")] public bool WildOnly { get; set; }
+        [JsonProperty("treasures")] public Table<double> Treasures { get; set; }
+        [JsonProperty("namePatterns")] public NamePattern[] NamePatterns { get; set; }
+        /// <summary>Set when a settlement's key building of this type can be made in the settlements stage.</summary>
+        [JsonProperty("key")] public KeyBuildingDef Key { get; set; }
+    }
+
+    /// <summary>A place outside settlements: how often it is picked there, and the share that is forgotten rather than abandoned.</summary>
+    public sealed class WildDef
+    {
+        [JsonProperty("weight")] public double Weight { get; set; }
+        [JsonProperty("forgotten")] public double Forgotten { get; set; }
+        [JsonProperty("namePatterns")] public NamePattern[] NamePatterns { get; set; }
+    }
+
+    /// <summary>
+    /// How a type is picked as one of a settlement's key buildings: weight
+    /// times 1 plus the boosts of the settlement's industries, within a land use.
+    /// </summary>
+    public sealed class KeyBuildingDef
+    {
+        [JsonProperty("landUse")] public string LandUse { get; set; }
+        [JsonProperty("weight")] public double Weight { get; set; }
+        /// <summary>Added to the multiplier for each of the settlement's industries listed.</summary>
+        [JsonProperty("industries")] public Table<double> Industries { get; set; }
     }
 }

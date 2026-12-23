@@ -552,7 +552,16 @@
     "wreck": ["Its hull has long since rusted open.", "Whatever brought it down left deep scars."],
     "battlefield": ["Old blades still surface after the rains.", "Nothing grows quite right here."],
     "outpost": ["Its watchtower still stands, unmanned.", "Its last orders are still pinned to the wall."],
-    "precursor_site": ["Its walls hum when touched.", "No one knows who built it, or why."]
+    "precursor_site": ["Its walls hum when touched.", "No one knows who built it, or why."],
+    "factory": ["Its whistle sets the hours of the whole town.", "Half the town works its shifts."],
+    "foundry": ["Its furnaces have not gone cold in years.", "Soot from its chimneys settles on every sill."],
+    "refinery": ["It hums and stinks day and night.", "A single spark there would level the district."],
+    "textile_mill": ["The clatter of its looms carries for streets.", "Its bolts of cloth go out by the cartload."],
+    "power_plant": ["The lights of the town depend on it.", "Its turbines thrum through the ground."],
+    "military_base": ["Its gates are guarded at every hour.", "Patrols leave it before dawn."],
+    "armory": ["Its doors are thick and its keys are few.", "Every blade is counted, in theory."],
+    "clinic": ["Its waiting room is never empty.", "It patches up whoever comes through the door."],
+    "granary": ["It holds the town's winter.", "Its stores are watched closely in lean years."]
   },
   "wild_flavor": {
     "abandoned": [
